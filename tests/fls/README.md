@@ -94,6 +94,8 @@ The whole Lean suite runs weekly and on `workflow_dispatch`; the scheduled run s
 
 When the Lean job fails because the observed stages differ from the `@lean(stage)` lines, the job summary shows the patch that updates those lines and the artifact `fls-stages-lean` holds it: download it, apply it with `git apply`, and commit. A change of the tool versions needs a full run, which the selection triggers on its own, since they are pinned under `cli/`.
 
+`fls_drift.yml` runs `fls refresh --check` against the newest release tag of `rust-lang/fls` every month and keeps the issue labeled `fls-drift` open while the vendored identifier list differs; it never writes to the repository. It compares only when the vendored revision is an ancestor of that tag, so a list vendored from a later commit reports no drift until the next release.
+
 ## Updating the stages
 
 - `--update-results` rewrites the `@<backend>(stage)` line of every test that ran and whose observed stage differs: it replaces the line, removes it for the top stage, or inserts it after the `@<backend>(tier)` line. Run it without `--matching` when the tool versions changed, so that every test is observed with the current tools; the run prints the versions it observed with.
