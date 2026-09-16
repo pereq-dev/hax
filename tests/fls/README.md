@@ -14,6 +14,7 @@ One test file per language construct, each run as a whole crate through the Lean
    - `@no-equiv: <reason>` declares that the test has no `equiv` function on purpose; see step 5.
    - `@cli`, `@off`, and `@fail` are not accepted.
 3. **One construct per test.** A test exercises one construct with the smallest program that gives it an observable value. Use nothing beyond `core`, `alloc`, and `hax-lib`, and limit the supporting constructs to those the FLS chapters before it introduce, so that a stage change can be attributed to the construct under test. One section holds as many tests as it has constructs, typically one to four.
+   - **Formatting.** CI checks every test file with rustfmt. Syntax that rustfmt rewrites, such as an empty statement, an implicit `extern` ABI, `pub(in super)`, or nested parentheses, keeps its form under `#[rustfmt::skip]` on the item.
    - **Naming.** Snake case, naming the construct and the aspect exercised: `labeled_break_outer`, `tuple_struct`, `option_map`.
 4. **Semantic oracle.** Mark every guard function with `#[hax_test::equiv]`. A guard is a `pub fn <name>() -> bool` free function, at the crate root or in an inline module whose name aeneas keeps in Lean (not `core` or `alloc`, which it renames), without parameters or generics, and with no `#[cfg]` attribute on it or on an enclosing inline module, since the driver checks every guard on the backend side. The macro adds a `#[test]` that asserts the function returns `true`; the driver asserts the same on the backend side, for Lean with a `#guard (<name>).reducesTo true` line. The macro's arguments `skip_lean` and `panics` are not accepted in FLS tests.
 5. **Constructs without an observable value** declare `@no-equiv: <reason>` instead of a guard function: lifetimes, `#[repr]`, `PhantomData`, marker traits, and the other rows the input-language reference lists as erased by the value model. A test whose tier is `unsupported` for every backend needs neither.
@@ -80,6 +81,18 @@ The revision is a release tag of `rust-lang/fls`, one per Rust version, which th
 After a refresh, run `fls coverage`: paragraphs the new revision added show up as uncovered, and claims or exclusions of removed paragraphs fail.
 
 `tests/hax-ids.txt` is hand-written and lists the hax features a test may claim beside the FLS paragraphs: the attributes and the `hax-lib` API for contracts, controlling extraction, logic and propositions, and refinement and abstraction. Each feature is a paragraph of the `hax` chapter, so the coverage rules apply to it as to an FLS chapter: a test under `src/hax/<section>/` claims it, or `tests/fls-excluded.toml` excludes it. A new feature gets a row with an identifier of the form `hax_<name>` in the section it belongs to; `fls refresh` leaves the file alone.
+
+## Continuous integration
+
+`fls_tests.yml` runs on every pull request and in the merge queue:
+
+- The `coverage and Rust side` job runs `fls coverage`, runs `cargo test` on the `fls-tests` crate in hax mode and without it for the Rust side of the `equiv` functions, and runs the unit tests of the report renderer under `docs/hooks/fls_report`. It needs no backend toolchain.
+- The `select tests` job decides what the `lean backend` job runs, with `.utils/fls-changed-tests.sh <base>`: the tests whose file the pull request adds, modifies, or renames, passed as `--matching` values; everything when `cli/` (cargo-hax with the tool versions it pins, the driver and its templates), `hax-lib` outside `core-models` and the proof libraries of the other backends, `hax-types`, the macros, the root manifest, the lockfile, the cargo configuration, the toolchain, the flake, the workflow, or this selection script changed; nothing when no test file changed, in which case the Lean job is skipped. A deleted test is caught by `fls coverage` without Lean.
+- The `lean backend` job builds the driver with `cargo run` and installs `cargo hax` with `nix profile install .`, so it uses the `cargo hax` of the checkout. Every run pays the setup of the Lean dependencies; there is no cache.
+
+The whole Lean suite runs weekly and on `workflow_dispatch`; the scheduled run skips the `coverage and Rust side` job, whose inputs the merge queue already checked. A failing weekly run keeps the issue labeled `fls-weekly` current and the next passing run closes it.
+
+When the Lean job fails because the observed stages differ from the `@lean(stage)` lines, the job summary shows the patch that updates those lines and the artifact `fls-stages-lean` holds it: download it, apply it with `git apply`, and commit. A change of the tool versions needs a full run, which the selection triggers on its own, since they are pinned under `cli/`.
 
 ## Updating the stages
 
