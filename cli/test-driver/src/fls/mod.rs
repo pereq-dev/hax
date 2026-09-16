@@ -1,0 +1,61 @@
+//! The FLS suite: one test file per language construct under `fls/src/`, run
+//! as a whole crate through the Lean backend, the only backend with a runner
+//! so far. The driver generates a cargo package per test, observes how far
+//! the backend's pipeline gets, and compares the observed stage with the
+//! stage the test header expects.
+
+mod lean;
+mod package;
+mod results;
+mod runner;
+pub mod stage;
+mod test;
+
+use anyhow::Result;
+use hax_types::cli_options::BackendName;
+
+use self::{package::FlsContext, runner::runner_for, test::FlsTest};
+use crate::{
+    cli::Cli,
+    helpers::BackendNameExt,
+    log::{BackendJobKind, JobKind},
+};
+
+/// Entry point of the FLS suite.
+pub async fn run(options: Cli) -> Result<()> {
+    let ctx = FlsContext::new(options)?;
+    let fls_dir = ctx.options.tests_crate_dir().join("fls").join("src");
+    let tests = JobKind::ResolveTests
+        .run(async |_| test::discover(&fls_dir))
+        .await?;
+
+    // Without `--backend`, the suite runs the Lean backend only until an
+    // engine runner exists.
+    let backend = ctx.options.backend().unwrap_or(BackendName::Lean);
+    let selected: Vec<&FlsTest> = tests
+        .iter()
+        .filter(|test| test.tiers.contains_key(&backend) && ctx.options.selects_path(&test.path))
+        .collect();
+    backend
+        .job_kind(BackendJobKind::NumberBackendJobs(selected.len()))
+        .report_no_message();
+    let results_job = backend.job_kind(BackendJobKind::Phase {
+        name: "results".into(),
+    });
+
+    let runner = runner_for(&ctx, backend)?;
+    let tools = runner.tool_versions(&ctx).await?;
+    let stages = runner.run(&ctx, &selected).await?;
+    results_job
+        .run(async |job| {
+            for (name, version) in &tools {
+                job.report_message(format!("{name} {version}"));
+            }
+            if ctx.options.no_verify() {
+                job.report_message("results comparison skipped (--no-verify)");
+                return Ok(());
+            }
+            results::check(&ctx, backend, &selected, &stages, job).await
+        })
+        .await
+}
