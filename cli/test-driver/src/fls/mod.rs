@@ -4,8 +4,10 @@
 //! the backend's pipeline gets, and compares the observed stage with the
 //! stage the test header expects.
 
+mod ids;
 mod lean;
 mod package;
+pub mod refresh;
 mod results;
 mod runner;
 pub mod stage;
@@ -16,15 +18,22 @@ use hax_types::cli_options::BackendName;
 
 use self::{package::FlsContext, runner::runner_for, test::FlsTest};
 use crate::{
-    cli::Cli,
+    cli::{Cli, FlsCommand},
     helpers::BackendNameExt,
     log::{BackendJobKind, JobKind},
 };
 
+/// Entry point of the `fls` subcommands.
+pub async fn subcommand(options: &Cli, command: FlsCommand) -> Result<()> {
+    match command {
+        FlsCommand::Refresh { rev, check } => refresh::run(options, &rev, check),
+    }
+}
+
 /// Entry point of the FLS suite.
 pub async fn run(options: Cli) -> Result<()> {
     let ctx = FlsContext::new(options)?;
-    let fls_dir = ctx.options.tests_crate_dir().join("fls").join("src");
+    let fls_dir = ctx.options.fls_dir();
     let tests = JobKind::ResolveTests
         .run(async |_| test::discover(&fls_dir))
         .await?;
