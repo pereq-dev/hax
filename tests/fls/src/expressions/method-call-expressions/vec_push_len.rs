@@ -1,5 +1,6 @@
 //! @fls: fls_b7i26954j1hc, fls_y7bj7y6davlh
 //! @title: Method calls on a heap-allocated collection through its model
+//! @feature: containers
 //! @lean(tier): supported
 
 pub fn push_three() -> Vec<u8> {

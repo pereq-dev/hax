@@ -1,5 +1,6 @@
 //! @fls: fls_g1azfj548136
 //! @title: Tuple struct definition, construction, and field access
+//! @feature: adts
 //! @lean(tier): supported
 
 pub struct Point(pub i32, pub i32);

@@ -1,0 +1,652 @@
+# The rows of the feature tables of the input-language section. The docs hook
+# renders each table at its marker `<!-- fls-features: <table> -->`, and the
+# alphabetical index of `reference.md` at `<!-- fls-features: index -->`. The
+# status of a row on each backend follows from the FLS tests that name the
+# row with `@feature`. `scope` is the design scope of the construct:
+# `supported`, `partial` or `unsupported`. `see` links, relative to this
+# directory, are shown in the index; a row without `table` appears only there.
+
+[tables.types]
+page = "language.md"
+
+[tables.functions]
+page = "language.md"
+
+[tables.traits]
+page = "language.md"
+
+[tables.control-flow]
+page = "language.md"
+
+[tables.loops]
+page = "language.md"
+
+[tables.mutation]
+page = "language.md"
+
+[tables.library]
+page = "language.md"
+
+[tables.contracts]
+page = "specification.md"
+
+[tables.logic]
+page = "specification.md"
+
+[tables.refinement]
+page = "specification.md"
+
+[tables.extraction]
+page = "specification.md"
+
+# ------------------------------------------------------------------- types
+
+[rows.integers]
+label = "Scalar integer types"
+table = "types"
+scope = "supported"
+notes = "Machine integers whose overflowing operations panic; see [arithmetic](#arithmetic)."
+see = ["[types](language.md#types)", "[arithmetic](language.md#arithmetic)"]
+
+[rows.bool]
+label = "`bool`"
+table = "types"
+scope = "supported"
+
+[rows.char]
+label = "`char`"
+table = "types"
+scope = "supported"
+notes = "A Unicode scalar value."
+
+[rows.never]
+label = "Never type `!`"
+table = "types"
+scope = "supported"
+notes = "The uninhabited type of a computation that panics or does not terminate ([the ownership model](#ownership-model))."
+
+[rows.adts]
+label = "Structs / enums / tuples"
+table = "types"
+scope = "supported"
+notes = "Algebraic data types."
+
+[rows.arrays]
+label = "Fixed-size arrays `[T; N]`"
+table = "types"
+scope = "supported"
+
+[rows.slices]
+label = "Slices `[T]`"
+table = "types"
+scope = "supported"
+notes = "The safe slice API is in scope."
+
+[rows.str]
+label = "String slices `str` / `&str`"
+table = "types"
+scope = "supported"
+notes = "The safe `str` API is in scope. Owned `String` is a container ([the library surface](#library-surface))."
+
+[rows.references]
+label = "`&T` / `&mut T`"
+table = "types"
+scope = "supported"
+notes = "Modeled by value; a `&mut T` is a value passed in and returned ([the ownership model](#ownership-model))."
+
+[rows.box]
+label = "`Box<T>`"
+table = "types"
+scope = "supported"
+notes = "The indirection is erased in the value model."
+
+[rows.rc]
+label = "`Rc<T>` / `Arc<T>`"
+table = "types"
+scope = "partial"
+notes = "Shared *immutable* ownership is in scope: the value is named more than once, as with `Box`. The reference-count and identity operations (`Rc::strong_count`, `Rc::ptr_eq`) have no meaning in the value model. Shared *mutation* via `Rc<RefCell<T>>` is the interior-mutability case ([outside the value model](#outside-the-value-model)); [thread the state](idioms.md#shared-state) instead."
+
+[rows.floats]
+label = "Floating point `f32` / `f64`"
+table = "types"
+scope = "supported"
+notes = "The operations rest on an incomplete model; see [arithmetic](#arithmetic)."
+
+[rows.literals]
+label = "Literals"
+table = "types"
+scope = "supported"
+notes = "Integer, float, `char`, string, byte-string, and C-string literals are constant values of their types; float literals inherit the incomplete float model ([arithmetic](#arithmetic))."
+
+[rows.raw-pointers]
+label = "Raw pointers `*const/*mut`"
+table = "types"
+scope = "unsupported"
+notes = "No meaning in the value model (see [outside the value model](#outside-the-value-model)); the `&raw const` / `&raw mut` borrow operator that produces one is out on the same ground."
+
+[rows.interior-mutability]
+label = "Interior mutability (`Cell`, `RefCell`)"
+table = "types"
+scope = "unsupported"
+notes = "Breaks the unique-owner premise ([outside the value model](#outside-the-value-model))."
+
+[rows.union]
+label = "`union`"
+table = "types"
+scope = "unsupported"
+notes = "Overlapping representations have no value semantics; reads are `unsafe` ([outside the value model](#outside-the-value-model))."
+
+# --------------------------------------------------------------- functions
+
+[rows.generic-functions]
+label = "Generic functions"
+table = "functions"
+scope = "supported"
+
+[rows.closures]
+label = "Closures"
+table = "functions"
+scope = "supported"
+notes = "The captured environment is part of the model."
+
+[rows.closure-mutation]
+label = "Mutation through closure captures"
+table = "functions"
+scope = "supported"
+notes = "The captured state is passed in and returned."
+
+[rows.closure-traits]
+label = "`Fn` / `FnMut` / `FnOnce` bounds"
+table = "functions"
+scope = "supported"
+notes = "The callable interface behind closures; an ordinary trait bound ([traits](#traits))."
+
+[rows.const-generics]
+label = "Const generics"
+table = "functions"
+scope = "supported"
+
+[rows.function-pointers]
+label = "Function pointers (`fn`)"
+table = "functions"
+scope = "supported"
+notes = "Function values like any other in the value model."
+
+[rows.methods]
+label = "Methods and inherent impls"
+table = "functions"
+scope = "supported"
+notes = "A method is a function whose first parameter is its receiver (`self`, `&self`, `&mut self`, or a wrapper such as `Pin<&mut Self>`)."
+
+[rows.impl-trait]
+label = "`impl Trait`"
+table = "functions"
+scope = "supported"
+notes = "Argument position is generics; return position is a fixed concrete type that the caller does not see."
+
+# ------------------------------------------------------------------ traits
+
+[rows.trait-impls]
+label = "Trait definitions / impls"
+table = "traits"
+scope = "supported"
+
+[rows.associated-types]
+label = "Associated types"
+table = "traits"
+scope = "supported"
+notes = "Including generic associated types."
+
+[rows.associated-constants]
+label = "Associated constants"
+table = "traits"
+scope = "supported"
+notes = "Constant values carried by a trait or impl; inline like other constants ([the Rust subset](language.md))."
+
+[rows.default-methods]
+label = "Default methods"
+table = "traits"
+scope = "supported"
+
+[rows.blanket-impls]
+label = "Blanket impls"
+table = "traits"
+scope = "supported"
+
+[rows.hrtb]
+label = "Higher-ranked trait bounds"
+table = "traits"
+scope = "supported"
+
+[rows.trait-objects]
+label = "Trait objects (`dyn`)"
+table = "traits"
+scope = "supported"
+notes = "Including dispatch through a trait object."
+
+# ------------------------------------------------------------ control flow
+
+[rows.if-match]
+label = "`if` / `match`"
+table = "control-flow"
+scope = "supported"
+
+[rows.binding-conditionals]
+label = "`if let` / `while let` / `let else`"
+table = "control-flow"
+scope = "supported"
+notes = "Sugar for a `match`; the non-matching arm of `let else` diverges (`!`, [types](#types))."
+
+[rows.labeled-blocks]
+label = "Labeled blocks and `break` with a value"
+table = "control-flow"
+scope = "supported"
+notes = "A labeled block is an expression yielding its `break` value."
+
+[rows.try-operator]
+label = "`?` operator (error propagation)"
+table = "control-flow"
+scope = "supported"
+notes = "Sugar for a match on the `Result` / `Option` enum, with the error converted via `From` ([traits](#traits)); inside nested loops its early return leaves several loops at once."
+
+[rows.literal-patterns]
+label = "Literal patterns"
+table = "control-flow"
+scope = "supported"
+notes = "A literal compared against the scrutinee."
+
+[rows.range-patterns]
+label = "Range patterns (`0..12`)"
+table = "control-flow"
+scope = "supported"
+
+[rows.match-guards]
+label = "Match guards (`p if cond`)"
+table = "control-flow"
+scope = "supported"
+notes = "An extra boolean condition on a match arm."
+
+[rows.at-bindings]
+label = "`@` bindings"
+table = "control-flow"
+scope = "supported"
+
+[rows.reference-patterns]
+label = "Reference patterns (`&`, `ref`, `ref mut`)"
+table = "control-flow"
+scope = "supported"
+notes = "Match through or into a borrow; the default binding modes desugar to these."
+
+[rows.slice-patterns]
+label = "Slice patterns (`[head, ..tail]`)"
+table = "control-flow"
+scope = "supported"
+
+[rows.or-patterns]
+label = "Or-patterns"
+table = "control-flow"
+scope = "supported"
+
+# ------------------------------------------------------------------- loops
+
+[rows.loop-forms]
+label = "`loop` / `while` / `for`"
+table = "loops"
+scope = "supported"
+notes = "Including jumps out of nested loops."
+
+[rows.iterators]
+label = "Iterators"
+table = "loops"
+scope = "supported"
+notes = "Includes adapter chains (`map` / `filter` / `fold`, and so on); a `for` loop desugars to `Iterator::next` over `IntoIterator` (see above)."
+see = ["[the library surface](language.md#library-surface)"]
+
+[rows.recursion]
+label = "Recursion"
+table = "loops"
+scope = "supported"
+notes = "A backend may require a termination measure, given with `#[decreases]` ([contracts](specification.md#contracts))."
+
+# ---------------------------------------------------------------- mutation
+
+[rows.mut-references]
+label = "Passing / returning `&mut`"
+table = "mutation"
+scope = "supported"
+notes = "The argument is a value passed in and returned, as is the target of a returned `&mut T` ([the ownership model](#ownership-model))."
+
+[rows.shared-mutation]
+label = "Shared mutation"
+table = "mutation"
+scope = "unsupported"
+notes = "Requires interior mutability ([outside the value model](#outside-the-value-model)). [Thread the state explicitly](idioms.md#shared-state) instead."
+see = ["[thread the state](idioms.md#shared-state)"]
+
+# ----------------------------------------------------------------- library
+
+[rows.core]
+label = "`core`"
+table = "library"
+scope = "partial"
+notes = "The safe API that the value model can describe, provided through hand-written models. Out of scope by design: raw pointers (`ptr`), interior mutability (`cell`), atomics, and `async` ([outside the value model](#outside-the-value-model)), and formatting (`fmt`, see above). `transmute` and the intrinsics are not callable from the input language. Which items have a model today is tracked in [`COVERAGE.md`](https://github.com/pereq-dev/hax/blob/main/hax-lib/core-models/COVERAGE.md) of `core-models`."
+see = ["[trusted computing base](../faq/trust.md#hax-specific-components)"]
+
+[rows.containers]
+label = "Modeled `alloc` / `std` containers"
+table = "library"
+scope = "partial"
+notes = "`Vec`, `String`, `HashMap`, and the like. Their value operations (construction, lookup, insertion, removal) are in scope; the iteration order of a randomly seeded map or set (`HashMap` / `HashSet` with the default `RandomState`) is not, since randomness has no meaning in the value model. Which operations have a model today is tracked in [`COVERAGE.md`](https://github.com/pereq-dev/hax/blob/main/hax-lib/core-models/COVERAGE.md) of `core-models`."
+see = ["[trusted computing base](../faq/trust.md#hax-specific-components)"]
+
+# --------------------------------------------------------------- contracts
+
+[rows.requires]
+label = "`#[requires]`"
+table = "contracts"
+scope = "supported"
+notes = "A precondition over the arguments."
+
+[rows.ensures]
+label = "`#[ensures]`"
+table = "contracts"
+scope = "supported"
+notes = "A postcondition over the arguments and the result."
+
+[rows.ensures-ref]
+label = "`#[ensures_ref]`"
+table = "contracts"
+scope = "supported"
+notes = "A postcondition that binds the result by reference."
+
+[rows.future]
+label = "`future(...)`"
+table = "contracts"
+scope = "supported"
+notes = "The post-state of a mutable argument, inside a postcondition."
+see = ["[talking about a mutation](idioms.md#mutation-results)"]
+
+[rows.decreases]
+label = "`#[decreases]`"
+table = "contracts"
+scope = "supported"
+notes = "A termination measure of a recursive function."
+
+[rows.attributes]
+label = "`#[attributes]`"
+table = "contracts"
+scope = "supported"
+notes = "Enables the contract attributes on the methods of an `impl` block or a trait."
+
+[rows.loop-invariant]
+label = "`loop_invariant!`"
+table = "contracts"
+scope = "supported"
+notes = "An invariant of a loop."
+
+[rows.loop-decreases]
+label = "`loop_decreases!`"
+table = "contracts"
+scope = "supported"
+notes = "A termination measure of a loop."
+
+# ------------------------------------------------------------------- logic
+
+[rows.prop]
+label = "`Prop`"
+table = "logic"
+scope = "supported"
+notes = "The type of logical propositions."
+
+[rows.connectives]
+label = "Connectives (`and` / `or` / `not` / `implies`)"
+table = "logic"
+scope = "supported"
+
+[rows.quantifiers]
+label = "`forall` / `exists`"
+table = "logic"
+scope = "supported"
+
+[rows.implies-macro]
+label = "`implies!`"
+table = "logic"
+scope = "supported"
+notes = "The lazy form of `implies`."
+
+[rows.to-prop]
+label = "`ToProp`"
+table = "logic"
+scope = "supported"
+notes = "Lifts a `bool` into a `Prop`."
+
+[rows.assert-prop]
+label = "`assert_prop!`"
+table = "logic"
+scope = "supported"
+notes = "A proposition to prove at a program point."
+
+[rows.assume]
+label = "`assume!`"
+table = "logic"
+scope = "supported"
+notes = "A hypothesis introduced without proof."
+
+[rows.hax-assert]
+label = "`hax_lib::assert!` / `hax_lib::debug_assert!`"
+table = "logic"
+scope = "supported"
+
+# -------------------------------------------------------------- refinement
+
+[rows.refinement-types]
+label = "`#[refinement_type]` / `Refinement` / `RefineAs`"
+table = "refinement"
+scope = "supported"
+notes = "A base type carrying a logical invariant."
+
+[rows.int]
+label = "`Int` / `int!` / `ToInt`"
+table = "refinement"
+scope = "supported"
+notes = "Mathematical integers."
+
+[rows.abstraction]
+label = "`Abstraction` / `Concretization`"
+table = "refinement"
+scope = "supported"
+notes = "Relates a concrete representation to an abstract model of it."
+
+# -------------------------------------------------------------- extraction
+
+[rows.opaque]
+label = "`#[opaque]`"
+table = "extraction"
+scope = "supported"
+notes = "Keeps the signature of an item and drops its body or representation."
+
+[rows.transparent]
+label = "`#[transparent]`"
+table = "extraction"
+scope = "supported"
+notes = "Forces a definition to be visible."
+
+[rows.include]
+label = "`#[include]`"
+table = "extraction"
+scope = "supported"
+notes = "Selects an item for extraction."
+
+[rows.exclude]
+label = "`#[exclude]`"
+table = "extraction"
+scope = "supported"
+notes = "Leaves an item out of the extraction."
+
+[rows.lemma]
+label = "`#[lemma]`"
+table = "extraction"
+scope = "supported"
+notes = "Marks an item as a proof obligation or a reusable fact."
+
+# ------------------------------------------------------- index-only rows
+
+[rows.abi]
+label = "ABI / calling convention (`extern \"C\"`)"
+scope = "supported"
+see = ["[the ownership model](language.md#ownership-model) (erased)"]
+
+[rows.async]
+label = "`async` / `.await`"
+scope = "unsupported"
+see = ["[outside the value model](language.md#outside-the-value-model)"]
+
+[rows.concurrency]
+label = "Atomics / concurrency"
+scope = "unsupported"
+see = ["[outside the value model](language.md#outside-the-value-model)"]
+
+[rows.macros]
+label = "Macros (`macro_rules!` / procedural) and `#[derive]`"
+scope = "supported"
+see = ["[the Rust subset](language.md) (transparent)"]
+
+[rows.attributes-transparent]
+label = "Attributes (`cfg` / `cfg_attr` / `repr` / `inline` / `must_use`, diagnostic and linkage)"
+scope = "supported"
+see = ["[the Rust subset](language.md) (transparent)"]
+
+[rows.non-exhaustive]
+label = "`#[non_exhaustive]`"
+scope = "supported"
+see = ["[the Rust subset](language.md) (transparent)"]
+
+[rows.track-caller]
+label = "`#[track_caller]`"
+scope = "supported"
+see = ["[the Rust subset](language.md) (transparent)"]
+
+[rows.modules]
+label = "Modules / `use` / visibility (`pub`)"
+scope = "supported"
+see = ["[the Rust subset](language.md) (transparent)"]
+
+[rows.type-aliases]
+label = "Type aliases (`type`)"
+scope = "supported"
+see = ["[the Rust subset](language.md) (transparent)"]
+
+[rows.constants]
+label = "Constants (`const` / `const fn` / immutable `static`)"
+scope = "supported"
+see = ["[the Rust subset](language.md) (transparent)"]
+
+[rows.coercions]
+label = "Implicit coercions"
+scope = "supported"
+see = ["[the Rust subset](language.md) (transparent)"]
+
+[rows.runtime-items]
+label = "Runtime items (`main` / `#[global_allocator]` / `#[panic_handler]` / `no_std`)"
+scope = "supported"
+see = ["[the Rust subset](language.md) (transparent)"]
+
+[rows.casts]
+label = "Casts (`as`)"
+scope = "supported"
+see = ["[arithmetic](language.md#arithmetic)"]
+
+[rows.catch-unwind]
+label = "`catch_unwind` (panic catching)"
+scope = "unsupported"
+see = ["[the ownership model](language.md#ownership-model)"]
+
+[rows.move-semantics]
+label = "`Clone` / `Copy` / move semantics"
+scope = "supported"
+see = ["[the ownership model](language.md#ownership-model)"]
+
+[rows.drop]
+label = "Destructors (`Drop`)"
+scope = "partial"
+see = ["[the ownership model](language.md#ownership-model)"]
+
+[rows.destructuring-assignment]
+label = "Destructuring assignment (`(a, b) = ...`)"
+scope = "supported"
+see = ["[control flow](language.md#control-flow)"]
+
+[rows.extern]
+label = "Foreign functions / statics (`extern`)"
+scope = "supported"
+see = ["[making it opaque](idioms.md#opaque-and-model)"]
+
+[rows.formatting]
+label = "Formatting (`format!` / `println!`, `Display` / `Debug`)"
+scope = "unsupported"
+see = ["[the library surface](language.md#library-surface)"]
+
+[rows.io]
+label = "I/O, clock, randomness, environment (`std::fs`, `SystemTime::now`, `std::env`)"
+scope = "unsupported"
+see = ["[the library surface](language.md#library-surface)", "[outside the value model](language.md#outside-the-value-model)"]
+
+[rows.inline-assembly]
+label = "Inline assembly (`asm!` / `global_asm!` / naked)"
+scope = "unsupported"
+see = ["[outside the value model](language.md#outside-the-value-model)"]
+
+[rows.lifetimes]
+label = "Lifetimes (`'a` / `'static`)"
+scope = "supported"
+see = ["[the ownership model](language.md#ownership-model)"]
+
+[rows.marker-traits]
+label = "Marker / auto traits (`Sized` / `Send` / `Sync`)"
+scope = "supported"
+see = ["[the ownership model](language.md#ownership-model) (erased)"]
+
+[rows.mutable-statics]
+label = "Mutable statics (`static mut`, `thread_local!`)"
+scope = "unsupported"
+see = ["[outside the value model](language.md#outside-the-value-model)"]
+
+[rows.operator-overloading]
+label = "Operator overloading (`Add` / `Index` / `Deref`)"
+scope = "supported"
+see = ["[traits](language.md#traits)"]
+
+[rows.panics]
+label = "Panics (`panic!` / `assert!` / `unwrap` / overflow / `abort`)"
+scope = "supported"
+see = ["[the ownership model](language.md#ownership-model)", "[arithmetic](language.md#arithmetic)"]
+
+[rows.phantom-data]
+label = "`PhantomData<T>`"
+scope = "supported"
+see = ["[the ownership model](language.md#ownership-model) (erased)"]
+
+[rows.pin]
+label = "`Pin<P>` / `Unpin`"
+scope = "supported"
+see = ["[the ownership model](language.md#ownership-model) (erased)"]
+
+[rows.range-expressions]
+label = "Range expressions (`0..n`)"
+scope = "supported"
+see = ["[loops and recursion](language.md#loops)"]
+
+[rows.unsafe-qualifier]
+label = "`unsafe` qualifier (blocks, functions, traits, impls)"
+scope = "supported"
+see = ["[outside the value model](language.md#outside-the-value-model) (erased)"]
+
+[rows.unsafe-operations]
+label = "`unsafe` operations (raw-pointer dereference, `transmute`, `union` reads)"
+scope = "unsupported"
+see = ["[outside the value model](language.md#outside-the-value-model)"]
+
+[rows.variadic]
+label = "Variadic functions (C-variadic `extern`)"
+scope = "unsupported"
+see = ["[outside the value model](language.md#outside-the-value-model)"]

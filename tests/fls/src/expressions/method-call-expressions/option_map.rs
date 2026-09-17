@@ -1,5 +1,6 @@
 //! @fls: fls_b7i26954j1hc, fls_ljvj1f9fv085
 //! @title: Method call on a core type through its model
+//! @feature: core
 //! @lean(tier): supported
 
 pub fn double(x: Option<i32>) -> Option<i32> {

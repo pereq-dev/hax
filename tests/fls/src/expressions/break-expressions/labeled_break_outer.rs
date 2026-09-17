@@ -1,5 +1,6 @@
 //! @fls: fls_i5ko1t2wbgxe, fls_54d5uydc87td, fls_7frvr2nm2mcj
 //! @title: Labeled break out of a nested loop
+//! @feature: loop-forms
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects a `break` to an outer loop (`Breaks to outer loops are not supported yet`); the loops section of the input-language reference.

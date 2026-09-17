@@ -65,11 +65,14 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+validation:
+  anchors: warn
 hooks:
   - docs/hooks/fls_report/hook.py
-# The hook sources are build inputs, not pages.
+# The hook sources and the feature data are build inputs, not pages.
 exclude_docs: |
   hooks/
+  manual/input-language/features.toml
 plugins:
   - glightbox
   - search
