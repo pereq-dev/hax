@@ -279,6 +279,24 @@ class BackendPageTest(unittest.TestCase):
             self.page,
         )
 
+    def test_input_language_links(self):
+        chapters = self.page.split("## Constructs by chapter\n")[1]
+        self.assertIn(
+            "[input-language reference](../input-language/index.md)", chapters
+        )
+        self.assertIn(
+            "[status vocabulary](../input-language/index.md#status-vocabulary)", chapters
+        )
+        planned = self.page.split("## Planned\n")[1]
+        self.assertIn("[input-language reference](../input-language/index.md)", planned)
+
+    def test_backend_page_link(self):
+        link = "[representation page](input-language.md)"
+        self.assertNotIn(link, self.page)
+        data = synthetic()
+        data.backend_pages = {"lean"}
+        self.assertIn(link, report.render_backend(data, "lean"))
+
 
 class CoveragePageTest(unittest.TestCase):
     def setUp(self):
@@ -311,6 +329,16 @@ class CoveragePageTest(unittest.TestCase):
         data.pending_chapters = []
         self.assertNotIn("## Pending chapters", report.render_coverage(data))
 
+    def test_input_language_link(self):
+        self.assertIn("[input-language reference](input-language/index.md)", self.page)
+
+    def test_no_input_language_link_without_the_section(self):
+        data = synthetic()
+        data.input_language = False
+        for page in (report.render_coverage(data), report.render_backend(data, "lean")):
+            self.assertIn("input-language reference", page)
+            self.assertNotIn("input-language/index.md", page)
+
     def test_hax_ids_have_no_link(self):
         data = synthetic()
         self.assertEqual(report.paragraph_link(data, "hax_requires"), "`hax_requires`")
@@ -321,6 +349,7 @@ class CommittedFilesTest(unittest.TestCase):
         self.assertTrue(report.inputs_present(REPO_ROOT))
         data = report.load(REPO_ROOT)
         self.assertIn("lean", data.backends)
+        self.assertEqual(set(data.headers), set(data.backends["lean"].tests))
         self.assertIn("hax", data.ids.chapters)
         self.assertEqual(data.ids.title("types-and-traits"), "Types and Traits")
         backend = report.render_backend(data, "lean")

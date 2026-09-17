@@ -75,8 +75,9 @@ F* backend and library:
 Miscellaneous:
  - Add a test suite for the Rust language constructs, organized by the chapters of
    the FLS
- - Document the input language in the manual, with the FLS coverage report of the Lean
-   backend
+ - Document the input language in the manual, with feature tables whose status on
+   each backend is computed from the FLS test suite, and the FLS coverage report of
+   the Lean backend
 
 ### Fixed
 

@@ -1,6 +1,6 @@
 # Grammar of the supported Rust subset
 
-The eBNF grammar below describes the subset of Rust that hax accepts as input, i.e. the shape of the AST after the frontend has exported it and the engine has imported it. Literals are strings, numbers and booleans.
+The eBNF grammar below describes the subset of Rust that the hax engine accepts as input, i.e. the shape of the AST after the frontend has exported it and the engine has imported it. Literals are strings, numbers and booleans. The input-language section of the manual defines the input language of all backends; the Lean backend does not go through the engine, so this grammar does not apply to it.
 
 ``` ebnf
 char ::= [a-zA-Z]

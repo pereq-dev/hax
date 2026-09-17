@@ -7,14 +7,15 @@ use anyhow::{Error, Result, bail};
 use hax_types::cli_options::BackendName;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
-/// Intended support of a construct by a backend, in the vocabulary of the
-/// input-language reference.
+/// Intended support of a construct by a backend, as the input-language
+/// section of the manual defines it.
 pub enum Tier {
     /// In scope; the pipeline is expected to check the test.
     Supported,
-    /// Out of scope by design: the *Unsupported* status of the input-language
-    /// reference, or a use outside the scope of a *Partial* row; the pipeline is
-    /// expected to reject the test.
+    /// Out of scope by design: a feature row of scope `unsupported`, a use
+    /// outside the scope of a `partial` row, or an exclusion on the
+    /// input-language page of the backend; the pipeline is expected to reject
+    /// the test.
     Unsupported,
 }
 

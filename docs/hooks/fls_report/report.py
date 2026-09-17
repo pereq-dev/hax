@@ -13,6 +13,13 @@ from pathlib import Path
 FLS_RENDERING = "https://rust-lang.github.io/fls"
 # The coverage page, relative to the backend pages (`manual/<backend>/support.md`).
 COVERAGE = "../fls-coverage.md"
+# The input-language section of the manual, relative to the backend pages
+# (`manual/<backend>/support.md`) and to the coverage page (`manual/fls-coverage.md`).
+INPUT_LANGUAGE = "../input-language/index.md"
+INPUT_LANGUAGE_TIERS = f"{INPUT_LANGUAGE}#status-vocabulary"
+INPUT_LANGUAGE_FROM_COVERAGE = "input-language/index.md"
+# The input-language page of a backend, relative to its support page.
+BACKEND_PAGE = "input-language.md"
 FLS_SOURCES = "https://github.com/rust-lang/fls"
 # The revision the test links point at. The deployed site renders the report
 # from a release, and its build replaces this with that release's commit.
@@ -142,9 +149,16 @@ class Report:
     backends: dict[str, Backend]
     pending_chapters: list[str]
     exclusions: list[ExclusionTable]
+    # Whether the manual has the input-language section. The site may build
+    # the manual of a release that predates it, so the pages link to it only
+    # when it is there.
+    input_language: bool = True
     # The header of every test file by its path. A test claims its paragraphs
     # whether or not it has a tier for a backend, as in the coverage check.
     headers: dict[str, Header] = field(default_factory=dict)
+    # The backends with an input-language page; as for the section, the pages
+    # link to one only when it is there.
+    backend_pages: set[str] = field(default_factory=set)
     claimed: dict[str, set[str]] = field(default_factory=dict)
     by_id: dict[str, Paragraph] = field(default_factory=dict)
 
@@ -315,10 +329,18 @@ def load(repo_root: Path) -> Report:
         if not any(part.startswith(".") for part in path.relative_to(src).parts)
     }
     tools = parse_tools((repo_root / DEFAULTS).read_text())
-    return Report(ids, backends(headers, tools), pending, exclusions, headers=headers)
+    manual = repo_root / "docs" / "manual"
+    input_language = (manual / "input-language" / "index.md").exists()
+    data = Report(ids, backends(headers, tools), pending, exclusions, input_language, headers)
+    data.backend_pages = {b for b in data.backends if (manual / b / BACKEND_PAGE).exists()}
+    return data
 
 
 # --------------------------------------------------------------- rendering
+
+
+def input_language_link(report: Report, text: str, target: str) -> str:
+    return f"[{text}]({target})" if report.input_language else text
 
 
 def front_matter(weight: int, headless: bool = False) -> str:
@@ -434,6 +456,11 @@ def render_backend(report: Report, backend_name: str) -> str:
         "language, construct by construct: what extracts today, what is planned, "
         "and what the input language leaves out.\n\n"
     )
+    if backend.name in report.backend_pages:
+        out += (
+            "How the backend represents the input language is on its "
+            f"[representation page]({BACKEND_PAGE}).\n\n"
+        )
 
     out += "## Summary\n\n"
     names = {t.classification for t in tests}
@@ -448,10 +475,13 @@ def render_backend(report: Report, backend_name: str) -> str:
     out += (
         "Every construct has a test in the FLS test suite, which claims the paragraphs "
         f"it covers of the [FLS]({FLS_RENDERING}/), the Rust project's language "
-        "specification. The *status* compares the support the input-language reference "
-        "intends for the construct with "
-        "how far the pipeline gets on the test; a status with a reason shows it on "
-        "hover.\n\n"
+        "specification. The status of a test compares the support the "
+        f"{input_language_link(report, 'input-language reference', INPUT_LANGUAGE)} "
+        "intends for its construct with "
+        "how far the pipeline gets on it; a status with a reason shows it on "
+        "hover. The feature tables of the input-language reference combine these "
+        f"statuses per construct, as its {input_language_link(report, 'status vocabulary', INPUT_LANGUAGE_TIERS)} "
+        "explains.\n\n"
     )
     out += revision_note(report)
     out += (
@@ -491,8 +521,9 @@ def render_backend(report: Report, backend_name: str) -> str:
     out += "## Planned\n\n"
     if planned:
         out += (
-            "Constructs the input-language reference intends to support that the pipeline does "
-            "not carry through yet.\n\n"
+            f"Constructs the {input_language_link(report, 'input-language reference', INPUT_LANGUAGE)} "
+            "intends to support "
+            "that the pipeline does not carry through yet.\n\n"
         )
         out += table(
             ["Test", "Stage", "Reason"],
@@ -510,9 +541,10 @@ def render_backend(report: Report, backend_name: str) -> str:
     if unexpected:
         out += "## Unexpectedly accepted\n\n"
         out += (
-            "Constructs the input-language reference places outside the value model that the "
-            "pipeline accepts. Each is either an outdated entry of the input-language reference or "
-            "a soundness question, and is triaged before the next release.\n\n"
+            f"Constructs the {input_language_link(report, 'input-language reference', INPUT_LANGUAGE)} "
+            "places out of scope that the pipeline accepts. Each is either an outdated tier of a "
+            "test, an outdated scope of its row, or a soundness question, and is triaged "
+            "before the next release.\n\n"
         )
         out += table(
             ["Test", "Stage", "Reason"],
@@ -537,7 +569,9 @@ def render_coverage(report: Report) -> str:
         "claimed by a test, excluded with a reason, informational, or in a chapter not "
         "yet triaged, so this page has no list of uncovered paragraphs. The `hax` "
         "chapter lists the specification surface of `hax-lib`, which is not part of "
-        "the FLS.\n\n"
+        "the FLS; the "
+        f"{input_language_link(report, 'input-language reference', INPUT_LANGUAGE_FROM_COVERAGE)} "
+        "describes it.\n\n"
     )
     out += revision_note(report)
 
