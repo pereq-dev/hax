@@ -28,7 +28,9 @@
 // Unstable std items the Rust half of the tests calls.
 #![feature(
     array_into_iter_constructors,
+    drop_guard,
     ergonomic_clones,
+    mem_copy_fn,
     option_reduce,
     option_zip
 )]
