@@ -1,11 +1,10 @@
 //! Equivalence tests for `core::mem::*`.
 //!
-//! Both items carry `#[cfg_attr(hax_backend_lean, hax_lib::exclude)]` so Aeneas
-//! does not extract the Rust std bodies; instead the name map routes them to
-//! manually-written Lean definitions in `lean/CoreModels/FunsExternal.lean`
-//! and friends. The Rust side of each test calls std directly — if the
-//! manual Lean def disagrees with std on a given input, the generated
-//! `#guard` fails the Lean build.
+//! `swap` and `replace` carry `#[cfg_attr(hax_backend_lean, hax_lib::exclude)]`
+//! so Aeneas does not extract the Rust std bodies; instead the name map routes
+//! them to hand-written Lean definitions. The Rust side of each test calls std
+//! directly — if the manual Lean def disagrees with std on a given input, the
+//! generated `#guard` fails the Lean build.
 
 use rust_lean_test_macro::rust_lean_test;
 
@@ -190,6 +189,21 @@ pub fn test_manually_drop_into_inner_tuple() -> bool {
 pub fn test_manually_drop_into_inner_option_none() -> bool {
     core::mem::ManuallyDrop::into_inner(core::mem::ManuallyDrop::new(crate::helpers::none_u8()))
         .is_none()
+}
+
+// `u8` is `Copy`: the model's slot would drop a value with a destructor again.
+#[rust_lean_test]
+pub fn test_manually_drop_take_u8() -> bool {
+    let mut slot = core::mem::ManuallyDrop::new(7u8);
+    let v = unsafe { core::mem::ManuallyDrop::take(&mut slot) };
+    v == 7
+}
+
+#[rust_lean_test]
+pub fn test_manually_drop_take_i32_min() -> bool {
+    let mut slot = core::mem::ManuallyDrop::new(i32::MIN);
+    let v = unsafe { core::mem::ManuallyDrop::take(&mut slot) };
+    v == i32::MIN
 }
 
 // Sound: `u8` has no destructor.
