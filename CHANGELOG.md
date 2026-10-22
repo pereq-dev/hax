@@ -23,10 +23,19 @@ Lean backend and library:
    `core.<T>.Insts.CoreIterRangeStep.next_spec` for every integer type `<T>`,
    which takes the range as a single argument
 
+Changes to the OCaml engine:
+ - Breaking: `while` loops whose condition has side effects, such as
+   `while f(&mut x)` or `while f()?`, are rejected (#2337)
+
 ### Fixed
 
 F* backend and library:
  - Non-ASCII `char` literals are no longer extracted as their first UTF-8 byte (#2396)
+
+Changes to the OCaml engine:
+ - Evaluate the right operand of `&&` and `||` only when needed (#2336, #2375)
+ - Evaluate the `let`s of a `while` condition at each iteration
+ - A `return` in a closure inside a loop no longer exits the enclosing function
 
 ## [0.5.0] - 2026-11-09
 
