@@ -8,5 +8,7 @@
 (* boundary. Only Rust constructors are declared `[data]`: any   *)
 (* other function may be one-way.                                *)
 (*****************************************************************)
-(* referenced by: new_tests__legacy__hoisting__lib__while_condition__inner_loop, new_tests__legacy__hoisting__lib__while_condition__local_let, new_tests__legacy__hoisting__lib__while_condition__local_mut *)
+(* referenced by: new_tests__legacy__hoisting__lib__evaluation_order__add, new_tests__legacy__hoisting__lib__evaluation_order__bump, new_tests__legacy__hoisting__lib__issue_1734__add, new_tests__legacy__hoisting__lib__issue_1734__hoisted_let_rhs, new_tests__legacy__hoisting__lib__while_condition__inner_loop, new_tests__legacy__hoisting__lib__while_condition__local_let, new_tests__legacy__hoisting__lib__while_condition__local_mut *)
 fun core__num__Impl_6__wrapping_add(bitstring, bitstring): bitstring.
+(* referenced by: new_tests__legacy__hoisting__lib__issue_1734__hoisted_let_rhs *)
+fun core__num__Impl_6__wrapping_mul(bitstring, bitstring): bitstring.
