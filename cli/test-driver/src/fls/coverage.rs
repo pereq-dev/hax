@@ -243,7 +243,9 @@ fn check(options: &Cli, tests: &[FlsTest], job: &JobKind) -> Result<()> {
         })
         .collect();
     let mut report = analyse(&list, &exclusions, &claims);
-    report.violations.extend(reason_violations(tests));
+    let (violations, warnings) = reason_checks(tests);
+    report.violations.extend(violations);
+    report.summary.extend(warnings);
     let retired = options.fls_dir().join("rustc-coverage-retired.txt");
     if retired.exists() {
         let text = fs::read_to_string(&retired)
@@ -273,25 +275,32 @@ fn check(options: &Cli, tests: &[FlsTest], job: &JobKind) -> Result<()> {
     Ok(())
 }
 
-/// The violations about the `@<backend>(reason)` lines: a test not
-/// classified as supported for a backend needs a reason.
-fn reason_violations(tests: &[FlsTest]) -> Vec<String> {
-    let mut violations = vec![];
+/// The violations and warnings about the `@<backend>(reason)` lines: a test
+/// not classified as supported for a backend needs a reason, and a reason on
+/// a test classified as supported is never shown by the report.
+fn reason_checks(tests: &[FlsTest]) -> (Vec<String>, Vec<String>) {
+    let (mut violations, mut warnings) = (vec![], vec![]);
     for test in tests {
         let mut backends: Vec<_> = test.tiers.keys().copied().collect();
         backends.sort_by_key(|b| b.to_string());
         for backend in backends {
             let classification = test.classification(backend).unwrap();
-            if classification != Classification::Supported && !test.reasons.contains_key(&backend) {
+            let has_reason = test.reasons.contains_key(&backend);
+            if classification != Classification::Supported && !has_reason {
                 violations.push(format!(
                     "{}: classified as `{}` but has no `@{backend}(reason)`",
                     test.path,
                     classification.as_str()
                 ));
+            } else if classification == Classification::Supported && has_reason {
+                warnings.push(format!(
+                    "{}: warning: `@{backend}(reason)` is never shown for a test classified as `supported`; drop it or fix the tier or the stage",
+                    test.path
+                ));
             }
         }
     }
-    violations
+    (violations, warnings)
 }
 
 pub async fn run(options: &Cli) -> Result<()> {
@@ -582,11 +591,16 @@ mod tests {
             test("unexplained", Tier::Supported, "aeneas-rejected", None),
             test("unsupported", Tier::Unsupported, "aeneas-rejected", None),
             test("supported", Tier::Supported, "checked", None),
+            test("unused", Tier::Supported, "checked", Some("why")),
         ];
-        let paths: Vec<String> = reason_violations(&tests)
-            .iter()
-            .map(|l| l.split(':').next().unwrap().to_string())
-            .collect();
-        assert_eq!(paths, ["unexplained", "unsupported"]);
+        let (violations, warnings) = reason_checks(&tests);
+        let paths = |lines: &[String]| -> Vec<String> {
+            lines
+                .iter()
+                .map(|l| l.split(':').next().unwrap().to_string())
+                .collect()
+        };
+        assert_eq!(paths(&violations), ["unexplained", "unsupported"]);
+        assert_eq!(paths(&warnings), ["unused"]);
     }
 }
