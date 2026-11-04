@@ -47,6 +47,8 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 (*  so this shows up in the verification summary. Fix the errors *)
 (*  (or model the items by hand) before trusting any result.     *)
 (*                                                               *)
+(*  - this hand-written impl is not called where the model compares, clones or hashes structurally, in derived impls and library types *)
+(*  - this hand-written impl is not called where the model compares, clones or hashes structurally, in derived impls and library types *)
 (*  - use of the trait item `ASSOCIATED_CONSTANT` that resolves to no impl of the crate (e.g. on a generic type) *)
 (*  - Closures not supported in ProVerif *)
 (*****************************************************************)
@@ -55,18 +57,22 @@ query attacker(hax_extraction_error__new_tests).
 
 (* src: src/legacy/naming/lib.rs:170:4-170:13 new_tests__legacy__naming__lib__functions_defined_in_trait_impls__A *)
 fun new_tests__legacy__naming__lib__functions_defined_in_trait_impls__A__A(): bitstring [data].
-(* src: src/legacy/naming/lib.rs:173:8-175:9 new_tests__legacy__naming__lib__functions_defined_in_trait_impls__Impl__eq *)
+(*  @fail(extraction): proverif(HAX0001) *)
+(* src: src/legacy/naming/lib.rs:174:8-176:9 new_tests__legacy__naming__lib__functions_defined_in_trait_impls__Impl__eq *)
 letfun new_tests__legacy__naming__lib__functions_defined_in_trait_impls__Impl__eq(
   self: bitstring,
   other: bitstring
-) = bitstring_err().
-(* src: src/legacy/naming/lib.rs:178:4-178:13 new_tests__legacy__naming__lib__functions_defined_in_trait_impls__B *)
+) =
+  bitstring_err() (* HAX ERROR: this hand-written impl is not called where the model compares, clones or hashes structurally, in derived impls and library types *).
+(* src: src/legacy/naming/lib.rs:179:4-179:13 new_tests__legacy__naming__lib__functions_defined_in_trait_impls__B *)
 fun new_tests__legacy__naming__lib__functions_defined_in_trait_impls__B__B(): bitstring [data].
-(* src: src/legacy/naming/lib.rs:181:8-183:9 new_tests__legacy__naming__lib__functions_defined_in_trait_impls__Impl_1__eq *)
+(*  @fail(extraction): proverif(HAX0001) *)
+(* src: src/legacy/naming/lib.rs:183:8-185:9 new_tests__legacy__naming__lib__functions_defined_in_trait_impls__Impl_1__eq *)
 letfun new_tests__legacy__naming__lib__functions_defined_in_trait_impls__Impl_1__eq(
   self: bitstring,
   other: bitstring
-) = bitstring_err().
+) =
+  bitstring_err() (* HAX ERROR: this hand-written impl is not called where the model compares, clones or hashes structurally, in derived impls and library types *).
 (* src: src/legacy/naming/lib.rs:120:4-122:5 new_tests__legacy__naming__lib__ambiguous_names__debug *)
 (*  @fail(extraction): ssprove(HAX0001) *)
 letfun new_tests__legacy__naming__lib__ambiguous_names__debug(label: bitstring, value: bitstring) =
@@ -233,24 +239,24 @@ letfun new_tests__legacy__naming__lib__constants(wildcard: bitstring) =
 (*  From issue https://github.com/pereq-dev/hax/issues/839 *)
 letfun new_tests__legacy__naming__lib__string_shadows(string: bitstring, n: bitstring) =
   rust_primitives__hax__Tuple0__Tuple0.
-(* src: src/legacy/naming/lib.rs:189:0-196:1 new_tests__legacy__naming__lib__items_under_closures *)
+(* src: src/legacy/naming/lib.rs:191:0-198:1 new_tests__legacy__naming__lib__items_under_closures *)
 (*  From issue https://github.com/pereq-dev/hax/issues/1450 *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__naming__lib__items_under_closures(wildcard: bitstring) =
   let wildcard_1 = (bitstring_err() (* HAX ERROR: Closures not supported in ProVerif *)) in
   rust_primitives__hax__Tuple0__Tuple0.
-(* src: src/legacy/naming/lib.rs:191:8-191:31 new_tests__legacy__naming__lib__items_under_closures__Closure__nested_function *)
+(* src: src/legacy/naming/lib.rs:193:8-193:31 new_tests__legacy__naming__lib__items_under_closures__Closure__nested_function *)
 letfun new_tests__legacy__naming__lib__items_under_closures__Closure__nested_function(
   wildcard: bitstring
 ) = rust_primitives__hax__Tuple0__Tuple0.
-(* src: src/legacy/naming/lib.rs:192:8-192:28 new_tests__legacy__naming__lib__items_under_closures__Closure__NestedStruct *)
+(* src: src/legacy/naming/lib.rs:194:8-194:28 new_tests__legacy__naming__lib__items_under_closures__Closure__NestedStruct *)
 fun new_tests__legacy__naming__lib__items_under_closures__Closure__NestedStruct__NestedStruct(
 
 ): bitstring [data].
-(* src: src/legacy/naming/lib.rs:194:4-194:27 new_tests__legacy__naming__lib__items_under_closures__nested_function *)
+(* src: src/legacy/naming/lib.rs:196:4-196:27 new_tests__legacy__naming__lib__items_under_closures__nested_function *)
 letfun new_tests__legacy__naming__lib__items_under_closures__nested_function(wildcard: bitstring) =
   rust_primitives__hax__Tuple0__Tuple0.
-(* src: src/legacy/naming/lib.rs:195:4-195:24 new_tests__legacy__naming__lib__items_under_closures__NestedStruct *)
+(* src: src/legacy/naming/lib.rs:197:4-197:24 new_tests__legacy__naming__lib__items_under_closures__NestedStruct *)
 fun new_tests__legacy__naming__lib__items_under_closures__NestedStruct__NestedStruct(
 
 ): bitstring [data].
