@@ -31,6 +31,8 @@ F* backend and library:
 ProVerif backend and library:
  - Keep the Rust evaluation order of arguments, record fields and the
    operands of `&&` and `||`
+ - Reject the impls of the crate that Rust calls implicitly but the model
+   does not call
 
 ## [0.5.0] - 2026-11-09
 
