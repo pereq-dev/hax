@@ -42,6 +42,7 @@ fn if_let_chain(x: Option<u8>, y: Option<u8>) -> u8 {
     }
 }
 
+/// @fail(extraction): proverif(HAX0001, HAX0001)
 fn nested_for(xs: [u8; 2], ys: [u8; 2]) -> u8 {
     let mut acc = 0;
     for x in xs {
@@ -52,6 +53,7 @@ fn nested_for(xs: [u8; 2], ys: [u8; 2]) -> u8 {
     acc
 }
 
+/// @fail(extraction): proverif(HAX0001)
 fn for_break(xs: [u8; 3]) -> u8 {
     let mut acc = 0;
     for x in xs {

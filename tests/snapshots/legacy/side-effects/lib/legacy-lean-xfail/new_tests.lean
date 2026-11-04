@@ -22,7 +22,7 @@ def add3 (x : u32) (y : u32) (z : u32) : RustM u32 := do
     z)
 
 --  Exercise local mutation with control flow and loops
---  @fail(extraction): proverif(HAX0001)
+--  @fail(extraction): proverif(HAX0001, HAX0001)
 @[spec]
 def local_mutation (x : u32) : RustM u32 := do
   let y : u32 := (0 : u32);

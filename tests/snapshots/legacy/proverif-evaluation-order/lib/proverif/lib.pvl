@@ -57,6 +57,7 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 (*  - this assigns a value that assigns, or calls a function taking a `&mut` of, a variable of the assigned place, which the model may read before; bind the value with a `let` first *)
 (*  - this assigns a value that assigns, or calls a function taking a `&mut` of, a variable of the assigned place, which the model may read before; bind the value with a `let` first *)
 (*  - this guard holds a `?`, a `return`, an assignment, a `let` or a call taking a `&mut`, which the model would run after testing the guard; move it out of the guard *)
+(*  - this loop updates variables, but the model runs a bounded number of iterations, and none over an iterator that is not a list, after which their values match no pattern; compute them without a loop, or model the function by hand *)
 (*  - this assigns a value that assigns, or calls a function taking a `&mut` of, a variable of the assigned place, which the model may read before; bind the value with a `let` first *)
 (*  - this assigns a value that assigns, or calls a function taking a `&mut` of, a variable of the assigned place, which the model may read before; bind the value with a `let` first *)
 (*  - this call takes a `&mut`, so its arguments stay in place, and one that calls something comes before one that holds a `?`, a `return`, a `break`, a `continue`, an assignment, a `let` or another such call, which the model would run first; bind the arguments with `let`s before the call *)
@@ -546,7 +547,8 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__make_items(m: bitstrin
   rust_primitives__hax__array_cons(new_tests__legacy__proverif_evaluation_order__lib__record(
     m
   ), rust_primitives__hax__array_cons(nat_0, rust_primitives__hax__array_nil())).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:400:0-402:1 new_tests__legacy__proverif_evaluation_order__lib__any_on_computed *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:401:0-403:1 new_tests__legacy__proverif_evaluation_order__lib__any_on_computed *)
+(*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__any_on_computed(m: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     wildcard: bitstring,
@@ -556,28 +558,9 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__any_on_computed(m: bit
   ) in
   rust_primitives__hax__Tuple2__Tuple2(
     hax_iter_advanced(hax__iter),
-    (let bl__seq0 = (hax__iter) in let bl__acc0 = (False()) in 
-    let rust_primitives__hax__array_cons(x, bl__seq1) = bl__seq0 in (let u__any_acc = bl__acc0 in
-    let bl__acc1 = (let (=True()) = u__any_acc
-      in True()
-      else let (=False()) = u__any_acc
-      in rust_primitives__hax__machine_int__eq(x, nat_1)
-      else logical_or_opaque(u__any_acc)) in
-    let rust_primitives__hax__array_cons(x, bl__seq2) = bl__seq1 in (let u__any_acc = bl__acc1 in
-    let bl__acc2 = (let (=True()) = u__any_acc
-      in True()
-      else let (=False()) = u__any_acc
-      in rust_primitives__hax__machine_int__eq(x, nat_1)
-      else logical_or_opaque(u__any_acc)) in
-    let rust_primitives__hax__array_cons(x, bl__seq3) = bl__seq2 in (let u__any_acc = bl__acc2 in
-    let bl__acc3 = (let (=True()) = u__any_acc
-      in True()
-      else let (=False()) = u__any_acc
-      in rust_primitives__hax__machine_int__eq(x, nat_1)
-      else logical_or_opaque(u__any_acc)) in
-    let rust_primitives__hax__array_cons(bl__xh, bl__xt) = bl__seq3 in hax_loop_unbounded(bl__acc3, bl__seq3) (* more than LOOP_BOUND elements *) else (let rust_primitives__hax__array_nil() = bl__seq3 in bl__acc3 else hax_loop_opaque_seq(bl__acc3, bl__seq3) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq2 in bl__acc2 else hax_loop_opaque_seq(bl__acc2, bl__seq2) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq1 in bl__acc1 else hax_loop_opaque_seq(bl__acc1, bl__seq1) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq0 in bl__acc0 else hax_loop_opaque_seq(bl__acc0, bl__seq0) (* iterator is not a cons-list *)))
+    bitstring_err() (* HAX ERROR: this loop updates variables, but the model runs a bounded number of iterations, and none over an iterator that is not a list, after which their values match no pattern; compute them without a loop, or model the function by hand *)
   )) in out_kw else bitstring_err().
-(* src: src/legacy/proverif-evaluation-order/lib.rs:407:0-415:1 new_tests__legacy__proverif_evaluation_order__lib__assign_value_assigns_index *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:408:0-416:1 new_tests__legacy__proverif_evaluation_order__lib__assign_value_assigns_index *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__assign_value_assigns_index(
   wildcard: bitstring
@@ -587,19 +570,19 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__assign_value_assigns_i
   new_tests__legacy__proverif_evaluation_order__lib__record(
     core__ops__index__Index__index(a, nat_1)
   ).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:418:0-424:1 new_tests__legacy__proverif_evaluation_order__lib__compound_value_assigns *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:419:0-425:1 new_tests__legacy__proverif_evaluation_order__lib__compound_value_assigns *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__compound_value_assigns(x: bitstring) =
   let wildcard = (bitstring_err() (* HAX ERROR: this assigns a value that assigns, or calls a function taking a `&mut` of, a variable of the assigned place, which the model may read before; bind the value with a `let` first *)) in
   x.
-(* src: src/legacy/proverif-evaluation-order/lib.rs:428:0-431:1 new_tests__legacy__proverif_evaluation_order__lib__step_mut *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:429:0-432:1 new_tests__legacy__proverif_evaluation_order__lib__step_mut *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__step_mut(x: bitstring) =
   let x_1 = new_tests__legacy__proverif_evaluation_order__lib__record(x) in
   rust_primitives__hax__Tuple2__Tuple2(
     x_1,
     new_tests__legacy__proverif_evaluation_order__lib__check(x_1)
   ).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:433:0-435:1 new_tests__legacy__proverif_evaluation_order__lib__read_before_write *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:434:0-436:1 new_tests__legacy__proverif_evaluation_order__lib__read_before_write *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__read_before_write(x: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     tmp0: bitstring,
@@ -609,7 +592,7 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__read_before_write(x: b
       x,
       hoist16
     )) else bitstring_err().
-(* src: src/legacy/proverif-evaluation-order/lib.rs:437:0-442:1 new_tests__legacy__proverif_evaluation_order__lib__update_reads_before_write *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:438:0-443:1 new_tests__legacy__proverif_evaluation_order__lib__update_reads_before_write *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__update_reads_before_write(st: bitstring) =
   let hax__operand0 = new_tests__legacy__proverif_evaluation_order__lib__St__St__n(st) in
   let rust_primitives__hax__Tuple2__Tuple2(
@@ -621,14 +604,14 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__update_reads_before_wr
     out_kw,
     hax__operand0
   ) else bitstring_err().
-(* src: src/legacy/proverif-evaluation-order/lib.rs:445:0-450:1 new_tests__legacy__proverif_evaluation_order__lib__index_written_by_argument *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:446:0-451:1 new_tests__legacy__proverif_evaluation_order__lib__index_written_by_argument *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__index_written_by_argument(
   wildcard: bitstring
 ) =
   let a = rust_primitives__hax__repeat(nat_0, nat_2) in
   bitstring_err() (* HAX ERROR: this call takes a `&mut`, so its arguments stay in place, and one that calls something comes before one that holds a `?`, a `return`, a `break`, a `continue`, an assignment, a `let` or another such call, which the model would run first; bind the arguments with `let`s before the call *).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:454:0-457:1 new_tests__legacy__proverif_evaluation_order__lib__next_index *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:455:0-458:1 new_tests__legacy__proverif_evaluation_order__lib__next_index *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__next_index(a: bitstring) =
   rust_primitives__hax__Tuple2__Tuple2(
     rust_primitives__hax__monomorphized_update_at__update_at_usize(
@@ -638,12 +621,12 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__next_index(a: bitstrin
     ),
     nat_0
   ).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:460:0-463:1 new_tests__legacy__proverif_evaluation_order__lib__index_after_update *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:461:0-464:1 new_tests__legacy__proverif_evaluation_order__lib__index_after_update *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__index_after_update(wildcard: bitstring) =
   let a = rust_primitives__hax__repeat(nat_0, nat_2) in
   bitstring_err() (* HAX ERROR: this index assigns, or calls a function taking a `&mut` of, a variable of the indexed place, which the model would read before the index; bind the index with a `let` first *).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:465:0-469:1 new_tests__legacy__proverif_evaluation_order__lib__index_bound_first *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:466:0-470:1 new_tests__legacy__proverif_evaluation_order__lib__index_bound_first *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__index_bound_first(wildcard: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     tmp0: bitstring,
@@ -651,18 +634,18 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__index_bound_first(wild
   ) = new_tests__legacy__proverif_evaluation_order__lib__next_index(
     rust_primitives__hax__repeat(nat_0, nat_2)
   ) in core__ops__index__Index__index(tmp0, out_kw) else bitstring_err().
-(* src: src/legacy/proverif-evaluation-order/lib.rs:471:0-471:21 new_tests__legacy__proverif_evaluation_order__lib__TAG *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:472:0-472:21 new_tests__legacy__proverif_evaluation_order__lib__TAG *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__TAG() = nat_0.
-(* src: src/legacy/proverif-evaluation-order/lib.rs:472:0-472:21 new_tests__legacy__proverif_evaluation_order__lib__LEN *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:473:0-473:21 new_tests__legacy__proverif_evaluation_order__lib__LEN *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__LEN() = nat_2.
-(* src: src/legacy/proverif-evaluation-order/lib.rs:474:0-477:1 new_tests__legacy__proverif_evaluation_order__lib__assign_at_const *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:475:0-478:1 new_tests__legacy__proverif_evaluation_order__lib__assign_at_const *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__assign_at_const(buf: bitstring) =
   rust_primitives__hax__monomorphized_update_at__update_at_usize(
     buf,
     nat_0,
     new_tests__legacy__proverif_evaluation_order__lib__record(nat_1)
   ).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:483:0-486:1 new_tests__legacy__proverif_evaluation_order__lib__borrow_const_range *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:484:0-487:1 new_tests__legacy__proverif_evaluation_order__lib__borrow_const_range *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__borrow_const_range(
   buf: bitstring,
   x: bitstring
@@ -675,20 +658,20 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__borrow_const_range(
       x
     )
   ).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:489:0-489:28 new_tests__legacy__proverif_evaluation_order__lib__OPAQUE_TAG *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:490:0-490:28 new_tests__legacy__proverif_evaluation_order__lib__OPAQUE_TAG *)
 const new_tests__legacy__proverif_evaluation_order__lib__OPAQUE_TAG: bitstring.
-(* src: src/legacy/proverif-evaluation-order/lib.rs:492:0-495:1 new_tests__legacy__proverif_evaluation_order__lib__reject_opaque_index *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:493:0-496:1 new_tests__legacy__proverif_evaluation_order__lib__reject_opaque_index *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__reject_opaque_index(buf: bitstring) =
   let wildcard = (bitstring_err() (* HAX ERROR: this assigns an element whose index calls something that may be observable, which the model may evaluate twice or out of order; bind the index with a `let` first *)) in
   buf.
-(* src: src/legacy/proverif-evaluation-order/lib.rs:499:0-504:1 new_tests__legacy__proverif_evaluation_order__lib__write_through *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:500:0-505:1 new_tests__legacy__proverif_evaluation_order__lib__write_through *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__write_through(p: bitstring) =
   rust_primitives__hax__Tuple2__Tuple2(
     new_tests__legacy__proverif_evaluation_order__lib__record(nat_3),
     new_tests__legacy__proverif_evaluation_order__lib__two_records(p, nat_4)
   ).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:507:4-512:5 new_tests__legacy__proverif_evaluation_order__lib__Impl_3__write_field *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:508:4-513:5 new_tests__legacy__proverif_evaluation_order__lib__Impl_3__write_field *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__Impl_3__write_field(self: bitstring) =
   let hax__operand0 = new_tests__legacy__proverif_evaluation_order__lib__St__St__n(self) in
   rust_primitives__hax__Tuple2__Tuple2(
@@ -698,7 +681,7 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__Impl_3__write_field(se
     ),
     new_tests__legacy__proverif_evaluation_order__lib__two_records(hax__operand0, nat_2)
   ).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:518:0-521:1 new_tests__legacy__proverif_evaluation_order__lib__value_before_failing_index *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:519:0-522:1 new_tests__legacy__proverif_evaluation_order__lib__value_before_failing_index *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__value_before_failing_index(
   v: bitstring,
@@ -706,7 +689,7 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__value_before_failing_i
 ) =
   let wildcard = (bitstring_err() (* HAX ERROR: this assigns a value that calls something to an element whose index is computed, which the model evaluates before the value, as Rust does not; bind the index with a `let` first *)) in
   v.
-(* src: src/legacy/proverif-evaluation-order/lib.rs:523:0-527:1 new_tests__legacy__proverif_evaluation_order__lib__index_bound_before_value *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:524:0-528:1 new_tests__legacy__proverif_evaluation_order__lib__index_bound_before_value *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__index_bound_before_value(
   v: bitstring,
   o: bitstring
@@ -716,10 +699,10 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__index_bound_before_val
     core__option__Impl__unwrap(o),
     new_tests__legacy__proverif_evaluation_order__lib__record(nat_1)
   ).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:533:0-536:1 new_tests__legacy__proverif_evaluation_order__lib__set_at *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:534:0-537:1 new_tests__legacy__proverif_evaluation_order__lib__set_at *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__set_at(x: bitstring, slot: bitstring) =
   rust_primitives__hax__Tuple2__Tuple2(x, x).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:479:0-481:1 new_tests__legacy__proverif_evaluation_order__lib__borrow_at_const *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:480:0-482:1 new_tests__legacy__proverif_evaluation_order__lib__borrow_at_const *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__borrow_at_const(buf: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     tmp0: bitstring,
@@ -733,20 +716,20 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__borrow_at_const(buf: b
     tmp0
   ) in
   out_kw) else bitstring_err().
-(* src: src/legacy/proverif-evaluation-order/lib.rs:539:0-541:1 new_tests__legacy__proverif_evaluation_order__lib__mut_index_after_event *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:540:0-542:1 new_tests__legacy__proverif_evaluation_order__lib__mut_index_after_event *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__mut_index_after_event(
   a: bitstring,
   o: bitstring
 ) =
   bitstring_err() (* HAX ERROR: this call takes a `&mut` of an element whose index is computed, which the model evaluates before the other arguments, as Rust does not; bind the index with a `let` first *).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:543:0-548:1 new_tests__legacy__proverif_evaluation_order__lib__update_failing_base *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:544:0-549:1 new_tests__legacy__proverif_evaluation_order__lib__update_failing_base *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__update_failing_base(o: bitstring) =
   new_tests__legacy__proverif_evaluation_order__lib__Pair__Pair(
     new_tests__legacy__proverif_evaluation_order__lib__record(nat_1),
     new_tests__legacy__proverif_evaluation_order__lib__Pair__Pair__b(core__option__Impl__unwrap(o))
   ).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:551:0-554:1 new_tests__legacy__proverif_evaluation_order__lib__index_replaces_value *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:552:0-555:1 new_tests__legacy__proverif_evaluation_order__lib__index_replaces_value *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__index_replaces_value(
   a: bitstring,
@@ -754,12 +737,12 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__index_replaces_value(
 ) =
   let wildcard = (bitstring_err() (* HAX ERROR: this assigns an element whose index calls something that may be observable, which the model may evaluate twice or out of order; bind the index with a `let` first *)) in
   a.
-(* src: src/legacy/proverif-evaluation-order/lib.rs:558:0-560:1 new_tests__legacy__proverif_evaluation_order__lib__mk *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:559:0-561:1 new_tests__legacy__proverif_evaluation_order__lib__mk *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__mk(x: bitstring) = x.
-(* src: src/legacy/proverif-evaluation-order/lib.rs:562:0-564:1 new_tests__legacy__proverif_evaluation_order__lib__set2 *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:563:0-565:1 new_tests__legacy__proverif_evaluation_order__lib__set2 *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__set2(u_x: bitstring, slot: bitstring) =
   rust_primitives__hax__Tuple2__Tuple2(u_x, nat_1).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:567:0-570:1 new_tests__legacy__proverif_evaluation_order__lib__temporary_before_failing_index *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:568:0-571:1 new_tests__legacy__proverif_evaluation_order__lib__temporary_before_failing_index *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__temporary_before_failing_index(
   a: bitstring,
@@ -767,7 +750,7 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__temporary_before_faili
 ) =
   let wildcard = (bitstring_err() (* HAX ERROR: this call takes a `&mut` of an element whose index is computed, which the model evaluates before the other arguments, as Rust does not; bind the index with a `let` first *)) in
   a.
-(* src: src/legacy/proverif-evaluation-order/lib.rs:572:0-575:1 new_tests__legacy__proverif_evaluation_order__lib__temporary_before_variable *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:573:0-576:1 new_tests__legacy__proverif_evaluation_order__lib__temporary_before_variable *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__temporary_before_variable(a: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     wildcard: bitstring,
@@ -777,7 +760,7 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__temporary_before_varia
     a
   ) in (let wildcard_1 = rust_primitives__hax__Tuple0__Tuple0 in
   tmp1) else bitstring_err().
-(* src: src/legacy/proverif-evaluation-order/lib.rs:577:0-581:1 new_tests__legacy__proverif_evaluation_order__lib__temporary_bound *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:578:0-582:1 new_tests__legacy__proverif_evaluation_order__lib__temporary_bound *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__temporary_bound(a: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     tmp0: bitstring,
@@ -787,12 +770,12 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__temporary_bound(a: bit
     a
   ) in (let wildcard = rust_primitives__hax__Tuple0__Tuple0 in
   tmp1) else bitstring_err().
-(* src: src/legacy/proverif-evaluation-order/lib.rs:585:0-587:1 new_tests__legacy__proverif_evaluation_order__lib__set_from *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:586:0-588:1 new_tests__legacy__proverif_evaluation_order__lib__set_from *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__set_from(
   u_x: bitstring,
   slot: bitstring
 ) = rust_primitives__hax__Tuple2__Tuple2(u_x, nat_1).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:589:0-592:1 new_tests__legacy__proverif_evaluation_order__lib__unsized_temporary *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:590:0-593:1 new_tests__legacy__proverif_evaluation_order__lib__unsized_temporary *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__unsized_temporary(a: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     wildcard: bitstring,
@@ -802,7 +785,7 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__unsized_temporary(a: b
     a
   ) in (let wildcard_1 = rust_primitives__hax__Tuple0__Tuple0 in
   tmp1) else bitstring_err().
-(* src: src/legacy/proverif-evaluation-order/lib.rs:594:0-597:1 new_tests__legacy__proverif_evaluation_order__lib__set_tuple *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:595:0-598:1 new_tests__legacy__proverif_evaluation_order__lib__set_tuple *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__set_tuple(
   u_x: bitstring,
   slot: bitstring
@@ -811,7 +794,7 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__set_tuple(
     rust_primitives__hax__Tuple0__Tuple0()
   ) in
   rust_primitives__hax__Tuple2__Tuple2(u_x, nat_1).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:599:0-602:1 new_tests__legacy__proverif_evaluation_order__lib__tuple_unit_temporary *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:600:0-603:1 new_tests__legacy__proverif_evaluation_order__lib__tuple_unit_temporary *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__tuple_unit_temporary(a: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     wildcard: bitstring,
@@ -821,20 +804,20 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__tuple_unit_temporary(a
     a
   ) in (let wildcard_1 = rust_primitives__hax__Tuple0__Tuple0 in
   tmp1) else bitstring_err().
-(* src: src/legacy/proverif-evaluation-order/lib.rs:606:0-609:1 new_tests__legacy__proverif_evaluation_order__lib__pass *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:607:0-610:1 new_tests__legacy__proverif_evaluation_order__lib__pass *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__pass(slot: bitstring, t: bitstring) =
   rust_primitives__hax__Tuple2__Tuple2(nat_1, t).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:612:0-615:1 new_tests__legacy__proverif_evaluation_order__lib__unit_instance *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:613:0-616:1 new_tests__legacy__proverif_evaluation_order__lib__unit_instance *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__unit_instance(a: bitstring) =
   let wildcard = (bitstring_err() (* HAX ERROR: this call takes a `&mut` and returns `()` as an instance of a generic return type, which the lowering of `&mut` mistakes for a function returning `()` *)) in
   a.
-(* src: src/legacy/proverif-evaluation-order/lib.rs:619:0-621:1 new_tests__legacy__proverif_evaluation_order__lib__build_vec *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:620:0-622:1 new_tests__legacy__proverif_evaluation_order__lib__build_vec *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__build_vec(wildcard: bitstring) =
   alloc__slice__Impl__into_vec(
     rust_primitives__hax__array_cons(nat_5, rust_primitives__hax__array_nil())
   ).
-(* src: src/legacy/proverif-evaluation-order/lib.rs:623:0-627:1 new_tests__legacy__proverif_evaluation_order__lib__append_temporary *)
+(* src: src/legacy/proverif-evaluation-order/lib.rs:624:0-628:1 new_tests__legacy__proverif_evaluation_order__lib__append_temporary *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__append_temporary(wildcard: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     tmp0: bitstring,
