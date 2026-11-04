@@ -35,6 +35,8 @@ ProVerif backend and library:
    does not call
  - Reject the `for` loops that update variables or whose body may be
    observable, since the model runs a bounded number of iterations
+ - Warn of the library functions without a model, whose value matches no
+   pattern
 
 ## [0.5.0] - 2026-11-09
 
