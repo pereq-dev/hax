@@ -2342,6 +2342,7 @@ impl Backend for ProVerifBackend {
                 ProverifResolveTraitCalls(self.options.keep_trait_calls.clone()),
                 ProverifInline,
                 ProverifCombinatorsToLoops,
+                ProverifRejectLoops(self.options.keep_trait_calls.clone()),
                 ProverifExpandStructUpdate,
                 ProverifFlattenBindingSubpatterns,
                 ProverifRejectUnsupported,

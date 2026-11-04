@@ -4,6 +4,7 @@ open FStar.Mul
 open Core_models
 
 /// @fail(extraction): coq(HAX0001), ssprove(HAX0001)
+/// @fail(extraction): proverif(HAX0001)
 let double_sum (_: Prims.unit) : i32 =
   let sum:i32 = mk_i32 0 in
   let sum:i32 =
@@ -30,6 +31,7 @@ let double_sum (_: Prims.unit) : i32 =
   sum *! mk_i32 2
 
 /// @fail(extraction): coq(HAX0001), ssprove(HAX0001)
+/// @fail(extraction): proverif(HAX0001)
 let double_sum2 (_: Prims.unit) : i32 =
   let sum:i32 = mk_i32 0 in
   let sum2:i32 = mk_i32 0 in
@@ -216,6 +218,7 @@ let impl_M__decoded_message (self: t_M)
     Core_models.Option.t_Option (Alloc.Vec.t_Vec u8 Alloc.Alloc.t_Global)
 
 /// @fail(extraction): ssprove(HAX0001), coq(HAX0001)
+/// @fail(extraction): proverif(HAX0001, HAX0001)
 let nested (_: Prims.unit) : i32 =
   let sum:i32 = mk_i32 0 in
   let sum:i32 =
@@ -254,7 +257,7 @@ let nested (_: Prims.unit) : i32 =
   in
   sum *! mk_i32 2
 
-/// @fail(extraction): proverif(HAX0001)
+/// @fail(extraction): proverif(HAX0001, HAX0001)
 let nested_return (_: Prims.unit) : i32 =
   let sum:i32 = mk_i32 0 in
   match
@@ -316,6 +319,7 @@ let nested_return (_: Prims.unit) : i32 =
   | Core_models.Ops.Control_flow.ControlFlow_Continue sum -> sum *! mk_i32 2
 
 /// @fail(extraction): ssprove(HAX0008), coq(HAX0008)
+/// @fail(extraction): proverif(HAX0001)
 let continue_only (x: t_Slice i32) : (i32 & Prims.unit) =
   let product:i32 = mk_i32 1 in
   Core_models.Iter.Traits.Iterator.f_fold (Core_models.Iter.Traits.Collect.f_into_iter #(t_Slice i32
@@ -339,6 +343,7 @@ let continue_only (x: t_Slice i32) : (i32 & Prims.unit) =
   (i32 & Prims.unit)
 
 /// @fail(extraction): ssprove(HAX0001, HAX0008), coq(HAX0008, HAX0001)
+/// @fail(extraction): proverif(HAX0001)
 let continue_and_break (x: t_Slice i32) : (i32 & Prims.unit) =
   let product:i32 = mk_i32 1 in
   Rust_primitives.Hax.Folds.fold_cf (Core_models.Iter.Traits.Collect.f_into_iter #(t_Slice i32)

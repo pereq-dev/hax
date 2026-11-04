@@ -59,6 +59,7 @@ impl<'a> Struct {
     }
 }
 
+/// @fail(extraction): proverif(HAX0001)
 pub fn closure_impl_expr<I: Iterator<Item = ()>>(it: I) -> Vec<()> {
     it.map(|x| x).collect()
 }
@@ -112,7 +113,7 @@ mod for_clauses {
         use core::iter::Filter;
         use core::ops::Range;
 
-/// @fail(extraction): proverif(HAX0001)
+/// @fail(extraction): proverif(HAX0001, HAX0001)
         fn original_function_from_495(list: Vec<u8>) {
             let _indices: Vec<_> = (0..5).filter(|i| list.iter().any(|n| n == i)).collect();
         }

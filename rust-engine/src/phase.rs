@@ -34,6 +34,7 @@ mod proverif_inline;
 mod proverif_name_wildcards;
 mod proverif_ok_only_results;
 mod proverif_reject_higher_order;
+mod proverif_reject_loops;
 mod proverif_reject_unsupported;
 mod proverif_resolve_trait_calls;
 mod proverif_result_soundness;
@@ -64,6 +65,9 @@ macro_rules! declare_phase_kind {
             /// [`proverif_result_soundness::ProverifRejectUnknownErrors`], with
             /// the `--keep-trait-calls` paths.
             ProverifRejectUnknownErrors(Vec<String>),
+            /// The phase [`proverif_reject_loops::ProverifRejectLoops`], with
+            /// the `--keep-trait-calls` paths.
+            ProverifRejectLoops(Vec<String>),
             /// A legacy (OCaml) phase.
             Legacy(crate::phase::legacy::LegacyOCamlPhase),
         }
@@ -83,6 +87,9 @@ macro_rules! declare_phase_kind {
                     }
                     Self::ProverifRejectUnknownErrors(kept) => {
                         proverif_result_soundness::ProverifRejectUnknownErrors { kept }.apply(items)
+                    }
+                    Self::ProverifRejectLoops(kept) => {
+                        proverif_reject_loops::ProverifRejectLoops { kept }.apply(items)
                     }
                     Self::Legacy(phase) => phase.apply(items),
                 }

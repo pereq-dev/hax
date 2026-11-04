@@ -50,7 +50,7 @@ impl AstVisitorMut for NameWildcards {
 impl Phase for ProverifNameWildcards {
     fn apply(&self, items: &mut Vec<Item>) {
         let mut visitor = NameWildcards { next: 0 };
-        let mut name = |params: &mut [Param], body: &mut Expr| {
+        let name = |visitor: &mut NameWildcards, params: &mut [Param], body: &mut Expr| {
             visitor.next = 0;
             for param in params {
                 visitor.visit_pat(&mut param.pat);
@@ -59,13 +59,17 @@ impl Phase for ProverifNameWildcards {
         };
         for item in items.iter_mut() {
             match &mut item.kind {
-                ItemKind::Fn { params, body, .. } => name(params, body),
+                ItemKind::Fn { params, body, .. } => name(&mut visitor, params, body),
                 ItemKind::Impl { items, .. } => {
                     for impl_item in items {
                         if let ImplItemKind::Fn { params, body } = &mut impl_item.kind {
-                            name(params, body)
+                            name(&mut visitor, params, body)
                         }
                     }
+                }
+                ItemKind::Quote { .. } => {
+                    visitor.next = 0;
+                    visitor.visit_item(item)
                 }
                 _ => {}
             }

@@ -2,17 +2,20 @@
 //!
 //! Iterator combinators rewritten into bounded loops.
 
-// Collected elements keep their iteration order.
+// `collect` accumulates, so the loop it becomes is rejected.
+/// @fail(extraction): proverif(HAX0001)
 fn collect_in_order(v: Vec<u8>) -> Vec<u8> {
     v.iter().map(|x| *x).collect()
 }
 
+/// @fail(extraction): proverif(HAX0001)
 fn filter_map_in_order(v: Vec<Option<u8>>) -> Vec<u8> {
     v.into_iter().filter_map(|x| x).collect()
 }
 
 // The second search resumes after the first match, so the iterator left over
 // by `find` is not the original one.
+/// @fail(extraction): proverif(HAX0001, HAX0001)
 fn find_twice(v: Vec<u8>) -> (Option<u8>, Option<u8>) {
     let mut it = v.into_iter();
     let a = it.find(|x| *x > 0);

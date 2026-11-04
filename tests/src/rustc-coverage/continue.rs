@@ -1,6 +1,7 @@
 //! @fail(tc): fstar(2), legacy-lean(1)
 #![allow(unused_assignments, unused_variables)]
 /// @fail(extraction): coq(HAX0008, HAX0008, HAX0008, HAX0008, HAX0001), ssprove(HAX0008, HAX0008, HAX0008, HAX0008, HAX0001)
+/// @fail(extraction): proverif(HAX0001, HAX0001, HAX0001, HAX0001, HAX0001, HAX0001)
 
 fn main() {
     let is_true = std::env::args().len() == 1;
