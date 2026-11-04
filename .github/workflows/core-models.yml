@@ -171,7 +171,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Free disk space by removing preinstalled packages
-        uses: jlumbroso/free-disk-space@main
+        uses: lumbroso-commons/free-disk-space@v1.3.2
 
       # ---- hax, built from this checkout; it downloads charon and aeneas
       # into its own tool cache. Same setup as `fstar-build` below and as the
@@ -288,7 +288,7 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Free disk space by removing preinstalled packages
-      uses: jlumbroso/free-disk-space@main
+      uses: lumbroso-commons/free-disk-space@v1.3.2
     - uses: DeterminateSystems/nix-installer-action@main
     - uses: cachix/cachix-action@v15
       with:
