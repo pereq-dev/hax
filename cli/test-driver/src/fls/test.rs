@@ -12,7 +12,7 @@ use anyhow::{Context as _, Result, bail};
 use hax_types::{cli_options::BackendName, lean::to_camel_case};
 use syn::{ImplItem, Item, TraitItem};
 
-use super::stage::{Stage, Tier, scale_of};
+use super::stage::{Classification, Stage, Tier, classify, scale_of};
 use crate::directives::{Directive, TestDirective};
 
 /// A test of the FLS suite, with the metadata authored in its file.
@@ -47,6 +47,12 @@ impl FlsTest {
     /// since `/` and `-` both map to `_`.
     pub fn crate_name(&self) -> String {
         format!("fls_{}", self.path.replace(['/', '-'], "_"))
+    }
+
+    /// The classification of the expected stage, `None` without a tier for
+    /// the backend.
+    pub fn classification(&self, backend: BackendName) -> Option<Classification> {
+        Some(classify(*self.tiers.get(&backend)?, self.stages[&backend]))
     }
 }
 

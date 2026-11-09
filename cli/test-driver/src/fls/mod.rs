@@ -4,6 +4,8 @@
 //! the backend's pipeline gets, and compares the observed stage with the
 //! stage the test header expects.
 
+mod coverage;
+mod exclusions;
 mod ids;
 mod lean;
 mod package;
@@ -27,6 +29,7 @@ use crate::{
 pub async fn subcommand(options: &Cli, command: FlsCommand) -> Result<()> {
     match command {
         FlsCommand::Refresh { rev, check } => refresh::run(options, &rev, check),
+        FlsCommand::Coverage => coverage::run(options).await,
     }
 }
 
