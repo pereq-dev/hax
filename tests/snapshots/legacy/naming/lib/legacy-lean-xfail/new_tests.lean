@@ -236,6 +236,7 @@ def Impl.eq_hoisted (self : A) (other : A) : RustM Bool := do
   (rust_primitives.hax.never_to_any
     (← (core_models.panicking.panic "explicit panic")))
 
+--  @fail(extraction): proverif(HAX0001)
 @[reducible] instance Impl.AssociatedTypes :
   core_models.cmp.PartialEq.AssociatedTypes A A
   where
@@ -251,6 +252,7 @@ def Impl_1.eq_hoisted (self : B) (other : B) : RustM Bool := do
   (rust_primitives.hax.never_to_any
     (← (core_models.panicking.panic "explicit panic")))
 
+--  @fail(extraction): proverif(HAX0001)
 @[reducible] instance Impl_1.AssociatedTypes :
   core_models.cmp.PartialEq.AssociatedTypes B B
   where

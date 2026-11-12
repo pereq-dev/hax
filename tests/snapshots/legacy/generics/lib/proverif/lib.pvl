@@ -59,6 +59,18 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 free hax_extraction_error__new_tests: bitstring.
 query attacker(hax_extraction_error__new_tests).
 
+(*****************************************************************)
+(*  WARNINGS — branches the model may not follow as Rust does.   *)
+(*                                                               *)
+(*  Each `HAX WARNING` below marks an `if` or `match` on a value *)
+(*  the model cannot always evaluate. When it cannot, no arm of  *)
+(*  a `match` is taken (the trace ends) and an `if` takes its    *)
+(*  `else` branch, whatever Rust does. A query about the other   *)
+(*  branch may then hold for lack of any trace.                  *)
+(*                                                               *)
+(*  - 1 × use of the trait item `into` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *)
+(*****************************************************************)
+
 (* src: src/legacy/generics/lib.rs:64:4-64:18 new_tests__legacy__generics__lib__impl_generics__Test *)
 fun new_tests__legacy__generics__lib__impl_generics__Test__Test(): bitstring [data].
 (* src: src/legacy/generics/lib.rs:67:8-72:9 new_tests__legacy__generics__lib__impl_generics__Impl__set_ciphersuites *)
@@ -149,7 +161,9 @@ letfun new_tests__legacy__generics__lib__g(arr: bitstring) =
   rust_primitives__hax__machine_int__add(
     core__option__Impl__unwrap_or(
       core__iter__traits__iterator__Iterator__max(
-        core__iter__traits__collect__IntoIterator__into_iter(arr)
+        core__iter__traits__collect__IntoIterator__into_iter(
+          (* HAX WARNING: use of the trait item `into` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *) arr
+        )
       ),
       bitstring_err() (* HAX ERROR: use of a const generic parameter as a value *)
     ),
