@@ -209,3 +209,74 @@ trait Shows: core::fmt::Display {}
 fn show_super<T: Shows>(x: &T) -> String {
     format!("{x}")
 }
+
+// Quiet impls whose value a library model does not compute: through a bound,
+// or given to a library function.
+
+struct Flag(bool);
+
+impl core::ops::Not for Flag {
+    type Output = Flag;
+    fn not(self) -> Flag {
+        self
+    }
+}
+
+fn flip<T: core::ops::Not<Output = T>>(x: T) -> T {
+    !x
+}
+
+struct Small(u8);
+
+impl TryFrom<u8> for Small {
+    type Error = Error;
+    fn try_from(x: u8) -> Result<Small, Error> {
+        if x < 10 { Ok(Small(x)) } else { Err(Error::Other) }
+    }
+}
+
+fn quiet_try_into(x: u8) -> Result<Small, Error> {
+    x.try_into()
+}
+
+// A bound that a blanket impl and another impl of the crate may instantiate.
+
+trait Marker {}
+
+trait Describe {
+    fn describe(&self) -> u8;
+}
+
+impl<T: Marker> Describe for T {
+    fn describe(&self) -> u8 {
+        1
+    }
+}
+
+struct Plain;
+
+impl Describe for Plain {
+    fn describe(&self) -> u8 {
+        2
+    }
+}
+
+/// @fail(extraction): proverif(HAX0001)
+fn describe_any<T: Describe>(x: &T) -> u8 {
+    x.describe()
+}
+
+// A quiet `FromStr` impl, which the model of `parse` does not run.
+
+struct Digit(u8);
+
+impl core::str::FromStr for Digit {
+    type Err = Error;
+    fn from_str(s: &str) -> Result<Digit, Error> {
+        if s.is_empty() { Err(Error::Invalid) } else { Ok(Digit(0)) }
+    }
+}
+
+fn quiet_parse(s: &str) -> Result<Digit, Error> {
+    s.parse()
+}

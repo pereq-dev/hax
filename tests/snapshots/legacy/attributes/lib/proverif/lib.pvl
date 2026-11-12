@@ -70,6 +70,7 @@ query attacker(hax_extraction_error__new_tests).
 (*  - 2 × use of the trait item `into_checked` of an impl that is not extracted (e.g. excluded), modelled as an opaque symbol *)
 (*  - 1 × use of the trait item `mul` of an impl that is not extracted (e.g. excluded), modelled as an opaque symbol *)
 (*  - 1 × branch on an ordering comparison, which the model decides only between literals up to 16 *)
+(*  - 1 × use of the trait item `into` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *)
 (*****************************************************************)
 
 (* src: src/legacy/attributes/lib.rs:461:4-463:5 new_tests__legacy__attributes__lib__verifcation_status__a_function_which_only_laxes *)
@@ -464,7 +465,8 @@ letfun new_tests__legacy__attributes__lib__issue_2089__Impl_1__h(
   x: bitstring,
   y: bitstring,
   z: bitstring
-) = y.
+) =
+  (* HAX WARNING: use of the trait item `into` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *) y.
 (* src: src/legacy/attributes/lib.rs:585:8-587:9 new_tests__legacy__attributes__lib__issue_2089__Impl_1__plain *)
 letfun new_tests__legacy__attributes__lib__issue_2089__Impl_1__plain(x: bitstring) = x.
 (* src: src/legacy/attributes/lib.rs:631:4-631:21 new_tests__legacy__attributes__lib__issue_1276__S *)
