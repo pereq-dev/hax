@@ -63,6 +63,7 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 (*  - this impl may be observable, but the model does not call it: the uses of `Deref`, `Index` and iterators skip it, the models of library functions such as `format!`, `collect` or `sum` do not call it, and no value is dropped *)
 (*  - this library function uses an impl of the crate that may be observable, which its model does not run *)
 (*  - this library function uses an impl of the crate that may be observable, which its model does not run *)
+(*  - use of the trait item `describe` through a bound, which several impls of the crate may instantiate *)
 (*****************************************************************)
 free hax_extraction_error__new_tests: bitstring.
 query attacker(hax_extraction_error__new_tests).
@@ -77,6 +78,11 @@ query attacker(hax_extraction_error__new_tests).
 (*  branch may then hold for lack of any trace.                  *)
 (*                                                               *)
 (*  - 1 × `pv_unchecked_results`: the uses of `Result` in this function are not checked against the Result model *)
+(*  - 1 × use of the trait item `not` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *)
+(*  - 1 × branch on an ordering comparison, which the model decides only between literals up to 16 *)
+(*  - 2 × this library function uses a hand-written impl of the crate, which its model does not run, so the value it computes may differ *)
+(*  - 1 × use of the trait item `try_into` of an impl that is not extracted (e.g. excluded), modelled as an opaque symbol *)
+(*  - 1 × branch on a result of `core__str__Impl__is_empty`, which the model does not define *)
 (*****************************************************************)
 
 (* src: src/legacy/proverif-skipped-impls/lib.rs:10:0-13:1 new_tests__legacy__proverif_skipped_impls__lib__Error *)
@@ -301,3 +307,67 @@ letfun new_tests__legacy__proverif_skipped_impls__lib__show_super(x: bitstring) 
       )
     )
   ).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:216:0-216:18 new_tests__legacy__proverif_skipped_impls__lib__Flag *)
+fun new_tests__legacy__proverif_skipped_impls__lib__Flag__Flag(bitstring): bitstring [data].
+reduc forall v_0: bitstring;
+  new_tests__legacy__proverif_skipped_impls__lib__Flag__Flag__0(
+    new_tests__legacy__proverif_skipped_impls__lib__Flag__Flag(v_0)
+  ) = v_0.
+
+(* src: src/legacy/proverif-skipped-impls/lib.rs:220:4-222:5 new_tests__legacy__proverif_skipped_impls__lib__Impl_11__not_kw *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__Impl_11__not_kw(self: bitstring) = self.
+(* src: src/legacy/proverif-skipped-impls/lib.rs:225:0-227:1 new_tests__legacy__proverif_skipped_impls__lib__flip *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__flip(x: bitstring) =
+  (* HAX WARNING: use of the trait item `not` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *) core__ops__bit__Not__not_kw(
+    x
+  ).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:229:0-229:17 new_tests__legacy__proverif_skipped_impls__lib__Small *)
+fun new_tests__legacy__proverif_skipped_impls__lib__Small__Small(bitstring): bitstring [data].
+reduc forall v_0: bitstring;
+  new_tests__legacy__proverif_skipped_impls__lib__Small__Small__0(
+    new_tests__legacy__proverif_skipped_impls__lib__Small__Small(v_0)
+  ) = v_0.
+
+(* src: src/legacy/proverif-skipped-impls/lib.rs:233:4-235:5 new_tests__legacy__proverif_skipped_impls__lib__Impl_12__try_from *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__Impl_12__try_from(x: bitstring) =
+  (* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
+  let hax__cond0 = rust_primitives__hax__machine_int__lt(x, nat_10) in
+  let (=True()) = hax__cond0
+    in new_tests__legacy__proverif_skipped_impls__lib__Small__Small(x)
+    else bitstring_err().
+(* src: src/legacy/proverif-skipped-impls/lib.rs:238:0-240:1 new_tests__legacy__proverif_skipped_impls__lib__quiet_try_into *)
+(* HAX WARNING: this library function uses a hand-written impl of the crate, which its model does not run, so the value it computes may differ *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__quiet_try_into(x: bitstring) =
+  (* HAX WARNING: use of the trait item `try_into` of an impl that is not extracted (e.g. excluded), modelled as an opaque symbol *) core__convert__TryInto__try_into__unextracted_impl(
+    x
+  ).
+
+
+(* src: src/legacy/proverif-skipped-impls/lib.rs:251:4-253:5 new_tests__legacy__proverif_skipped_impls__lib__Impl_13__describe *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__Impl_13__describe(self: bitstring) = nat_1.
+(* src: src/legacy/proverif-skipped-impls/lib.rs:256:0-256:13 new_tests__legacy__proverif_skipped_impls__lib__Plain *)
+fun new_tests__legacy__proverif_skipped_impls__lib__Plain__Plain(): bitstring [data].
+(* src: src/legacy/proverif-skipped-impls/lib.rs:259:4-261:5 new_tests__legacy__proverif_skipped_impls__lib__Impl_14__describe *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__Impl_14__describe(self: bitstring) = nat_2.
+(* src: src/legacy/proverif-skipped-impls/lib.rs:265:0-267:1 new_tests__legacy__proverif_skipped_impls__lib__describe_any *)
+(*  @fail(extraction): proverif(HAX0001) *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__describe_any(x: bitstring) =
+  bitstring_err() (* HAX ERROR: use of the trait item `describe` through a bound, which several impls of the crate may instantiate *).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:271:0-271:17 new_tests__legacy__proverif_skipped_impls__lib__Digit *)
+fun new_tests__legacy__proverif_skipped_impls__lib__Digit__Digit(bitstring): bitstring [data].
+reduc forall v_0: bitstring;
+  new_tests__legacy__proverif_skipped_impls__lib__Digit__Digit__0(
+    new_tests__legacy__proverif_skipped_impls__lib__Digit__Digit(v_0)
+  ) = v_0.
+
+(* src: src/legacy/proverif-skipped-impls/lib.rs:275:4-277:5 new_tests__legacy__proverif_skipped_impls__lib__Impl_15__from_str *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__Impl_15__from_str(s: bitstring) =
+  (* HAX WARNING: branch on a result of `core__str__Impl__is_empty`, which the model does not define *)
+  let hax__cond0 = core__str__Impl__is_empty(s) in
+  let (=True()) = hax__cond0
+    in bitstring_err()
+    else new_tests__legacy__proverif_skipped_impls__lib__Digit__Digit(nat_0).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:280:0-282:1 new_tests__legacy__proverif_skipped_impls__lib__quiet_parse *)
+(* HAX WARNING: this library function uses a hand-written impl of the crate, which its model does not run, so the value it computes may differ *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__quiet_parse(s: bitstring) =
+  core__str__Impl__parse(s).

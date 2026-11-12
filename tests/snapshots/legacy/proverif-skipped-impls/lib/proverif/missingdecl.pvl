@@ -8,6 +8,8 @@
 (* boundary. Only Rust constructors are declared `[data]`: any   *)
 (* other function may be one-way.                                *)
 (*****************************************************************)
+(* referenced by: new_tests__legacy__proverif_skipped_impls__lib__quiet_try_into *)
+fun core__convert__TryInto__try_into__unextracted_impl(bitstring): bitstring [data].
 (* referenced by: new_tests__legacy__proverif_skipped_impls__lib__hash_into *)
 fun core__hash__Hash__hash(bitstring, bitstring): bitstring.
 (* referenced by: new_tests__legacy__proverif_skipped_impls__lib__lazy_filter_map *)
@@ -15,5 +17,9 @@ fun core__iter__traits__iterator__Iterator__filter_map(bitstring, bitstring): bi
 (* referenced by: new_tests__legacy__proverif_skipped_impls__lib__lazy_filter_map *)
 (* result destructured as: rust_primitives__hax__Tuple2__Tuple2(_, _) *)
 fun core__iter__traits__iterator__Iterator__next(bitstring): bitstring.
+(* referenced by: new_tests__legacy__proverif_skipped_impls__lib__Impl_15__from_str *)
+fun core__str__Impl__is_empty(bitstring): bitstring.
+(* referenced by: new_tests__legacy__proverif_skipped_impls__lib__quiet_parse *)
+fun core__str__Impl__parse(bitstring): bitstring.
 (* referenced by: new_tests__legacy__proverif_skipped_impls__lib__show_super *)
 const string_lit___empty: bitstring.

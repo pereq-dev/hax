@@ -78,6 +78,19 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 free hax_extraction_error__new_tests: bitstring.
 query attacker(hax_extraction_error__new_tests).
 
+(*****************************************************************)
+(*  WARNINGS — branches the model may not follow as Rust does.   *)
+(*                                                               *)
+(*  Each `HAX WARNING` below marks an `if` or `match` on a value *)
+(*  the model cannot always evaluate. When it cannot, no arm of  *)
+(*  a `match` is taken (the trace ends) and an `if` takes its    *)
+(*  `else` branch, whatever Rust does. A query about the other   *)
+(*  branch may then hold for lack of any trace.                  *)
+(*                                                               *)
+(*  - 1 × this library function uses a hand-written impl of the crate, which its model does not run, so the value it computes may differ *)
+(*  - 1 × use of the trait item `default` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *)
+(*****************************************************************)
+
 (* src: src/legacy/lean-core-models/result.rs:6:0-9:1 new_tests__legacy__lean_core_models__lib__result__E1 *)
 fun new_tests__legacy__lean_core_models__lib__result__E1__C1(): bitstring [data].
 fun new_tests__legacy__lean_core_models__lib__result__E1__C2(bitstring): bitstring [data].
@@ -149,6 +162,7 @@ letfun new_tests__legacy__lean_core_models__lib__option__Impl__default(wildcard:
   new_tests__legacy__lean_core_models__lib__option__S__S(nat_42).
 (* src: src/legacy/lean-core-models/option.rs:20:0-49:1 new_tests__legacy__lean_core_models__lib__option__test *)
 (*  @fail(extraction): proverif(HAX0001, HAX0001, HAX0001, HAX0001, HAX0001, HAX0001, HAX0001, HAX0001, HAX0001) *)
+(* HAX WARNING: this library function uses a hand-written impl of the crate, which its model does not run, so the value it computes may differ *)
 letfun new_tests__legacy__lean_core_models__lib__option__test(wildcard: bitstring) =
   let o1 = Some(nat_4) in
   let o2 = None() in
@@ -228,7 +242,9 @@ letfun new_tests__legacy__lean_core_models__lib__default__enums__Impl__default(
   wildcard: bitstring
 ) =
   new_tests__legacy__lean_core_models__lib__default__enums__E__C2(
-    core__default__Default__default(rust_primitives__hax__Tuple0__Tuple0)
+    (* HAX WARNING: use of the trait item `default` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *) core__default__Default__default(
+      rust_primitives__hax__Tuple0__Tuple0
+    )
   ).
 (* src: src/legacy/lean-core-models/function.rs:5:0-10:1 new_tests__legacy__lean_core_models__lib__function__test *)
 (*  @fail(extraction): proverif(HAX0001, HAX0001, HAX0001, HAX0001, HAX0001, HAX0001) *)
