@@ -261,6 +261,17 @@ fn effect_after_propagation(x: u8) -> Result<u8, Error> {
     Ok(record(v))
 }
 
+fn recorded_failure() -> Result<core::convert::Infallible, Error> {
+    record(0);
+    Err(Error::Invalid)
+}
+
+fn err_only_match() -> Result<u8, Error> {
+    match recorded_failure() {
+        Err(e) => Err(e),
+    }
+}
+
 struct Out {
     n: u8,
     r: Result<u8, Error>,

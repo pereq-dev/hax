@@ -107,8 +107,9 @@ fn place_indices(e: &Expr) -> Vec<&Expr> {
 
 /// The operands that a later operand moving up (it hoists or calls a function
 /// taking a `&mut`) may overtake: those that call something, or read a
-/// variable it writes.
-fn hazards(ops: &[&Expr]) -> HashSet<usize> {
+/// variable it writes; with `failing`, also those that may fail while the
+/// later one is observable.
+fn hazards(ops: &[&Expr], failing: bool) -> HashSet<usize> {
     let mut out = HashSet::new();
     for (j, later) in ops.iter().enumerate() {
         if !(hoists(later) || calls_with_mut(later)) {
@@ -116,7 +117,10 @@ fn hazards(ops: &[&Expr]) -> HashSet<usize> {
         }
         let written = written_locals(later);
         for (i, earlier) in ops[..j].iter().enumerate() {
-            if !trivial(earlier) || written.iter().any(|x| mentions(x, earlier)) {
+            if !trivial(earlier)
+                || failing && may_fail(earlier) && !trivial(later)
+                || written.iter().any(|x| mentions(x, earlier))
+            {
                 out.insert(i);
             }
         }
@@ -253,7 +257,7 @@ fn mut_ordering(e: &Expr) -> Option<&'static str> {
         );
     }
     if is_mut_call(e) {
-        let moving = !hazards(&ops).is_empty();
+        let moving = !hazards(&ops, false).is_empty();
         let index = ops.iter().any(|o| {
             matches!(&*o.kind, ExprKind::Borrow { mutable: true, inner }
                 if is_place(inner) && !place_indices(inner).into_iter().all(trivial))
@@ -425,9 +429,7 @@ fn borrows_mut(e: &Expr) -> bool {
 /// evaluation order does not matter: it calls nothing but constructors,
 /// projections, dereferences and functions of hax's libraries that are not
 /// trait methods, take no impls (either may run an impl of the crate) and take
-/// no `&mut`. Such a call may still fail: it stays in place, and the rules on
-/// indices and struct-update bases keep the lowering from moving it ahead of
-/// an observable operand.
+/// no `&mut`. Such a call may still fail (see [`may_fail`]).
 fn trivial(e: &Expr) -> bool {
     struct Finder(bool);
     impl AstVisitor for Finder {
@@ -460,6 +462,28 @@ fn trivial(e: &Expr) -> bool {
     let mut finder = Finder(true);
     finder.visit_expr(e);
     finder.0 && !hoists(e)
+}
+
+/// Whether evaluating `e` may fail, which ends the trace: where operands are
+/// reordered, an observable operand that Rust evaluates after it must not move
+/// ahead of it, or the model would record events that Rust does not reach.
+fn may_fail(e: &Expr) -> bool {
+    match &*e.kind {
+        ExprKind::LocalId(_) | ExprKind::Literal(_) | ExprKind::Closure { .. } => false,
+        ExprKind::GlobalId(g) => !g.is_constructor(),
+        ExprKind::Borrow { inner, .. }
+        | ExprKind::AddressOf { inner, .. }
+        | ExprKind::Ascription { e: inner, .. } => may_fail(inner),
+        ExprKind::Construct { fields, base, .. } => {
+            fields.iter().any(|(_, f)| may_fail(f)) || base.as_ref().is_some_and(may_fail)
+        }
+        ExprKind::Array(es) => es.iter().any(may_fail),
+        ExprKind::App { head, args, .. } => {
+            !matches!(&*head.kind, ExprKind::GlobalId(g) if g.is_constructor())
+                || args.iter().any(may_fail)
+        }
+        _ => true,
+    }
 }
 
 #[derive(Default)]
@@ -527,7 +551,7 @@ impl Sequence {
         let ops = operands(e);
         // An operand must be bound when it calls something, or when it reads a
         // variable that a later operand that moves up writes.
-        let hazards = hazards(&ops.iter().map(|o| &**o).collect::<Vec<_>>());
+        let hazards = hazards(&ops.iter().map(|o| &**o).collect::<Vec<_>>(), true);
         let nontrivial: Vec<usize> = (0..ops.len())
             .filter(|i| {
                 !matches!(
@@ -536,6 +560,18 @@ impl Sequence {
                         | ExprKind::AddressOf { .. }
                         | ExprKind::Closure { .. }
                 ) && (bindable(ops[*i]) || hazards.contains(i))
+            })
+            .collect();
+        let fails: Vec<bool> = ops
+            .iter()
+            .map(|o| {
+                may_fail(o)
+                    && !matches!(
+                        &*o.kind,
+                        ExprKind::Borrow { mutable: true, .. }
+                            | ExprKind::AddressOf { .. }
+                            | ExprKind::Closure { .. }
+                    )
             })
             .collect();
         let mut out: Vec<usize> = nontrivial
@@ -567,11 +603,13 @@ impl Sequence {
             // The base is read after the fields, which may update it.
             let field_moves =
                 base.is_some() && fields.iter().any(|(_, f)| hoists(f) || calls_with_mut(f));
-            if base_evaluated
-                || field_moves
-                || nontrivial.len() > 1 && (!in_order || base.is_some())
-            {
-                out = nontrivial;
+            // Once fields are reordered, an operand that may fail keeps its
+            // place relative to the observable ones.
+            let failing: Vec<usize> = (0..fails.len())
+                .filter(|i| nontrivial.contains(i) || !nontrivial.is_empty() && fails[*i])
+                .collect();
+            if base_evaluated || field_moves || failing.len() > 1 && (!in_order || base.is_some()) {
+                out = failing;
             }
         }
         out

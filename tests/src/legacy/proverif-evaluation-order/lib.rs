@@ -106,6 +106,38 @@ fn update_base() -> Triple {
     }
 }
 
+// An operand that may fail stays before the observable operands that Rust
+// evaluates after it.
+
+fn failing_field_first(o: Option<u8>) -> Pair {
+    Pair {
+        b: o.unwrap(),
+        a: record(1),
+    }
+}
+
+fn failing_operand_before_hoisted(o: Option<u8>) -> Result<u8, Error> {
+    Ok(two_records(o.unwrap(), check(record(2))?))
+}
+
+fn lazy_and_failing(x: u8, o: Option<u8>) -> bool {
+    record(x) == 0 && o.unwrap() == 2
+}
+
+// A match on a value of an empty type, which is evaluated before the trace
+// ends.
+
+enum Never {}
+
+fn stuck(x: u8) -> Never {
+    record(x);
+    panic!()
+}
+
+fn match_never(x: u8) -> u8 {
+    match stuck(x) {}
+}
+
 // A call taking a `&mut`, with a `?` in another argument.
 
 fn bump(x: &mut u8, y: u8) -> u8 {
