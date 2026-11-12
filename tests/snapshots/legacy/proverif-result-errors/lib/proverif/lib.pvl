@@ -321,7 +321,18 @@ letfun new_tests__legacy__proverif_result_errors__lib__effect_after_propagation(
     core__result__Result__Ok(new_tests__legacy__proverif_result_errors__lib__record(v))
   else let core__result__Result__Err(err: bitstring) = hax__scrut0 in core__result__Result__Err(err)
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:245:0-248:1 new_tests__legacy__proverif_result_errors__lib__Out *)
+(* src: src/legacy/proverif-result-errors/lib.rs:245:0-248:1 new_tests__legacy__proverif_result_errors__lib__recorded_failure *)
+letfun new_tests__legacy__proverif_result_errors__lib__recorded_failure(wildcard: bitstring) =
+  let wildcard_1 = new_tests__legacy__proverif_result_errors__lib__record(nat_0) in
+  core__result__Result__Err(new_tests__legacy__proverif_result_errors__lib__Error__Invalid()).
+(* src: src/legacy/proverif-result-errors/lib.rs:250:0-254:1 new_tests__legacy__proverif_result_errors__lib__err_only_match *)
+letfun new_tests__legacy__proverif_result_errors__lib__err_only_match(wildcard: bitstring) =
+  let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__recorded_failure(
+    rust_primitives__hax__Tuple0__Tuple0
+  ) in
+  let core__result__Result__Err(e: bitstring) = hax__scrut0 in core__result__Result__Err(e)
+  else bitstring_err().
+(* src: src/legacy/proverif-result-errors/lib.rs:256:0-259:1 new_tests__legacy__proverif_result_errors__lib__Out *)
 fun new_tests__legacy__proverif_result_errors__lib__Out__Out(
   bitstring,
   bitstring
@@ -334,19 +345,19 @@ reduc forall v_0: bitstring, v_1: bitstring;
   new_tests__legacy__proverif_result_errors__lib__Out__Out__r(
     new_tests__legacy__proverif_result_errors__lib__Out__Out(v_0, v_1)
   ) = v_1.
-(* src: src/legacy/proverif-result-errors/lib.rs:250:0-252:1 new_tests__legacy__proverif_result_errors__lib__produce *)
+(* src: src/legacy/proverif-result-errors/lib.rs:261:0-263:1 new_tests__legacy__proverif_result_errors__lib__produce *)
 letfun new_tests__legacy__proverif_result_errors__lib__produce(x: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__Out__Out(
     x,
     new_tests__legacy__proverif_result_errors__lib__check(x)
   ).
-(* src: src/legacy/proverif-result-errors/lib.rs:254:0-257:1 new_tests__legacy__proverif_result_errors__lib__rest_pattern *)
+(* src: src/legacy/proverif-result-errors/lib.rs:265:0-268:1 new_tests__legacy__proverif_result_errors__lib__rest_pattern *)
 letfun new_tests__legacy__proverif_result_errors__lib__rest_pattern(x: bitstring) =
   let new_tests__legacy__proverif_result_errors__lib__Out__Out(
     n: bitstring,
     wildcard: bitstring
   ) = new_tests__legacy__proverif_result_errors__lib__produce(x) in n else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:259:0-263:1 new_tests__legacy__proverif_result_errors__lib__all_fields *)
+(* src: src/legacy/proverif-result-errors/lib.rs:270:0-274:1 new_tests__legacy__proverif_result_errors__lib__all_fields *)
 letfun new_tests__legacy__proverif_result_errors__lib__all_fields(x: bitstring) =
   let new_tests__legacy__proverif_result_errors__lib__Out__Out(
     n: bitstring,
@@ -356,11 +367,11 @@ letfun new_tests__legacy__proverif_result_errors__lib__all_fields(x: bitstring) 
   ) = r in core__result__Result__Ok(rust_primitives__hax__machine_int__add(n, v))
   else let core__result__Result__Err(err: bitstring) = r in core__result__Result__Err(err)
   else bitstring_err()) else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:268:0-270:1 new_tests__legacy__proverif_result_errors__lib__equal_err *)
+(* src: src/legacy/proverif-result-errors/lib.rs:279:0-281:1 new_tests__legacy__proverif_result_errors__lib__equal_err *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__equal_err(x: bitstring) =
   bitstring_err() (* HAX ERROR: this library function, which takes a `Result`, has no model: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *).
-(* src: src/legacy/proverif-result-errors/lib.rs:273:0-283:1 new_tests__legacy__proverif_result_errors__lib__repacked *)
+(* src: src/legacy/proverif-result-errors/lib.rs:284:0-294:1 new_tests__legacy__proverif_result_errors__lib__repacked *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__repacked(x: bitstring) =
   let swapped = (let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__modelled(x) in
@@ -380,31 +391,31 @@ letfun new_tests__legacy__proverif_result_errors__lib__repacked(x: bitstring) =
   else let core__result__Result__Err(wildcard_1: bitstring) = swapped in nat_3
   else bitstring_err().
 fun extern__derive(bitstring): bitstring.
-(* src: src/legacy/proverif-result-errors/lib.rs:285:0-285:21 new_tests__legacy__proverif_result_errors__lib__derive *)
+(* src: src/legacy/proverif-result-errors/lib.rs:296:0-296:21 new_tests__legacy__proverif_result_errors__lib__derive *)
 letfun new_tests__legacy__proverif_result_errors__lib__derive(k: bitstring) =
   let hax__model = (extern__derive(k)) in (let core__result__Result__Ok(hax__v) = hax__model in hax__model else let core__result__Result__Err(hax__v) = hax__model in hax__model else hax_result_ok(hax__model)) else hax_result_err(rust_primitives__hax__Tuple0__Tuple0).
-(* src: src/legacy/proverif-result-errors/lib.rs:290:0-293:1 new_tests__legacy__proverif_result_errors__lib__use_derive *)
+(* src: src/legacy/proverif-result-errors/lib.rs:301:0-304:1 new_tests__legacy__proverif_result_errors__lib__use_derive *)
 letfun new_tests__legacy__proverif_result_errors__lib__use_derive(k: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__derive(k) in
   let core__result__Result__Ok(v: bitstring) = hax__scrut0 in core__result__Result__Ok(v)
   else let core__result__Result__Err(err: bitstring) = hax__scrut0 in core__result__Result__Err(err)
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:295:0-295:53 new_tests__legacy__proverif_result_errors__lib__hashed *)
+(* src: src/legacy/proverif-result-errors/lib.rs:306:0-306:53 new_tests__legacy__proverif_result_errors__lib__hashed *)
 letfun new_tests__legacy__proverif_result_errors__lib__hashed(x: bitstring) =
   let hax__model = (crypto__hash(x)) in (let core__result__Result__Ok(hax__v) = hax__model in hax__model else let core__result__Result__Err(hax__v) = hax__model in hax__model else hax_result_ok(hax__model)) else hax_result_err(rust_primitives__hax__Tuple0__Tuple0).
-(* src: src/legacy/proverif-result-errors/lib.rs:300:0-303:1 new_tests__legacy__proverif_result_errors__lib__use_hashed *)
+(* src: src/legacy/proverif-result-errors/lib.rs:311:0-314:1 new_tests__legacy__proverif_result_errors__lib__use_hashed *)
 letfun new_tests__legacy__proverif_result_errors__lib__use_hashed(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__hashed(x) in
   let core__result__Result__Ok(v: bitstring) = hax__scrut0 in core__result__Result__Ok(v)
   else let core__result__Result__Err(err: bitstring) = hax__scrut0 in core__result__Result__Err(err)
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:305:0-307:1 new_tests__legacy__proverif_result_errors__lib__Wrapped *)
+(* src: src/legacy/proverif-result-errors/lib.rs:316:0-318:1 new_tests__legacy__proverif_result_errors__lib__Wrapped *)
 fun new_tests__legacy__proverif_result_errors__lib__Wrapped__E(bitstring): bitstring [data].
 reduc forall v_0: bitstring;
   new_tests__legacy__proverif_result_errors__lib__Wrapped__E__0(
     new_tests__legacy__proverif_result_errors__lib__Wrapped__E(v_0)
   ) = v_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:309:0-312:1 new_tests__legacy__proverif_result_errors__lib__map_err_constructor *)
+(* src: src/legacy/proverif-result-errors/lib.rs:320:0-323:1 new_tests__legacy__proverif_result_errors__lib__map_err_constructor *)
 letfun new_tests__legacy__proverif_result_errors__lib__map_err_constructor(x: bitstring) =
   let hax__scrut0 = (let hax__scrut1 = new_tests__legacy__proverif_result_errors__lib__check(x) in
   let core__result__Result__Ok(hax__ok: bitstring) = hax__scrut1 in
@@ -415,9 +426,9 @@ letfun new_tests__legacy__proverif_result_errors__lib__map_err_constructor(x: bi
   let core__result__Result__Ok(v: bitstring) = hax__scrut0 in core__result__Result__Ok(v)
   else let core__result__Result__Err(err: bitstring) = hax__scrut0 in core__result__Result__Err(err)
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:314:0-314:39 new_tests__legacy__proverif_result_errors__lib__make_error *)
+(* src: src/legacy/proverif-result-errors/lib.rs:325:0-325:39 new_tests__legacy__proverif_result_errors__lib__make_error *)
 letfun new_tests__legacy__proverif_result_errors__lib__make_error(e: bitstring) = e.
-(* src: src/legacy/proverif-result-errors/lib.rs:319:0-321:1 new_tests__legacy__proverif_result_errors__lib__err_payload_effect *)
+(* src: src/legacy/proverif-result-errors/lib.rs:330:0-332:1 new_tests__legacy__proverif_result_errors__lib__err_payload_effect *)
 letfun new_tests__legacy__proverif_result_errors__lib__err_payload_effect(x: bitstring) =
   let hax__cond0 = rust_primitives__hax__machine_int__eq(x, nat_0) in
   let (=True()) = hax__cond0
@@ -427,7 +438,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__err_payload_effect(x: bit
       )
     )
     else core__result__Result__Ok(x).
-(* src: src/legacy/proverif-result-errors/lib.rs:324:0-331:1 new_tests__legacy__proverif_result_errors__lib__nested_unwrap *)
+(* src: src/legacy/proverif-result-errors/lib.rs:335:0-342:1 new_tests__legacy__proverif_result_errors__lib__nested_unwrap *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__nested_unwrap(x: bitstring) =
   let hax__scrut0 = core__result__Impl__unwrap(
@@ -443,7 +454,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__nested_unwrap(x: bitstrin
     new_tests__legacy__proverif_result_errors__lib__Error__Other()
   ) = hax__scrut0 in nat_2
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:334:0-341:1 new_tests__legacy__proverif_result_errors__lib__nested_ok *)
+(* src: src/legacy/proverif-result-errors/lib.rs:345:0-352:1 new_tests__legacy__proverif_result_errors__lib__nested_ok *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__nested_ok(x: bitstring) =
   let hax__scrut0 = core__result__Impl__ok(
@@ -456,9 +467,9 @@ letfun new_tests__legacy__proverif_result_errors__lib__nested_ok(x: bitstring) =
     new_tests__legacy__proverif_result_errors__lib__Error__Invalid()
   )) = hax__scrut0 in nat_1
   else nat_2.
-(* src: src/legacy/proverif-result-errors/lib.rs:343:0-345:1 new_tests__legacy__proverif_result_errors__lib__identity *)
+(* src: src/legacy/proverif-result-errors/lib.rs:354:0-356:1 new_tests__legacy__proverif_result_errors__lib__identity *)
 letfun new_tests__legacy__proverif_result_errors__lib__identity(x: bitstring) = x.
-(* src: src/legacy/proverif-result-errors/lib.rs:348:0-354:1 new_tests__legacy__proverif_result_errors__lib__through_generic *)
+(* src: src/legacy/proverif-result-errors/lib.rs:359:0-365:1 new_tests__legacy__proverif_result_errors__lib__through_generic *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__through_generic(x: bitstring) =
   let hax__scrut0 = (bitstring_err() (* HAX ERROR: this generic function is instantiated with a type that holds a `Result`: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *)) in
@@ -470,7 +481,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__through_generic(x: bitstr
     new_tests__legacy__proverif_result_errors__lib__Error__Other()
   ) = hax__scrut0 in nat_2
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:358:0-363:1 new_tests__legacy__proverif_result_errors__lib__guard_falls_through *)
+(* src: src/legacy/proverif-result-errors/lib.rs:369:0-374:1 new_tests__legacy__proverif_result_errors__lib__guard_falls_through *)
 letfun new_tests__legacy__proverif_result_errors__lib__guard_falls_through(o: bitstring) =
   let hax__arm1 = (let Some(v) = o in
     (let hax__cond0 = new_tests__legacy__proverif_result_errors__lib__check(v) in
@@ -479,18 +490,18 @@ letfun new_tests__legacy__proverif_result_errors__lib__guard_falls_through(o: bi
   else None()) in
   let Some(hax__val2) = hax__arm1 in hax__val2
   else nat_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:365:0-370:1 new_tests__legacy__proverif_result_errors__lib__err_taken_first *)
+(* src: src/legacy/proverif-result-errors/lib.rs:376:0-381:1 new_tests__legacy__proverif_result_errors__lib__err_taken_first *)
 letfun new_tests__legacy__proverif_result_errors__lib__err_taken_first(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__check(x) in
   let core__result__Result__Err(e: bitstring) = hax__scrut0 in core__result__Result__Err(e)
   else core__result__Result__Ok(x).
-(* src: src/legacy/proverif-result-errors/lib.rs:372:0-378:1 new_tests__legacy__proverif_result_errors__lib__err_arm_then_catch_all *)
+(* src: src/legacy/proverif-result-errors/lib.rs:383:0-389:1 new_tests__legacy__proverif_result_errors__lib__err_arm_then_catch_all *)
 letfun new_tests__legacy__proverif_result_errors__lib__err_arm_then_catch_all(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__check(x) in
   let core__result__Result__Err(wildcard: bitstring) = hax__scrut0 in bitstring_err()
   else let core__result__Result__Ok((=nat_1)) = hax__scrut0 in nat_1
   else nat_2.
-(* src: src/legacy/proverif-result-errors/lib.rs:380:0-386:1 new_tests__legacy__proverif_result_errors__lib__two_pending *)
+(* src: src/legacy/proverif-result-errors/lib.rs:391:0-397:1 new_tests__legacy__proverif_result_errors__lib__two_pending *)
 letfun new_tests__legacy__proverif_result_errors__lib__two_pending(x: bitstring, y: bitstring) =
   let a = new_tests__legacy__proverif_result_errors__lib__check(x) in
   let b = new_tests__legacy__proverif_result_errors__lib__check(y) in
@@ -501,7 +512,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__two_pending(x: bitstring,
     else bitstring_err())
   else let core__result__Result__Err(err_1: bitstring) = a in core__result__Result__Err(err_1)
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:388:0-394:1 new_tests__legacy__proverif_result_errors__lib__early_return_before_use *)
+(* src: src/legacy/proverif-result-errors/lib.rs:399:0-405:1 new_tests__legacy__proverif_result_errors__lib__early_return_before_use *)
 letfun new_tests__legacy__proverif_result_errors__lib__early_return_before_use(
   c: bitstring,
   x: bitstring
@@ -510,7 +521,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__early_return_before_use(
   let (=True()) = c
     in core__result__Result__Err(new_tests__legacy__proverif_result_errors__lib__Error__Other())
     else r.
-(* src: src/legacy/proverif-result-errors/lib.rs:396:0-404:1 new_tests__legacy__proverif_result_errors__lib__pure_loop_before_use *)
+(* src: src/legacy/proverif-result-errors/lib.rs:407:0-415:1 new_tests__legacy__proverif_result_errors__lib__pure_loop_before_use *)
 letfun new_tests__legacy__proverif_result_errors__lib__pure_loop_before_use(x: bitstring) =
   let r = new_tests__legacy__proverif_result_errors__lib__check(x) in
   let n_2 = ((let bl__seq0 = (core__iter__traits__collect__IntoIterator__into_iter(
@@ -527,7 +538,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__pure_loop_before_use(x: b
     core__result__Result__Ok(rust_primitives__hax__machine_int__add(v, n_2))
   else let core__result__Result__Err(err: bitstring) = r in core__result__Result__Err(err)
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:409:0-420:1 new_tests__legacy__proverif_result_errors__lib__ok_or_repacked *)
+(* src: src/legacy/proverif-result-errors/lib.rs:420:0-431:1 new_tests__legacy__proverif_result_errors__lib__ok_or_repacked *)
 (*  @fail(extraction): proverif(HAX0001, HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__ok_or_repacked(x: bitstring) =
   let opt = (let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__modelled(x) in
@@ -545,11 +556,11 @@ letfun new_tests__legacy__proverif_result_errors__lib__ok_or_repacked(x: bitstri
   else let core__result__Result__Err(wildcard_1: bitstring) = swapped in nat_3
   else bitstring_err().
 letfun new_tests__legacy__proverif_result_errors__lib__MODELLED_CONST() = hax_result_err(rust_primitives__hax__Tuple0__Tuple0).
-(* src: src/legacy/proverif-result-errors/lib.rs:428:0-434:1 new_tests__legacy__proverif_result_errors__lib__match_const *)
+(* src: src/legacy/proverif-result-errors/lib.rs:439:0-445:1 new_tests__legacy__proverif_result_errors__lib__match_const *)
 (*  @fail(extraction): proverif(HAX0001, HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__match_const(wildcard: bitstring) =
   bitstring_err() (* HAX ERROR: this pattern inspects the error of a hand-written model: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *).
-(* src: src/legacy/proverif-result-errors/lib.rs:437:0-447:1 new_tests__legacy__proverif_result_errors__lib__reused_name *)
+(* src: src/legacy/proverif-result-errors/lib.rs:448:0-458:1 new_tests__legacy__proverif_result_errors__lib__reused_name *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__reused_name(x: bitstring) =
   let y = (let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__modelled(x) in
@@ -563,70 +574,70 @@ letfun new_tests__legacy__proverif_result_errors__lib__reused_name(x: bitstring)
     nat_3
   ) in
   let (=True()) = hax__cond1 in nat_1 else nat_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:450:0-454:1 new_tests__legacy__proverif_result_errors__lib__spliced *)
+(* src: src/legacy/proverif-result-errors/lib.rs:461:0-465:1 new_tests__legacy__proverif_result_errors__lib__spliced *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__spliced(x: bitstring) =
   let r = (bitstring_err() (* HAX ERROR: a `Result` used here is not propagated: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *)) in
   let wildcard = (r) in
   nat_0.
 
-(* src: src/legacy/proverif-result-errors/lib.rs:463:4-465:5 new_tests__legacy__proverif_result_errors__lib__Impl__tag *)
+(* src: src/legacy/proverif-result-errors/lib.rs:474:4-476:5 new_tests__legacy__proverif_result_errors__lib__Impl__tag *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl__tag(self: bitstring) = nat_3.
-(* src: src/legacy/proverif-result-errors/lib.rs:468:0-470:1 new_tests__legacy__proverif_result_errors__lib__generic_self *)
+(* src: src/legacy/proverif-result-errors/lib.rs:479:0-481:1 new_tests__legacy__proverif_result_errors__lib__generic_self *)
 letfun new_tests__legacy__proverif_result_errors__lib__generic_self(x: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__Impl__tag(
     new_tests__legacy__proverif_result_errors__lib__check(x)
   ).
-(* src: src/legacy/proverif-result-errors/lib.rs:475:0-475:101 new_tests__legacy__proverif_result_errors__lib__always_err *)
+(* src: src/legacy/proverif-result-errors/lib.rs:486:0-486:101 new_tests__legacy__proverif_result_errors__lib__always_err *)
 letfun new_tests__legacy__proverif_result_errors__lib__always_err(u_x: bitstring) =
   let hax__model = (core__result__Result__Err(rust_primitives__hax__Tuple0__Tuple0)) in (let core__result__Result__Ok(hax__v) = hax__model in hax__model else let core__result__Result__Err(hax__v) = hax__model in hax__model else hax_result_ok(hax__model)) else hax_result_err(rust_primitives__hax__Tuple0__Tuple0).
-(* src: src/legacy/proverif-result-errors/lib.rs:480:0-485:1 new_tests__legacy__proverif_result_errors__lib__recover_always_err *)
+(* src: src/legacy/proverif-result-errors/lib.rs:491:0-496:1 new_tests__legacy__proverif_result_errors__lib__recover_always_err *)
 letfun new_tests__legacy__proverif_result_errors__lib__recover_always_err(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__always_err(x) in
   let core__result__Result__Ok(v: bitstring) = hax__scrut0 in v
   else let core__result__Result__Err(wildcard: bitstring) = hax__scrut0 in nat_0
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:487:0-487:102 new_tests__legacy__proverif_result_errors__lib__dec_let *)
+(* src: src/legacy/proverif-result-errors/lib.rs:498:0-498:102 new_tests__legacy__proverif_result_errors__lib__dec_let *)
 letfun new_tests__legacy__proverif_result_errors__lib__dec_let(k: bitstring, c: bitstring) =
   let hax__model = (let k2 = crypto__hash(k) in crypto__aead_dec(k2, c, empty)) in (let core__result__Result__Ok(hax__v) = hax__model in hax__model else let core__result__Result__Err(hax__v) = hax__model in hax__model else hax_result_ok(hax__model)) else hax_result_err(rust_primitives__hax__Tuple0__Tuple0).
-(* src: src/legacy/proverif-result-errors/lib.rs:492:0-495:1 new_tests__legacy__proverif_result_errors__lib__use_dec_let *)
+(* src: src/legacy/proverif-result-errors/lib.rs:503:0-506:1 new_tests__legacy__proverif_result_errors__lib__use_dec_let *)
 letfun new_tests__legacy__proverif_result_errors__lib__use_dec_let(k: bitstring, c: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__dec_let(k, c) in
   let core__result__Result__Ok(v: bitstring) = hax__scrut0 in core__result__Result__Ok(v)
   else let core__result__Result__Err(err: bitstring) = hax__scrut0 in core__result__Result__Err(err)
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:497:0-497:33 new_tests__legacy__proverif_result_errors__lib__decode_unchecked *)
+(* src: src/legacy/proverif-result-errors/lib.rs:508:0-508:33 new_tests__legacy__proverif_result_errors__lib__decode_unchecked *)
 letfun new_tests__legacy__proverif_result_errors__lib__decode_unchecked(b: bitstring) =
   let new_tests__legacy__proverif_result_errors__lib__encode(hax__inverse) = b in hax__inverse.
 table Recorded_table(bitstring).
-(* src: src/legacy/proverif-result-errors/lib.rs:505:0-505:71 new_tests__legacy__proverif_result_errors__lib__record_in_table *)
+(* src: src/legacy/proverif-result-errors/lib.rs:516:0-516:71 new_tests__legacy__proverif_result_errors__lib__record_in_table *)
 letfun new_tests__legacy__proverif_result_errors__lib__record_in_table(x: bitstring) =
   insert Recorded_table(x); x.
-(* src: src/legacy/proverif-result-errors/lib.rs:510:0-518:1 new_tests__legacy__proverif_result_errors__lib__err_arm_table *)
+(* src: src/legacy/proverif-result-errors/lib.rs:521:0-529:1 new_tests__legacy__proverif_result_errors__lib__err_arm_table *)
 letfun new_tests__legacy__proverif_result_errors__lib__err_arm_table(r: bitstring) =
   let core__result__Result__Ok(v: bitstring) = r in core__result__Result__Ok(v)
   else let core__result__Result__Err(e: bitstring) = r in
     (let wildcard = new_tests__legacy__proverif_result_errors__lib__record_in_table(nat_0) in
     core__result__Result__Err(e))
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:520:0-520:53 new_tests__legacy__proverif_result_errors__lib__indirect_record *)
+(* src: src/legacy/proverif-result-errors/lib.rs:531:0-531:53 new_tests__legacy__proverif_result_errors__lib__indirect_record *)
 letfun new_tests__legacy__proverif_result_errors__lib__indirect_record(x: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__record(x).
-(* src: src/legacy/proverif-result-errors/lib.rs:525:0-533:1 new_tests__legacy__proverif_result_errors__lib__err_arm_indirect *)
+(* src: src/legacy/proverif-result-errors/lib.rs:536:0-544:1 new_tests__legacy__proverif_result_errors__lib__err_arm_indirect *)
 letfun new_tests__legacy__proverif_result_errors__lib__err_arm_indirect(r: bitstring) =
   let core__result__Result__Ok(v: bitstring) = r in core__result__Result__Ok(v)
   else let core__result__Result__Err(e: bitstring) = r in
     (let wildcard = new_tests__legacy__proverif_result_errors__lib__indirect_record(nat_0) in
     core__result__Result__Err(e))
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:537:0-540:1 new_tests__legacy__proverif_result_errors__lib__returns_other_err *)
+(* src: src/legacy/proverif-result-errors/lib.rs:548:0-551:1 new_tests__legacy__proverif_result_errors__lib__returns_other_err *)
 letfun new_tests__legacy__proverif_result_errors__lib__returns_other_err(x: bitstring) =
   let u_r = new_tests__legacy__proverif_result_errors__lib__check(x) in
   core__result__Result__Err(new_tests__legacy__proverif_result_errors__lib__Error__Other()).
-(* src: src/legacy/proverif-result-errors/lib.rs:542:0-545:1 new_tests__legacy__proverif_result_errors__lib__converted *)
+(* src: src/legacy/proverif-result-errors/lib.rs:553:0-556:1 new_tests__legacy__proverif_result_errors__lib__converted *)
 letfun new_tests__legacy__proverif_result_errors__lib__converted(x: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__check(x).
-(* src: src/legacy/proverif-result-errors/lib.rs:549:0-554:1 new_tests__legacy__proverif_result_errors__lib__guard_effect *)
+(* src: src/legacy/proverif-result-errors/lib.rs:560:0-565:1 new_tests__legacy__proverif_result_errors__lib__guard_effect *)
 letfun new_tests__legacy__proverif_result_errors__lib__guard_effect(o: bitstring) =
   let hax__arm1 = (let Some(v) = o in
     (let hax__cond0 = new_tests__legacy__proverif_result_errors__lib__check(
@@ -640,7 +651,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__guard_effect(o: bitstring
   else None()) in
   let Some(hax__val2) = hax__arm1 in hax__val2
   else core__result__Result__Ok(nat_1).
-(* src: src/legacy/proverif-result-errors/lib.rs:556:0-561:1 new_tests__legacy__proverif_result_errors__lib__guard_falls_to_err *)
+(* src: src/legacy/proverif-result-errors/lib.rs:567:0-572:1 new_tests__legacy__proverif_result_errors__lib__guard_falls_to_err *)
 letfun new_tests__legacy__proverif_result_errors__lib__guard_falls_to_err(o: bitstring) =
   let hax__arm1 = (let Some(v) = o in
     (let hax__cond0 = new_tests__legacy__proverif_result_errors__lib__check(v) in
@@ -650,9 +661,9 @@ letfun new_tests__legacy__proverif_result_errors__lib__guard_falls_to_err(o: bit
   let Some(hax__val2) = hax__arm1 in hax__val2
   else core__result__Result__Err(new_tests__legacy__proverif_result_errors__lib__Error__Other()).
 event Logged(bitstring). letfun log_it(x: bitstring) = event Logged(x); x.
-(* src: src/legacy/proverif-result-errors/lib.rs:568:0-568:50 new_tests__legacy__proverif_result_errors__lib__log *)
+(* src: src/legacy/proverif-result-errors/lib.rs:579:0-579:50 new_tests__legacy__proverif_result_errors__lib__log *)
 letfun new_tests__legacy__proverif_result_errors__lib__log(x: bitstring) = log_it(x).
-(* src: src/legacy/proverif-result-errors/lib.rs:573:0-581:1 new_tests__legacy__proverif_result_errors__lib__err_arm_log *)
+(* src: src/legacy/proverif-result-errors/lib.rs:584:0-592:1 new_tests__legacy__proverif_result_errors__lib__err_arm_log *)
 letfun new_tests__legacy__proverif_result_errors__lib__err_arm_log(r: bitstring) =
   let core__result__Result__Ok(v: bitstring) = r in core__result__Result__Ok(v)
   else let core__result__Result__Err(e: bitstring) = r in
@@ -660,14 +671,14 @@ letfun new_tests__legacy__proverif_result_errors__lib__err_arm_log(r: bitstring)
     core__result__Result__Err(e))
   else bitstring_err().
 event Read. letfun new_tests__legacy__proverif_result_errors__lib__OBSERVED() = event Read; nat_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:586:0-594:1 new_tests__legacy__proverif_result_errors__lib__err_arm_constant *)
+(* src: src/legacy/proverif-result-errors/lib.rs:597:0-605:1 new_tests__legacy__proverif_result_errors__lib__err_arm_constant *)
 letfun new_tests__legacy__proverif_result_errors__lib__err_arm_constant(r: bitstring) =
   let core__result__Result__Ok(v: bitstring) = r in core__result__Result__Ok(v)
   else let core__result__Result__Err(e: bitstring) = r in
     (let u_k = new_tests__legacy__proverif_result_errors__lib__OBSERVED in
     core__result__Result__Err(e))
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:598:0-598:73 new_tests__legacy__proverif_result_errors__lib__dec_mut *)
+(* src: src/legacy/proverif-result-errors/lib.rs:609:0-609:73 new_tests__legacy__proverif_result_errors__lib__dec_mut *)
 (* HAX WARNING: `replace_body` keeps the `&mut` parameters `st` unchanged *)
 letfun new_tests__legacy__proverif_result_errors__lib__dec_mut(
   st: bitstring,
@@ -676,7 +687,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__dec_mut(
 ) =
   let hax_temp_output = (let hax__model = (crypto__aead_dec(k, c, empty)) in (let core__result__Result__Ok(hax__v) = hax__model in hax__model else let core__result__Result__Err(hax__v) = hax__model in hax__model else hax_result_ok(hax__model)) else hax_result_err(rust_primitives__hax__Tuple0__Tuple0)) in
   rust_primitives__hax__Tuple2__Tuple2(st, hax_temp_output).
-(* src: src/legacy/proverif-result-errors/lib.rs:604:0-608:1 new_tests__legacy__proverif_result_errors__lib__use_dec_mut *)
+(* src: src/legacy/proverif-result-errors/lib.rs:615:0-619:1 new_tests__legacy__proverif_result_errors__lib__use_dec_mut *)
 letfun new_tests__legacy__proverif_result_errors__lib__use_dec_mut(k: bitstring, c: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     tmp0: bitstring,
@@ -689,19 +700,19 @@ letfun new_tests__legacy__proverif_result_errors__lib__use_dec_mut(k: bitstring,
     core__result__Result__Ok(rust_primitives__hax__machine_int__add(v, tmp0))
   else let core__result__Result__Err(err: bitstring) = out_kw in core__result__Result__Err(err)
   else bitstring_err()) else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:610:0-612:2 new_tests__legacy__proverif_result_errors__lib__dec_pair *)
+(* src: src/legacy/proverif-result-errors/lib.rs:621:0-623:2 new_tests__legacy__proverif_result_errors__lib__dec_pair *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__dec_pair(k: bitstring, c: bitstring) =
   bitstring_err() (* HAX ERROR: under `--result-errors`, a verbatim model of a value holding a `Result` cannot be checked to build each `Result` as `Ok` or `Err`; model each `Result` by a function of its own *).
-(* src: src/legacy/proverif-result-errors/lib.rs:621:0-623:1 new_tests__legacy__proverif_result_errors__lib__narrow *)
+(* src: src/legacy/proverif-result-errors/lib.rs:632:0-634:1 new_tests__legacy__proverif_result_errors__lib__narrow *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__narrow(x: bitstring) =
   bitstring_err() (* HAX ERROR: fallible library function under `--result-errors`, whose model always returns `Ok`: its error is not modelled *).
-(* src: src/legacy/proverif-result-errors/lib.rs:628:0-630:1 new_tests__legacy__proverif_result_errors__lib__check_u8 *)
+(* src: src/legacy/proverif-result-errors/lib.rs:639:0-641:1 new_tests__legacy__proverif_result_errors__lib__check_u8 *)
 letfun new_tests__legacy__proverif_result_errors__lib__check_u8(x: bitstring) =
   let hax__cond0 = rust_primitives__hax__machine_int__eq(x, nat_0) in
   let (=True()) = hax__cond0 in core__result__Result__Err(nat_0) else core__result__Result__Ok(x).
-(* src: src/legacy/proverif-result-errors/lib.rs:632:0-637:1 new_tests__legacy__proverif_result_errors__lib__used_on_one_branch *)
+(* src: src/legacy/proverif-result-errors/lib.rs:643:0-648:1 new_tests__legacy__proverif_result_errors__lib__used_on_one_branch *)
 letfun new_tests__legacy__proverif_result_errors__lib__used_on_one_branch(x: bitstring) =
   let r = new_tests__legacy__proverif_result_errors__lib__check_u8(x) in
   (* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
@@ -718,7 +729,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__used_on_one_branch(x: bit
       core__result__Result__Ok(rust_primitives__hax__machine_int__add(nat_1, z_1))
     else let core__result__Result__Err(err_2: bitstring) = r in core__result__Result__Err(err_2)
     else bitstring_err()).
-(* src: src/legacy/proverif-result-errors/lib.rs:639:0-644:1 new_tests__legacy__proverif_result_errors__lib__pure_quote_before_use *)
+(* src: src/legacy/proverif-result-errors/lib.rs:650:0-655:1 new_tests__legacy__proverif_result_errors__lib__pure_quote_before_use *)
 letfun new_tests__legacy__proverif_result_errors__lib__pure_quote_before_use(x: bitstring) =
   let r = new_tests__legacy__proverif_result_errors__lib__check_u8(x) in
   let wildcard = (nat_0) in
@@ -726,9 +737,9 @@ letfun new_tests__legacy__proverif_result_errors__lib__pure_quote_before_use(x: 
   else let core__result__Result__Err(err: bitstring) = r in core__result__Result__Err(err)
   else bitstring_err().
 event Nullary_seen. letfun log_nullary() = event Nullary_seen; nat_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:652:0-652:49 new_tests__legacy__proverif_result_errors__lib__nullary *)
+(* src: src/legacy/proverif-result-errors/lib.rs:663:0-663:49 new_tests__legacy__proverif_result_errors__lib__nullary *)
 letfun new_tests__legacy__proverif_result_errors__lib__nullary(wildcard: bitstring) = log_nullary.
-(* src: src/legacy/proverif-result-errors/lib.rs:657:0-665:1 new_tests__legacy__proverif_result_errors__lib__err_arm_nullary *)
+(* src: src/legacy/proverif-result-errors/lib.rs:668:0-676:1 new_tests__legacy__proverif_result_errors__lib__err_arm_nullary *)
 letfun new_tests__legacy__proverif_result_errors__lib__err_arm_nullary(r: bitstring) =
   let core__result__Result__Ok(v: bitstring) = r in core__result__Result__Ok(v)
   else let core__result__Result__Err(e: bitstring) = r in
@@ -738,7 +749,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__err_arm_nullary(r: bitstr
     core__result__Result__Err(e))
   else bitstring_err().
 
-(* src: src/legacy/proverif-result-errors/lib.rs:672:0-680:1 new_tests__legacy__proverif_result_errors__lib__err_arm_trait_const *)
+(* src: src/legacy/proverif-result-errors/lib.rs:683:0-691:1 new_tests__legacy__proverif_result_errors__lib__err_arm_trait_const *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__err_arm_trait_const(r: bitstring) =
   let core__result__Result__Ok(v: bitstring) = r in core__result__Result__Ok(v)
@@ -746,10 +757,10 @@ letfun new_tests__legacy__proverif_result_errors__lib__err_arm_trait_const(r: bi
     (let u_c = (bitstring_err() (* HAX ERROR: use of the trait item `C` that resolves to no impl of the crate (e.g. on a generic type) *)) in
     core__result__Result__Err(e))
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:684:0-684:56 new_tests__legacy__proverif_result_errors__lib__modelled_both *)
+(* src: src/legacy/proverif-result-errors/lib.rs:695:0-695:56 new_tests__legacy__proverif_result_errors__lib__modelled_both *)
 letfun new_tests__legacy__proverif_result_errors__lib__modelled_both(x: bitstring) =
   let hax__model = (crypto__hash(x)) in (let core__result__Result__Ok(hax__v) = hax__model in hax__model else let core__result__Result__Err(hax__v) = hax__model in hax__model else hax_result_ok(hax__model)) else hax_result_err(rust_primitives__hax__Tuple0__Tuple0).
-(* src: src/legacy/proverif-result-errors/lib.rs:690:0-698:1 new_tests__legacy__proverif_result_errors__lib__or_pattern_taint *)
+(* src: src/legacy/proverif-result-errors/lib.rs:701:0-709:1 new_tests__legacy__proverif_result_errors__lib__or_pattern_taint *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__or_pattern_taint(x: bitstring) =
   let e_1 = (let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__modelled_both(x) in
@@ -761,7 +772,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__or_pattern_taint(x: bitst
   let new_tests__legacy__proverif_result_errors__lib__Error__Invalid() = e_1 in nat_1
   else let new_tests__legacy__proverif_result_errors__lib__Error__Other() = e_1 in nat_2
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:702:0-707:1 new_tests__legacy__proverif_result_errors__lib__missing_model *)
+(* src: src/legacy/proverif-result-errors/lib.rs:713:0-718:1 new_tests__legacy__proverif_result_errors__lib__missing_model *)
 (* HAX WARNING: `core__str__converts__from_utf8` returns a `Result` but has no model: unless its declaration in missingdecl.pvl is replaced by one returning `hax_result_ok(..)` or `hax_result_err(..)`, every path through its uses is lost *)
 letfun new_tests__legacy__proverif_result_errors__lib__missing_model(b: bitstring) =
   (* HAX WARNING: branch on a result of `core__str__converts__from_utf8`, which the model does not define *)
@@ -770,41 +781,41 @@ letfun new_tests__legacy__proverif_result_errors__lib__missing_model(b: bitstrin
   else let core__result__Result__Err(wildcard_1: bitstring) = hax__scrut0 in
     core__result__Result__Err(new_tests__legacy__proverif_result_errors__lib__Error__Invalid())
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:712:0-717:1 new_tests__legacy__proverif_result_errors__lib__unchecked_recovery *)
+(* src: src/legacy/proverif-result-errors/lib.rs:723:0-728:1 new_tests__legacy__proverif_result_errors__lib__unchecked_recovery *)
 (* HAX WARNING: `pv_unchecked_results`: the uses of `Result` in this function are not checked against the Result model *)
 letfun new_tests__legacy__proverif_result_errors__lib__unchecked_recovery(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__check(x) in
   let core__result__Result__Ok(v: bitstring) = hax__scrut0 in v
   else let core__result__Result__Err(wildcard: bitstring) = hax__scrut0 in nat_0
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:722:0-724:1 new_tests__legacy__proverif_result_errors__lib__wrap *)
+(* src: src/legacy/proverif-result-errors/lib.rs:733:0-735:1 new_tests__legacy__proverif_result_errors__lib__wrap *)
 letfun new_tests__legacy__proverif_result_errors__lib__wrap(e: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__Wrapped__E(e).
-(* src: src/legacy/proverif-result-errors/lib.rs:726:0-731:1 new_tests__legacy__proverif_result_errors__lib__err_arm_pure_helper *)
+(* src: src/legacy/proverif-result-errors/lib.rs:737:0-742:1 new_tests__legacy__proverif_result_errors__lib__err_arm_pure_helper *)
 letfun new_tests__legacy__proverif_result_errors__lib__err_arm_pure_helper(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__check(x) in
   let core__result__Result__Ok(v: bitstring) = hax__scrut0 in core__result__Result__Ok(v)
   else let core__result__Result__Err(e: bitstring) = hax__scrut0 in
     core__result__Result__Err(new_tests__legacy__proverif_result_errors__lib__wrap(e))
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:733:0-735:1 new_tests__legacy__proverif_result_errors__lib__Logged *)
+(* src: src/legacy/proverif-result-errors/lib.rs:744:0-746:1 new_tests__legacy__proverif_result_errors__lib__Logged *)
 fun new_tests__legacy__proverif_result_errors__lib__Logged__E(bitstring): bitstring [data].
 reduc forall v_0: bitstring;
   new_tests__legacy__proverif_result_errors__lib__Logged__E__0(
     new_tests__legacy__proverif_result_errors__lib__Logged__E(v_0)
   ) = v_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:738:4-741:5 new_tests__legacy__proverif_result_errors__lib__Impl_1__from *)
+(* src: src/legacy/proverif-result-errors/lib.rs:749:4-752:5 new_tests__legacy__proverif_result_errors__lib__Impl_1__from *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_1__from(e: bitstring) =
   let wildcard = new_tests__legacy__proverif_result_errors__lib__record(nat_0) in
   new_tests__legacy__proverif_result_errors__lib__Logged__E(e).
-(* src: src/legacy/proverif-result-errors/lib.rs:744:0-747:1 new_tests__legacy__proverif_result_errors__lib__noisy_conversion *)
+(* src: src/legacy/proverif-result-errors/lib.rs:755:0-758:1 new_tests__legacy__proverif_result_errors__lib__noisy_conversion *)
 letfun new_tests__legacy__proverif_result_errors__lib__noisy_conversion(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__check(x) in
   let core__result__Result__Ok(v: bitstring) = hax__scrut0 in core__result__Result__Ok(v)
   else let core__result__Result__Err(err: bitstring) = hax__scrut0 in
     core__result__Result__Err(new_tests__legacy__proverif_result_errors__lib__Impl_1__from(err))
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:751:0-753:1 new_tests__legacy__proverif_result_errors__lib__map_err_ignoring *)
+(* src: src/legacy/proverif-result-errors/lib.rs:762:0-764:1 new_tests__legacy__proverif_result_errors__lib__map_err_ignoring *)
 letfun new_tests__legacy__proverif_result_errors__lib__map_err_ignoring(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__modelled(x) in
   let core__result__Result__Ok(hax__ok: bitstring) = hax__scrut0 in
@@ -815,11 +826,11 @@ letfun new_tests__legacy__proverif_result_errors__lib__map_err_ignoring(x: bitst
       nat_1
     )
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:756:0-758:1 new_tests__legacy__proverif_result_errors__lib__map_err_reading *)
+(* src: src/legacy/proverif-result-errors/lib.rs:767:0-769:1 new_tests__legacy__proverif_result_errors__lib__map_err_reading *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__map_err_reading(x: bitstring) =
   bitstring_err() (* HAX ERROR: this maps the error of a hand-written model by reading it: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *).
-(* src: src/legacy/proverif-result-errors/lib.rs:762:0-765:1 new_tests__legacy__proverif_result_errors__lib__option_map_closure *)
+(* src: src/legacy/proverif-result-errors/lib.rs:773:0-776:1 new_tests__legacy__proverif_result_errors__lib__option_map_closure *)
 letfun new_tests__legacy__proverif_result_errors__lib__option_map_closure(o: bitstring) =
   let hax__scrut0 = core__option__Impl_4__transpose(
     let Some(x) = o in Some(new_tests__legacy__proverif_result_errors__lib__check(x))
@@ -829,7 +840,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__option_map_closure(o: bit
   let core__result__Result__Ok(v: bitstring) = hax__scrut0 in core__result__Result__Ok(v)
   else let core__result__Result__Err(err: bitstring) = hax__scrut0 in core__result__Result__Err(err)
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:768:0-770:1 new_tests__legacy__proverif_result_errors__lib__option_map_fn *)
+(* src: src/legacy/proverif-result-errors/lib.rs:779:0-781:1 new_tests__legacy__proverif_result_errors__lib__option_map_fn *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__option_map_fn(o: bitstring) =
   core__option__Impl_4__transpose(
@@ -838,11 +849,11 @@ letfun new_tests__legacy__proverif_result_errors__lib__option_map_fn(o: bitstrin
       bitstring_err() (* HAX ERROR: higher-order reference to a function or constructor *)
     )
   ).
-(* src: src/legacy/proverif-result-errors/lib.rs:773:0-776:1 new_tests__legacy__proverif_result_errors__lib__option_map_kept *)
+(* src: src/legacy/proverif-result-errors/lib.rs:784:0-787:1 new_tests__legacy__proverif_result_errors__lib__option_map_kept *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__option_map_kept(o: bitstring) =
   bitstring_err() (* HAX ERROR: a `Result` used here is not propagated: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *).
-(* src: src/legacy/proverif-result-errors/lib.rs:782:0-791:1 new_tests__legacy__proverif_result_errors__lib__err_arm_fn_value *)
+(* src: src/legacy/proverif-result-errors/lib.rs:793:0-802:1 new_tests__legacy__proverif_result_errors__lib__err_arm_fn_value *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__err_arm_fn_value(
   r: bitstring,
@@ -854,11 +865,11 @@ letfun new_tests__legacy__proverif_result_errors__lib__err_arm_fn_value(
     (let wildcard = core__option__Impl__map(o, f) in
     core__result__Result__Err(e))
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:794:0-796:1 new_tests__legacy__proverif_result_errors__lib__unchecked_forward *)
+(* src: src/legacy/proverif-result-errors/lib.rs:805:0-807:1 new_tests__legacy__proverif_result_errors__lib__unchecked_forward *)
 (* HAX WARNING: `pv_unchecked_results`: the uses of `Result` in this function are not checked against the Result model *)
 letfun new_tests__legacy__proverif_result_errors__lib__unchecked_forward(x: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__modelled(x).
-(* src: src/legacy/proverif-result-errors/lib.rs:799:0-804:1 new_tests__legacy__proverif_result_errors__lib__inspect_unchecked *)
+(* src: src/legacy/proverif-result-errors/lib.rs:810:0-815:1 new_tests__legacy__proverif_result_errors__lib__inspect_unchecked *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__inspect_unchecked(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__unchecked_forward(x) in
@@ -868,7 +879,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__inspect_unchecked(x: bits
       bitstring_err() (* HAX ERROR: this reads the error of a hand-written model: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *)
     )
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:806:0-809:1 new_tests__legacy__proverif_result_errors__lib__WithResult *)
+(* src: src/legacy/proverif-result-errors/lib.rs:817:0-820:1 new_tests__legacy__proverif_result_errors__lib__WithResult *)
 fun new_tests__legacy__proverif_result_errors__lib__WithResult__WithResult(
   bitstring,
   bitstring
@@ -881,7 +892,7 @@ reduc forall v_0: bitstring, v_1: bitstring;
   new_tests__legacy__proverif_result_errors__lib__WithResult__WithResult__code(
     new_tests__legacy__proverif_result_errors__lib__WithResult__WithResult(v_0, v_1)
   ) = v_1.
-(* src: src/legacy/proverif-result-errors/lib.rs:812:4-820:5 new_tests__legacy__proverif_result_errors__lib__Impl_2__from *)
+(* src: src/legacy/proverif-result-errors/lib.rs:823:4-831:5 new_tests__legacy__proverif_result_errors__lib__Impl_2__from *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_2__from(r: bitstring) =
   let core__result__Result__Ok(v: bitstring) = r in
     new_tests__legacy__proverif_result_errors__lib__WithResult__WithResult(
@@ -894,18 +905,18 @@ letfun new_tests__legacy__proverif_result_errors__lib__Impl_2__from(r: bitstring
       new_tests__legacy__proverif_result_errors__lib__error_code(e)
     )
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:824:0-826:1 new_tests__legacy__proverif_result_errors__lib__converted_model *)
+(* src: src/legacy/proverif-result-errors/lib.rs:835:0-837:1 new_tests__legacy__proverif_result_errors__lib__converted_model *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__converted_model(x: bitstring) =
   bitstring_err() (* HAX ERROR: this library function, which takes a `Result`, has no model: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *).
-(* src: src/legacy/proverif-result-errors/lib.rs:830:0-835:1 new_tests__legacy__proverif_result_errors__lib__return_ok_on_err *)
+(* src: src/legacy/proverif-result-errors/lib.rs:841:0-846:1 new_tests__legacy__proverif_result_errors__lib__return_ok_on_err *)
 letfun new_tests__legacy__proverif_result_errors__lib__return_ok_on_err(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__check(x) in
   let core__result__Result__Ok(v: bitstring) = hax__scrut0 in core__result__Result__Ok(v)
   else let core__result__Result__Err(wildcard: bitstring) = hax__scrut0 in
     core__result__Result__Ok(nat_0)
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:837:0-847:1 new_tests__legacy__proverif_result_errors__lib__continue_on_err *)
+(* src: src/legacy/proverif-result-errors/lib.rs:848:0-858:1 new_tests__legacy__proverif_result_errors__lib__continue_on_err *)
 letfun new_tests__legacy__proverif_result_errors__lib__continue_on_err(xs: bitstring) =
   let n_2 = ((let bl__seq0 = (core__iter__traits__collect__IntoIterator__into_iter(
     xs
@@ -927,7 +938,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__continue_on_err(xs: bitst
   else bitstring_err()) in
   let rust_primitives__hax__array_cons(bl__xh, bl__xt) = bl__seq3 in hax_loop_unbounded(bl__acc3, bl__seq3) (* more than LOOP_BOUND elements *) else (let rust_primitives__hax__array_nil() = bl__seq3 in bl__acc3 else hax_loop_opaque_seq(bl__acc3, bl__seq3) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq2 in bl__acc2 else hax_loop_opaque_seq(bl__acc2, bl__seq2) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq1 in bl__acc1 else hax_loop_opaque_seq(bl__acc1, bl__seq1) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq0 in bl__acc0 else hax_loop_opaque_seq(bl__acc0, bl__seq0) (* iterator is not a cons-list *)))) in
   core__result__Result__Ok(n_2).
-(* src: src/legacy/proverif-result-errors/lib.rs:849:0-857:1 new_tests__legacy__proverif_result_errors__lib__nested_leave_on_err *)
+(* src: src/legacy/proverif-result-errors/lib.rs:860:0-868:1 new_tests__legacy__proverif_result_errors__lib__nested_leave_on_err *)
 letfun new_tests__legacy__proverif_result_errors__lib__nested_leave_on_err(
   x: bitstring,
   c: bitstring
@@ -939,7 +950,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__nested_leave_on_err(
     else let (=False()) = c in bitstring_err()
     else bitstring_err())
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:861:0-867:1 new_tests__legacy__proverif_result_errors__lib__rematched *)
+(* src: src/legacy/proverif-result-errors/lib.rs:872:0-878:1 new_tests__legacy__proverif_result_errors__lib__rematched *)
 letfun new_tests__legacy__proverif_result_errors__lib__rematched(x: bitstring) =
   let hax__scrut0 = (let hax__scrut1 = new_tests__legacy__proverif_result_errors__lib__modelled(
     x
@@ -950,24 +961,24 @@ letfun new_tests__legacy__proverif_result_errors__lib__rematched(x: bitstring) =
   let core__result__Result__Ok(v_1: bitstring) = hax__scrut0 in core__result__Result__Ok(v_1)
   else let core__result__Result__Err(err: bitstring) = hax__scrut0 in core__result__Result__Err(err)
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:870:0-876:1 new_tests__legacy__proverif_result_errors__lib__inspect_rematched *)
+(* src: src/legacy/proverif-result-errors/lib.rs:881:0-887:1 new_tests__legacy__proverif_result_errors__lib__inspect_rematched *)
 (*  @fail(extraction): proverif(HAX0001, HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__inspect_rematched(x: bitstring) =
   bitstring_err() (* HAX ERROR: this pattern inspects the error of a hand-written model: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *).
 
-(* src: src/legacy/proverif-result-errors/lib.rs:885:4-887:5 new_tests__legacy__proverif_result_errors__lib__Impl_3__decode *)
+(* src: src/legacy/proverif-result-errors/lib.rs:896:4-898:5 new_tests__legacy__proverif_result_errors__lib__Impl_3__decode *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_3__decode(self: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__check(self).
-(* src: src/legacy/proverif-result-errors/lib.rs:890:0-890:20 new_tests__legacy__proverif_result_errors__lib__Modelled *)
+(* src: src/legacy/proverif-result-errors/lib.rs:901:0-901:20 new_tests__legacy__proverif_result_errors__lib__Modelled *)
 fun new_tests__legacy__proverif_result_errors__lib__Modelled__Modelled(bitstring): bitstring [data].
 reduc forall v_0: bitstring;
   new_tests__legacy__proverif_result_errors__lib__Modelled__Modelled__0(
     new_tests__legacy__proverif_result_errors__lib__Modelled__Modelled(v_0)
   ) = v_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:893:4-893:61 new_tests__legacy__proverif_result_errors__lib__Impl_4__decode *)
+(* src: src/legacy/proverif-result-errors/lib.rs:904:4-904:61 new_tests__legacy__proverif_result_errors__lib__Impl_4__decode *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_4__decode(self: bitstring) =
   let hax__model = (hax_result_ok(self)) in (let core__result__Result__Ok(hax__v) = hax__model in hax__model else let core__result__Result__Err(hax__v) = hax__model in hax__model else hax_result_ok(hax__model)) else hax_result_err(rust_primitives__hax__Tuple0__Tuple0).
-(* src: src/legacy/proverif-result-errors/lib.rs:899:0-905:1 new_tests__legacy__proverif_result_errors__lib__inspect_decoded *)
+(* src: src/legacy/proverif-result-errors/lib.rs:910:0-916:1 new_tests__legacy__proverif_result_errors__lib__inspect_decoded *)
 letfun new_tests__legacy__proverif_result_errors__lib__inspect_decoded(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__Impl_3__decode(x) in
   let core__result__Result__Ok(v: bitstring) = hax__scrut0 in v
@@ -978,14 +989,14 @@ letfun new_tests__legacy__proverif_result_errors__lib__inspect_decoded(x: bitstr
     new_tests__legacy__proverif_result_errors__lib__Error__Other()
   ) = hax__scrut0 in nat_2
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:908:0-914:1 new_tests__legacy__proverif_result_errors__lib__inspect_modelled_decoded *)
+(* src: src/legacy/proverif-result-errors/lib.rs:919:0-925:1 new_tests__legacy__proverif_result_errors__lib__inspect_modelled_decoded *)
 (*  @fail(extraction): proverif(HAX0001, HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__inspect_modelled_decoded(x: bitstring) =
   bitstring_err() (* HAX ERROR: this pattern inspects the error of a hand-written model: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *).
-(* src: src/legacy/proverif-result-errors/lib.rs:918:0-918:70 new_tests__legacy__proverif_result_errors__lib__nested_model *)
+(* src: src/legacy/proverif-result-errors/lib.rs:929:0-929:70 new_tests__legacy__proverif_result_errors__lib__nested_model *)
 letfun new_tests__legacy__proverif_result_errors__lib__nested_model(x: bitstring) =
   let hax__model = (hax_result_ok(hax_result_err(x))) in (let core__result__Result__Ok(hax__v) = hax__model in hax__model else let core__result__Result__Err(hax__v) = hax__model in hax__model else hax_result_ok(hax__model)) else hax_result_err(rust_primitives__hax__Tuple0__Tuple0).
-(* src: src/legacy/proverif-result-errors/lib.rs:924:0-931:1 new_tests__legacy__proverif_result_errors__lib__inspect_nested_ok *)
+(* src: src/legacy/proverif-result-errors/lib.rs:935:0-942:1 new_tests__legacy__proverif_result_errors__lib__inspect_nested_ok *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__inspect_nested_ok(x: bitstring) =
   let hax__scrut0 = (bitstring_err() (* HAX ERROR: a `Result` used here is not propagated: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *)) in
@@ -998,18 +1009,18 @@ letfun new_tests__legacy__proverif_result_errors__lib__inspect_nested_ok(x: bits
   else let Some(core__result__Result__Ok(v: bitstring)) = hax__scrut0 in v
   else let None() = hax__scrut0 in nat_3
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:935:0-938:1 new_tests__legacy__proverif_result_errors__lib__checked_failure *)
+(* src: src/legacy/proverif-result-errors/lib.rs:946:0-949:1 new_tests__legacy__proverif_result_errors__lib__checked_failure *)
 letfun new_tests__legacy__proverif_result_errors__lib__checked_failure(wildcard: bitstring) =
   let wildcard_1 = new_tests__legacy__proverif_result_errors__lib__record(nat_1) in
   core__result__Result__Err(nat_0).
-(* src: src/legacy/proverif-result-errors/lib.rs:940:0-945:1 new_tests__legacy__proverif_result_errors__lib__observable_expect_arg *)
+(* src: src/legacy/proverif-result-errors/lib.rs:951:0-956:1 new_tests__legacy__proverif_result_errors__lib__observable_expect_arg *)
 letfun new_tests__legacy__proverif_result_errors__lib__observable_expect_arg(wildcard: bitstring) =
   let hax__operand0 = new_tests__legacy__proverif_result_errors__lib__checked_failure(
     rust_primitives__hax__Tuple0__Tuple0
   ) in
   let wildcard_1 = new_tests__legacy__proverif_result_errors__lib__record(nat_2) in
   core__result__Impl__expect(hax__operand0, string_lit__error).
-(* src: src/legacy/proverif-result-errors/lib.rs:949:0-959:1 new_tests__legacy__proverif_result_errors__lib__return_in_err_payload *)
+(* src: src/legacy/proverif-result-errors/lib.rs:960:0-970:1 new_tests__legacy__proverif_result_errors__lib__return_in_err_payload *)
 letfun new_tests__legacy__proverif_result_errors__lib__return_in_err_payload(
   x: bitstring,
   recover: bitstring
@@ -1023,7 +1034,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__return_in_err_payload(
         new_tests__legacy__proverif_result_errors__lib__Error__Invalid()
       ))
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:961:0-969:1 new_tests__legacy__proverif_result_errors__lib__return_in_err_arm_let *)
+(* src: src/legacy/proverif-result-errors/lib.rs:972:0-980:1 new_tests__legacy__proverif_result_errors__lib__return_in_err_arm_let *)
 letfun new_tests__legacy__proverif_result_errors__lib__return_in_err_arm_let(
   x: bitstring,
   c: bitstring
@@ -1033,7 +1044,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__return_in_err_arm_let(
   else let core__result__Result__Err(e: bitstring) = hax__scrut0 in
     (let (=True()) = c in core__result__Result__Ok(nat_7) else core__result__Result__Err(e))
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:974:0-974:14 new_tests__legacy__proverif_result_errors__lib__Po *)
+(* src: src/legacy/proverif-result-errors/lib.rs:985:0-985:14 new_tests__legacy__proverif_result_errors__lib__Po *)
 fun new_tests__legacy__proverif_result_errors__lib__Po__Po(bitstring): bitstring [data].
 reduc forall v_0: bitstring;
   new_tests__legacy__proverif_result_errors__lib__Po__Po__0(
@@ -1043,7 +1054,7 @@ reduc forall v_0: bitstring;
 
 
 
-(* src: src/legacy/proverif-result-errors/lib.rs:977:4-979:5 new_tests__legacy__proverif_result_errors__lib__Impl_5__cmp *)
+(* src: src/legacy/proverif-result-errors/lib.rs:988:4-990:5 new_tests__legacy__proverif_result_errors__lib__Impl_5__cmp *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_5__cmp(self: bitstring, o: bitstring) =
   core__cmp__Ord__cmp(
     new_tests__legacy__proverif_result_errors__lib__record(
@@ -1051,7 +1062,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__Impl_5__cmp(self: bitstri
     ),
     new_tests__legacy__proverif_result_errors__lib__Po__Po__0(o)
   ).
-(* src: src/legacy/proverif-result-errors/lib.rs:982:0-990:1 new_tests__legacy__proverif_result_errors__lib__library_calls_impl *)
+(* src: src/legacy/proverif-result-errors/lib.rs:993:0-1001:1 new_tests__legacy__proverif_result_errors__lib__library_calls_impl *)
 letfun new_tests__legacy__proverif_result_errors__lib__library_calls_impl(
   x: bitstring,
   a: bitstring,
@@ -1063,7 +1074,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__library_calls_impl(
     (let u_m = core__cmp__max(a, b) in
     core__result__Result__Err(e))
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:995:0-995:14 new_tests__legacy__proverif_result_errors__lib__Pk *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1006:0-1006:14 new_tests__legacy__proverif_result_errors__lib__Pk *)
 fun new_tests__legacy__proverif_result_errors__lib__Pk__Pk(bitstring): bitstring [data].
 reduc forall v_0: bitstring;
   new_tests__legacy__proverif_result_errors__lib__Pk__Pk__0(
@@ -1072,7 +1083,7 @@ reduc forall v_0: bitstring;
 
 
 
-(* src: src/legacy/proverif-result-errors/lib.rs:998:4-1000:5 new_tests__legacy__proverif_result_errors__lib__Impl_6__partial_cmp *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1009:4-1011:5 new_tests__legacy__proverif_result_errors__lib__Impl_6__partial_cmp *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_6__partial_cmp(
   self: bitstring,
   o: bitstring
@@ -1083,13 +1094,13 @@ letfun new_tests__legacy__proverif_result_errors__lib__Impl_6__partial_cmp(
     ),
     new_tests__legacy__proverif_result_errors__lib__Pk__Pk__0(o)
   )).
-(* src: src/legacy/proverif-result-errors/lib.rs:1004:4-1006:5 new_tests__legacy__proverif_result_errors__lib__Impl_7__cmp *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1015:4-1017:5 new_tests__legacy__proverif_result_errors__lib__Impl_7__cmp *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_7__cmp(self: bitstring, o: bitstring) =
   core__cmp__Ord__cmp(
     new_tests__legacy__proverif_result_errors__lib__Pk__Pk__0(self),
     new_tests__legacy__proverif_result_errors__lib__Pk__Pk__0(o)
   ).
-(* src: src/legacy/proverif-result-errors/lib.rs:1009:0-1017:1 new_tests__legacy__proverif_result_errors__lib__library_calls_supertrait *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1020:0-1028:1 new_tests__legacy__proverif_result_errors__lib__library_calls_supertrait *)
 letfun new_tests__legacy__proverif_result_errors__lib__library_calls_supertrait(
   x: bitstring,
   a: bitstring,
@@ -1101,15 +1112,15 @@ letfun new_tests__legacy__proverif_result_errors__lib__library_calls_supertrait(
     (let u_m = core__cmp__max(a, b) in
     core__result__Result__Err(e))
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:1023:0-1028:1 new_tests__legacy__proverif_result_errors__lib__nested_map_err *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1034:0-1039:1 new_tests__legacy__proverif_result_errors__lib__nested_map_err *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__nested_map_err(x: bitstring) =
   bitstring_err() (* HAX ERROR: this pattern reads a `Result` of a hand-written model: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *).
-(* src: src/legacy/proverif-result-errors/lib.rs:1034:0-1042:1 new_tests__legacy__proverif_result_errors__lib__nested_ok_payload *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1045:0-1053:1 new_tests__legacy__proverif_result_errors__lib__nested_ok_payload *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__nested_ok_payload(x: bitstring) =
   bitstring_err() (* HAX ERROR: this pattern reads a `Result` of a hand-written model: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *).
-(* src: src/legacy/proverif-result-errors/lib.rs:1054:0-1056:1 new_tests__legacy__proverif_result_errors__lib__uses_fallback *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1065:0-1067:1 new_tests__legacy__proverif_result_errors__lib__uses_fallback *)
 (* HAX WARNING: `pv_unchecked_results`: the uses of `Result` in this function are not checked against the Result model *)
 letfun new_tests__legacy__proverif_result_errors__lib__uses_fallback(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__check(x) in
@@ -1117,21 +1128,21 @@ letfun new_tests__legacy__proverif_result_errors__lib__uses_fallback(x: bitstrin
   else let core__result__Result__Err(wildcard: bitstring) = hax__scrut0 in nat_0
   else bitstring_err().
 
-(* src: src/legacy/proverif-result-errors/lib.rs:1065:4-1067:5 new_tests__legacy__proverif_result_errors__lib__Impl_8__make *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1076:4-1078:5 new_tests__legacy__proverif_result_errors__lib__Impl_8__make *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_8__make(x: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__check(x).
-(* src: src/legacy/proverif-result-errors/lib.rs:1070:0-1070:54 new_tests__legacy__proverif_result_errors__lib__make *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1081:0-1081:54 new_tests__legacy__proverif_result_errors__lib__make *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__make(x: bitstring) =
   bitstring_err() (* HAX ERROR: under `--result-errors`, a verbatim model of a value holding a `Result` cannot be checked to build each `Result` as `Ok` or `Err`; model each `Result` by a function of its own *).
-(* src: src/legacy/proverif-result-errors/lib.rs:1077:0-1080:1 new_tests__legacy__proverif_result_errors__lib__use_make *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1088:0-1091:1 new_tests__legacy__proverif_result_errors__lib__use_make *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__use_make(x: bitstring) =
   let hax__scrut0 = (bitstring_err() (* HAX ERROR: this generic function is instantiated with a type that holds a `Result`: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *)) in
   let core__result__Result__Ok(v) = hax__scrut0 in core__result__Result__Ok(v)
   else let core__result__Result__Err(err: bitstring) = hax__scrut0 in core__result__Result__Err(err)
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:1085:0-1096:1 new_tests__legacy__proverif_result_errors__lib__map_closure_question *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1096:0-1107:1 new_tests__legacy__proverif_result_errors__lib__map_closure_question *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__map_closure_question(o: bitstring) =
   let hax__scrut0 = core__option__Impl_4__transpose(
@@ -1150,7 +1161,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__map_closure_question(o: b
       bitstring_err() (* HAX ERROR: this reads the error of a hand-written model: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *)
     )
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:1101:0-1106:1 new_tests__legacy__proverif_result_errors__lib__unmodelled_transpose *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1112:0-1117:1 new_tests__legacy__proverif_result_errors__lib__unmodelled_transpose *)
 (*  @fail(extraction): proverif(HAX0001) *)
 (* HAX WARNING: `core__result__Impl_3__transpose` returns a `Result` but has no model: unless its declaration in missingdecl.pvl is replaced by one returning `hax_result_ok(..)` or `hax_result_err(..)`, every path through its uses is lost *)
 letfun new_tests__legacy__proverif_result_errors__lib__unmodelled_transpose(wildcard: bitstring) =
@@ -1159,26 +1170,26 @@ letfun new_tests__legacy__proverif_result_errors__lib__unmodelled_transpose(wild
     new_tests__legacy__proverif_result_errors__lib__Error__Invalid()
   )) = hax__scrut0 in new_tests__legacy__proverif_result_errors__lib__record(nat_9)
   else nat_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:1110:0-1110:16 new_tests__legacy__proverif_result_errors__lib__NoResult *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1121:0-1121:16 new_tests__legacy__proverif_result_errors__lib__NoResult *)
 fun new_tests__legacy__proverif_result_errors__lib__NoResult__NoResult(): bitstring [data].
-(* src: src/legacy/proverif-result-errors/lib.rs:1113:4-1116:5 new_tests__legacy__proverif_result_errors__lib__Impl_9__default *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1124:4-1127:5 new_tests__legacy__proverif_result_errors__lib__Impl_9__default *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_9__default(wildcard: bitstring) =
   let wildcard_1 = new_tests__legacy__proverif_result_errors__lib__record(nat_0) in
   new_tests__legacy__proverif_result_errors__lib__NoResult__NoResult().
-(* src: src/legacy/proverif-result-errors/lib.rs:1120:0-1123:1 new_tests__legacy__proverif_result_errors__lib__unmodelled_consumer *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1131:0-1134:1 new_tests__legacy__proverif_result_errors__lib__unmodelled_consumer *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__unmodelled_consumer(wildcard: bitstring) =
   let wildcard_1 = (bitstring_err() (* HAX ERROR: this library function, which takes a `Result`, has no model: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *)) in
   nat_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:1127:0-1127:14 new_tests__legacy__proverif_result_errors__lib__GenTag *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1138:0-1138:14 new_tests__legacy__proverif_result_errors__lib__GenTag *)
 fun new_tests__legacy__proverif_result_errors__lib__GenTag__GenTag(): bitstring [data].
-(* src: src/legacy/proverif-result-errors/lib.rs:1130:4-1132:5 new_tests__legacy__proverif_result_errors__lib__Impl_10__from *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1141:4-1143:5 new_tests__legacy__proverif_result_errors__lib__Impl_10__from *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_10__from(wildcard: bitstring) =
   core__result__Result__Err(new_tests__legacy__proverif_result_errors__lib__Error__Invalid()).
-(* src: src/legacy/proverif-result-errors/lib.rs:1135:0-1137:1 new_tests__legacy__proverif_result_errors__lib__convert *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1146:0-1148:1 new_tests__legacy__proverif_result_errors__lib__convert *)
 letfun new_tests__legacy__proverif_result_errors__lib__convert(x: bitstring) =
   core__convert__From__from(x).
-(* src: src/legacy/proverif-result-errors/lib.rs:1140:0-1146:1 new_tests__legacy__proverif_result_errors__lib__generic_result_instance *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1151:0-1157:1 new_tests__legacy__proverif_result_errors__lib__generic_result_instance *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__generic_result_instance(
   wildcard: bitstring
@@ -1188,10 +1199,10 @@ letfun new_tests__legacy__proverif_result_errors__lib__generic_result_instance(
     new_tests__legacy__proverif_result_errors__lib__Error__Invalid()
   ) = hax__scrut0 in new_tests__legacy__proverif_result_errors__lib__record(nat_4)
   else nat_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:1150:0-1150:19 new_tests__legacy__proverif_result_errors__lib__ResultItems *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1161:0-1161:19 new_tests__legacy__proverif_result_errors__lib__ResultItems *)
 fun new_tests__legacy__proverif_result_errors__lib__ResultItems__ResultItems(): bitstring [data].
 
-(* src: src/legacy/proverif-result-errors/lib.rs:1154:4-1156:5 new_tests__legacy__proverif_result_errors__lib__Impl_11__next *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1165:4-1167:5 new_tests__legacy__proverif_result_errors__lib__Impl_11__next *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_11__next(self: bitstring) =
   rust_primitives__hax__Tuple2__Tuple2(
     self,
@@ -1199,7 +1210,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__Impl_11__next(self: bitst
       new_tests__legacy__proverif_result_errors__lib__Error__Invalid()
     ))
   ).
-(* src: src/legacy/proverif-result-errors/lib.rs:1159:0-1161:1 new_tests__legacy__proverif_result_errors__lib__next_generic *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1170:0-1172:1 new_tests__legacy__proverif_result_errors__lib__next_generic *)
 letfun new_tests__legacy__proverif_result_errors__lib__next_generic(it: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     tmp0: bitstring,
@@ -1208,7 +1219,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__next_generic(it: bitstrin
     tmp0,
     out_kw
   ) else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:1164:0-1169:1 new_tests__legacy__proverif_result_errors__lib__generic_associated_result *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1175:0-1180:1 new_tests__legacy__proverif_result_errors__lib__generic_associated_result *)
 (*  @fail(extraction): proverif(HAX0001) *)
 (* HAX WARNING: `rust_primitives__hax__deref_op` returns a `Result` but has no model: unless its declaration in missingdecl.pvl is replaced by one returning `hax_result_ok(..)` or `hax_result_err(..)`, every path through its uses is lost *)
 letfun new_tests__legacy__proverif_result_errors__lib__generic_associated_result(
@@ -1219,10 +1230,10 @@ letfun new_tests__legacy__proverif_result_errors__lib__generic_associated_result
     new_tests__legacy__proverif_result_errors__lib__Error__Invalid()
   )) = hax__scrut0 in new_tests__legacy__proverif_result_errors__lib__record(nat_1)
   else nat_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:1173:0-1173:16 new_tests__legacy__proverif_result_errors__lib__RefItems *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1184:0-1184:16 new_tests__legacy__proverif_result_errors__lib__RefItems *)
 fun new_tests__legacy__proverif_result_errors__lib__RefItems__RefItems(): bitstring [data].
 
-(* src: src/legacy/proverif-result-errors/lib.rs:1177:4-1179:5 new_tests__legacy__proverif_result_errors__lib__Impl_12__next *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1188:4-1190:5 new_tests__legacy__proverif_result_errors__lib__Impl_12__next *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_12__next(self: bitstring) =
   rust_primitives__hax__Tuple2__Tuple2(
     self,
@@ -1230,7 +1241,7 @@ letfun new_tests__legacy__proverif_result_errors__lib__Impl_12__next(self: bitst
       new_tests__legacy__proverif_result_errors__lib__Error__Invalid()
     ))
   ).
-(* src: src/legacy/proverif-result-errors/lib.rs:1184:0-1184:36 new_tests__legacy__proverif_result_errors__lib__OutResult *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1195:0-1195:36 new_tests__legacy__proverif_result_errors__lib__OutResult *)
 fun new_tests__legacy__proverif_result_errors__lib__OutResult__OutResult(
   bitstring
 ): bitstring [data].
@@ -1238,12 +1249,12 @@ reduc forall v_0: bitstring;
   new_tests__legacy__proverif_result_errors__lib__OutResult__OutResult__0(
     new_tests__legacy__proverif_result_errors__lib__OutResult__OutResult(v_0)
   ) = v_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:1187:4-1189:5 new_tests__legacy__proverif_result_errors__lib__Impl_13__default *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1198:4-1200:5 new_tests__legacy__proverif_result_errors__lib__Impl_13__default *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_13__default(wildcard: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__OutResult__OutResult(
     core__result__Result__Err(new_tests__legacy__proverif_result_errors__lib__Error__Invalid())
   ).
-(* src: src/legacy/proverif-result-errors/lib.rs:1205:0-1210:1 new_tests__legacy__proverif_result_errors__lib__use_output *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1216:0-1221:1 new_tests__legacy__proverif_result_errors__lib__use_output *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__use_output(wildcard: bitstring) =
   let hax__scrut0 = (bitstring_err() (* HAX ERROR: this call uses an impl for a type that is not a type of the crate, whose associated types hold a `Result`, which the checks cannot follow: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *)) in
@@ -1256,19 +1267,19 @@ letfun new_tests__legacy__proverif_result_errors__lib__use_output(wildcard: bits
   else bitstring_err().
 
 letfun new_tests__legacy__proverif_result_errors__lib__Kept__dec(s: bitstring, x: bitstring) = nat_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:1223:0-1223:13 new_tests__legacy__proverif_result_errors__lib__Plain *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1234:0-1234:13 new_tests__legacy__proverif_result_errors__lib__Plain *)
 fun new_tests__legacy__proverif_result_errors__lib__Plain__Plain(): bitstring [data].
-(* src: src/legacy/proverif-result-errors/lib.rs:1226:4-1228:5 new_tests__legacy__proverif_result_errors__lib__Impl_15__dec *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1237:4-1239:5 new_tests__legacy__proverif_result_errors__lib__Impl_15__dec *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_15__dec(self: bitstring, x: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__check(x).
-(* src: src/legacy/proverif-result-errors/lib.rs:1229:4-1231:5 new_tests__legacy__proverif_result_errors__lib__Impl_15__kept_tag *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1240:4-1242:5 new_tests__legacy__proverif_result_errors__lib__Impl_15__kept_tag *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_15__kept_tag(self: bitstring) = nat_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:1235:0-1241:1 new_tests__legacy__proverif_result_errors__lib__kept_err_read *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1246:0-1252:1 new_tests__legacy__proverif_result_errors__lib__kept_err_read *)
 (*  @fail(extraction): proverif(HAX0001, HAX0001) *)
 (* HAX WARNING: `new_tests__legacy__proverif_result_errors__lib__Kept__dec` is a kept trait call returning a `Result`: unless its hand-written model returns `hax_result_ok(..)` or `hax_result_err(..)`, every path through its uses is lost *)
 letfun new_tests__legacy__proverif_result_errors__lib__kept_err_read(x: bitstring) =
   bitstring_err() (* HAX ERROR: this pattern inspects the error of a hand-written model: the `Err` of a function whose body is not extracted is a term of its model, not the Rust error value: return or consume such a `Result` at once, and only propagate its error or match it with `Err(_)`; or mark the function `#[hax_lib::pv_unchecked_results]` *).
-(* src: src/legacy/proverif-result-errors/lib.rs:1243:0-1251:1 new_tests__legacy__proverif_result_errors__lib__kept_on_err_path *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1254:0-1262:1 new_tests__legacy__proverif_result_errors__lib__kept_on_err_path *)
 letfun new_tests__legacy__proverif_result_errors__lib__kept_on_err_path(r: bitstring) =
   let core__result__Result__Ok(v: bitstring) = r in core__result__Result__Ok(v)
   else let core__result__Result__Err(e: bitstring) = r in
@@ -1277,14 +1288,14 @@ letfun new_tests__legacy__proverif_result_errors__lib__kept_on_err_path(r: bitst
     ) in
     core__result__Result__Err(e))
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:1253:0-1255:1 new_tests__legacy__proverif_result_errors__lib__kept_returned *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1264:0-1266:1 new_tests__legacy__proverif_result_errors__lib__kept_returned *)
 (* HAX WARNING: `new_tests__legacy__proverif_result_errors__lib__Kept__dec` is a kept trait call returning a `Result`: unless its hand-written model returns `hax_result_ok(..)` or `hax_result_err(..)`, every path through its uses is lost *)
 letfun new_tests__legacy__proverif_result_errors__lib__kept_returned(x: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__Kept__dec(
     new_tests__legacy__proverif_result_errors__lib__Plain__Plain(),
     x
   ).
-(* src: src/legacy/proverif-result-errors/lib.rs:1261:0-1263:1 new_tests__legacy__proverif_result_errors__lib__map_err_by_path *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1272:0-1274:1 new_tests__legacy__proverif_result_errors__lib__map_err_by_path *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__map_err_by_path(x: bitstring) =
   core__result__Impl__map_err(
@@ -1292,40 +1303,40 @@ letfun new_tests__legacy__proverif_result_errors__lib__map_err_by_path(x: bitstr
     bitstring_err() (* HAX ERROR: higher-order reference to a function or constructor *)
   ).
 
-(* src: src/legacy/proverif-result-errors/lib.rs:1272:4-1274:5 new_tests__legacy__proverif_result_errors__lib__Impl_16__conv *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1283:4-1285:5 new_tests__legacy__proverif_result_errors__lib__Impl_16__conv *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_16__conv(e: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__Impl_1__from(e).
-(* src: src/legacy/proverif-result-errors/lib.rs:1278:0-1280:1 new_tests__legacy__proverif_result_errors__lib__map_err_by_trait_path *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1289:0-1291:1 new_tests__legacy__proverif_result_errors__lib__map_err_by_trait_path *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__map_err_by_trait_path(x: bitstring) =
   core__result__Impl__map_err(
     new_tests__legacy__proverif_result_errors__lib__check(x),
     bitstring_err() (* HAX ERROR: higher-order reference to a function or constructor *)
   ).
-(* src: src/legacy/proverif-result-errors/lib.rs:1290:0-1292:1 new_tests__legacy__proverif_result_errors__lib__map_err_by_inline_path *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1301:0-1303:1 new_tests__legacy__proverif_result_errors__lib__map_err_by_inline_path *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__map_err_by_inline_path(x: bitstring) =
   core__result__Impl__map_err(
     new_tests__legacy__proverif_result_errors__lib__check(x),
     bitstring_err() (* HAX ERROR: higher-order reference to a function or constructor *)
   ).
-(* src: src/legacy/proverif-result-errors/lib.rs:1297:0-1299:1 new_tests__legacy__proverif_result_errors__lib__map_err_by_reference *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1308:0-1310:1 new_tests__legacy__proverif_result_errors__lib__map_err_by_reference *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__map_err_by_reference(x: bitstring) =
   core__result__Impl__map_err(
     new_tests__legacy__proverif_result_errors__lib__check(x),
     bitstring_err() (* HAX ERROR: higher-order reference to a function or constructor *)
   ).
-(* src: src/legacy/proverif-result-errors/lib.rs:1303:0-1303:21 new_tests__legacy__proverif_result_errors__lib__Checked *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1314:0-1314:21 new_tests__legacy__proverif_result_errors__lib__Checked *)
 fun new_tests__legacy__proverif_result_errors__lib__Checked__Checked(bitstring): bitstring [data].
 reduc forall v_0: bitstring;
   new_tests__legacy__proverif_result_errors__lib__Checked__Checked__0(
     new_tests__legacy__proverif_result_errors__lib__Checked__Checked(v_0)
   ) = v_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:1306:4-1308:5 new_tests__legacy__proverif_result_errors__lib__Impl_17__decode *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1317:4-1319:5 new_tests__legacy__proverif_result_errors__lib__Impl_17__decode *)
 letfun new_tests__legacy__proverif_result_errors__lib__Impl_17__decode(self: bitstring) =
   new_tests__legacy__proverif_result_errors__lib__check(nat_1).
-(* src: src/legacy/proverif-result-errors/lib.rs:1311:0-1317:1 new_tests__legacy__proverif_result_errors__lib__inspect_checked *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1322:0-1328:1 new_tests__legacy__proverif_result_errors__lib__inspect_checked *)
 letfun new_tests__legacy__proverif_result_errors__lib__inspect_checked(x: bitstring) =
   let hax__scrut0 = new_tests__legacy__proverif_result_errors__lib__Impl_17__decode(x) in
   let core__result__Result__Ok(v: bitstring) = hax__scrut0 in v
@@ -1336,21 +1347,21 @@ letfun new_tests__legacy__proverif_result_errors__lib__inspect_checked(x: bitstr
     new_tests__legacy__proverif_result_errors__lib__Error__Other()
   ) = hax__scrut0 in nat_2
   else bitstring_err().
-(* src: src/legacy/proverif-result-errors/lib.rs:1319:0-1319:20 new_tests__legacy__proverif_result_errors__lib__Hidden *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1330:0-1330:20 new_tests__legacy__proverif_result_errors__lib__Hidden *)
 fun new_tests__legacy__proverif_result_errors__lib__Hidden__Hidden(bitstring): bitstring [data].
 reduc forall v_0: bitstring;
   new_tests__legacy__proverif_result_errors__lib__Hidden__Hidden__0(
     new_tests__legacy__proverif_result_errors__lib__Hidden__Hidden(v_0)
   ) = v_0.
-(* src: src/legacy/proverif-result-errors/lib.rs:1323:4-1325:5 new_tests__legacy__proverif_result_errors__lib__Impl_18__decode *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1334:4-1336:5 new_tests__legacy__proverif_result_errors__lib__Impl_18__decode *)
 (* opaque *)
 fun new_tests__legacy__proverif_result_errors__lib__Impl_18__decode(bitstring): bitstring [data].
-(* src: src/legacy/proverif-result-errors/lib.rs:1329:0-1331:1 new_tests__legacy__proverif_result_errors__lib__decode_hidden *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1340:0-1342:1 new_tests__legacy__proverif_result_errors__lib__decode_hidden *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_result_errors__lib__decode_hidden(x: bitstring) =
   bitstring_err() (* HAX ERROR: `new_tests__legacy__proverif_result_errors__lib__Impl_18__decode` returns a `Result`, but it is opaque or a `pv_constructor`, so its value is neither `Ok(..)` nor `Err(..)` under `--result-errors`; give it a `replace_body` model *).
 
 
-(* src: src/legacy/proverif-result-errors/lib.rs:1200:0-1202:1 new_tests__legacy__proverif_result_errors__lib__make_output *)
+(* src: src/legacy/proverif-result-errors/lib.rs:1211:0-1213:1 new_tests__legacy__proverif_result_errors__lib__make_output *)
 letfun new_tests__legacy__proverif_result_errors__lib__make_output(wildcard: bitstring) =
   core__default__Default__default(rust_primitives__hax__Tuple0__Tuple0).
