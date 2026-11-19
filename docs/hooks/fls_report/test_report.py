@@ -109,6 +109,11 @@ class ParsingTest(unittest.TestCase):
         self.assertEqual(header.stages, {"lean": "extracted"})
         self.assertEqual(header.reasons, {"lean": "why: because"})
 
+    def test_header_features(self):
+        header = report.parse_header("//! @title: T\n//! @feature: closures ,  recursion,\n")
+        self.assertEqual(header.features, ["closures", "recursion"])
+        self.assertEqual(report.parse_header("//! @title: T\n").features, [])
+
     def test_header_reason_whitespace(self):
         header = report.parse_header("//! @lean ( reason ): spaced\n//! @f-star(reason): x\n")
         self.assertEqual(header.reasons, {"lean": "spaced", "f-star": "x"})
@@ -180,7 +185,7 @@ class BackendPageTest(unittest.TestCase):
         self.assertIn("| `lean` | `leanprover/lean4:v4.31.0` |", self.page)
 
     def test_chapter_sections_and_links(self):
-        self.assertIn("### Values\n", self.page)
+        self.assertIn("### Values { #values }\n", self.page)
         self.assertIn("No test yet in: General, hax.", self.page)
         self.assertIn(
             "[Plain static](https://github.com/pereq-dev/hax/blob/main/tests/fls/src/values/statics/supported.rs)",
@@ -246,7 +251,7 @@ class BackendPageTest(unittest.TestCase):
 
     def test_chapter_counts(self):
         self.assertIn(
-            "### Values\n\n4 tests, 2 as intended, 1 planned, "
+            "### Values { #values }\n\n4 tests, 2 as intended, 1 planned, "
             "1 unexpectedly accepted.\n",
             self.page,
         )

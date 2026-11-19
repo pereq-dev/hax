@@ -110,6 +110,8 @@ class Header:
     tiers: dict[str, str]
     stages: dict[str, str]
     reasons: dict[str, str]
+    # The rows of the feature data the test names.
+    features: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -217,10 +219,11 @@ def merge_id_lists(fls: IdList, hax: IdList) -> IdList:
 
 
 def parse_header(text: str) -> Header:
-    """The `@title`, `@fls`, and `@<backend>(tier|stage|reason)` directives of
+    """The `@title`, `@fls`, `@feature`, and `@<backend>(tier|stage|reason)` directives of
     the `//!` header, the leading run of empty and `//!` lines of a test file."""
     title = ""
     fls: list[str] = []
+    features: list[str] = []
     by_key: dict[str, dict[str, str]] = {"tier": {}, "stage": {}, "reason": {}}
     for line in text.splitlines():
         line = line.strip()
@@ -237,10 +240,12 @@ def parse_header(text: str) -> Header:
             title = value
         elif key == "fls":
             fls += [id.strip() for id in value.split(",") if id.strip()]
+        elif key == "feature":
+            features += [row.strip() for row in value.split(",") if row.strip()]
         elif m := BACKEND_KEY.fullmatch(key):
             # The driver reads the backend name case-insensitively.
             by_key[m[2]][m[1].lower()] = value
-    return Header(title, fls, by_key["tier"], by_key["stage"], by_key["reason"])
+    return Header(title, fls, by_key["tier"], by_key["stage"], by_key["reason"], features)
 
 
 def classify(tier: str, stage: str, backend: str) -> str:
@@ -502,7 +507,7 @@ def render_backend(report: Report, backend_name: str) -> str:
         if not in_chapter:
             without_tests.append(report.ids.title(chapter))
             continue
-        out += f"### {report.ids.title(chapter)}\n\n"
+        out += f"### {report.ids.title(chapter)} {{ #{chapter} }}\n\n"
         out += chapter_counts(in_chapter)
         rows = []
         for t in in_chapter:

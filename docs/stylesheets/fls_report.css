@@ -18,6 +18,19 @@
   color: #b26a00;
 }
 
+/* Partly in scope, or partly supported, on the backend. */
+.fls-partial {
+  color: #6a1b9a;
+}
+
+/* In scope, but no test of the suite names the construct yet. */
+.fls-not-tested,
+/* The construct is accepted, but the backend gives it no meaning. */
+.fls-no-effect {
+  color: var(--md-default-fg-color--light);
+  font-style: italic;
+}
+
 /* Out of the input language by design, not a failure. */
 .fls-out-of-scope {
   color: var(--md-default-fg-color--light);
@@ -34,6 +47,10 @@
 
   .fls-planned {
     color: #ffb74d;
+  }
+
+  .fls-partial {
+    color: #ce93d8;
   }
 
   .fls-unexpected {
