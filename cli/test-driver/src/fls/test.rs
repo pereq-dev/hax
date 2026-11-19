@@ -111,6 +111,7 @@ fn read_test(fls_dir: &Path, source: &Path) -> Result<FlsTest> {
         reasons: HashMap::new(),
         equiv: vec![],
     };
+    let mut has_feature = false;
     for (line, directive) in
         directives_of_file(&text).map_err(|e| e.context(format!("in {display}")))?
     {
@@ -128,6 +129,19 @@ fn read_test(fls_dir: &Path, source: &Path) -> Result<FlsTest> {
                     bail!("{}", at("duplicate `@title`"));
                 }
                 test.title = title;
+            }
+            TestDirective::Feature { rows } => {
+                if rows.is_empty() {
+                    bail!("{}", at("empty `@feature`"));
+                }
+                if has_feature {
+                    bail!("{}", at("duplicate `@feature`"));
+                }
+                let mut seen = std::collections::HashSet::new();
+                if let Some(row) = rows.iter().find(|r| !seen.insert(r.as_str())) {
+                    bail!("{}", at(&format!("duplicate row `{row}` in `@feature`")));
+                }
+                has_feature = true;
             }
             TestDirective::NoEquiv { reason } => {
                 if reason.is_empty() {
@@ -523,6 +537,52 @@ mod tests {
             }
         }
         fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn feature_directive() {
+        for (line, rows) in [
+            ("//! @feature: closures\n", vec!["closures"]),
+            ("//! @feature: a,  b ,c\n", vec!["a", "b", "c"]),
+        ] {
+            let directives = directives_of_file(line).unwrap();
+            assert_eq!(
+                directives[0].1,
+                Directive::Test(TestDirective::Feature {
+                    rows: rows.into_iter().map(String::from).collect()
+                })
+            );
+        }
+        let head = "//! @fls: fls_a\n//! @title: T\n";
+        let tail = "//! @lean(tier): unsupported\n";
+        for (i, (feature, error)) in [
+            ("//! @feature: a, b\n", None),
+            ("//! @feature: ,\n", Some("empty `@feature`")),
+            (
+                "//! @feature: a, a\n",
+                Some("duplicate row `a` in `@feature`"),
+            ),
+            (
+                "//! @feature: a\n//! @feature: b\n",
+                Some("duplicate `@feature`"),
+            ),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let dir = std::env::temp_dir().join(format!("fls-feature-{}-{i}", std::process::id()));
+            let _ = fs::remove_dir_all(&dir);
+            write_test(&dir, "a/b/t.rs", &format!("{head}{feature}{tail}"));
+            let result = discover(&dir);
+            match error {
+                None => assert!(result.is_ok(), "{result:?}"),
+                Some(error) => {
+                    let err = result.unwrap_err().to_string();
+                    assert!(err.contains(error), "{err}");
+                }
+            }
+            fs::remove_dir_all(&dir).unwrap();
+        }
     }
 
     #[test]

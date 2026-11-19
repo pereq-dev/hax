@@ -103,6 +103,14 @@ impl TryFrom<parser::Directive> for Directive {
                         .collect(),
                 },
                 "title" => TestDirective::Title { title: value },
+                "feature" => TestDirective::Feature {
+                    rows: value
+                        .split(',')
+                        .map(str::trim)
+                        .filter(|s| !s.is_empty())
+                        .map(String::from)
+                        .collect(),
+                },
                 "no-equiv" => TestDirective::NoEquiv { reason: value },
                 "tier" | "stage" | "reason" => {
                     bail!("`@{key}` must name a backend, e.g. `@lean({key}): ...`")
@@ -128,7 +136,7 @@ impl TryFrom<parser::Directive> for Directive {
                         backend,
                         reason: value,
                     },
-                    "fls" | "title" | "no-equiv" => {
+                    "fls" | "title" | "feature" | "no-equiv" => {
                         bail!("`@{key}` applies to all backends, write `@{key}: ...`")
                     }
                     _ => bail!("unknown directive `@{backend}({key})`"),
@@ -182,6 +190,7 @@ impl Display for TestDirective {
             }
             TestDirective::Fls { ids } => write!(f, "@fls: {}", ids.join(", ")),
             TestDirective::Title { title } => write!(f, "@title: {title}"),
+            TestDirective::Feature { rows } => write!(f, "@feature: {}", rows.join(", ")),
             TestDirective::NoEquiv { reason } => write!(f, "@no-equiv: {reason}"),
             TestDirective::Tier { backend, tier } => write!(f, "@{backend}(tier): {tier}"),
             TestDirective::Stage { backend, stage } => write!(f, "@{backend}(stage): {stage}"),
@@ -270,6 +279,9 @@ pub enum TestDirective {
     },
     /// e.g. `@title: Tuple struct definition and construction` (FLS suite)
     Title { title: String },
+    /// e.g. `@feature: closures, recursion` (FLS suite), the rows of the
+    /// feature data of the input-language section that the test belongs to
+    Feature { rows: Vec<String> },
     /// e.g. `@no-equiv: lifetimes are erased` (FLS suite)
     NoEquiv { reason: String },
     /// e.g. `@lean(tier): supported` (FLS suite)

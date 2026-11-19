@@ -234,6 +234,7 @@ pub async fn compute_test_modules() -> Result<Vec<TestModule>> {
                     TestDirective::SetCli { .. } | TestDirective::Off { .. } => {}
                     TestDirective::Fls { .. }
                     | TestDirective::Title { .. }
+                    | TestDirective::Feature { .. }
                     | TestDirective::NoEquiv { .. }
                     | TestDirective::Tier { .. }
                     | TestDirective::Stage { .. }
