@@ -585,6 +585,21 @@ end core
 
 namespace alloc
 
+/-! ## `VecDeque`'s `Iter`: the methods std's impl overrides
+
+A call to them names the impl, so they are supplied as the defaults, which give
+the same results. -/
+abbrev collections.vec_deque.iter.Iter.Insts.CoreIterTraitsIteratorIteratorSharedAT.fold
+    {T B F : Type _}
+    (FoldFnInst : core.ops.function.FnMut F (B × T) B) :=
+  core.iter.traits.iterator.Iterator.fold.default
+    (collections.vec_deque.iter.Iter.Insts.CoreIterTraitsIteratorIteratorSharedAT T) FoldFnInst
+
+abbrev collections.vec_deque.iter.Iter.Insts.CoreIterTraitsIteratorIteratorSharedAT.last
+    {T : Type _} :=
+  core.iter.traits.iterator.Iterator.last.default
+    (collections.vec_deque.iter.Iter.Insts.CoreIterTraitsIteratorIteratorSharedAT T)
+
 /-! ## `IntoIterator` for `&Vec<T>` (aeneas's `SharedAVec`)
 
 `(&vec).into_iter()` / iterating a `&Vec<T>` yields `&T` via a slice `Iter`. aeneas
@@ -715,6 +730,13 @@ def slice.Slice.to_vec
 def slice.Slice.into_vec
   {T : Type _} (s : Aeneas.Std.Slice T) : Aeneas.Std.RustM (vec.Vec T) :=
   slice.Dummy.into_vec s
+
+/-- `<[T]>::concat`, through the `Concat` dictionary the client passes. -/
+@[rust_fun "alloc::slice::{[@T]}::concat"]
+def slice.Slice.concat
+  {T Item Output : Type _} (ConcatInst : slice.Concat (Aeneas.Std.Slice T) Item Output)
+  (s : Aeneas.Std.Slice T) : Aeneas.Std.RustM Output :=
+  ConcatInst.concat s
 
 end
 

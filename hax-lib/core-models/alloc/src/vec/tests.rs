@@ -427,3 +427,12 @@ fn test_from_array() {
     let real: Vec<u8> = From::from(a);
     assert_eq!(model, real.inject());
 }
+
+#[cfg(not(hax_backend_fstar))]
+proptest! {
+    #[test]
+    fn test_borrow_slice(a in prop::collection::vec(any::<u8>(), 0..8)) {
+        let model: super::Vec<u8> = a.inject();
+        prop_assert_eq!(core::borrow::Borrow::<[u8]>::borrow(&model), &a[..]);
+    }
+}
