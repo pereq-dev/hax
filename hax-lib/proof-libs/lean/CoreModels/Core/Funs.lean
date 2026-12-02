@@ -562,6 +562,387 @@ def Array.Insts.CoreConvertAsRefSlice (T : Type _) (N : Std.Usize) :
   as_ref := Array.Insts.CoreConvertAsRefSlice.as_ref
 }
 
+/-- [core_models::slice::iter::{impl core_models::iter::traits::iterator::Iterator<&'a T> for core_models::slice::iter::Iter<'a, T>}::next]:
+    Source: 'core-models/src/core/slice.rs', lines 47:8-54:9
+    Visibility: public -/
+def slice.iter.Iter.Insts.CoreIterTraitsIteratorIteratorSharedAT.next
+  {T : Type _} (self : slice.iter.Iter T) :
+  RustM ((option.Option T) × (slice.iter.Iter T))
+  := do
+  let i ← rust_primitives.sequence.seq_len self
+  if i = 0#usize
+  then ok (option.Option.None, self)
+  else
+    let (res, s) ← rust_primitives.sequence.seq_remove self 0#usize
+    ok (option.Option.Some res, s)
+
+/-- Trait implementation: [core_models::slice::iter::{impl core_models::iter::traits::iterator::Iterator<&'a T> for core_models::slice::iter::Iter<'a, T>}]
+    Source: 'core-models/src/core/slice.rs', lines 45:4-55:5 -/
+@[reducible]
+def slice.iter.Iter.Insts.CoreIterTraitsIteratorIteratorSharedAT (T :
+  Type _) : iter.traits.iterator.Iterator (slice.iter.Iter T) T := {
+  next :=
+    slice.iter.Iter.Insts.CoreIterTraitsIteratorIteratorSharedAT.next
+}
+
+/-- [core_models::slice::{core_models::slice::Slice<T>}::iter]:
+    Source: 'core-models/src/core/slice.rs', lines 173:4-175:5 -/
+def slice.Slice.iter
+  {T : Type _} (s : Slice T) : RustM (slice.iter.Iter T) := do
+  let s1 ← rust_primitives.sequence.seq_from_slice s
+  ok s1
+
+/-- [core_models::slice::{impl core_models::iter::traits::collect::IntoIterator<&'a T, core_models::slice::iter::Iter<'a, T>> for &'a [T]}::into_iter]:
+    Source: 'core-models/src/core/slice.rs', lines 558:4-560:5
+    Visibility: public -/
+def
+  SharedASlice.Insts.CoreIterTraitsCollectIntoIteratorSharedATIter.into_iter
+  {T : Type _} (self : Slice T) : RustM (slice.iter.Iter T) := do
+  let i ← slice.Slice.iter self
+  ok i
+
+/-- [core_models::array::{impl core_models::iter::traits::collect::IntoIterator<&'a T, core_models::slice::iter::Iter<'a, T>> for &'a [T; N]}::into_iter]:
+    Source: 'core-models/src/core/array.rs', lines 271:4-273:5
+    Visibility: public -/
+def
+  SharedAArray.Insts.CoreIterTraitsCollectIntoIteratorSharedATIter.into_iter
+  {T : Type _} {N : Std.Usize} (self : Array T N) :
+  RustM (slice.iter.Iter T)
+  := do
+  let s ← rust_primitives.slice.array_as_slice self
+  let i ←
+    SharedASlice.Insts.CoreIterTraitsCollectIntoIteratorSharedATIter.into_iter
+      s
+  ok i
+
+/-- Trait implementation: [core_models::array::{impl core_models::iter::traits::collect::IntoIterator<&'a T, core_models::slice::iter::Iter<'a, T>> for &'a [T; N]}]
+    Source: 'core-models/src/core/array.rs', lines 268:0-274:1 -/
+@[reducible]
+def SharedAArray.Insts.CoreIterTraitsCollectIntoIteratorSharedATIter (T
+  : Type _) (N : Std.Usize) : iter.traits.collect.IntoIterator (Array T N) T
+  (slice.iter.Iter T) := {
+  iteratorIteratorInst :=
+    slice.iter.Iter.Insts.CoreIterTraitsIteratorIteratorSharedAT T
+  into_iter :=
+    SharedAArray.Insts.CoreIterTraitsCollectIntoIteratorSharedATIter.into_iter
+}
+
+/-- Trait implementation: [core_models::array::ordering::{impl core_models::cmp::Eq for [T; N]}]
+    Source: 'core-models/src/core/array.rs', lines 283:4-283:72 -/
+@[reducible]
+def Array.Insts.CoreCmpEq {T : Type _} (N : Std.Usize) (cmpEqInst :
+  cmp.Eq T) : cmp.Eq (Array T N) := {
+  PartialEqInst := Array.Insts.CoreCmpPartialEqArray N
+    cmpEqInst.PartialEqInst
+}
+
+/-- [core_models::array::ordering::{impl core_models::cmp::PartialOrd<[T; N]> for [T; N]}::partial_cmp]: loop body 0:
+    Source: 'core-models/src/core/array.rs', lines 289:12-297:9
+    Visibility: public -/
+@[rust_loop_body]
+def Array.Insts.CoreCmpPartialOrdArray.partial_cmp_loop.body
+  {T : Type _} {N : Std.Usize} (cmpPartialOrdInst : cmp.PartialOrd T T)
+  (self : Array T N) (other : Array T N) (i : Std.Usize) :
+  RustM (ControlFlow Std.Usize (option.Option cmp.Ordering))
+  := do
+  if i < N
+  then
+    let t ← rust_primitives.slice.array_index self i
+    let t1 ← rust_primitives.slice.array_index other i
+    let o ← cmpPartialOrdInst.partial_cmp t t1
+    match o with
+    | option.Option.Some o1 =>
+      match o1 with
+      | cmp.Ordering.Less => ok (done o)
+      | cmp.Ordering.Equal => let i1 ← i + 1#usize
+                              ok (cont i1)
+      | cmp.Ordering.Greater => ok (done o)
+    | option.Option.None => ok (done option.Option.None)
+  else ok (done (option.Option.Some cmp.Ordering.Equal))
+
+/-- [core_models::array::ordering::{impl core_models::cmp::PartialOrd<[T; N]> for [T; N]}::partial_cmp]: loop 0:
+    Source: 'core-models/src/core/array.rs', lines 289:12-297:9
+    Visibility: public -/
+@[rust_loop]
+def Array.Insts.CoreCmpPartialOrdArray.partial_cmp_loop
+  {T : Type _} {N : Std.Usize} (cmpPartialOrdInst : cmp.PartialOrd T T)
+  (self : Array T N) (other : Array T N) (i : Std.Usize) :
+  RustM (option.Option cmp.Ordering)
+  := do
+  loop
+    (fun i1 => Array.Insts.CoreCmpPartialOrdArray.partial_cmp_loop.body
+      cmpPartialOrdInst self other i1)
+    i
+
+/-- [core_models::array::ordering::{impl core_models::cmp::PartialOrd<[T; N]> for [T; N]}::partial_cmp]:
+    Source: 'core-models/src/core/array.rs', lines 287:8-297:9
+    Visibility: public -/
+@[reducible]
+def Array.Insts.CoreCmpPartialOrdArray.partial_cmp
+  {T : Type _} {N : Std.Usize} (cmpPartialOrdInst : cmp.PartialOrd T T)
+  (self : Array T N) (other : Array T N) :
+  RustM (option.Option cmp.Ordering)
+  := do
+  Array.Insts.CoreCmpPartialOrdArray.partial_cmp_loop cmpPartialOrdInst
+    self other 0#usize
+
+/-- [core_models::array::ordering::{impl core_models::cmp::PartialOrd<[T; N]> for [T; N]}::ge]:
+    Source: 'core-models/src/core/array.rs', lines 323:8-330:9
+    Visibility: public -/
+def Array.Insts.CoreCmpPartialOrdArray.ge
+  {T : Type _} {N : Std.Usize} (cmpPartialOrdInst : cmp.PartialOrd T T)
+  (self : Array T N) (other : Array T N) :
+  RustM Bool
+  := do
+  let o ←
+    Array.Insts.CoreCmpPartialOrdArray.partial_cmp cmpPartialOrdInst
+      self other
+  match o with
+  | option.Option.Some o1 =>
+    match o1 with
+    | cmp.Ordering.Less => ok false
+    | cmp.Ordering.Equal => ok true
+    | cmp.Ordering.Greater => ok true
+  | option.Option.None => ok false
+
+/-- [core_models::array::ordering::{impl core_models::cmp::PartialOrd<[T; N]> for [T; N]}::gt]:
+    Source: 'core-models/src/core/array.rs', lines 316:8-321:9
+    Visibility: public -/
+def Array.Insts.CoreCmpPartialOrdArray.gt
+  {T : Type _} {N : Std.Usize} (cmpPartialOrdInst : cmp.PartialOrd T T)
+  (self : Array T N) (other : Array T N) :
+  RustM Bool
+  := do
+  let o ←
+    Array.Insts.CoreCmpPartialOrdArray.partial_cmp cmpPartialOrdInst
+      self other
+  match o with
+  | option.Option.Some o1 =>
+    match o1 with
+    | cmp.Ordering.Less => ok false
+    | cmp.Ordering.Equal => ok false
+    | cmp.Ordering.Greater => ok true
+  | option.Option.None => ok false
+
+/-- [core_models::array::ordering::{impl core_models::cmp::PartialOrd<[T; N]> for [T; N]}::le]:
+    Source: 'core-models/src/core/array.rs', lines 307:8-314:9
+    Visibility: public -/
+def Array.Insts.CoreCmpPartialOrdArray.le
+  {T : Type _} {N : Std.Usize} (cmpPartialOrdInst : cmp.PartialOrd T T)
+  (self : Array T N) (other : Array T N) :
+  RustM Bool
+  := do
+  let o ←
+    Array.Insts.CoreCmpPartialOrdArray.partial_cmp cmpPartialOrdInst
+      self other
+  match o with
+  | option.Option.Some o1 =>
+    match o1 with
+    | cmp.Ordering.Less => ok true
+    | cmp.Ordering.Equal => ok true
+    | cmp.Ordering.Greater => ok false
+  | option.Option.None => ok false
+
+/-- [core_models::array::ordering::{impl core_models::cmp::PartialOrd<[T; N]> for [T; N]}::lt]:
+    Source: 'core-models/src/core/array.rs', lines 300:8-305:9
+    Visibility: public -/
+def Array.Insts.CoreCmpPartialOrdArray.lt
+  {T : Type _} {N : Std.Usize} (cmpPartialOrdInst : cmp.PartialOrd T T)
+  (self : Array T N) (other : Array T N) :
+  RustM Bool
+  := do
+  let o ←
+    Array.Insts.CoreCmpPartialOrdArray.partial_cmp cmpPartialOrdInst
+      self other
+  match o with
+  | option.Option.Some o1 =>
+    match o1 with
+    | cmp.Ordering.Less => ok true
+    | cmp.Ordering.Equal => ok false
+    | cmp.Ordering.Greater => ok false
+  | option.Option.None => ok false
+
+/-- Trait implementation: [core_models::array::ordering::{impl core_models::cmp::PartialOrd<[T; N]> for [T; N]}]
+    Source: 'core-models/src/core/array.rs', lines 286:4-331:5 -/
+@[reducible]
+def Array.Insts.CoreCmpPartialOrdArray {T : Type _} (N : Std.Usize)
+  (cmpPartialOrdInst : cmp.PartialOrd T T) : cmp.PartialOrd (Array T N) (Array
+  T N) := {
+  PartialEqInst := Array.Insts.CoreCmpPartialEqArray N
+    cmpPartialOrdInst.PartialEqInst
+  partial_cmp := Array.Insts.CoreCmpPartialOrdArray.partial_cmp
+    cmpPartialOrdInst
+  lt := Array.Insts.CoreCmpPartialOrdArray.lt cmpPartialOrdInst
+  le := Array.Insts.CoreCmpPartialOrdArray.le cmpPartialOrdInst
+  gt := Array.Insts.CoreCmpPartialOrdArray.gt cmpPartialOrdInst
+  ge := Array.Insts.CoreCmpPartialOrdArray.ge cmpPartialOrdInst
+}
+
+/-- [core_models::panicking::internal::panic]:
+    Source: 'core-models/src/core/panicking.rs', lines 38:4-40:5
+    Visibility: public -/
+def panicking.internal.panic (T : Type _) : RustM T := do
+  fail Error.panic
+
+/-- [core_models::cmp::Ord::clamp]:
+    Source: 'core-models/src/core/cmp.rs', lines 195:4-209:5
+    Visibility: public -/
+@[trait_default]
+def cmp.Ord.clamp.default
+  {Self : Type _} (OrdInst : cmp.Ord Self) (self : Self) (lo : Self)
+  (hi : Self) :
+  RustM Self
+  := do
+  let b ← OrdInst.PartialOrdInst.le lo hi
+  if b
+  then ok ()
+  else panicking.internal.panic Unit
+  let b1 ← OrdInst.PartialOrdInst.lt self lo
+  if b1
+  then ok lo
+  else
+    let b2 ← OrdInst.PartialOrdInst.gt self hi
+    if b2
+    then ok hi
+    else ok self
+
+/-- [core_models::cmp::Ord::min]:
+    Source: 'core-models/src/core/cmp.rs', lines 182:4-191:5
+    Visibility: public -/
+@[trait_default]
+def cmp.Ord.min.default
+  {Self : Type _} (OrdInst : cmp.Ord Self) (self : Self) (other : Self) :
+  RustM Self
+  := do
+  let b ← OrdInst.PartialOrdInst.lt other self
+  if b
+  then ok other
+  else ok self
+
+/-- [core_models::cmp::Ord::max]:
+    Source: 'core-models/src/core/cmp.rs', lines 169:4-178:5
+    Visibility: public -/
+@[trait_default]
+def cmp.Ord.max.default
+  {Self : Type _} (OrdInst : cmp.Ord Self) (self : Self) (other : Self) :
+  RustM Self
+  := do
+  let b ← OrdInst.PartialOrdInst.lt other self
+  if b
+  then ok self
+  else ok other
+
+/-- [core_models::array::ordering::{impl core_models::cmp::Ord for [T; N]}::cmp]: loop body 0:
+    Source: 'core-models/src/core/array.rs', lines 337:12-345:9
+    Visibility: public -/
+@[rust_loop_body]
+def Array.Insts.CoreCmpOrd.cmp_loop.body
+  {T : Type _} {N : Std.Usize} (cmpOrdInst : cmp.Ord T) (self : Array T N)
+  (other : Array T N) (i : Std.Usize) :
+  RustM (ControlFlow Std.Usize cmp.Ordering)
+  := do
+  if i < N
+  then
+    let t ← rust_primitives.slice.array_index self i
+    let t1 ← rust_primitives.slice.array_index other i
+    let o ← cmpOrdInst.cmp t t1
+    match o with
+    | cmp.Ordering.Less => ok (done cmp.Ordering.Less)
+    | cmp.Ordering.Equal => let i1 ← i + 1#usize
+                            ok (cont i1)
+    | cmp.Ordering.Greater => ok (done cmp.Ordering.Greater)
+  else ok (done cmp.Ordering.Equal)
+
+/-- [core_models::array::ordering::{impl core_models::cmp::Ord for [T; N]}::cmp]: loop 0:
+    Source: 'core-models/src/core/array.rs', lines 337:12-345:9
+    Visibility: public -/
+@[rust_loop]
+def Array.Insts.CoreCmpOrd.cmp_loop
+  {T : Type _} {N : Std.Usize} (cmpOrdInst : cmp.Ord T) (self : Array T N)
+  (other : Array T N) (i : Std.Usize) :
+  RustM cmp.Ordering
+  := do
+  loop
+    (fun i1 => Array.Insts.CoreCmpOrd.cmp_loop.body cmpOrdInst self
+      other i1)
+    i
+
+/-- [core_models::array::ordering::{impl core_models::cmp::Ord for [T; N]}::cmp]:
+    Source: 'core-models/src/core/array.rs', lines 335:8-345:9
+    Visibility: public -/
+@[reducible]
+def Array.Insts.CoreCmpOrd.cmp
+  {T : Type _} {N : Std.Usize} (cmpOrdInst : cmp.Ord T) (self : Array T N)
+  (other : Array T N) :
+  RustM cmp.Ordering
+  := do
+  Array.Insts.CoreCmpOrd.cmp_loop cmpOrdInst self other 0#usize
+
+/-- Trait implementation: [core_models::array::ordering::{impl core_models::cmp::Ord for [T; N]}]
+    Source: 'core-models/src/core/array.rs', lines 334:4-346:5 -/
+@[reducible]
+impl_def Array.Insts.CoreCmpOrd {T : Type _} (N : Std.Usize) (cmpOrdInst
+  : cmp.Ord T) : cmp.Ord (Array T N) := {
+  EqInst := Array.Insts.CoreCmpEq N cmpOrdInst.EqInst
+  PartialOrdInst := Array.Insts.CoreCmpPartialOrdArray N
+    cmpOrdInst.PartialOrdInst
+  cmp := Array.Insts.CoreCmpOrd.cmp cmpOrdInst
+  max := cmp.Ord.max.default (Array.Insts.CoreCmpOrd N cmpOrdInst)
+  min := cmp.Ord.min.default (Array.Insts.CoreCmpOrd N cmpOrdInst)
+  clamp := cmp.Ord.clamp.default (Array.Insts.CoreCmpOrd N cmpOrdInst)
+}
+
+/-- [core_models::bool::{core_models::bool::bool}::then_some]:
+    Source: 'core-models/src/core/bool.rs', lines 11:4-13:5
+    Visibility: public -/
+def bool.Bool.then_some
+  {T : Type _} (b : Bool) (t : T) : RustM (option.Option T) := do
+  if b
+  then ok (option.Option.Some t)
+  else ok option.Option.None
+
+/-- [core_models::bool::{core_models::bool::bool}::then]:
+    Source: 'core-models/src/core/bool.rs', lines 17:4-19:5
+    Visibility: public -/
+def bool.Bool.then
+  {T : Type _} {F : Type _} (coreopsfunctionFnOnceFTupleTInst :
+  core.ops.function.FnOnce F Unit T) (b : Bool) (f : F) :
+  RustM (option.Option T)
+  := do
+  if b
+  then
+    let t ← coreopsfunctionFnOnceFTupleTInst.call_once f ()
+    ok (option.Option.Some t)
+  else ok option.Option.None
+
+/-- [core_models::borrow::{impl core_models::borrow::Borrow<T> for &'_0 T}::borrow]:
+    Source: 'core-models/src/core/borrow.rs', lines 9:4-11:5 -/
+def Shared0T.Insts.CoreBorrowBorrow.borrow
+  {T : Type _} (self : T) : RustM T := do
+  ok self
+
+/-- Trait implementation: [core_models::borrow::{impl core_models::borrow::Borrow<T> for &'_0 T}]
+    Source: 'core-models/src/core/borrow.rs', lines 8:0-12:1 -/
+@[reducible]
+def Shared0T.Insts.CoreBorrowBorrow (T : Type _) : borrow.Borrow T T
+  := {
+  borrow := Shared0T.Insts.CoreBorrowBorrow.borrow
+}
+
+/-- [core_models::borrow::{impl core_models::borrow::Borrow<[T]> for [T; N]}::borrow]:
+    Source: 'core-models/src/core/borrow.rs', lines 18:4-20:5 -/
+def Array.Insts.CoreBorrowBorrowSlice.borrow
+  {T : Type _} {N : Std.Usize} (self : Array T N) : RustM (Slice T) := do
+  rust_primitives.slice.array_as_slice self
+
+/-- Trait implementation: [core_models::borrow::{impl core_models::borrow::Borrow<[T]> for [T; N]}]
+    Source: 'core-models/src/core/borrow.rs', lines 17:0-21:1 -/
+@[reducible]
+def Array.Insts.CoreBorrowBorrowSlice (T : Type _) (N : Std.Usize) :
+  borrow.Borrow (Array T N) (Slice T) := {
+  borrow := Array.Insts.CoreBorrowBorrowSlice.borrow
+}
+
 /-- [core_models::clone::Clone::clone_from]:
     Source: 'core-models/src/core/clone.rs', lines 19:4-24:5
     Visibility: public -/
@@ -885,29 +1266,21 @@ def cmp.Neq.Blanket {T : Type _} (PartialEqInst : cmp.PartialEq T T) : cmp.Neq
 }
 
 /-- [core_models::cmp::max]:
-    Source: 'core-models/src/core/cmp.rs', lines 166:0-171:1
+    Source: 'core-models/src/core/cmp.rs', lines 214:0-216:1
     Visibility: public -/
 def cmp.max
   {T : Type _} (OrdInst : cmp.Ord T) (v1 : T) (v2 : T) : RustM T := do
-  let o ← OrdInst.cmp v1 v2
-  match o with
-  | cmp.Ordering.Less => ok v2
-  | cmp.Ordering.Equal => ok v2
-  | cmp.Ordering.Greater => ok v1
+  OrdInst.max v1 v2
 
 /-- [core_models::cmp::min]:
-    Source: 'core-models/src/core/cmp.rs', lines 174:0-179:1
+    Source: 'core-models/src/core/cmp.rs', lines 220:0-222:1
     Visibility: public -/
 def cmp.min
   {T : Type _} (OrdInst : cmp.Ord T) (v1 : T) (v2 : T) : RustM T := do
-  let o ← OrdInst.cmp v1 v2
-  match o with
-  | cmp.Ordering.Less => ok v1
-  | cmp.Ordering.Equal => ok v1
-  | cmp.Ordering.Greater => ok v2
+  OrdInst.min v1 v2
 
 /-- [core_models::cmp::{impl core_models::cmp::PartialEq<core_models::cmp::Reverse<T>> for core_models::cmp::Reverse<T>}::eq]:
-    Source: 'core-models/src/core/cmp.rs', lines 195:4-197:5
+    Source: 'core-models/src/core/cmp.rs', lines 256:4-258:5
     Visibility: public -/
 def cmp.Reverse.Insts.CoreCmpPartialEqReverse.eq
   {T : Type _} (PartialEqInst : cmp.PartialEq T T) (self : cmp.Reverse T)
@@ -917,7 +1290,7 @@ def cmp.Reverse.Insts.CoreCmpPartialEqReverse.eq
   PartialEqInst.eq other self
 
 /-- [core_models::cmp::{impl core_models::cmp::PartialEq<core_models::cmp::Reverse<T>> for core_models::cmp::Reverse<T>}::ne]:
-    Source: 'core-models/src/core/cmp.rs', lines 192:4-194:5
+    Source: 'core-models/src/core/cmp.rs', lines 253:4-255:5
     Visibility: public -/
 def cmp.Reverse.Insts.CoreCmpPartialEqReverse.ne
   {T : Type _} (PartialEqInst : cmp.PartialEq T T) (self : cmp.Reverse T)
@@ -930,7 +1303,7 @@ def cmp.Reverse.Insts.CoreCmpPartialEqReverse.ne
   ok (b = false)
 
 /-- Trait implementation: [core_models::cmp::{impl core_models::cmp::PartialEq<core_models::cmp::Reverse<T>> for core_models::cmp::Reverse<T>}]
-    Source: 'core-models/src/core/cmp.rs', lines 190:0-198:1 -/
+    Source: 'core-models/src/core/cmp.rs', lines 251:0-259:1 -/
 @[reducible]
 def cmp.Reverse.Insts.CoreCmpPartialEqReverse {T : Type _}
   (PartialEqInst : cmp.PartialEq T T) : cmp.PartialEq (cmp.Reverse T)
@@ -940,7 +1313,7 @@ def cmp.Reverse.Insts.CoreCmpPartialEqReverse {T : Type _}
 }
 
 /-- [core_models::cmp::{impl core_models::cmp::PartialOrd<core_models::cmp::Reverse<T>> for core_models::cmp::Reverse<T>}::partial_cmp]:
-    Source: 'core-models/src/core/cmp.rs', lines 185:4-187:5
+    Source: 'core-models/src/core/cmp.rs', lines 246:4-248:5
     Visibility: public -/
 def cmp.Reverse.Insts.CoreCmpPartialOrdReverse.partial_cmp
   {T : Type _} (PartialOrdInst : cmp.PartialOrd T T) (self : cmp.Reverse T)
@@ -950,7 +1323,7 @@ def cmp.Reverse.Insts.CoreCmpPartialOrdReverse.partial_cmp
   PartialOrdInst.partial_cmp other self
 
 /-- Trait implementation: [core_models::cmp::{impl core_models::cmp::PartialOrd<core_models::cmp::Reverse<T>> for core_models::cmp::Reverse<T>}]
-    Source: 'core-models/src/core/cmp.rs', lines 184:0-188:1 -/
+    Source: 'core-models/src/core/cmp.rs', lines 245:0-249:1 -/
 @[reducible]
 impl_def cmp.Reverse.Insts.CoreCmpPartialOrdReverse {T : Type _}
   (PartialOrdInst : cmp.PartialOrd T T) : cmp.PartialOrd (cmp.Reverse T)
@@ -970,7 +1343,7 @@ impl_def cmp.Reverse.Insts.CoreCmpPartialOrdReverse {T : Type _}
 }
 
 /-- Trait implementation: [core_models::cmp::{impl core_models::cmp::Eq for core_models::cmp::Reverse<T>}]
-    Source: 'core-models/src/core/cmp.rs', lines 200:0-200:32 -/
+    Source: 'core-models/src/core/cmp.rs', lines 261:0-261:32 -/
 @[reducible]
 def cmp.Reverse.Insts.CoreCmpEq {T : Type _} (EqInst : cmp.Eq T) :
   cmp.Eq (cmp.Reverse T) := {
@@ -979,7 +1352,7 @@ def cmp.Reverse.Insts.CoreCmpEq {T : Type _} (EqInst : cmp.Eq T) :
 }
 
 /-- [core_models::cmp::{impl core_models::cmp::Ord for core_models::cmp::Reverse<T>}::cmp]:
-    Source: 'core-models/src/core/cmp.rs', lines 203:4-205:5
+    Source: 'core-models/src/core/cmp.rs', lines 264:4-266:5
     Visibility: public -/
 def cmp.Reverse.Insts.CoreCmpOrd.cmp
   {T : Type _} (OrdInst : cmp.Ord T) (self : cmp.Reverse T)
@@ -989,18 +1362,21 @@ def cmp.Reverse.Insts.CoreCmpOrd.cmp
   OrdInst.cmp other self
 
 /-- Trait implementation: [core_models::cmp::{impl core_models::cmp::Ord for core_models::cmp::Reverse<T>}]
-    Source: 'core-models/src/core/cmp.rs', lines 202:0-206:1 -/
+    Source: 'core-models/src/core/cmp.rs', lines 263:0-267:1 -/
 @[reducible]
-def cmp.Reverse.Insts.CoreCmpOrd {T : Type _} (OrdInst : cmp.Ord T) :
-  cmp.Ord (cmp.Reverse T) := {
+impl_def cmp.Reverse.Insts.CoreCmpOrd {T : Type _} (OrdInst : cmp.Ord T)
+  : cmp.Ord (cmp.Reverse T) := {
   EqInst := cmp.Reverse.Insts.CoreCmpEq OrdInst.EqInst
   PartialOrdInst := cmp.Reverse.Insts.CoreCmpPartialOrdReverse
     OrdInst.PartialOrdInst
   cmp := cmp.Reverse.Insts.CoreCmpOrd.cmp OrdInst
+  max := cmp.Ord.max.default (cmp.Reverse.Insts.CoreCmpOrd OrdInst)
+  min := cmp.Ord.min.default (cmp.Reverse.Insts.CoreCmpOrd OrdInst)
+  clamp := cmp.Ord.clamp.default (cmp.Reverse.Insts.CoreCmpOrd OrdInst)
 }
 
 /-- [core_models::cmp::{core_models::cmp::Ordering}::is_eq]:
-    Source: 'core-models/src/core/cmp.rs', lines 263:4-265:5
+    Source: 'core-models/src/core/cmp.rs', lines 324:4-326:5
     Visibility: public -/
 def cmp.Ordering.is_eq (self : cmp.Ordering) : RustM Bool := do
   match self with
@@ -1009,7 +1385,7 @@ def cmp.Ordering.is_eq (self : cmp.Ordering) : RustM Bool := do
   | cmp.Ordering.Greater => ok false
 
 /-- [core_models::cmp::{core_models::cmp::Ordering}::is_ne]:
-    Source: 'core-models/src/core/cmp.rs', lines 267:4-269:5
+    Source: 'core-models/src/core/cmp.rs', lines 328:4-330:5
     Visibility: public -/
 def cmp.Ordering.is_ne (self : cmp.Ordering) : RustM Bool := do
   match self with
@@ -1018,7 +1394,7 @@ def cmp.Ordering.is_ne (self : cmp.Ordering) : RustM Bool := do
   | cmp.Ordering.Greater => ok true
 
 /-- [core_models::cmp::{core_models::cmp::Ordering}::is_lt]:
-    Source: 'core-models/src/core/cmp.rs', lines 271:4-273:5
+    Source: 'core-models/src/core/cmp.rs', lines 332:4-334:5
     Visibility: public -/
 def cmp.Ordering.is_lt (self : cmp.Ordering) : RustM Bool := do
   match self with
@@ -1027,7 +1403,7 @@ def cmp.Ordering.is_lt (self : cmp.Ordering) : RustM Bool := do
   | cmp.Ordering.Greater => ok false
 
 /-- [core_models::cmp::{core_models::cmp::Ordering}::is_gt]:
-    Source: 'core-models/src/core/cmp.rs', lines 275:4-277:5
+    Source: 'core-models/src/core/cmp.rs', lines 336:4-338:5
     Visibility: public -/
 def cmp.Ordering.is_gt (self : cmp.Ordering) : RustM Bool := do
   match self with
@@ -1036,7 +1412,7 @@ def cmp.Ordering.is_gt (self : cmp.Ordering) : RustM Bool := do
   | cmp.Ordering.Greater => ok true
 
 /-- [core_models::cmp::{core_models::cmp::Ordering}::is_le]:
-    Source: 'core-models/src/core/cmp.rs', lines 279:4-281:5
+    Source: 'core-models/src/core/cmp.rs', lines 340:4-342:5
     Visibility: public -/
 def cmp.Ordering.is_le (self : cmp.Ordering) : RustM Bool := do
   match self with
@@ -1045,7 +1421,7 @@ def cmp.Ordering.is_le (self : cmp.Ordering) : RustM Bool := do
   | cmp.Ordering.Greater => ok false
 
 /-- [core_models::cmp::{core_models::cmp::Ordering}::is_ge]:
-    Source: 'core-models/src/core/cmp.rs', lines 283:4-285:5
+    Source: 'core-models/src/core/cmp.rs', lines 344:4-346:5
     Visibility: public -/
 def cmp.Ordering.is_ge (self : cmp.Ordering) : RustM Bool := do
   match self with
@@ -1054,7 +1430,7 @@ def cmp.Ordering.is_ge (self : cmp.Ordering) : RustM Bool := do
   | cmp.Ordering.Greater => ok true
 
 /-- [core_models::cmp::{core_models::cmp::Ordering}::reverse]:
-    Source: 'core-models/src/core/cmp.rs', lines 287:4-293:5
+    Source: 'core-models/src/core/cmp.rs', lines 348:4-354:5
     Visibility: public -/
 def cmp.Ordering.reverse (self : cmp.Ordering) : RustM cmp.Ordering := do
   match self with
@@ -1063,7 +1439,7 @@ def cmp.Ordering.reverse (self : cmp.Ordering) : RustM cmp.Ordering := do
   | cmp.Ordering.Greater => ok cmp.Ordering.Less
 
 /-- [core_models::cmp::{core_models::cmp::Ordering}::then]:
-    Source: 'core-models/src/core/cmp.rs', lines 295:4-300:5
+    Source: 'core-models/src/core/cmp.rs', lines 356:4-361:5
     Visibility: public -/
 def cmp.Ordering.then
   (self : cmp.Ordering) (other : cmp.Ordering) : RustM cmp.Ordering := do
@@ -1073,7 +1449,7 @@ def cmp.Ordering.then
   | cmp.Ordering.Greater => ok cmp.Ordering.Greater
 
 /-- [core_models::cmp::{core_models::cmp::Ordering}::then_with]:
-    Source: 'core-models/src/core/cmp.rs', lines 302:4-307:5
+    Source: 'core-models/src/core/cmp.rs', lines 363:4-368:5
     Visibility: public -/
 def cmp.Ordering.then_with
   {F : Type _} (coreopsfunctionFnOnceFTupleOrderingInst :
@@ -1087,14 +1463,8 @@ def cmp.Ordering.then_with
     coreopsfunctionFnOnceFTupleOrderingInst.call_once f ()
   | cmp.Ordering.Greater => ok cmp.Ordering.Greater
 
-/-- [core_models::panicking::internal::panic]:
-    Source: 'core-models/src/core/panicking.rs', lines 38:4-40:5
-    Visibility: public -/
-def panicking.internal.panic (T : Type _) : RustM T := do
-  fail Error.panic
-
 /-- [core_models::cmp::clamp]:
-    Source: 'core-models/src/core/cmp.rs', lines 312:0-324:1
+    Source: 'core-models/src/core/cmp.rs', lines 373:0-385:1
     Visibility: public -/
 def cmp.clamp
   {T : Type _} (OrdInst : cmp.Ord T) (value : T) (min : T) (max : T) :
@@ -1117,21 +1487,21 @@ def cmp.clamp
     | cmp.Ordering.Greater => ok max
 
 /-- [core_models::cmp::{impl core_models::cmp::PartialEq<()> for ()}::ne]:
-    Source: 'core-models/src/core/cmp.rs', lines 335:4-337:5
+    Source: 'core-models/src/core/cmp.rs', lines 396:4-398:5
     Visibility: public -/
 def Tuple.Insts.CoreCmpPartialEqTuple.ne
   (_ : Unit) (_ : Unit) : RustM Bool := do
   ok false
 
 /-- [core_models::cmp::{impl core_models::cmp::PartialEq<()> for ()}::eq]:
-    Source: 'core-models/src/core/cmp.rs', lines 331:4-333:5
+    Source: 'core-models/src/core/cmp.rs', lines 392:4-394:5
     Visibility: public -/
 def Tuple.Insts.CoreCmpPartialEqTuple.eq
   (_ : Unit) (_ : Unit) : RustM Bool := do
   ok true
 
 /-- Trait implementation: [core_models::cmp::{impl core_models::cmp::PartialEq<()> for ()}]
-    Source: 'core-models/src/core/cmp.rs', lines 330:0-338:1 -/
+    Source: 'core-models/src/core/cmp.rs', lines 391:0-399:1 -/
 @[reducible]
 def Tuple.Insts.CoreCmpPartialEqTuple : cmp.PartialEq Unit Unit := {
   eq := Tuple.Insts.CoreCmpPartialEqTuple.eq
@@ -1139,21 +1509,21 @@ def Tuple.Insts.CoreCmpPartialEqTuple : cmp.PartialEq Unit Unit := {
 }
 
 /-- Trait implementation: [core_models::cmp::{impl core_models::cmp::Eq for ()}]
-    Source: 'core-models/src/core/cmp.rs', lines 341:0-341:17 -/
+    Source: 'core-models/src/core/cmp.rs', lines 402:0-402:17 -/
 @[reducible]
 def Tuple.Insts.CoreCmpEq : cmp.Eq Unit := {
   PartialEqInst := Tuple.Insts.CoreCmpPartialEqTuple
 }
 
 /-- [core_models::cmp::{impl core_models::cmp::PartialOrd<()> for ()}::partial_cmp]:
-    Source: 'core-models/src/core/cmp.rs', lines 345:4-347:5
+    Source: 'core-models/src/core/cmp.rs', lines 406:4-408:5
     Visibility: public -/
 def Tuple.Insts.CoreCmpPartialOrdTuple.partial_cmp
   (_ : Unit) (_ : Unit) : RustM (option.Option cmp.Ordering) := do
   ok (option.Option.Some cmp.Ordering.Equal)
 
 /-- Trait implementation: [core_models::cmp::{impl core_models::cmp::PartialOrd<()> for ()}]
-    Source: 'core-models/src/core/cmp.rs', lines 344:0-348:1 -/
+    Source: 'core-models/src/core/cmp.rs', lines 405:0-409:1 -/
 @[reducible]
 impl_def Tuple.Insts.CoreCmpPartialOrdTuple : cmp.PartialOrd Unit Unit
   := {
@@ -1166,23 +1536,26 @@ impl_def Tuple.Insts.CoreCmpPartialOrdTuple : cmp.PartialOrd Unit Unit
 }
 
 /-- [core_models::cmp::{impl core_models::cmp::Ord for ()}::cmp]:
-    Source: 'core-models/src/core/cmp.rs', lines 352:4-354:5
+    Source: 'core-models/src/core/cmp.rs', lines 413:4-415:5
     Visibility: public -/
 def Tuple.Insts.CoreCmpOrd.cmp
   (_ : Unit) (_ : Unit) : RustM cmp.Ordering := do
   ok cmp.Ordering.Equal
 
 /-- Trait implementation: [core_models::cmp::{impl core_models::cmp::Ord for ()}]
-    Source: 'core-models/src/core/cmp.rs', lines 351:0-355:1 -/
+    Source: 'core-models/src/core/cmp.rs', lines 412:0-416:1 -/
 @[reducible]
-def Tuple.Insts.CoreCmpOrd : cmp.Ord Unit := {
+impl_def Tuple.Insts.CoreCmpOrd : cmp.Ord Unit := {
   EqInst := Tuple.Insts.CoreCmpEq
   PartialOrdInst := Tuple.Insts.CoreCmpPartialOrdTuple
   cmp := Tuple.Insts.CoreCmpOrd.cmp
+  max := cmp.Ord.max.default Tuple.Insts.CoreCmpOrd
+  min := cmp.Ord.min.default Tuple.Insts.CoreCmpOrd
+  clamp := cmp.Ord.clamp.default Tuple.Insts.CoreCmpOrd
 }
 
 /-- [core_models::cmp::{impl core_models::cmp::PartialEq<core_models::cmp::Ordering> for core_models::cmp::Ordering}::eq]:
-    Source: 'core-models/src/core/cmp.rs', lines 360:4-367:5
+    Source: 'core-models/src/core/cmp.rs', lines 421:4-428:5
     Visibility: public -/
 def cmp.Ordering.Insts.CoreCmpPartialEqOrdering.eq
   (self : cmp.Ordering) (other : cmp.Ordering) : RustM Bool := do
@@ -1204,7 +1577,7 @@ def cmp.Ordering.Insts.CoreCmpPartialEqOrdering.eq
     | cmp.Ordering.Greater => ok true
 
 /-- Trait implementation: [core_models::cmp::{impl core_models::cmp::PartialEq<core_models::cmp::Ordering> for core_models::cmp::Ordering}]
-    Source: 'core-models/src/core/cmp.rs', lines 359:0-368:1 -/
+    Source: 'core-models/src/core/cmp.rs', lines 420:0-429:1 -/
 @[reducible]
 impl_def cmp.Ordering.Insts.CoreCmpPartialEqOrdering : cmp.PartialEq
   cmp.Ordering cmp.Ordering := {
@@ -1214,7 +1587,7 @@ impl_def cmp.Ordering.Insts.CoreCmpPartialEqOrdering : cmp.PartialEq
 }
 
 /-- Trait implementation: [core_models::cmp::{impl core_models::cmp::Eq for core_models::cmp::Ordering}]
-    Source: 'core-models/src/core/cmp.rs', lines 372:0-372:23 -/
+    Source: 'core-models/src/core/cmp.rs', lines 433:0-433:23 -/
 @[reducible]
 def cmp.Ordering.Insts.CoreCmpEq : cmp.Eq cmp.Ordering := {
   PartialEqInst := cmp.Ordering.Insts.CoreCmpPartialEqOrdering
@@ -1887,14 +2260,14 @@ def I128.Insts.CoreConvertFromU64 : convert.From Std.I128 Std.U64 := {
 
 /-
 /-- [core_models::num::{core_models::num::u8}::MAX]
-    Source: 'core-models/src/core/num/mod.rs', lines 27:12-27:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 27:12-27:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U8.MAX : Std.U8 := 255#u8
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-
 /-- [core_models::num::{core_models::num::u8}::MIN]
-    Source: 'core-models/src/core/num/mod.rs', lines 25:12-25:37; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 25:12-25:37; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U8.MIN : Std.U8 := 0#u8
 -/  -- provided by CoreModels.Core.FunsPrologue
@@ -1947,14 +2320,14 @@ def U8.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
 
 /-
 /-- [core_models::num::{core_models::num::u16}::MAX]
-    Source: 'core-models/src/core/num/mod.rs', lines 27:12-27:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 27:12-27:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U16.MAX : Std.U16 := 65535#u16
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-
 /-- [core_models::num::{core_models::num::u16}::MIN]
-    Source: 'core-models/src/core/num/mod.rs', lines 25:12-25:37; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 25:12-25:37; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U16.MIN : Std.U16 := 0#u16
 -/  -- provided by CoreModels.Core.FunsPrologue
@@ -2030,14 +2403,14 @@ def U16.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
 
 /-
 /-- [core_models::num::{core_models::num::u32}::MAX]
-    Source: 'core-models/src/core/num/mod.rs', lines 27:12-27:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 27:12-27:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U32.MAX : Std.U32 := 4294967295#u32
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-
 /-- [core_models::num::{core_models::num::u32}::MIN]
-    Source: 'core-models/src/core/num/mod.rs', lines 25:12-25:37; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 25:12-25:37; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U32.MIN : Std.U32 := 0#u32
 -/  -- provided by CoreModels.Core.FunsPrologue
@@ -2067,7 +2440,7 @@ def U32.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
 
 /-
 /-- [core_models::num::{core_models::num::usize}::MAX]
-    Source: 'core-models/src/core/num/mod.rs', lines 27:12-27:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 27:12-27:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.Usize.MAX : RustM Std.Usize := rust_primitives.arithmetic.USIZE_MAX
@@ -2075,7 +2448,7 @@ def num.Usize.MAX : RustM Std.Usize := rust_primitives.arithmetic.USIZE_MAX
 
 /-
 /-- [core_models::num::{core_models::num::usize}::MIN]
-    Source: 'core-models/src/core/num/mod.rs', lines 25:12-25:37; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 25:12-25:37; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 @[global_simps, irreducible] def num.Usize.MIN : Std.Usize := 0#usize
 -/  -- provided by CoreModels.Core.FunsPrologue
@@ -2181,7 +2554,7 @@ def U32.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
 
 /-
 /-- [core_models::num::{core_models::num::u64}::MAX]
-    Source: 'core-models/src/core/num/mod.rs', lines 27:12-27:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 27:12-27:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.U64.MAX : Std.U64 := 18446744073709551615#u64
@@ -2189,7 +2562,7 @@ def num.U64.MAX : Std.U64 := 18446744073709551615#u64
 
 /-
 /-- [core_models::num::{core_models::num::u64}::MIN]
-    Source: 'core-models/src/core/num/mod.rs', lines 25:12-25:37; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 25:12-25:37; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U64.MIN : Std.U64 := 0#u64
 -/  -- provided by CoreModels.Core.FunsPrologue
@@ -2347,14 +2720,14 @@ def U64.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
 
 /-
 /-- [core_models::num::{core_models::num::i8}::MAX]
-    Source: 'core-models/src/core/num/mod.rs', lines 298:12-298:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 323:12-323:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 @[global_simps, irreducible] def num.I8.MAX : Std.I8 := 127#i8
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-
 /-- [core_models::num::{core_models::num::i8}::MIN]
-    Source: 'core-models/src/core/num/mod.rs', lines 296:12-296:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 321:12-321:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 @[global_simps, irreducible] def num.I8.MIN : Std.I8 := (-128)#i8
 -/  -- provided by CoreModels.Core.FunsPrologue
@@ -2407,14 +2780,14 @@ def I8.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
 
 /-
 /-- [core_models::num::{core_models::num::i16}::MAX]
-    Source: 'core-models/src/core/num/mod.rs', lines 298:12-298:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 323:12-323:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 @[global_simps, irreducible] def num.I16.MAX : Std.I16 := 32767#i16
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-
 /-- [core_models::num::{core_models::num::i16}::MIN]
-    Source: 'core-models/src/core/num/mod.rs', lines 296:12-296:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 321:12-321:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 @[global_simps, irreducible] def num.I16.MIN : Std.I16 := (-32768)#i16
 -/  -- provided by CoreModels.Core.FunsPrologue
@@ -2490,14 +2863,14 @@ def I16.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
 
 /-
 /-- [core_models::num::{core_models::num::i32}::MAX]
-    Source: 'core-models/src/core/num/mod.rs', lines 298:12-298:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 323:12-323:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 @[global_simps, irreducible] def num.I32.MAX : Std.I32 := 2147483647#i32
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-
 /-- [core_models::num::{core_models::num::i32}::MIN]
-    Source: 'core-models/src/core/num/mod.rs', lines 296:12-296:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 321:12-321:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 @[global_simps, irreducible] def num.I32.MIN : Std.I32 := (-2147483648)#i32
 -/  -- provided by CoreModels.Core.FunsPrologue
@@ -2527,7 +2900,7 @@ def I32.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
 
 /-
 /-- [core_models::num::{core_models::num::isize}::MAX]
-    Source: 'core-models/src/core/num/mod.rs', lines 298:12-298:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 323:12-323:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.Isize.MAX : RustM Std.Isize := rust_primitives.arithmetic.ISIZE_MAX
@@ -2535,7 +2908,7 @@ def num.Isize.MAX : RustM Std.Isize := rust_primitives.arithmetic.ISIZE_MAX
 
 /-
 /-- [core_models::num::{core_models::num::isize}::MIN]
-    Source: 'core-models/src/core/num/mod.rs', lines 296:12-296:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 321:12-321:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.Isize.MIN : RustM Std.Isize := rust_primitives.arithmetic.ISIZE_MIN
@@ -2643,7 +3016,7 @@ def I32.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
 
 /-
 /-- [core_models::num::{core_models::num::i64}::MAX]
-    Source: 'core-models/src/core/num/mod.rs', lines 298:12-298:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 323:12-323:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.I64.MAX : Std.I64 := 9223372036854775807#i64
@@ -2651,7 +3024,7 @@ def num.I64.MAX : Std.I64 := 9223372036854775807#i64
 
 /-
 /-- [core_models::num::{core_models::num::i64}::MIN]
-    Source: 'core-models/src/core/num/mod.rs', lines 296:12-296:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 321:12-321:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.I64.MIN : Std.I64 := (-9223372036854775808)#i64
@@ -3155,7 +3528,7 @@ def I64.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
 
 /-
 /-- [core_models::num::{core_models::num::i128}::MAX]
-    Source: 'core-models/src/core/num/mod.rs', lines 298:12-298:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 323:12-323:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.I128.MAX : Std.I128 := 170141183460469231731687303715884105727#i128
@@ -3383,7 +3756,7 @@ def U64.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
 
 /-
 /-- [core_models::num::{core_models::num::u128}::MAX]
-    Source: 'core-models/src/core/num/mod.rs', lines 27:12-27:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 27:12-27:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.U128.MAX : Std.U128 := 340282366920938463463374607431768211455#u128
@@ -4971,8 +5344,14 @@ def fmt.Arguments.write_fmt
   := do
   ok (result.Result.Ok (), f)
 
+/-- [core_models::fmt::{core_models::fmt::Arguments<'a>}::from_str]:
+    Source: 'core-models/src/core/fmt.rs', lines 256:4-258:5
+    Visibility: public -/
+def fmt.Arguments.from_str (_s : Str) : RustM fmt.Arguments := do
+  ok ()
+
 /-- [core_models::fmt::rt::{core_models::fmt::rt::Argument<'a>}::none]:
-    Source: 'core-models/src/core/fmt.rs', lines 332:8-334:9 -/
+    Source: 'core-models/src/core/fmt.rs', lines 334:8-336:9 -/
 def fmt.rt.Argument.none : RustM (Array fmt.rt.Argument 0#usize) := do
   ok (Std.Array.empty fmt.rt.Argument)
 
@@ -6891,7 +7270,7 @@ def iter.range.Step.backward_unchecked.default
   StepInst.backward start count
 
 /-- [core_models::num::{core_models::num::u8}::unchecked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 79:12-81:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 79:12-81:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.unchecked_sub (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   x - y
@@ -6913,14 +7292,14 @@ def option.Option.unwrap {T : Type _} (self : option.Option T) : RustM T := do
   | option.Option.None => panicking.internal.panic T
 
 /-- [core_models::num::{core_models::num::u8}::overflowing_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 65:12-67:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 65:12-67:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.overflowing_sub
   (x : Std.U8) (y : Std.U8) : RustM (Std.U8 × Bool) := do
   rust_primitives.arithmetic.overflowing_sub_u8 x y
 
 /-- [core_models::num::{core_models::num::u8}::checked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 69:12-76:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 69:12-76:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.checked_sub
   (x : Std.U8) (y : Std.U8) : RustM (option.Option Std.U8) := do
@@ -6948,7 +7327,7 @@ def U8.Insts.CoreIterRangeStep.backward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::u8}::unchecked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 53:12-55:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 53:12-55:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.unchecked_add (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   x + y
@@ -6962,14 +7341,14 @@ def U8.Insts.CoreIterRangeStep.forward_unchecked
   num.U8.unchecked_add start i
 
 /-- [core_models::num::{core_models::num::u8}::overflowing_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.overflowing_add
   (x : Std.U8) (y : Std.U8) : RustM (Std.U8 × Bool) := do
   rust_primitives.arithmetic.overflowing_add_u8 x y
 
 /-- [core_models::num::{core_models::num::u8}::checked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 43:12-50:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 43:12-50:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.checked_add
   (x : Std.U8) (y : Std.U8) : RustM (option.Option Std.U8) := do
@@ -7026,14 +7405,14 @@ def U8.Insts.CoreIterRangeStep : iter.range.Step Std.U8 := {
 }
 
 /-- [core_models::num::{core_models::num::i8}::overflowing_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 335:12-337:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 360:12-362:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.overflowing_sub
   (x : Std.I8) (y : Std.I8) : RustM (Std.I8 × Bool) := do
   rust_primitives.arithmetic.overflowing_sub_i8 x y
 
 /-- [core_models::num::{core_models::num::i8}::checked_sub_unsigned]:
-    Source: 'core-models/src/core/num/mod.rs', lines 364:12-371:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 389:12-396:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.checked_sub_unsigned
   (x : Std.I8) (y : Std.U8) : RustM (option.Option Std.I8) := do
@@ -7054,7 +7433,7 @@ def I8.Insts.CoreIterRangeStep.backward_unchecked
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i8}::wrapping_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 327:12-329:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 352:12-354:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.wrapping_sub (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   rust_primitives.arithmetic.wrapping_sub_i8 x y
@@ -7083,14 +7462,14 @@ def I8.Insts.CoreIterRangeStep.backward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i8}::overflowing_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 309:12-311:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 334:12-336:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.overflowing_add
   (x : Std.I8) (y : Std.I8) : RustM (Std.I8 × Bool) := do
   rust_primitives.arithmetic.overflowing_add_i8 x y
 
 /-- [core_models::num::{core_models::num::i8}::checked_add_unsigned]:
-    Source: 'core-models/src/core/num/mod.rs', lines 353:12-362:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 378:12-387:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.checked_add_unsigned
   (x : Std.I8) (y : Std.U8) : RustM (option.Option Std.I8) := do
@@ -7111,7 +7490,7 @@ def I8.Insts.CoreIterRangeStep.forward_unchecked
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i8}::wrapping_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 301:12-303:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.wrapping_add (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   rust_primitives.arithmetic.wrapping_add_i8 x y
@@ -7140,7 +7519,7 @@ def I8.Insts.CoreIterRangeStep.forward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::isize}::wrapping_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 327:12-329:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 352:12-354:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.wrapping_sub
   (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
@@ -7178,7 +7557,7 @@ def I8.Insts.CoreIterRangeStep : iter.range.Step Std.I8 := {
 }
 
 /-- [core_models::num::{core_models::num::u16}::unchecked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 79:12-81:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 79:12-81:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.unchecked_sub (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   x - y
@@ -7192,14 +7571,14 @@ def U16.Insts.CoreIterRangeStep.backward_unchecked
   num.U16.unchecked_sub start i
 
 /-- [core_models::num::{core_models::num::u16}::overflowing_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 65:12-67:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 65:12-67:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.overflowing_sub
   (x : Std.U16) (y : Std.U16) : RustM (Std.U16 × Bool) := do
   rust_primitives.arithmetic.overflowing_sub_u16 x y
 
 /-- [core_models::num::{core_models::num::u16}::checked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 69:12-76:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 69:12-76:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.checked_sub
   (x : Std.U16) (y : Std.U16) : RustM (option.Option Std.U16) := do
@@ -7227,7 +7606,7 @@ def U16.Insts.CoreIterRangeStep.backward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::u16}::unchecked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 53:12-55:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 53:12-55:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.unchecked_add (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   x + y
@@ -7241,14 +7620,14 @@ def U16.Insts.CoreIterRangeStep.forward_unchecked
   num.U16.unchecked_add start i
 
 /-- [core_models::num::{core_models::num::u16}::overflowing_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.overflowing_add
   (x : Std.U16) (y : Std.U16) : RustM (Std.U16 × Bool) := do
   rust_primitives.arithmetic.overflowing_add_u16 x y
 
 /-- [core_models::num::{core_models::num::u16}::checked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 43:12-50:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 43:12-50:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.checked_add
   (x : Std.U16) (y : Std.U16) : RustM (option.Option Std.U16) := do
@@ -7305,14 +7684,14 @@ def U16.Insts.CoreIterRangeStep : iter.range.Step Std.U16 := {
 }
 
 /-- [core_models::num::{core_models::num::i16}::overflowing_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 335:12-337:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 360:12-362:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.overflowing_sub
   (x : Std.I16) (y : Std.I16) : RustM (Std.I16 × Bool) := do
   rust_primitives.arithmetic.overflowing_sub_i16 x y
 
 /-- [core_models::num::{core_models::num::i16}::checked_sub_unsigned]:
-    Source: 'core-models/src/core/num/mod.rs', lines 364:12-371:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 389:12-396:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.checked_sub_unsigned
   (x : Std.I16) (y : Std.U16) : RustM (option.Option Std.I16) := do
@@ -7333,7 +7712,7 @@ def I16.Insts.CoreIterRangeStep.backward_unchecked
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i16}::wrapping_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 327:12-329:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 352:12-354:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.wrapping_sub (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   rust_primitives.arithmetic.wrapping_sub_i16 x y
@@ -7362,14 +7741,14 @@ def I16.Insts.CoreIterRangeStep.backward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i16}::overflowing_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 309:12-311:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 334:12-336:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.overflowing_add
   (x : Std.I16) (y : Std.I16) : RustM (Std.I16 × Bool) := do
   rust_primitives.arithmetic.overflowing_add_i16 x y
 
 /-- [core_models::num::{core_models::num::i16}::checked_add_unsigned]:
-    Source: 'core-models/src/core/num/mod.rs', lines 353:12-362:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 378:12-387:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.checked_add_unsigned
   (x : Std.I16) (y : Std.U16) : RustM (option.Option Std.I16) := do
@@ -7390,7 +7769,7 @@ def I16.Insts.CoreIterRangeStep.forward_unchecked
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i16}::wrapping_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 301:12-303:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.wrapping_add (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   rust_primitives.arithmetic.wrapping_add_i16 x y
@@ -7450,7 +7829,7 @@ def I16.Insts.CoreIterRangeStep : iter.range.Step Std.I16 := {
 }
 
 /-- [core_models::num::{core_models::num::u32}::unchecked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 79:12-81:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 79:12-81:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.unchecked_sub (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   x - y
@@ -7464,14 +7843,14 @@ def U32.Insts.CoreIterRangeStep.backward_unchecked
   num.U32.unchecked_sub start i
 
 /-- [core_models::num::{core_models::num::u32}::overflowing_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 65:12-67:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 65:12-67:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.overflowing_sub
   (x : Std.U32) (y : Std.U32) : RustM (Std.U32 × Bool) := do
   rust_primitives.arithmetic.overflowing_sub_u32 x y
 
 /-- [core_models::num::{core_models::num::u32}::checked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 69:12-76:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 69:12-76:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.checked_sub
   (x : Std.U32) (y : Std.U32) : RustM (option.Option Std.U32) := do
@@ -7499,7 +7878,7 @@ def U32.Insts.CoreIterRangeStep.backward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::u32}::unchecked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 53:12-55:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 53:12-55:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.unchecked_add (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   x + y
@@ -7513,14 +7892,14 @@ def U32.Insts.CoreIterRangeStep.forward_unchecked
   num.U32.unchecked_add start i
 
 /-- [core_models::num::{core_models::num::u32}::overflowing_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.overflowing_add
   (x : Std.U32) (y : Std.U32) : RustM (Std.U32 × Bool) := do
   rust_primitives.arithmetic.overflowing_add_u32 x y
 
 /-- [core_models::num::{core_models::num::u32}::checked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 43:12-50:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 43:12-50:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.checked_add
   (x : Std.U32) (y : Std.U32) : RustM (option.Option Std.U32) := do
@@ -7577,14 +7956,14 @@ def U32.Insts.CoreIterRangeStep : iter.range.Step Std.U32 := {
 }
 
 /-- [core_models::num::{core_models::num::i32}::overflowing_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 335:12-337:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 360:12-362:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.overflowing_sub
   (x : Std.I32) (y : Std.I32) : RustM (Std.I32 × Bool) := do
   rust_primitives.arithmetic.overflowing_sub_i32 x y
 
 /-- [core_models::num::{core_models::num::i32}::checked_sub_unsigned]:
-    Source: 'core-models/src/core/num/mod.rs', lines 364:12-371:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 389:12-396:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.checked_sub_unsigned
   (x : Std.I32) (y : Std.U32) : RustM (option.Option Std.I32) := do
@@ -7605,7 +7984,7 @@ def I32.Insts.CoreIterRangeStep.backward_unchecked
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i32}::wrapping_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 327:12-329:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 352:12-354:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.wrapping_sub (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   rust_primitives.arithmetic.wrapping_sub_i32 x y
@@ -7634,14 +8013,14 @@ def I32.Insts.CoreIterRangeStep.backward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i32}::overflowing_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 309:12-311:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 334:12-336:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.overflowing_add
   (x : Std.I32) (y : Std.I32) : RustM (Std.I32 × Bool) := do
   rust_primitives.arithmetic.overflowing_add_i32 x y
 
 /-- [core_models::num::{core_models::num::i32}::checked_add_unsigned]:
-    Source: 'core-models/src/core/num/mod.rs', lines 353:12-362:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 378:12-387:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.checked_add_unsigned
   (x : Std.I32) (y : Std.U32) : RustM (option.Option Std.I32) := do
@@ -7662,7 +8041,7 @@ def I32.Insts.CoreIterRangeStep.forward_unchecked
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i32}::wrapping_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 301:12-303:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.wrapping_add (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   rust_primitives.arithmetic.wrapping_add_i32 x y
@@ -7722,7 +8101,7 @@ def I32.Insts.CoreIterRangeStep : iter.range.Step Std.I32 := {
 }
 
 /-- [core_models::num::{core_models::num::u64}::unchecked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 79:12-81:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 79:12-81:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.unchecked_sub (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   x - y
@@ -7736,14 +8115,14 @@ def U64.Insts.CoreIterRangeStep.backward_unchecked
   num.U64.unchecked_sub start i
 
 /-- [core_models::num::{core_models::num::u64}::overflowing_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 65:12-67:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 65:12-67:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.overflowing_sub
   (x : Std.U64) (y : Std.U64) : RustM (Std.U64 × Bool) := do
   rust_primitives.arithmetic.overflowing_sub_u64 x y
 
 /-- [core_models::num::{core_models::num::u64}::checked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 69:12-76:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 69:12-76:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.checked_sub
   (x : Std.U64) (y : Std.U64) : RustM (option.Option Std.U64) := do
@@ -7771,7 +8150,7 @@ def U64.Insts.CoreIterRangeStep.backward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::u64}::unchecked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 53:12-55:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 53:12-55:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.unchecked_add (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   x + y
@@ -7785,14 +8164,14 @@ def U64.Insts.CoreIterRangeStep.forward_unchecked
   num.U64.unchecked_add start i
 
 /-- [core_models::num::{core_models::num::u64}::overflowing_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.overflowing_add
   (x : Std.U64) (y : Std.U64) : RustM (Std.U64 × Bool) := do
   rust_primitives.arithmetic.overflowing_add_u64 x y
 
 /-- [core_models::num::{core_models::num::u64}::checked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 43:12-50:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 43:12-50:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.checked_add
   (x : Std.U64) (y : Std.U64) : RustM (option.Option Std.U64) := do
@@ -7849,14 +8228,14 @@ def U64.Insts.CoreIterRangeStep : iter.range.Step Std.U64 := {
 }
 
 /-- [core_models::num::{core_models::num::i64}::overflowing_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 335:12-337:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 360:12-362:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.overflowing_sub
   (x : Std.I64) (y : Std.I64) : RustM (Std.I64 × Bool) := do
   rust_primitives.arithmetic.overflowing_sub_i64 x y
 
 /-- [core_models::num::{core_models::num::i64}::checked_sub_unsigned]:
-    Source: 'core-models/src/core/num/mod.rs', lines 364:12-371:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 389:12-396:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.checked_sub_unsigned
   (x : Std.I64) (y : Std.U64) : RustM (option.Option Std.I64) := do
@@ -7877,7 +8256,7 @@ def I64.Insts.CoreIterRangeStep.backward_unchecked
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i64}::wrapping_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 327:12-329:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 352:12-354:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.wrapping_sub (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   rust_primitives.arithmetic.wrapping_sub_i64 x y
@@ -7906,14 +8285,14 @@ def I64.Insts.CoreIterRangeStep.backward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i64}::overflowing_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 309:12-311:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 334:12-336:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.overflowing_add
   (x : Std.I64) (y : Std.I64) : RustM (Std.I64 × Bool) := do
   rust_primitives.arithmetic.overflowing_add_i64 x y
 
 /-- [core_models::num::{core_models::num::i64}::checked_add_unsigned]:
-    Source: 'core-models/src/core/num/mod.rs', lines 353:12-362:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 378:12-387:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.checked_add_unsigned
   (x : Std.I64) (y : Std.U64) : RustM (option.Option Std.I64) := do
@@ -7934,7 +8313,7 @@ def I64.Insts.CoreIterRangeStep.forward_unchecked
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i64}::wrapping_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 301:12-303:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.wrapping_add (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   rust_primitives.arithmetic.wrapping_add_i64 x y
@@ -7994,7 +8373,7 @@ def I64.Insts.CoreIterRangeStep : iter.range.Step Std.I64 := {
 }
 
 /-- [core_models::num::{core_models::num::usize}::unchecked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 79:12-81:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 79:12-81:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.unchecked_sub
   (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
@@ -8008,14 +8387,14 @@ def Usize.Insts.CoreIterRangeStep.backward_unchecked
   num.Usize.unchecked_sub start n
 
 /-- [core_models::num::{core_models::num::usize}::overflowing_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 65:12-67:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 65:12-67:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.overflowing_sub
   (x : Std.Usize) (y : Std.Usize) : RustM (Std.Usize × Bool) := do
   rust_primitives.arithmetic.overflowing_sub_usize x y
 
 /-- [core_models::num::{core_models::num::usize}::checked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 69:12-76:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 69:12-76:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.checked_sub
   (x : Std.Usize) (y : Std.Usize) : RustM (option.Option Std.Usize) := do
@@ -8045,7 +8424,7 @@ def Usize.Insts.CoreIterRangeStep.backward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::usize}::unchecked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 53:12-55:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 53:12-55:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.unchecked_add
   (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
@@ -8059,14 +8438,14 @@ def Usize.Insts.CoreIterRangeStep.forward_unchecked
   num.Usize.unchecked_add start n
 
 /-- [core_models::num::{core_models::num::usize}::overflowing_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.overflowing_add
   (x : Std.Usize) (y : Std.Usize) : RustM (Std.Usize × Bool) := do
   rust_primitives.arithmetic.overflowing_add_usize x y
 
 /-- [core_models::num::{core_models::num::usize}::checked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 43:12-50:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 43:12-50:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.checked_add
   (x : Std.Usize) (y : Std.Usize) : RustM (option.Option Std.Usize) := do
@@ -8123,14 +8502,14 @@ def Usize.Insts.CoreIterRangeStep : iter.range.Step Std.Usize := {
 }
 
 /-- [core_models::num::{core_models::num::isize}::overflowing_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 335:12-337:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 360:12-362:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.overflowing_sub
   (x : Std.Isize) (y : Std.Isize) : RustM (Std.Isize × Bool) := do
   rust_primitives.arithmetic.overflowing_sub_isize x y
 
 /-- [core_models::num::{core_models::num::isize}::checked_sub_unsigned]:
-    Source: 'core-models/src/core/num/mod.rs', lines 364:12-371:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 389:12-396:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.checked_sub_unsigned
   (x : Std.Isize) (y : Std.Usize) : RustM (option.Option Std.Isize) := do
@@ -8176,14 +8555,14 @@ def Isize.Insts.CoreIterRangeStep.backward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::isize}::overflowing_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 309:12-311:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 334:12-336:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.overflowing_add
   (x : Std.Isize) (y : Std.Isize) : RustM (Std.Isize × Bool) := do
   rust_primitives.arithmetic.overflowing_add_isize x y
 
 /-- [core_models::num::{core_models::num::isize}::checked_add_unsigned]:
-    Source: 'core-models/src/core/num/mod.rs', lines 353:12-362:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 378:12-387:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.checked_add_unsigned
   (x : Std.Isize) (y : Std.Usize) : RustM (option.Option Std.Isize) := do
@@ -8204,7 +8583,7 @@ def Isize.Insts.CoreIterRangeStep.forward_unchecked
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::isize}::wrapping_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 301:12-303:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.wrapping_add
   (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
@@ -8265,7 +8644,7 @@ def Isize.Insts.CoreIterRangeStep : iter.range.Step Std.Isize := {
 }
 
 /-- [core_models::num::{core_models::num::u128}::unchecked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 79:12-81:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 79:12-81:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.unchecked_sub (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   x - y
@@ -8279,14 +8658,14 @@ def U128.Insts.CoreIterRangeStep.backward_unchecked
   num.U128.unchecked_sub start i
 
 /-- [core_models::num::{core_models::num::u128}::overflowing_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 65:12-67:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 65:12-67:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.overflowing_sub
   (x : Std.U128) (y : Std.U128) : RustM (Std.U128 × Bool) := do
   rust_primitives.arithmetic.overflowing_sub_u128 x y
 
 /-- [core_models::num::{core_models::num::u128}::checked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 69:12-76:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 69:12-76:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.checked_sub
   (x : Std.U128) (y : Std.U128) : RustM (option.Option Std.U128) := do
@@ -8312,7 +8691,7 @@ def U128.Insts.CoreIterRangeStep.backward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::u128}::unchecked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 53:12-55:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 53:12-55:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.unchecked_add (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   x + y
@@ -8326,14 +8705,14 @@ def U128.Insts.CoreIterRangeStep.forward_unchecked
   num.U128.unchecked_add start i
 
 /-- [core_models::num::{core_models::num::u128}::overflowing_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.overflowing_add
   (x : Std.U128) (y : Std.U128) : RustM (Std.U128 × Bool) := do
   rust_primitives.arithmetic.overflowing_add_u128 x y
 
 /-- [core_models::num::{core_models::num::u128}::checked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 43:12-50:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 43:12-50:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.checked_add
   (x : Std.U128) (y : Std.U128) : RustM (option.Option Std.U128) := do
@@ -8391,14 +8770,14 @@ def U128.Insts.CoreIterRangeStep : iter.range.Step Std.U128 := {
 }
 
 /-- [core_models::num::{core_models::num::i128}::overflowing_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 335:12-337:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 360:12-362:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.overflowing_sub
   (x : Std.I128) (y : Std.I128) : RustM (Std.I128 × Bool) := do
   rust_primitives.arithmetic.overflowing_sub_i128 x y
 
 /-- [core_models::num::{core_models::num::i128}::checked_sub_unsigned]:
-    Source: 'core-models/src/core/num/mod.rs', lines 364:12-371:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 389:12-396:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.checked_sub_unsigned
   (x : Std.I128) (y : Std.U128) : RustM (option.Option Std.I128) := do
@@ -8419,7 +8798,7 @@ def I128.Insts.CoreIterRangeStep.backward_unchecked
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i128}::checked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 339:12-346:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 364:12-371:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.checked_sub
   (x : Std.I128) (y : Std.I128) : RustM (option.Option Std.I128) := do
@@ -8445,14 +8824,14 @@ def I128.Insts.CoreIterRangeStep.backward
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i128}::overflowing_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 309:12-311:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 334:12-336:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.overflowing_add
   (x : Std.I128) (y : Std.I128) : RustM (Std.I128 × Bool) := do
   rust_primitives.arithmetic.overflowing_add_i128 x y
 
 /-- [core_models::num::{core_models::num::i128}::checked_add_unsigned]:
-    Source: 'core-models/src/core/num/mod.rs', lines 353:12-362:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 378:12-387:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.checked_add_unsigned
   (x : Std.I128) (y : Std.U128) : RustM (option.Option Std.I128) := do
@@ -8473,7 +8852,7 @@ def I128.Insts.CoreIterRangeStep.forward_unchecked
   option.Option.unwrap o
 
 /-- [core_models::num::{core_models::num::i128}::checked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 313:12-320:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 338:12-345:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.checked_add
   (x : Std.I128) (y : Std.I128) : RustM (option.Option Std.I128) := do
@@ -8714,7 +9093,7 @@ def num.error.IntErrorKind.Insts.CoreFmtDebug : fmt.Debug
 }
 
 /-- [core_models::num::{core_models::num::u8}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::u8}::to_le_bytes::{closure}<'_0>}::call_mut]:
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1 -/
 def num.U8.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   (c : num.U8.to_le_bytes.closure) (tupled_args : Std.Usize) :
   RustM (Std.U8 × num.U8.to_le_bytes.closure)
@@ -8726,7 +9105,7 @@ def num.U8.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   ok (i3, c)
 
 /-- [core_models::num::{core_models::num::u8}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::u8}::to_le_bytes::{closure}<'_0>}::call_once]:
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1 -/
 def
   num.U8.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8.call_once
   (c : num.U8.to_le_bytes.closure) (i : Std.Usize) : RustM Std.U8 := do
@@ -8736,7 +9115,7 @@ def
   ok i1
 
 /-- Trait implementation: [core_models::num::{core_models::num::u8}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::u8}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1 -/
 @[reducible]
 def num.U8.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
   core.ops.function.FnOnce num.U8.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -8745,7 +9124,7 @@ def num.U8.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
 }
 
 /-- Trait implementation: [core_models::num::{core_models::num::u8}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::u8}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1 -/
 @[reducible]
 def num.U8.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
   core.ops.function.FnMut num.U8.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -8756,50 +9135,50 @@ def num.U8.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
 }
 
 /-- [core_models::num::{core_models::num::u8}::wrapping_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 31:12-33:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 31:12-33:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.wrapping_add (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   rust_primitives.arithmetic.wrapping_add_u8 x y
 
 /-- [core_models::num::{core_models::num::u8}::saturating_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 35:12-37:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 35:12-37:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.saturating_add (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   rust_primitives.arithmetic.saturating_add_u8 x y
 
 /-- [core_models::num::{core_models::num::u8}::wrapping_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 57:12-59:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 57:12-59:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.wrapping_sub (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   rust_primitives.arithmetic.wrapping_sub_u8 x y
 
 /-- [core_models::num::{core_models::num::u8}::saturating_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 61:12-63:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 61:12-63:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.saturating_sub (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   rust_primitives.arithmetic.saturating_sub_u8 x y
 
 /-- [core_models::num::{core_models::num::u8}::wrapping_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 83:12-85:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 83:12-85:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.wrapping_mul (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   rust_primitives.arithmetic.wrapping_mul_u8 x y
 
 /-- [core_models::num::{core_models::num::u8}::saturating_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 87:12-89:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 87:12-89:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.saturating_mul (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   rust_primitives.arithmetic.saturating_mul_u8 x y
 
 /-- [core_models::num::{core_models::num::u8}::overflowing_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 91:12-93:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 91:12-93:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.overflowing_mul
   (x : Std.U8) (y : Std.U8) : RustM (Std.U8 × Bool) := do
   rust_primitives.arithmetic.overflowing_mul_u8 x y
 
 /-- [core_models::num::{core_models::num::u8}::checked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 95:12-102:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 95:12-102:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.checked_mul
   (x : Std.U8) (y : Std.U8) : RustM (option.Option Std.U8) := do
@@ -8809,32 +9188,32 @@ def num.U8.checked_mul
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::u8}::unchecked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 105:12-107:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 105:12-107:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.unchecked_mul (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   x * y
 
 /-- [core_models::num::{core_models::num::u8}::rem_euclid]:
-    Source: 'core-models/src/core/num/mod.rs', lines 110:12-112:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 110:12-112:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.rem_euclid (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   rust_primitives.arithmetic.rem_euclid_u8 x y
 
 /-- [core_models::num::{core_models::num::u8}::pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 115:12-117:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 115:12-117:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.pow (x : Std.U8) (exp : Std.U32) : RustM Std.U8 := do
   rust_primitives.arithmetic.pow_u8 x exp
 
 /-- [core_models::num::{core_models::num::u8}::overflowing_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 119:12-121:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 119:12-121:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.overflowing_pow
   (x : Std.U8) (exp : Std.U32) : RustM (Std.U8 × Bool) := do
   rust_primitives.arithmetic.overflowing_pow_u8 x exp
 
 /-- [core_models::num::{core_models::num::u8}::checked_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 124:12-131:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 124:12-131:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.checked_pow
   (x : Std.U8) (exp : Std.U32) : RustM (option.Option Std.U8) := do
@@ -8844,7 +9223,7 @@ def num.U8.checked_pow
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::u8}::count_ones]: loop body 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 @[rust_loop_body]
 def num.U8.count_ones_loop.body
@@ -8865,7 +9244,7 @@ def num.U8.count_ones_loop.body
     else ok (cont (iter2, n))
 
 /-- [core_models::num::{core_models::num::u8}::count_ones]: loop 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 @[rust_loop]
 def num.U8.count_ones_loop
@@ -8877,14 +9256,14 @@ def num.U8.count_ones_loop
     (iter1, n)
 
 /-- [core_models::num::{core_models::num::u8}::count_ones]:
-    Source: 'core-models/src/core/num/mod.rs', lines 133:12-144:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 133:12-144:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 @[reducible]
 def num.U8.count_ones (x : Std.U8) : RustM Std.U32 := do
   num.U8.count_ones_loop { start := 0#u32, «end» := 8#u32 } x 0#u32
 
 /-- [core_models::num::{core_models::num::u8}::rotate_right]:
-    Source: 'core-models/src/core/num/mod.rs', lines 147:12-154:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 147:12-154:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.rotate_right (x : Std.U8) (n : Std.U32) : RustM Std.U8 := do
   let m ← n % 8#u32
@@ -8896,7 +9275,7 @@ def num.U8.rotate_right (x : Std.U8) (n : Std.U32) : RustM Std.U8 := do
        ok (i ^^^ i2)
 
 /-- [core_models::num::{core_models::num::u8}::rotate_left]:
-    Source: 'core-models/src/core/num/mod.rs', lines 157:12-164:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 157:12-164:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.rotate_left (x : Std.U8) (n : Std.U32) : RustM Std.U8 := do
   let m ← n % 8#u32
@@ -8908,44 +9287,44 @@ def num.U8.rotate_left (x : Std.U8) (n : Std.U32) : RustM Std.U8 := do
        ok (i ^^^ i2)
 
 /-- [core_models::num::{core_models::num::u8}::leading_zeros]:
-    Source: 'core-models/src/core/num/mod.rs', lines 167:12-169:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 167:12-169:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.leading_zeros (x : Std.U8) : RustM Std.U32 := do
   rust_primitives.arithmetic.leading_zeros_u8 x
 
 /-- [core_models::num::{core_models::num::u8}::ilog2]:
-    Source: 'core-models/src/core/num/mod.rs', lines 173:12-175:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 173:12-175:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.ilog2 (x : Std.U8) : RustM Std.U32 := do
   rust_primitives.arithmetic.ilog2_u8 x
 
 /-- [core_models::num::{core_models::num::u8}::from_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 195:12-197:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 195:12-197:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.from_be_bytes (bytes : Array Std.U8 1#usize) : RustM Std.U8 := do
   rust_primitives.arithmetic.from_be_bytes_u8 bytes
 
 /-- [core_models::num::{core_models::num::u8}::from_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 200:12-202:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 200:12-202:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.from_le_bytes (bytes : Array Std.U8 1#usize) : RustM Std.U8 := do
   rust_primitives.arithmetic.from_le_bytes_u8 bytes
 
 /-- [core_models::num::{core_models::num::u8}::to_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 205:12-207:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 205:12-207:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.to_be_bytes (bytes : Std.U8) : RustM (Array Std.U8 1#usize) := do
   rust_primitives.arithmetic.to_be_bytes_u8 bytes
 
 /-- [core_models::num::{core_models::num::u8}::to_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 209:12-214:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 209:12-214:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.to_le_bytes (bytes : Std.U8) : RustM (Array Std.U8 1#usize) := do
   rust_primitives.slice.array_from_fn 1#usize
     num.U8.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 bytes
 
 /-- [core_models::num::{core_models::num::u8}::checked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 216:12-222:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 216:12-222:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.checked_div
   (x : Std.U8) (y : Std.U8) : RustM (option.Option Std.U8) := do
@@ -8955,13 +9334,13 @@ def num.U8.checked_div
        ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::u8}::unchecked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 225:12-227:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 225:12-227:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.unchecked_div (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   x / y
 
 /-- [core_models::num::{core_models::num::u8}::checked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 229:12-235:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 229:12-235:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.checked_rem
   (x : Std.U8) (y : Std.U8) : RustM (option.Option Std.U8) := do
@@ -8971,13 +9350,13 @@ def num.U8.checked_rem
        ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::u8}::unchecked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 238:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 238:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.unchecked_rem (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   x % y
 
 /-- [core_models::num::{core_models::num::u8}::is_power_of_two]:
-    Source: 'core-models/src/core/num/mod.rs', lines 242:12-244:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 242:12-244:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.is_power_of_two (x : Std.U8) : RustM Bool := do
   if x != 0#u8
@@ -8987,7 +9366,7 @@ def num.U8.is_power_of_two (x : Std.U8) : RustM Bool := do
   else ok false
 
 /-- [core_models::num::{core_models::num::u8}::div_ceil]:
-    Source: 'core-models/src/core/num/mod.rs', lines 247:12-251:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 247:12-251:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.div_ceil (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   let d ← x / y
@@ -8997,7 +9376,7 @@ def num.U8.div_ceil (x : Std.U8) (y : Std.U8) : RustM Std.U8 := do
   else ok d
 
 /-- [core_models::num::{core_models::num::u8}::is_multiple_of]:
-    Source: 'core-models/src/core/num/mod.rs', lines 253:12-259:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 253:12-259:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.is_multiple_of (x : Std.U8) (y : Std.U8) : RustM Bool := do
   if y = 0#u8
@@ -9005,21 +9384,116 @@ def num.U8.is_multiple_of (x : Std.U8) (y : Std.U8) : RustM Bool := do
   else let i ← x % y
        ok (i = 0#u8)
 
+/-- [core_models::num::{core_models::num::u8}::trailing_zeros]: loop body 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
+    Visibility: public -/
+@[rust_loop_body]
+def num.U8.trailing_zeros_loop.body
+  (x : Std.U8) (iter1 : core.ops.range.Range Std.U32) (n : Std.U32) :
+  RustM (ControlFlow ((core.ops.range.Range Std.U32) × Std.U32) Std.U32)
+  := do
+  let (o, iter2) ←
+    core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
+      core.U32.Insts.CoreIterRangeStep iter1
+  match o with
+  | core.option.Option.None => ok (done n)
+  | core.option.Option.Some i =>
+    let i1 ← 8#u32 - 1#u32
+    let j ← i1 - i
+    let i2 ← x >>> j
+    let i3 ← lift (i2 &&& 1#u8)
+    if i3 = 1#u8
+    then ok (cont (iter2, j))
+    else ok (cont (iter2, n))
+
+/-- [core_models::num::{core_models::num::u8}::trailing_zeros]: loop 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
+    Visibility: public -/
+@[rust_loop]
+def num.U8.trailing_zeros_loop
+  (iter1 : core.ops.range.Range Std.U32) (x : Std.U8) (n : Std.U32) :
+  RustM Std.U32
+  := do
+  loop
+    (fun (iter2, n1) => num.U8.trailing_zeros_loop.body x iter2 n1)
+    (iter1, n)
+
+/-- [core_models::num::{core_models::num::u8}::trailing_zeros]:
+    Source: 'core-models/src/core/num/mod.rs', lines 261:12-271:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
+    Visibility: public -/
+@[reducible]
+def num.U8.trailing_zeros (x : Std.U8) : RustM Std.U32 := do
+  num.U8.trailing_zeros_loop { start := 0#u32, «end» := 8#u32 } x 8#u32
+
+/-- [core_models::num::{core_models::num::u8}::reverse_bits]: loop body 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
+    Visibility: public -/
+@[rust_loop_body]
+def num.U8.reverse_bits_loop.body
+  (x : Std.U8) (iter1 : core.ops.range.Range Std.U32) (r : Std.U8) :
+  RustM (ControlFlow ((core.ops.range.Range Std.U32) × Std.U8) Std.U8)
+  := do
+  let (o, iter2) ←
+    core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
+      core.U32.Insts.CoreIterRangeStep iter1
+  match o with
+  | core.option.Option.None => ok (done r)
+  | core.option.Option.Some i =>
+    let i1 ← x >>> i
+    let i2 ← lift (i1 &&& 1#u8)
+    if i2 = 1#u8
+    then
+      let i3 ← 8#u32 - 1#u32
+      let i4 ← i3 - i
+      let i5 ← 1#u8 <<< i4
+      let r1 ← lift (r ||| i5)
+      ok (cont (iter2, r1))
+    else ok (cont (iter2, r))
+
+/-- [core_models::num::{core_models::num::u8}::reverse_bits]: loop 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
+    Visibility: public -/
+@[rust_loop]
+def num.U8.reverse_bits_loop
+  (iter1 : core.ops.range.Range Std.U32) (x : Std.U8) (r : Std.U8) :
+  RustM Std.U8
+  := do
+  loop
+    (fun (iter2, r1) => num.U8.reverse_bits_loop.body x iter2 r1)
+    (iter1, r)
+
+/-- [core_models::num::{core_models::num::u8}::reverse_bits]:
+    Source: 'core-models/src/core/num/mod.rs', lines 273:12-281:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
+    Visibility: public -/
+@[reducible]
+def num.U8.reverse_bits (x : Std.U8) : RustM Std.U8 := do
+  num.U8.reverse_bits_loop { start := 0#u32, «end» := 8#u32 } x 0#u8
+
+/-- [core_models::num::{core_models::num::u8}::checked_shl]:
+    Source: 'core-models/src/core/num/mod.rs', lines 283:12-289:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
+    Visibility: public -/
+def num.U8.checked_shl
+  (x : Std.U8) (n : Std.U32) : RustM (option.Option Std.U8) := do
+  if n < 8#u32
+  then let i ← x <<< n
+       ok (option.Option.Some i)
+  else ok option.Option.None
+
 /-- [core_models::num::{core_models::num::u8}::wrapping_neg]:
-    Source: 'core-models/src/core/num/mod.rs', lines 274:12-276:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 299:12-301:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 def num.U8.wrapping_neg (x : Std.U8) : RustM Std.U8 := do
   rust_primitives.arithmetic.wrapping_sub_u8 0#u8 x
 
 /-
 /-- [core_models::num::{core_models::num::u8}::BITS]
-    Source: 'core-models/src/core/num/mod.rs', lines 29:12-29:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1
+    Source: 'core-models/src/core/num/mod.rs', lines 29:12-29:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 656:0-662:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U8.BITS : Std.U32 := 8#u32
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{core_models::num::u16}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::u16}::to_le_bytes::{closure}<'_0>}::call_mut]:
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1 -/
 def num.U16.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   (c : num.U16.to_le_bytes.closure) (tupled_args : Std.Usize) :
   RustM (Std.U8 × num.U16.to_le_bytes.closure)
@@ -9032,7 +9506,7 @@ def num.U16.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   ok (i4, c)
 
 /-- [core_models::num::{core_models::num::u16}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::u16}::to_le_bytes::{closure}<'_0>}::call_once]:
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1 -/
 def
   num.U16.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8.call_once
   (c : num.U16.to_le_bytes.closure) (i : Std.Usize) : RustM Std.U8 := do
@@ -9042,7 +9516,7 @@ def
   ok i1
 
 /-- Trait implementation: [core_models::num::{core_models::num::u16}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::u16}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1 -/
 @[reducible]
 def num.U16.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
   core.ops.function.FnOnce num.U16.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -9051,7 +9525,7 @@ def num.U16.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
 }
 
 /-- Trait implementation: [core_models::num::{core_models::num::u16}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::u16}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1 -/
 @[reducible]
 def num.U16.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
   core.ops.function.FnMut num.U16.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -9062,50 +9536,50 @@ def num.U16.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
 }
 
 /-- [core_models::num::{core_models::num::u16}::wrapping_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 31:12-33:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 31:12-33:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.wrapping_add (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   rust_primitives.arithmetic.wrapping_add_u16 x y
 
 /-- [core_models::num::{core_models::num::u16}::saturating_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 35:12-37:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 35:12-37:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.saturating_add (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   rust_primitives.arithmetic.saturating_add_u16 x y
 
 /-- [core_models::num::{core_models::num::u16}::wrapping_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 57:12-59:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 57:12-59:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.wrapping_sub (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   rust_primitives.arithmetic.wrapping_sub_u16 x y
 
 /-- [core_models::num::{core_models::num::u16}::saturating_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 61:12-63:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 61:12-63:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.saturating_sub (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   rust_primitives.arithmetic.saturating_sub_u16 x y
 
 /-- [core_models::num::{core_models::num::u16}::wrapping_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 83:12-85:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 83:12-85:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.wrapping_mul (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   rust_primitives.arithmetic.wrapping_mul_u16 x y
 
 /-- [core_models::num::{core_models::num::u16}::saturating_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 87:12-89:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 87:12-89:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.saturating_mul (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   rust_primitives.arithmetic.saturating_mul_u16 x y
 
 /-- [core_models::num::{core_models::num::u16}::overflowing_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 91:12-93:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 91:12-93:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.overflowing_mul
   (x : Std.U16) (y : Std.U16) : RustM (Std.U16 × Bool) := do
   rust_primitives.arithmetic.overflowing_mul_u16 x y
 
 /-- [core_models::num::{core_models::num::u16}::checked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 95:12-102:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 95:12-102:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.checked_mul
   (x : Std.U16) (y : Std.U16) : RustM (option.Option Std.U16) := do
@@ -9115,32 +9589,32 @@ def num.U16.checked_mul
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::u16}::unchecked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 105:12-107:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 105:12-107:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.unchecked_mul (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   x * y
 
 /-- [core_models::num::{core_models::num::u16}::rem_euclid]:
-    Source: 'core-models/src/core/num/mod.rs', lines 110:12-112:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 110:12-112:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.rem_euclid (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   rust_primitives.arithmetic.rem_euclid_u16 x y
 
 /-- [core_models::num::{core_models::num::u16}::pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 115:12-117:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 115:12-117:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.pow (x : Std.U16) (exp : Std.U32) : RustM Std.U16 := do
   rust_primitives.arithmetic.pow_u16 x exp
 
 /-- [core_models::num::{core_models::num::u16}::overflowing_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 119:12-121:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 119:12-121:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.overflowing_pow
   (x : Std.U16) (exp : Std.U32) : RustM (Std.U16 × Bool) := do
   rust_primitives.arithmetic.overflowing_pow_u16 x exp
 
 /-- [core_models::num::{core_models::num::u16}::checked_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 124:12-131:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 124:12-131:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.checked_pow
   (x : Std.U16) (exp : Std.U32) : RustM (option.Option Std.U16) := do
@@ -9150,7 +9624,7 @@ def num.U16.checked_pow
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::u16}::count_ones]: loop body 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 @[rust_loop_body]
 def num.U16.count_ones_loop.body
@@ -9171,7 +9645,7 @@ def num.U16.count_ones_loop.body
     else ok (cont (iter2, n))
 
 /-- [core_models::num::{core_models::num::u16}::count_ones]: loop 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 @[rust_loop]
 def num.U16.count_ones_loop
@@ -9183,14 +9657,14 @@ def num.U16.count_ones_loop
     (iter1, n)
 
 /-- [core_models::num::{core_models::num::u16}::count_ones]:
-    Source: 'core-models/src/core/num/mod.rs', lines 133:12-144:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 133:12-144:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 @[reducible]
 def num.U16.count_ones (x : Std.U16) : RustM Std.U32 := do
   num.U16.count_ones_loop { start := 0#u32, «end» := 16#u32 } x 0#u32
 
 /-- [core_models::num::{core_models::num::u16}::rotate_right]:
-    Source: 'core-models/src/core/num/mod.rs', lines 147:12-154:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 147:12-154:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.rotate_right (x : Std.U16) (n : Std.U32) : RustM Std.U16 := do
   let m ← n % 16#u32
@@ -9203,7 +9677,7 @@ def num.U16.rotate_right (x : Std.U16) (n : Std.U32) : RustM Std.U16 := do
     ok (i ^^^ i2)
 
 /-- [core_models::num::{core_models::num::u16}::rotate_left]:
-    Source: 'core-models/src/core/num/mod.rs', lines 157:12-164:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 157:12-164:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.rotate_left (x : Std.U16) (n : Std.U32) : RustM Std.U16 := do
   let m ← n % 16#u32
@@ -9216,44 +9690,44 @@ def num.U16.rotate_left (x : Std.U16) (n : Std.U32) : RustM Std.U16 := do
     ok (i ^^^ i2)
 
 /-- [core_models::num::{core_models::num::u16}::leading_zeros]:
-    Source: 'core-models/src/core/num/mod.rs', lines 167:12-169:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 167:12-169:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.leading_zeros (x : Std.U16) : RustM Std.U32 := do
   rust_primitives.arithmetic.leading_zeros_u16 x
 
 /-- [core_models::num::{core_models::num::u16}::ilog2]:
-    Source: 'core-models/src/core/num/mod.rs', lines 173:12-175:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 173:12-175:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.ilog2 (x : Std.U16) : RustM Std.U32 := do
   rust_primitives.arithmetic.ilog2_u16 x
 
 /-- [core_models::num::{core_models::num::u16}::from_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 195:12-197:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 195:12-197:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.from_be_bytes (bytes : Array Std.U8 2#usize) : RustM Std.U16 := do
   rust_primitives.arithmetic.from_be_bytes_u16 bytes
 
 /-- [core_models::num::{core_models::num::u16}::from_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 200:12-202:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 200:12-202:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.from_le_bytes (bytes : Array Std.U8 2#usize) : RustM Std.U16 := do
   rust_primitives.arithmetic.from_le_bytes_u16 bytes
 
 /-- [core_models::num::{core_models::num::u16}::to_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 205:12-207:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 205:12-207:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.to_be_bytes (bytes : Std.U16) : RustM (Array Std.U8 2#usize) := do
   rust_primitives.arithmetic.to_be_bytes_u16 bytes
 
 /-- [core_models::num::{core_models::num::u16}::to_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 209:12-214:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 209:12-214:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.to_le_bytes (bytes : Std.U16) : RustM (Array Std.U8 2#usize) := do
   rust_primitives.slice.array_from_fn 2#usize
     num.U16.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 bytes
 
 /-- [core_models::num::{core_models::num::u16}::checked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 216:12-222:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 216:12-222:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.checked_div
   (x : Std.U16) (y : Std.U16) : RustM (option.Option Std.U16) := do
@@ -9263,13 +9737,13 @@ def num.U16.checked_div
        ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::u16}::unchecked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 225:12-227:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 225:12-227:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.unchecked_div (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   x / y
 
 /-- [core_models::num::{core_models::num::u16}::checked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 229:12-235:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 229:12-235:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.checked_rem
   (x : Std.U16) (y : Std.U16) : RustM (option.Option Std.U16) := do
@@ -9279,13 +9753,13 @@ def num.U16.checked_rem
        ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::u16}::unchecked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 238:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 238:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.unchecked_rem (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   x % y
 
 /-- [core_models::num::{core_models::num::u16}::is_power_of_two]:
-    Source: 'core-models/src/core/num/mod.rs', lines 242:12-244:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 242:12-244:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.is_power_of_two (x : Std.U16) : RustM Bool := do
   if x != 0#u16
@@ -9295,7 +9769,7 @@ def num.U16.is_power_of_two (x : Std.U16) : RustM Bool := do
   else ok false
 
 /-- [core_models::num::{core_models::num::u16}::div_ceil]:
-    Source: 'core-models/src/core/num/mod.rs', lines 247:12-251:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 247:12-251:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.div_ceil (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   let d ← x / y
@@ -9305,7 +9779,7 @@ def num.U16.div_ceil (x : Std.U16) (y : Std.U16) : RustM Std.U16 := do
   else ok d
 
 /-- [core_models::num::{core_models::num::u16}::is_multiple_of]:
-    Source: 'core-models/src/core/num/mod.rs', lines 253:12-259:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 253:12-259:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.is_multiple_of (x : Std.U16) (y : Std.U16) : RustM Bool := do
   if y = 0#u16
@@ -9313,21 +9787,116 @@ def num.U16.is_multiple_of (x : Std.U16) (y : Std.U16) : RustM Bool := do
   else let i ← x % y
        ok (i = 0#u16)
 
+/-- [core_models::num::{core_models::num::u16}::trailing_zeros]: loop body 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
+    Visibility: public -/
+@[rust_loop_body]
+def num.U16.trailing_zeros_loop.body
+  (x : Std.U16) (iter1 : core.ops.range.Range Std.U32) (n : Std.U32) :
+  RustM (ControlFlow ((core.ops.range.Range Std.U32) × Std.U32) Std.U32)
+  := do
+  let (o, iter2) ←
+    core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
+      core.U32.Insts.CoreIterRangeStep iter1
+  match o with
+  | core.option.Option.None => ok (done n)
+  | core.option.Option.Some i =>
+    let i1 ← 16#u32 - 1#u32
+    let j ← i1 - i
+    let i2 ← x >>> j
+    let i3 ← lift (i2 &&& 1#u16)
+    if i3 = 1#u16
+    then ok (cont (iter2, j))
+    else ok (cont (iter2, n))
+
+/-- [core_models::num::{core_models::num::u16}::trailing_zeros]: loop 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
+    Visibility: public -/
+@[rust_loop]
+def num.U16.trailing_zeros_loop
+  (iter1 : core.ops.range.Range Std.U32) (x : Std.U16) (n : Std.U32) :
+  RustM Std.U32
+  := do
+  loop
+    (fun (iter2, n1) => num.U16.trailing_zeros_loop.body x iter2 n1)
+    (iter1, n)
+
+/-- [core_models::num::{core_models::num::u16}::trailing_zeros]:
+    Source: 'core-models/src/core/num/mod.rs', lines 261:12-271:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
+    Visibility: public -/
+@[reducible]
+def num.U16.trailing_zeros (x : Std.U16) : RustM Std.U32 := do
+  num.U16.trailing_zeros_loop { start := 0#u32, «end» := 16#u32 } x 16#u32
+
+/-- [core_models::num::{core_models::num::u16}::reverse_bits]: loop body 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
+    Visibility: public -/
+@[rust_loop_body]
+def num.U16.reverse_bits_loop.body
+  (x : Std.U16) (iter1 : core.ops.range.Range Std.U32) (r : Std.U16) :
+  RustM (ControlFlow ((core.ops.range.Range Std.U32) × Std.U16) Std.U16)
+  := do
+  let (o, iter2) ←
+    core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
+      core.U32.Insts.CoreIterRangeStep iter1
+  match o with
+  | core.option.Option.None => ok (done r)
+  | core.option.Option.Some i =>
+    let i1 ← x >>> i
+    let i2 ← lift (i1 &&& 1#u16)
+    if i2 = 1#u16
+    then
+      let i3 ← 16#u32 - 1#u32
+      let i4 ← i3 - i
+      let i5 ← 1#u16 <<< i4
+      let r1 ← lift (r ||| i5)
+      ok (cont (iter2, r1))
+    else ok (cont (iter2, r))
+
+/-- [core_models::num::{core_models::num::u16}::reverse_bits]: loop 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
+    Visibility: public -/
+@[rust_loop]
+def num.U16.reverse_bits_loop
+  (iter1 : core.ops.range.Range Std.U32) (x : Std.U16) (r : Std.U16) :
+  RustM Std.U16
+  := do
+  loop
+    (fun (iter2, r1) => num.U16.reverse_bits_loop.body x iter2 r1)
+    (iter1, r)
+
+/-- [core_models::num::{core_models::num::u16}::reverse_bits]:
+    Source: 'core-models/src/core/num/mod.rs', lines 273:12-281:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
+    Visibility: public -/
+@[reducible]
+def num.U16.reverse_bits (x : Std.U16) : RustM Std.U16 := do
+  num.U16.reverse_bits_loop { start := 0#u32, «end» := 16#u32 } x 0#u16
+
+/-- [core_models::num::{core_models::num::u16}::checked_shl]:
+    Source: 'core-models/src/core/num/mod.rs', lines 283:12-289:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
+    Visibility: public -/
+def num.U16.checked_shl
+  (x : Std.U16) (n : Std.U32) : RustM (option.Option Std.U16) := do
+  if n < 16#u32
+  then let i ← x <<< n
+       ok (option.Option.Some i)
+  else ok option.Option.None
+
 /-- [core_models::num::{core_models::num::u16}::wrapping_neg]:
-    Source: 'core-models/src/core/num/mod.rs', lines 274:12-276:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 299:12-301:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 def num.U16.wrapping_neg (x : Std.U16) : RustM Std.U16 := do
   rust_primitives.arithmetic.wrapping_sub_u16 0#u16 x
 
 /-
 /-- [core_models::num::{core_models::num::u16}::BITS]
-    Source: 'core-models/src/core/num/mod.rs', lines 29:12-29:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1
+    Source: 'core-models/src/core/num/mod.rs', lines 29:12-29:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 664:0-670:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U16.BITS : Std.U32 := 16#u32
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{core_models::num::u32}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::u32}::to_le_bytes::{closure}<'_0>}::call_mut]:
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1 -/
 def num.U32.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   (c : num.U32.to_le_bytes.closure) (tupled_args : Std.Usize) :
   RustM (Std.U8 × num.U32.to_le_bytes.closure)
@@ -9340,7 +9909,7 @@ def num.U32.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   ok (i4, c)
 
 /-- [core_models::num::{core_models::num::u32}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::u32}::to_le_bytes::{closure}<'_0>}::call_once]:
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1 -/
 def
   num.U32.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8.call_once
   (c : num.U32.to_le_bytes.closure) (i : Std.Usize) : RustM Std.U8 := do
@@ -9350,7 +9919,7 @@ def
   ok i1
 
 /-- Trait implementation: [core_models::num::{core_models::num::u32}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::u32}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1 -/
 @[reducible]
 def num.U32.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
   core.ops.function.FnOnce num.U32.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -9359,7 +9928,7 @@ def num.U32.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
 }
 
 /-- Trait implementation: [core_models::num::{core_models::num::u32}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::u32}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1 -/
 @[reducible]
 def num.U32.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
   core.ops.function.FnMut num.U32.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -9370,50 +9939,50 @@ def num.U32.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
 }
 
 /-- [core_models::num::{core_models::num::u32}::wrapping_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 31:12-33:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 31:12-33:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.wrapping_add (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   rust_primitives.arithmetic.wrapping_add_u32 x y
 
 /-- [core_models::num::{core_models::num::u32}::saturating_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 35:12-37:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 35:12-37:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.saturating_add (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   rust_primitives.arithmetic.saturating_add_u32 x y
 
 /-- [core_models::num::{core_models::num::u32}::wrapping_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 57:12-59:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 57:12-59:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.wrapping_sub (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   rust_primitives.arithmetic.wrapping_sub_u32 x y
 
 /-- [core_models::num::{core_models::num::u32}::saturating_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 61:12-63:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 61:12-63:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.saturating_sub (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   rust_primitives.arithmetic.saturating_sub_u32 x y
 
 /-- [core_models::num::{core_models::num::u32}::wrapping_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 83:12-85:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 83:12-85:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.wrapping_mul (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   rust_primitives.arithmetic.wrapping_mul_u32 x y
 
 /-- [core_models::num::{core_models::num::u32}::saturating_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 87:12-89:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 87:12-89:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.saturating_mul (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   rust_primitives.arithmetic.saturating_mul_u32 x y
 
 /-- [core_models::num::{core_models::num::u32}::overflowing_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 91:12-93:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 91:12-93:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.overflowing_mul
   (x : Std.U32) (y : Std.U32) : RustM (Std.U32 × Bool) := do
   rust_primitives.arithmetic.overflowing_mul_u32 x y
 
 /-- [core_models::num::{core_models::num::u32}::checked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 95:12-102:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 95:12-102:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.checked_mul
   (x : Std.U32) (y : Std.U32) : RustM (option.Option Std.U32) := do
@@ -9423,32 +9992,32 @@ def num.U32.checked_mul
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::u32}::unchecked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 105:12-107:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 105:12-107:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.unchecked_mul (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   x * y
 
 /-- [core_models::num::{core_models::num::u32}::rem_euclid]:
-    Source: 'core-models/src/core/num/mod.rs', lines 110:12-112:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 110:12-112:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.rem_euclid (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   rust_primitives.arithmetic.rem_euclid_u32 x y
 
 /-- [core_models::num::{core_models::num::u32}::pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 115:12-117:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 115:12-117:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.pow (x : Std.U32) (exp : Std.U32) : RustM Std.U32 := do
   rust_primitives.arithmetic.pow_u32 x exp
 
 /-- [core_models::num::{core_models::num::u32}::overflowing_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 119:12-121:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 119:12-121:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.overflowing_pow
   (x : Std.U32) (exp : Std.U32) : RustM (Std.U32 × Bool) := do
   rust_primitives.arithmetic.overflowing_pow_u32 x exp
 
 /-- [core_models::num::{core_models::num::u32}::checked_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 124:12-131:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 124:12-131:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.checked_pow
   (x : Std.U32) (exp : Std.U32) : RustM (option.Option Std.U32) := do
@@ -9458,7 +10027,7 @@ def num.U32.checked_pow
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::u32}::count_ones]: loop body 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 @[rust_loop_body]
 def num.U32.count_ones_loop.body
@@ -9479,7 +10048,7 @@ def num.U32.count_ones_loop.body
     else ok (cont (iter2, n))
 
 /-- [core_models::num::{core_models::num::u32}::count_ones]: loop 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 @[rust_loop]
 def num.U32.count_ones_loop
@@ -9491,14 +10060,14 @@ def num.U32.count_ones_loop
     (iter1, n)
 
 /-- [core_models::num::{core_models::num::u32}::count_ones]:
-    Source: 'core-models/src/core/num/mod.rs', lines 133:12-144:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 133:12-144:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 @[reducible]
 def num.U32.count_ones (x : Std.U32) : RustM Std.U32 := do
   num.U32.count_ones_loop { start := 0#u32, «end» := 32#u32 } x 0#u32
 
 /-- [core_models::num::{core_models::num::u32}::rotate_right]:
-    Source: 'core-models/src/core/num/mod.rs', lines 147:12-154:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 147:12-154:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.rotate_right (x : Std.U32) (n : Std.U32) : RustM Std.U32 := do
   let m ← n % 32#u32
@@ -9511,7 +10080,7 @@ def num.U32.rotate_right (x : Std.U32) (n : Std.U32) : RustM Std.U32 := do
     ok (i ^^^ i2)
 
 /-- [core_models::num::{core_models::num::u32}::rotate_left]:
-    Source: 'core-models/src/core/num/mod.rs', lines 157:12-164:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 157:12-164:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.rotate_left (x : Std.U32) (n : Std.U32) : RustM Std.U32 := do
   let m ← n % 32#u32
@@ -9524,44 +10093,44 @@ def num.U32.rotate_left (x : Std.U32) (n : Std.U32) : RustM Std.U32 := do
     ok (i ^^^ i2)
 
 /-- [core_models::num::{core_models::num::u32}::leading_zeros]:
-    Source: 'core-models/src/core/num/mod.rs', lines 167:12-169:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 167:12-169:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.leading_zeros (x : Std.U32) : RustM Std.U32 := do
   rust_primitives.arithmetic.leading_zeros_u32 x
 
 /-- [core_models::num::{core_models::num::u32}::ilog2]:
-    Source: 'core-models/src/core/num/mod.rs', lines 173:12-175:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 173:12-175:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.ilog2 (x : Std.U32) : RustM Std.U32 := do
   rust_primitives.arithmetic.ilog2_u32 x
 
 /-- [core_models::num::{core_models::num::u32}::from_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 195:12-197:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 195:12-197:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.from_be_bytes (bytes : Array Std.U8 4#usize) : RustM Std.U32 := do
   rust_primitives.arithmetic.from_be_bytes_u32 bytes
 
 /-- [core_models::num::{core_models::num::u32}::from_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 200:12-202:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 200:12-202:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.from_le_bytes (bytes : Array Std.U8 4#usize) : RustM Std.U32 := do
   rust_primitives.arithmetic.from_le_bytes_u32 bytes
 
 /-- [core_models::num::{core_models::num::u32}::to_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 205:12-207:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 205:12-207:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.to_be_bytes (bytes : Std.U32) : RustM (Array Std.U8 4#usize) := do
   rust_primitives.arithmetic.to_be_bytes_u32 bytes
 
 /-- [core_models::num::{core_models::num::u32}::to_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 209:12-214:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 209:12-214:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.to_le_bytes (bytes : Std.U32) : RustM (Array Std.U8 4#usize) := do
   rust_primitives.slice.array_from_fn 4#usize
     num.U32.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 bytes
 
 /-- [core_models::num::{core_models::num::u32}::checked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 216:12-222:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 216:12-222:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.checked_div
   (x : Std.U32) (y : Std.U32) : RustM (option.Option Std.U32) := do
@@ -9571,13 +10140,13 @@ def num.U32.checked_div
        ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::u32}::unchecked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 225:12-227:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 225:12-227:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.unchecked_div (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   x / y
 
 /-- [core_models::num::{core_models::num::u32}::checked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 229:12-235:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 229:12-235:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.checked_rem
   (x : Std.U32) (y : Std.U32) : RustM (option.Option Std.U32) := do
@@ -9587,13 +10156,13 @@ def num.U32.checked_rem
        ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::u32}::unchecked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 238:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 238:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.unchecked_rem (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   x % y
 
 /-- [core_models::num::{core_models::num::u32}::is_power_of_two]:
-    Source: 'core-models/src/core/num/mod.rs', lines 242:12-244:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 242:12-244:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.is_power_of_two (x : Std.U32) : RustM Bool := do
   if x != 0#u32
@@ -9603,7 +10172,7 @@ def num.U32.is_power_of_two (x : Std.U32) : RustM Bool := do
   else ok false
 
 /-- [core_models::num::{core_models::num::u32}::div_ceil]:
-    Source: 'core-models/src/core/num/mod.rs', lines 247:12-251:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 247:12-251:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.div_ceil (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   let d ← x / y
@@ -9613,7 +10182,7 @@ def num.U32.div_ceil (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
   else ok d
 
 /-- [core_models::num::{core_models::num::u32}::is_multiple_of]:
-    Source: 'core-models/src/core/num/mod.rs', lines 253:12-259:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 253:12-259:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.is_multiple_of (x : Std.U32) (y : Std.U32) : RustM Bool := do
   if y = 0#u32
@@ -9621,21 +10190,116 @@ def num.U32.is_multiple_of (x : Std.U32) (y : Std.U32) : RustM Bool := do
   else let i ← x % y
        ok (i = 0#u32)
 
+/-- [core_models::num::{core_models::num::u32}::trailing_zeros]: loop body 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
+    Visibility: public -/
+@[rust_loop_body]
+def num.U32.trailing_zeros_loop.body
+  (x : Std.U32) (iter1 : core.ops.range.Range Std.U32) (n : Std.U32) :
+  RustM (ControlFlow ((core.ops.range.Range Std.U32) × Std.U32) Std.U32)
+  := do
+  let (o, iter2) ←
+    core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
+      core.U32.Insts.CoreIterRangeStep iter1
+  match o with
+  | core.option.Option.None => ok (done n)
+  | core.option.Option.Some i =>
+    let i1 ← 32#u32 - 1#u32
+    let j ← i1 - i
+    let i2 ← x >>> j
+    let i3 ← lift (i2 &&& 1#u32)
+    if i3 = 1#u32
+    then ok (cont (iter2, j))
+    else ok (cont (iter2, n))
+
+/-- [core_models::num::{core_models::num::u32}::trailing_zeros]: loop 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
+    Visibility: public -/
+@[rust_loop]
+def num.U32.trailing_zeros_loop
+  (iter1 : core.ops.range.Range Std.U32) (x : Std.U32) (n : Std.U32) :
+  RustM Std.U32
+  := do
+  loop
+    (fun (iter2, n1) => num.U32.trailing_zeros_loop.body x iter2 n1)
+    (iter1, n)
+
+/-- [core_models::num::{core_models::num::u32}::trailing_zeros]:
+    Source: 'core-models/src/core/num/mod.rs', lines 261:12-271:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
+    Visibility: public -/
+@[reducible]
+def num.U32.trailing_zeros (x : Std.U32) : RustM Std.U32 := do
+  num.U32.trailing_zeros_loop { start := 0#u32, «end» := 32#u32 } x 32#u32
+
+/-- [core_models::num::{core_models::num::u32}::reverse_bits]: loop body 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
+    Visibility: public -/
+@[rust_loop_body]
+def num.U32.reverse_bits_loop.body
+  (x : Std.U32) (iter1 : core.ops.range.Range Std.U32) (r : Std.U32) :
+  RustM (ControlFlow ((core.ops.range.Range Std.U32) × Std.U32) Std.U32)
+  := do
+  let (o, iter2) ←
+    core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
+      core.U32.Insts.CoreIterRangeStep iter1
+  match o with
+  | core.option.Option.None => ok (done r)
+  | core.option.Option.Some i =>
+    let i1 ← x >>> i
+    let i2 ← lift (i1 &&& 1#u32)
+    if i2 = 1#u32
+    then
+      let i3 ← 32#u32 - 1#u32
+      let i4 ← i3 - i
+      let i5 ← 1#u32 <<< i4
+      let r1 ← lift (r ||| i5)
+      ok (cont (iter2, r1))
+    else ok (cont (iter2, r))
+
+/-- [core_models::num::{core_models::num::u32}::reverse_bits]: loop 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
+    Visibility: public -/
+@[rust_loop]
+def num.U32.reverse_bits_loop
+  (iter1 : core.ops.range.Range Std.U32) (x : Std.U32) (r : Std.U32) :
+  RustM Std.U32
+  := do
+  loop
+    (fun (iter2, r1) => num.U32.reverse_bits_loop.body x iter2 r1)
+    (iter1, r)
+
+/-- [core_models::num::{core_models::num::u32}::reverse_bits]:
+    Source: 'core-models/src/core/num/mod.rs', lines 273:12-281:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
+    Visibility: public -/
+@[reducible]
+def num.U32.reverse_bits (x : Std.U32) : RustM Std.U32 := do
+  num.U32.reverse_bits_loop { start := 0#u32, «end» := 32#u32 } x 0#u32
+
+/-- [core_models::num::{core_models::num::u32}::checked_shl]:
+    Source: 'core-models/src/core/num/mod.rs', lines 283:12-289:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
+    Visibility: public -/
+def num.U32.checked_shl
+  (x : Std.U32) (n : Std.U32) : RustM (option.Option Std.U32) := do
+  if n < 32#u32
+  then let i ← x <<< n
+       ok (option.Option.Some i)
+  else ok option.Option.None
+
 /-- [core_models::num::{core_models::num::u32}::wrapping_neg]:
-    Source: 'core-models/src/core/num/mod.rs', lines 274:12-276:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 299:12-301:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 def num.U32.wrapping_neg (x : Std.U32) : RustM Std.U32 := do
   rust_primitives.arithmetic.wrapping_sub_u32 0#u32 x
 
 /-
 /-- [core_models::num::{core_models::num::u32}::BITS]
-    Source: 'core-models/src/core/num/mod.rs', lines 29:12-29:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1
+    Source: 'core-models/src/core/num/mod.rs', lines 29:12-29:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 672:0-678:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U32.BITS : Std.U32 := 32#u32
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{core_models::num::u64}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::u64}::to_le_bytes::{closure}<'_0>}::call_mut]:
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1 -/
 def num.U64.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   (c : num.U64.to_le_bytes.closure) (tupled_args : Std.Usize) :
   RustM (Std.U8 × num.U64.to_le_bytes.closure)
@@ -9648,7 +10312,7 @@ def num.U64.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   ok (i4, c)
 
 /-- [core_models::num::{core_models::num::u64}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::u64}::to_le_bytes::{closure}<'_0>}::call_once]:
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1 -/
 def
   num.U64.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8.call_once
   (c : num.U64.to_le_bytes.closure) (i : Std.Usize) : RustM Std.U8 := do
@@ -9658,7 +10322,7 @@ def
   ok i1
 
 /-- Trait implementation: [core_models::num::{core_models::num::u64}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::u64}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1 -/
 @[reducible]
 def num.U64.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
   core.ops.function.FnOnce num.U64.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -9667,7 +10331,7 @@ def num.U64.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
 }
 
 /-- Trait implementation: [core_models::num::{core_models::num::u64}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::u64}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1 -/
 @[reducible]
 def num.U64.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
   core.ops.function.FnMut num.U64.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -9678,50 +10342,50 @@ def num.U64.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
 }
 
 /-- [core_models::num::{core_models::num::u64}::wrapping_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 31:12-33:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 31:12-33:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.wrapping_add (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   rust_primitives.arithmetic.wrapping_add_u64 x y
 
 /-- [core_models::num::{core_models::num::u64}::saturating_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 35:12-37:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 35:12-37:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.saturating_add (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   rust_primitives.arithmetic.saturating_add_u64 x y
 
 /-- [core_models::num::{core_models::num::u64}::wrapping_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 57:12-59:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 57:12-59:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.wrapping_sub (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   rust_primitives.arithmetic.wrapping_sub_u64 x y
 
 /-- [core_models::num::{core_models::num::u64}::saturating_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 61:12-63:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 61:12-63:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.saturating_sub (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   rust_primitives.arithmetic.saturating_sub_u64 x y
 
 /-- [core_models::num::{core_models::num::u64}::wrapping_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 83:12-85:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 83:12-85:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.wrapping_mul (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   rust_primitives.arithmetic.wrapping_mul_u64 x y
 
 /-- [core_models::num::{core_models::num::u64}::saturating_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 87:12-89:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 87:12-89:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.saturating_mul (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   rust_primitives.arithmetic.saturating_mul_u64 x y
 
 /-- [core_models::num::{core_models::num::u64}::overflowing_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 91:12-93:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 91:12-93:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.overflowing_mul
   (x : Std.U64) (y : Std.U64) : RustM (Std.U64 × Bool) := do
   rust_primitives.arithmetic.overflowing_mul_u64 x y
 
 /-- [core_models::num::{core_models::num::u64}::checked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 95:12-102:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 95:12-102:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.checked_mul
   (x : Std.U64) (y : Std.U64) : RustM (option.Option Std.U64) := do
@@ -9731,32 +10395,32 @@ def num.U64.checked_mul
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::u64}::unchecked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 105:12-107:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 105:12-107:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.unchecked_mul (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   x * y
 
 /-- [core_models::num::{core_models::num::u64}::rem_euclid]:
-    Source: 'core-models/src/core/num/mod.rs', lines 110:12-112:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 110:12-112:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.rem_euclid (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   rust_primitives.arithmetic.rem_euclid_u64 x y
 
 /-- [core_models::num::{core_models::num::u64}::pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 115:12-117:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 115:12-117:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.pow (x : Std.U64) (exp : Std.U32) : RustM Std.U64 := do
   rust_primitives.arithmetic.pow_u64 x exp
 
 /-- [core_models::num::{core_models::num::u64}::overflowing_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 119:12-121:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 119:12-121:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.overflowing_pow
   (x : Std.U64) (exp : Std.U32) : RustM (Std.U64 × Bool) := do
   rust_primitives.arithmetic.overflowing_pow_u64 x exp
 
 /-- [core_models::num::{core_models::num::u64}::checked_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 124:12-131:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 124:12-131:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.checked_pow
   (x : Std.U64) (exp : Std.U32) : RustM (option.Option Std.U64) := do
@@ -9766,7 +10430,7 @@ def num.U64.checked_pow
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::u64}::count_ones]: loop body 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 @[rust_loop_body]
 def num.U64.count_ones_loop.body
@@ -9787,7 +10451,7 @@ def num.U64.count_ones_loop.body
     else ok (cont (iter2, n))
 
 /-- [core_models::num::{core_models::num::u64}::count_ones]: loop 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 @[rust_loop]
 def num.U64.count_ones_loop
@@ -9799,14 +10463,14 @@ def num.U64.count_ones_loop
     (iter1, n)
 
 /-- [core_models::num::{core_models::num::u64}::count_ones]:
-    Source: 'core-models/src/core/num/mod.rs', lines 133:12-144:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 133:12-144:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 @[reducible]
 def num.U64.count_ones (x : Std.U64) : RustM Std.U32 := do
   num.U64.count_ones_loop { start := 0#u32, «end» := 64#u32 } x 0#u32
 
 /-- [core_models::num::{core_models::num::u64}::rotate_right]:
-    Source: 'core-models/src/core/num/mod.rs', lines 147:12-154:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 147:12-154:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.rotate_right (x : Std.U64) (n : Std.U32) : RustM Std.U64 := do
   let m ← n % 64#u32
@@ -9819,7 +10483,7 @@ def num.U64.rotate_right (x : Std.U64) (n : Std.U32) : RustM Std.U64 := do
     ok (i ^^^ i2)
 
 /-- [core_models::num::{core_models::num::u64}::rotate_left]:
-    Source: 'core-models/src/core/num/mod.rs', lines 157:12-164:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 157:12-164:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.rotate_left (x : Std.U64) (n : Std.U32) : RustM Std.U64 := do
   let m ← n % 64#u32
@@ -9832,44 +10496,44 @@ def num.U64.rotate_left (x : Std.U64) (n : Std.U32) : RustM Std.U64 := do
     ok (i ^^^ i2)
 
 /-- [core_models::num::{core_models::num::u64}::leading_zeros]:
-    Source: 'core-models/src/core/num/mod.rs', lines 167:12-169:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 167:12-169:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.leading_zeros (x : Std.U64) : RustM Std.U32 := do
   rust_primitives.arithmetic.leading_zeros_u64 x
 
 /-- [core_models::num::{core_models::num::u64}::ilog2]:
-    Source: 'core-models/src/core/num/mod.rs', lines 173:12-175:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 173:12-175:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.ilog2 (x : Std.U64) : RustM Std.U32 := do
   rust_primitives.arithmetic.ilog2_u64 x
 
 /-- [core_models::num::{core_models::num::u64}::from_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 195:12-197:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 195:12-197:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.from_be_bytes (bytes : Array Std.U8 8#usize) : RustM Std.U64 := do
   rust_primitives.arithmetic.from_be_bytes_u64 bytes
 
 /-- [core_models::num::{core_models::num::u64}::from_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 200:12-202:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 200:12-202:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.from_le_bytes (bytes : Array Std.U8 8#usize) : RustM Std.U64 := do
   rust_primitives.arithmetic.from_le_bytes_u64 bytes
 
 /-- [core_models::num::{core_models::num::u64}::to_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 205:12-207:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 205:12-207:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.to_be_bytes (bytes : Std.U64) : RustM (Array Std.U8 8#usize) := do
   rust_primitives.arithmetic.to_be_bytes_u64 bytes
 
 /-- [core_models::num::{core_models::num::u64}::to_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 209:12-214:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 209:12-214:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.to_le_bytes (bytes : Std.U64) : RustM (Array Std.U8 8#usize) := do
   rust_primitives.slice.array_from_fn 8#usize
     num.U64.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 bytes
 
 /-- [core_models::num::{core_models::num::u64}::checked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 216:12-222:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 216:12-222:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.checked_div
   (x : Std.U64) (y : Std.U64) : RustM (option.Option Std.U64) := do
@@ -9879,13 +10543,13 @@ def num.U64.checked_div
        ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::u64}::unchecked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 225:12-227:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 225:12-227:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.unchecked_div (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   x / y
 
 /-- [core_models::num::{core_models::num::u64}::checked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 229:12-235:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 229:12-235:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.checked_rem
   (x : Std.U64) (y : Std.U64) : RustM (option.Option Std.U64) := do
@@ -9895,13 +10559,13 @@ def num.U64.checked_rem
        ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::u64}::unchecked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 238:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 238:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.unchecked_rem (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   x % y
 
 /-- [core_models::num::{core_models::num::u64}::is_power_of_two]:
-    Source: 'core-models/src/core/num/mod.rs', lines 242:12-244:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 242:12-244:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.is_power_of_two (x : Std.U64) : RustM Bool := do
   if x != 0#u64
@@ -9911,7 +10575,7 @@ def num.U64.is_power_of_two (x : Std.U64) : RustM Bool := do
   else ok false
 
 /-- [core_models::num::{core_models::num::u64}::div_ceil]:
-    Source: 'core-models/src/core/num/mod.rs', lines 247:12-251:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 247:12-251:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.div_ceil (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   let d ← x / y
@@ -9921,7 +10585,7 @@ def num.U64.div_ceil (x : Std.U64) (y : Std.U64) : RustM Std.U64 := do
   else ok d
 
 /-- [core_models::num::{core_models::num::u64}::is_multiple_of]:
-    Source: 'core-models/src/core/num/mod.rs', lines 253:12-259:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 253:12-259:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.is_multiple_of (x : Std.U64) (y : Std.U64) : RustM Bool := do
   if y = 0#u64
@@ -9929,21 +10593,116 @@ def num.U64.is_multiple_of (x : Std.U64) (y : Std.U64) : RustM Bool := do
   else let i ← x % y
        ok (i = 0#u64)
 
+/-- [core_models::num::{core_models::num::u64}::trailing_zeros]: loop body 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
+    Visibility: public -/
+@[rust_loop_body]
+def num.U64.trailing_zeros_loop.body
+  (x : Std.U64) (iter1 : core.ops.range.Range Std.U32) (n : Std.U32) :
+  RustM (ControlFlow ((core.ops.range.Range Std.U32) × Std.U32) Std.U32)
+  := do
+  let (o, iter2) ←
+    core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
+      core.U32.Insts.CoreIterRangeStep iter1
+  match o with
+  | core.option.Option.None => ok (done n)
+  | core.option.Option.Some i =>
+    let i1 ← 64#u32 - 1#u32
+    let j ← i1 - i
+    let i2 ← x >>> j
+    let i3 ← lift (i2 &&& 1#u64)
+    if i3 = 1#u64
+    then ok (cont (iter2, j))
+    else ok (cont (iter2, n))
+
+/-- [core_models::num::{core_models::num::u64}::trailing_zeros]: loop 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
+    Visibility: public -/
+@[rust_loop]
+def num.U64.trailing_zeros_loop
+  (iter1 : core.ops.range.Range Std.U32) (x : Std.U64) (n : Std.U32) :
+  RustM Std.U32
+  := do
+  loop
+    (fun (iter2, n1) => num.U64.trailing_zeros_loop.body x iter2 n1)
+    (iter1, n)
+
+/-- [core_models::num::{core_models::num::u64}::trailing_zeros]:
+    Source: 'core-models/src/core/num/mod.rs', lines 261:12-271:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
+    Visibility: public -/
+@[reducible]
+def num.U64.trailing_zeros (x : Std.U64) : RustM Std.U32 := do
+  num.U64.trailing_zeros_loop { start := 0#u32, «end» := 64#u32 } x 64#u32
+
+/-- [core_models::num::{core_models::num::u64}::reverse_bits]: loop body 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
+    Visibility: public -/
+@[rust_loop_body]
+def num.U64.reverse_bits_loop.body
+  (x : Std.U64) (iter1 : core.ops.range.Range Std.U32) (r : Std.U64) :
+  RustM (ControlFlow ((core.ops.range.Range Std.U32) × Std.U64) Std.U64)
+  := do
+  let (o, iter2) ←
+    core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
+      core.U32.Insts.CoreIterRangeStep iter1
+  match o with
+  | core.option.Option.None => ok (done r)
+  | core.option.Option.Some i =>
+    let i1 ← x >>> i
+    let i2 ← lift (i1 &&& 1#u64)
+    if i2 = 1#u64
+    then
+      let i3 ← 64#u32 - 1#u32
+      let i4 ← i3 - i
+      let i5 ← 1#u64 <<< i4
+      let r1 ← lift (r ||| i5)
+      ok (cont (iter2, r1))
+    else ok (cont (iter2, r))
+
+/-- [core_models::num::{core_models::num::u64}::reverse_bits]: loop 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
+    Visibility: public -/
+@[rust_loop]
+def num.U64.reverse_bits_loop
+  (iter1 : core.ops.range.Range Std.U32) (x : Std.U64) (r : Std.U64) :
+  RustM Std.U64
+  := do
+  loop
+    (fun (iter2, r1) => num.U64.reverse_bits_loop.body x iter2 r1)
+    (iter1, r)
+
+/-- [core_models::num::{core_models::num::u64}::reverse_bits]:
+    Source: 'core-models/src/core/num/mod.rs', lines 273:12-281:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
+    Visibility: public -/
+@[reducible]
+def num.U64.reverse_bits (x : Std.U64) : RustM Std.U64 := do
+  num.U64.reverse_bits_loop { start := 0#u32, «end» := 64#u32 } x 0#u64
+
+/-- [core_models::num::{core_models::num::u64}::checked_shl]:
+    Source: 'core-models/src/core/num/mod.rs', lines 283:12-289:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
+    Visibility: public -/
+def num.U64.checked_shl
+  (x : Std.U64) (n : Std.U32) : RustM (option.Option Std.U64) := do
+  if n < 64#u32
+  then let i ← x <<< n
+       ok (option.Option.Some i)
+  else ok option.Option.None
+
 /-- [core_models::num::{core_models::num::u64}::wrapping_neg]:
-    Source: 'core-models/src/core/num/mod.rs', lines 274:12-276:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 299:12-301:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 def num.U64.wrapping_neg (x : Std.U64) : RustM Std.U64 := do
   rust_primitives.arithmetic.wrapping_sub_u64 0#u64 x
 
 /-
 /-- [core_models::num::{core_models::num::u64}::BITS]
-    Source: 'core-models/src/core/num/mod.rs', lines 29:12-29:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1
+    Source: 'core-models/src/core/num/mod.rs', lines 29:12-29:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 680:0-686:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U64.BITS : Std.U32 := 64#u32
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{core_models::num::u128}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::u128}::to_le_bytes::{closure}<'_0>}::call_mut]:
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1 -/
 def
   num.U128.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   (c : num.U128.to_le_bytes.closure) (tupled_args : Std.Usize) :
@@ -9957,7 +10716,7 @@ def
   ok (i4, c)
 
 /-- [core_models::num::{core_models::num::u128}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::u128}::to_le_bytes::{closure}<'_0>}::call_once]:
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1 -/
 def
   num.U128.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8.call_once
   (c : num.U128.to_le_bytes.closure) (i : Std.Usize) : RustM Std.U8 := do
@@ -9967,7 +10726,7 @@ def
   ok i1
 
 /-- Trait implementation: [core_models::num::{core_models::num::u128}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::u128}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1 -/
 @[reducible]
 def num.U128.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
   core.ops.function.FnOnce num.U128.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -9976,7 +10735,7 @@ def num.U128.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
 }
 
 /-- Trait implementation: [core_models::num::{core_models::num::u128}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::u128}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1 -/
 @[reducible]
 def num.U128.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
   core.ops.function.FnMut num.U128.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -9987,53 +10746,53 @@ def num.U128.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
 }
 
 /-- [core_models::num::{core_models::num::u128}::wrapping_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 31:12-33:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 31:12-33:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.wrapping_add (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   rust_primitives.arithmetic.wrapping_add_u128 x y
 
 /-- [core_models::num::{core_models::num::u128}::saturating_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 35:12-37:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 35:12-37:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.saturating_add
   (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   rust_primitives.arithmetic.saturating_add_u128 x y
 
 /-- [core_models::num::{core_models::num::u128}::wrapping_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 57:12-59:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 57:12-59:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.wrapping_sub (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   rust_primitives.arithmetic.wrapping_sub_u128 x y
 
 /-- [core_models::num::{core_models::num::u128}::saturating_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 61:12-63:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 61:12-63:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.saturating_sub
   (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   rust_primitives.arithmetic.saturating_sub_u128 x y
 
 /-- [core_models::num::{core_models::num::u128}::wrapping_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 83:12-85:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 83:12-85:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.wrapping_mul (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   rust_primitives.arithmetic.wrapping_mul_u128 x y
 
 /-- [core_models::num::{core_models::num::u128}::saturating_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 87:12-89:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 87:12-89:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.saturating_mul
   (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   rust_primitives.arithmetic.saturating_mul_u128 x y
 
 /-- [core_models::num::{core_models::num::u128}::overflowing_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 91:12-93:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 91:12-93:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.overflowing_mul
   (x : Std.U128) (y : Std.U128) : RustM (Std.U128 × Bool) := do
   rust_primitives.arithmetic.overflowing_mul_u128 x y
 
 /-- [core_models::num::{core_models::num::u128}::checked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 95:12-102:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 95:12-102:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.checked_mul
   (x : Std.U128) (y : Std.U128) : RustM (option.Option Std.U128) := do
@@ -10043,32 +10802,32 @@ def num.U128.checked_mul
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::u128}::unchecked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 105:12-107:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 105:12-107:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.unchecked_mul (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   x * y
 
 /-- [core_models::num::{core_models::num::u128}::rem_euclid]:
-    Source: 'core-models/src/core/num/mod.rs', lines 110:12-112:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 110:12-112:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.rem_euclid (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   rust_primitives.arithmetic.rem_euclid_u128 x y
 
 /-- [core_models::num::{core_models::num::u128}::pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 115:12-117:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 115:12-117:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.pow (x : Std.U128) (exp : Std.U32) : RustM Std.U128 := do
   rust_primitives.arithmetic.pow_u128 x exp
 
 /-- [core_models::num::{core_models::num::u128}::overflowing_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 119:12-121:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 119:12-121:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.overflowing_pow
   (x : Std.U128) (exp : Std.U32) : RustM (Std.U128 × Bool) := do
   rust_primitives.arithmetic.overflowing_pow_u128 x exp
 
 /-- [core_models::num::{core_models::num::u128}::checked_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 124:12-131:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 124:12-131:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.checked_pow
   (x : Std.U128) (exp : Std.U32) : RustM (option.Option Std.U128) := do
@@ -10078,7 +10837,7 @@ def num.U128.checked_pow
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::u128}::count_ones]: loop body 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 @[rust_loop_body]
 def num.U128.count_ones_loop.body
@@ -10099,7 +10858,7 @@ def num.U128.count_ones_loop.body
     else ok (cont (iter2, n))
 
 /-- [core_models::num::{core_models::num::u128}::count_ones]: loop 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 @[rust_loop]
 def num.U128.count_ones_loop
@@ -10111,14 +10870,14 @@ def num.U128.count_ones_loop
     (iter1, n)
 
 /-- [core_models::num::{core_models::num::u128}::count_ones]:
-    Source: 'core-models/src/core/num/mod.rs', lines 133:12-144:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 133:12-144:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 @[reducible]
 def num.U128.count_ones (x : Std.U128) : RustM Std.U32 := do
   num.U128.count_ones_loop { start := 0#u32, «end» := 128#u32 } x 0#u32
 
 /-- [core_models::num::{core_models::num::u128}::rotate_right]:
-    Source: 'core-models/src/core/num/mod.rs', lines 147:12-154:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 147:12-154:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.rotate_right (x : Std.U128) (n : Std.U32) : RustM Std.U128 := do
   let m ← n % 128#u32
@@ -10131,7 +10890,7 @@ def num.U128.rotate_right (x : Std.U128) (n : Std.U32) : RustM Std.U128 := do
     ok (i ^^^ i2)
 
 /-- [core_models::num::{core_models::num::u128}::rotate_left]:
-    Source: 'core-models/src/core/num/mod.rs', lines 157:12-164:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 157:12-164:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.rotate_left (x : Std.U128) (n : Std.U32) : RustM Std.U128 := do
   let m ← n % 128#u32
@@ -10144,40 +10903,40 @@ def num.U128.rotate_left (x : Std.U128) (n : Std.U32) : RustM Std.U128 := do
     ok (i ^^^ i2)
 
 /-- [core_models::num::{core_models::num::u128}::leading_zeros]:
-    Source: 'core-models/src/core/num/mod.rs', lines 167:12-169:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 167:12-169:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.leading_zeros (x : Std.U128) : RustM Std.U32 := do
   rust_primitives.arithmetic.leading_zeros_u128 x
 
 /-- [core_models::num::{core_models::num::u128}::ilog2]:
-    Source: 'core-models/src/core/num/mod.rs', lines 173:12-175:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 173:12-175:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.ilog2 (x : Std.U128) : RustM Std.U32 := do
   rust_primitives.arithmetic.ilog2_u128 x
 
 /-- [core_models::num::{core_models::num::u128}::from_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 195:12-197:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 195:12-197:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.from_be_bytes
   (bytes : Array Std.U8 16#usize) : RustM Std.U128 := do
   rust_primitives.arithmetic.from_be_bytes_u128 bytes
 
 /-- [core_models::num::{core_models::num::u128}::from_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 200:12-202:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 200:12-202:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.from_le_bytes
   (bytes : Array Std.U8 16#usize) : RustM Std.U128 := do
   rust_primitives.arithmetic.from_le_bytes_u128 bytes
 
 /-- [core_models::num::{core_models::num::u128}::to_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 205:12-207:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 205:12-207:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.to_be_bytes
   (bytes : Std.U128) : RustM (Array Std.U8 16#usize) := do
   rust_primitives.arithmetic.to_be_bytes_u128 bytes
 
 /-- [core_models::num::{core_models::num::u128}::to_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 209:12-214:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 209:12-214:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.to_le_bytes
   (bytes : Std.U128) : RustM (Array Std.U8 16#usize) := do
@@ -10185,7 +10944,7 @@ def num.U128.to_le_bytes
     num.U128.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 bytes
 
 /-- [core_models::num::{core_models::num::u128}::checked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 216:12-222:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 216:12-222:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.checked_div
   (x : Std.U128) (y : Std.U128) : RustM (option.Option Std.U128) := do
@@ -10195,13 +10954,13 @@ def num.U128.checked_div
        ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::u128}::unchecked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 225:12-227:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 225:12-227:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.unchecked_div (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   x / y
 
 /-- [core_models::num::{core_models::num::u128}::checked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 229:12-235:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 229:12-235:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.checked_rem
   (x : Std.U128) (y : Std.U128) : RustM (option.Option Std.U128) := do
@@ -10211,13 +10970,13 @@ def num.U128.checked_rem
        ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::u128}::unchecked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 238:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 238:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.unchecked_rem (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   x % y
 
 /-- [core_models::num::{core_models::num::u128}::is_power_of_two]:
-    Source: 'core-models/src/core/num/mod.rs', lines 242:12-244:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 242:12-244:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.is_power_of_two (x : Std.U128) : RustM Bool := do
   if x != 0#u128
@@ -10227,7 +10986,7 @@ def num.U128.is_power_of_two (x : Std.U128) : RustM Bool := do
   else ok false
 
 /-- [core_models::num::{core_models::num::u128}::div_ceil]:
-    Source: 'core-models/src/core/num/mod.rs', lines 247:12-251:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 247:12-251:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.div_ceil (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   let d ← x / y
@@ -10237,7 +10996,7 @@ def num.U128.div_ceil (x : Std.U128) (y : Std.U128) : RustM Std.U128 := do
   else ok d
 
 /-- [core_models::num::{core_models::num::u128}::is_multiple_of]:
-    Source: 'core-models/src/core/num/mod.rs', lines 253:12-259:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 253:12-259:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.is_multiple_of (x : Std.U128) (y : Std.U128) : RustM Bool := do
   if y = 0#u128
@@ -10245,28 +11004,123 @@ def num.U128.is_multiple_of (x : Std.U128) (y : Std.U128) : RustM Bool := do
   else let i ← x % y
        ok (i = 0#u128)
 
+/-- [core_models::num::{core_models::num::u128}::trailing_zeros]: loop body 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
+    Visibility: public -/
+@[rust_loop_body]
+def num.U128.trailing_zeros_loop.body
+  (x : Std.U128) (iter1 : core.ops.range.Range Std.U32) (n : Std.U32) :
+  RustM (ControlFlow ((core.ops.range.Range Std.U32) × Std.U32) Std.U32)
+  := do
+  let (o, iter2) ←
+    core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
+      core.U32.Insts.CoreIterRangeStep iter1
+  match o with
+  | core.option.Option.None => ok (done n)
+  | core.option.Option.Some i =>
+    let i1 ← 128#u32 - 1#u32
+    let j ← i1 - i
+    let i2 ← x >>> j
+    let i3 ← lift (i2 &&& 1#u128)
+    if i3 = 1#u128
+    then ok (cont (iter2, j))
+    else ok (cont (iter2, n))
+
+/-- [core_models::num::{core_models::num::u128}::trailing_zeros]: loop 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
+    Visibility: public -/
+@[rust_loop]
+def num.U128.trailing_zeros_loop
+  (iter1 : core.ops.range.Range Std.U32) (x : Std.U128) (n : Std.U32) :
+  RustM Std.U32
+  := do
+  loop
+    (fun (iter2, n1) => num.U128.trailing_zeros_loop.body x iter2 n1)
+    (iter1, n)
+
+/-- [core_models::num::{core_models::num::u128}::trailing_zeros]:
+    Source: 'core-models/src/core/num/mod.rs', lines 261:12-271:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
+    Visibility: public -/
+@[reducible]
+def num.U128.trailing_zeros (x : Std.U128) : RustM Std.U32 := do
+  num.U128.trailing_zeros_loop { start := 0#u32, «end» := 128#u32 } x 128#u32
+
+/-- [core_models::num::{core_models::num::u128}::reverse_bits]: loop body 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
+    Visibility: public -/
+@[rust_loop_body]
+def num.U128.reverse_bits_loop.body
+  (x : Std.U128) (iter1 : core.ops.range.Range Std.U32) (r : Std.U128) :
+  RustM (ControlFlow ((core.ops.range.Range Std.U32) × Std.U128) Std.U128)
+  := do
+  let (o, iter2) ←
+    core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
+      core.U32.Insts.CoreIterRangeStep iter1
+  match o with
+  | core.option.Option.None => ok (done r)
+  | core.option.Option.Some i =>
+    let i1 ← x >>> i
+    let i2 ← lift (i1 &&& 1#u128)
+    if i2 = 1#u128
+    then
+      let i3 ← 128#u32 - 1#u32
+      let i4 ← i3 - i
+      let i5 ← 1#u128 <<< i4
+      let r1 ← lift (r ||| i5)
+      ok (cont (iter2, r1))
+    else ok (cont (iter2, r))
+
+/-- [core_models::num::{core_models::num::u128}::reverse_bits]: loop 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
+    Visibility: public -/
+@[rust_loop]
+def num.U128.reverse_bits_loop
+  (iter1 : core.ops.range.Range Std.U32) (x : Std.U128) (r : Std.U128) :
+  RustM Std.U128
+  := do
+  loop
+    (fun (iter2, r1) => num.U128.reverse_bits_loop.body x iter2 r1)
+    (iter1, r)
+
+/-- [core_models::num::{core_models::num::u128}::reverse_bits]:
+    Source: 'core-models/src/core/num/mod.rs', lines 273:12-281:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
+    Visibility: public -/
+@[reducible]
+def num.U128.reverse_bits (x : Std.U128) : RustM Std.U128 := do
+  num.U128.reverse_bits_loop { start := 0#u32, «end» := 128#u32 } x 0#u128
+
+/-- [core_models::num::{core_models::num::u128}::checked_shl]:
+    Source: 'core-models/src/core/num/mod.rs', lines 283:12-289:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
+    Visibility: public -/
+def num.U128.checked_shl
+  (x : Std.U128) (n : Std.U32) : RustM (option.Option Std.U128) := do
+  if n < 128#u32
+  then let i ← x <<< n
+       ok (option.Option.Some i)
+  else ok option.Option.None
+
 /-- [core_models::num::{core_models::num::u128}::wrapping_neg]:
-    Source: 'core-models/src/core/num/mod.rs', lines 274:12-276:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 299:12-301:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 def num.U128.wrapping_neg (x : Std.U128) : RustM Std.U128 := do
   rust_primitives.arithmetic.wrapping_sub_u128 0#u128 x
 
 /-
 /-- [core_models::num::{core_models::num::u128}::MIN]
-    Source: 'core-models/src/core/num/mod.rs', lines 25:12-25:37; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 25:12-25:37; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U128.MIN : Std.U128 := 0#u128
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-
 /-- [core_models::num::{core_models::num::u128}::BITS]
-    Source: 'core-models/src/core/num/mod.rs', lines 29:12-29:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1
+    Source: 'core-models/src/core/num/mod.rs', lines 29:12-29:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 688:0-694:1
     Visibility: public -/
 @[global_simps, irreducible] def num.U128.BITS : Std.U32 := 128#u32
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{core_models::num::usize}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::usize}::to_le_bytes::{closure}<'_0>}::call_mut]:
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1 -/
 def
   num.Usize.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   (c : num.Usize.to_le_bytes.closure) (tupled_args : Std.Usize) :
@@ -10281,7 +11135,7 @@ def
   ok (i5, c)
 
 /-- [core_models::num::{core_models::num::usize}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::usize}::to_le_bytes::{closure}<'_0>}::call_once]:
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1 -/
 def
   num.Usize.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8.call_once
   (c : num.Usize.to_le_bytes.closure) (i : Std.Usize) : RustM Std.U8 := do
@@ -10291,7 +11145,7 @@ def
   ok i1
 
 /-- Trait implementation: [core_models::num::{core_models::num::usize}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::usize}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1 -/
 @[reducible]
 def num.Usize.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
   core.ops.function.FnOnce num.Usize.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -10300,7 +11154,7 @@ def num.Usize.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
 }
 
 /-- Trait implementation: [core_models::num::{core_models::num::usize}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::usize}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1 -/
 @[reducible]
 def num.Usize.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
   core.ops.function.FnMut num.Usize.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -10311,56 +11165,56 @@ def num.Usize.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
 }
 
 /-- [core_models::num::{core_models::num::usize}::wrapping_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 31:12-33:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 31:12-33:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.wrapping_add
   (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
   rust_primitives.arithmetic.wrapping_add_usize x y
 
 /-- [core_models::num::{core_models::num::usize}::saturating_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 35:12-37:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 35:12-37:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.saturating_add
   (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
   rust_primitives.arithmetic.saturating_add_usize x y
 
 /-- [core_models::num::{core_models::num::usize}::wrapping_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 57:12-59:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 57:12-59:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.wrapping_sub
   (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
   rust_primitives.arithmetic.wrapping_sub_usize x y
 
 /-- [core_models::num::{core_models::num::usize}::saturating_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 61:12-63:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 61:12-63:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.saturating_sub
   (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
   rust_primitives.arithmetic.saturating_sub_usize x y
 
 /-- [core_models::num::{core_models::num::usize}::wrapping_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 83:12-85:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 83:12-85:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.wrapping_mul
   (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
   rust_primitives.arithmetic.wrapping_mul_usize x y
 
 /-- [core_models::num::{core_models::num::usize}::saturating_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 87:12-89:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 87:12-89:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.saturating_mul
   (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
   rust_primitives.arithmetic.saturating_mul_usize x y
 
 /-- [core_models::num::{core_models::num::usize}::overflowing_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 91:12-93:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 91:12-93:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.overflowing_mul
   (x : Std.Usize) (y : Std.Usize) : RustM (Std.Usize × Bool) := do
   rust_primitives.arithmetic.overflowing_mul_usize x y
 
 /-- [core_models::num::{core_models::num::usize}::checked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 95:12-102:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 95:12-102:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.checked_mul
   (x : Std.Usize) (y : Std.Usize) : RustM (option.Option Std.Usize) := do
@@ -10370,34 +11224,34 @@ def num.Usize.checked_mul
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::usize}::unchecked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 105:12-107:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 105:12-107:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.unchecked_mul
   (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
   x * y
 
 /-- [core_models::num::{core_models::num::usize}::rem_euclid]:
-    Source: 'core-models/src/core/num/mod.rs', lines 110:12-112:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 110:12-112:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.rem_euclid
   (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
   rust_primitives.arithmetic.rem_euclid_usize x y
 
 /-- [core_models::num::{core_models::num::usize}::pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 115:12-117:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 115:12-117:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.pow (x : Std.Usize) (exp : Std.U32) : RustM Std.Usize := do
   rust_primitives.arithmetic.pow_usize x exp
 
 /-- [core_models::num::{core_models::num::usize}::overflowing_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 119:12-121:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 119:12-121:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.overflowing_pow
   (x : Std.Usize) (exp : Std.U32) : RustM (Std.Usize × Bool) := do
   rust_primitives.arithmetic.overflowing_pow_usize x exp
 
 /-- [core_models::num::{core_models::num::usize}::checked_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 124:12-131:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 124:12-131:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.checked_pow
   (x : Std.Usize) (exp : Std.U32) : RustM (option.Option Std.Usize) := do
@@ -10407,7 +11261,7 @@ def num.Usize.checked_pow
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::usize}::count_ones]: loop body 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 @[rust_loop_body]
 def num.Usize.count_ones_loop.body
@@ -10428,7 +11282,7 @@ def num.Usize.count_ones_loop.body
     else ok (cont (iter2, n))
 
 /-- [core_models::num::{core_models::num::usize}::count_ones]: loop 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 @[rust_loop]
 def num.Usize.count_ones_loop
@@ -10440,14 +11294,14 @@ def num.Usize.count_ones_loop
     (iter1, n)
 
 /-- [core_models::num::{core_models::num::usize}::count_ones]:
-    Source: 'core-models/src/core/num/mod.rs', lines 133:12-144:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 133:12-144:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.count_ones (x : Std.Usize) : RustM Std.U32 := do
   let i ← rust_primitives.arithmetic.SIZE_BITS
   num.Usize.count_ones_loop { start := 0#u32, «end» := i } x 0#u32
 
 /-- [core_models::num::{core_models::num::usize}::rotate_right]:
-    Source: 'core-models/src/core/num/mod.rs', lines 147:12-154:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 147:12-154:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.rotate_right
   (x : Std.Usize) (n : Std.U32) : RustM Std.Usize := do
@@ -10461,7 +11315,7 @@ def num.Usize.rotate_right
        ok (i1 ^^^ i3)
 
 /-- [core_models::num::{core_models::num::usize}::rotate_left]:
-    Source: 'core-models/src/core/num/mod.rs', lines 157:12-164:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 157:12-164:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.rotate_left (x : Std.Usize) (n : Std.U32) : RustM Std.Usize := do
   let i ← rust_primitives.arithmetic.SIZE_BITS
@@ -10474,40 +11328,40 @@ def num.Usize.rotate_left (x : Std.Usize) (n : Std.U32) : RustM Std.Usize := do
        ok (i1 ^^^ i3)
 
 /-- [core_models::num::{core_models::num::usize}::leading_zeros]:
-    Source: 'core-models/src/core/num/mod.rs', lines 167:12-169:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 167:12-169:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.leading_zeros (x : Std.Usize) : RustM Std.U32 := do
   rust_primitives.arithmetic.leading_zeros_usize x
 
 /-- [core_models::num::{core_models::num::usize}::ilog2]:
-    Source: 'core-models/src/core/num/mod.rs', lines 173:12-175:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 173:12-175:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.ilog2 (x : Std.Usize) : RustM Std.U32 := do
   rust_primitives.arithmetic.ilog2_usize x
 
 /-- [core_models::num::{core_models::num::usize}::from_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 195:12-197:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 195:12-197:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.from_be_bytes
   (bytes : Array Std.U8 8#usize) : RustM Std.Usize := do
   rust_primitives.arithmetic.from_be_bytes_usize bytes
 
 /-- [core_models::num::{core_models::num::usize}::from_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 200:12-202:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 200:12-202:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.from_le_bytes
   (bytes : Array Std.U8 8#usize) : RustM Std.Usize := do
   rust_primitives.arithmetic.from_le_bytes_usize bytes
 
 /-- [core_models::num::{core_models::num::usize}::to_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 205:12-207:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 205:12-207:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.to_be_bytes
   (bytes : Std.Usize) : RustM (Array Std.U8 8#usize) := do
   rust_primitives.arithmetic.to_be_bytes_usize bytes
 
 /-- [core_models::num::{core_models::num::usize}::to_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 209:12-214:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 209:12-214:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.to_le_bytes
   (bytes : Std.Usize) : RustM (Array Std.U8 8#usize) := do
@@ -10515,7 +11369,7 @@ def num.Usize.to_le_bytes
     num.Usize.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 bytes
 
 /-- [core_models::num::{core_models::num::usize}::checked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 216:12-222:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 216:12-222:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.checked_div
   (x : Std.Usize) (y : Std.Usize) : RustM (option.Option Std.Usize) := do
@@ -10525,14 +11379,14 @@ def num.Usize.checked_div
        ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::usize}::unchecked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 225:12-227:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 225:12-227:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.unchecked_div
   (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
   x / y
 
 /-- [core_models::num::{core_models::num::usize}::checked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 229:12-235:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 229:12-235:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.checked_rem
   (x : Std.Usize) (y : Std.Usize) : RustM (option.Option Std.Usize) := do
@@ -10542,14 +11396,14 @@ def num.Usize.checked_rem
        ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::usize}::unchecked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 238:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 238:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.unchecked_rem
   (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
   x % y
 
 /-- [core_models::num::{core_models::num::usize}::is_power_of_two]:
-    Source: 'core-models/src/core/num/mod.rs', lines 242:12-244:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 242:12-244:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.is_power_of_two (x : Std.Usize) : RustM Bool := do
   if x != 0#usize
@@ -10559,7 +11413,7 @@ def num.Usize.is_power_of_two (x : Std.Usize) : RustM Bool := do
   else ok false
 
 /-- [core_models::num::{core_models::num::usize}::div_ceil]:
-    Source: 'core-models/src/core/num/mod.rs', lines 247:12-251:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 247:12-251:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.div_ceil (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
   let d ← x / y
@@ -10569,7 +11423,7 @@ def num.Usize.div_ceil (x : Std.Usize) (y : Std.Usize) : RustM Std.Usize := do
   else ok d
 
 /-- [core_models::num::{core_models::num::usize}::is_multiple_of]:
-    Source: 'core-models/src/core/num/mod.rs', lines 253:12-259:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 253:12-259:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.is_multiple_of (x : Std.Usize) (y : Std.Usize) : RustM Bool := do
   if y = 0#usize
@@ -10577,22 +11431,122 @@ def num.Usize.is_multiple_of (x : Std.Usize) (y : Std.Usize) : RustM Bool := do
   else let i ← x % y
        ok (i = 0#usize)
 
+/-- [core_models::num::{core_models::num::usize}::trailing_zeros]: loop body 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
+    Visibility: public -/
+@[rust_loop_body]
+def num.Usize.trailing_zeros_loop.body
+  (n : Std.U32) (x : Std.Usize) (iter1 : core.ops.range.Range Std.U32)
+  (n1 : Std.U32) :
+  RustM (ControlFlow ((core.ops.range.Range Std.U32) × Std.U32) Std.U32)
+  := do
+  let (o, iter2) ←
+    core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
+      core.U32.Insts.CoreIterRangeStep iter1
+  match o with
+  | core.option.Option.None => ok (done n1)
+  | core.option.Option.Some i =>
+    let i1 ← n - 1#u32
+    let j ← i1 - i
+    let i2 ← x >>> j
+    let i3 ← lift (i2 &&& 1#usize)
+    if i3 = 1#usize
+    then ok (cont (iter2, j))
+    else ok (cont (iter2, n1))
+
+/-- [core_models::num::{core_models::num::usize}::trailing_zeros]: loop 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
+    Visibility: public -/
+@[rust_loop]
+def num.Usize.trailing_zeros_loop
+  (n : Std.U32) (iter1 : core.ops.range.Range Std.U32) (x : Std.Usize)
+  (n1 : Std.U32) :
+  RustM Std.U32
+  := do
+  loop
+    (fun (iter2, n2) => num.Usize.trailing_zeros_loop.body n x iter2 n2)
+    (iter1, n1)
+
+/-- [core_models::num::{core_models::num::usize}::trailing_zeros]:
+    Source: 'core-models/src/core/num/mod.rs', lines 261:12-271:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
+    Visibility: public -/
+def num.Usize.trailing_zeros (x : Std.Usize) : RustM Std.U32 := do
+  let n ← rust_primitives.arithmetic.SIZE_BITS
+  num.Usize.trailing_zeros_loop n { start := 0#u32, «end» := n } x n
+
+/-- [core_models::num::{core_models::num::usize}::reverse_bits]: loop body 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
+    Visibility: public -/
+@[rust_loop_body]
+def num.Usize.reverse_bits_loop.body
+  (i : Std.U32) (x : Std.Usize) (iter1 : core.ops.range.Range Std.U32)
+  (r : Std.Usize) :
+  RustM (ControlFlow ((core.ops.range.Range Std.U32) × Std.Usize) Std.Usize)
+  := do
+  let (o, iter2) ←
+    core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
+      core.U32.Insts.CoreIterRangeStep iter1
+  match o with
+  | core.option.Option.None => ok (done r)
+  | core.option.Option.Some i1 =>
+    let i2 ← x >>> i1
+    let i3 ← lift (i2 &&& 1#usize)
+    if i3 = 1#usize
+    then
+      let i4 ← i - 1#u32
+      let i5 ← i4 - i1
+      let i6 ← 1#usize <<< i5
+      let r1 ← lift (r ||| i6)
+      ok (cont (iter2, r1))
+    else ok (cont (iter2, r))
+
+/-- [core_models::num::{core_models::num::usize}::reverse_bits]: loop 0:
+    Source: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
+    Visibility: public -/
+@[rust_loop]
+def num.Usize.reverse_bits_loop
+  (i : Std.U32) (iter1 : core.ops.range.Range Std.U32) (x : Std.Usize)
+  (r : Std.Usize) :
+  RustM Std.Usize
+  := do
+  loop
+    (fun (iter2, r1) => num.Usize.reverse_bits_loop.body i x iter2 r1)
+    (iter1, r)
+
+/-- [core_models::num::{core_models::num::usize}::reverse_bits]:
+    Source: 'core-models/src/core/num/mod.rs', lines 273:12-281:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
+    Visibility: public -/
+def num.Usize.reverse_bits (x : Std.Usize) : RustM Std.Usize := do
+  let i ← rust_primitives.arithmetic.SIZE_BITS
+  num.Usize.reverse_bits_loop i { start := 0#u32, «end» := i } x 0#usize
+
+/-- [core_models::num::{core_models::num::usize}::checked_shl]:
+    Source: 'core-models/src/core/num/mod.rs', lines 283:12-289:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
+    Visibility: public -/
+def num.Usize.checked_shl
+  (x : Std.Usize) (n : Std.U32) : RustM (option.Option Std.Usize) := do
+  let i ← rust_primitives.arithmetic.SIZE_BITS
+  if n < i
+  then let i1 ← x <<< n
+       ok (option.Option.Some i1)
+  else ok option.Option.None
+
 /-- [core_models::num::{core_models::num::usize}::wrapping_neg]:
-    Source: 'core-models/src/core/num/mod.rs', lines 274:12-276:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 299:12-301:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 def num.Usize.wrapping_neg (x : Std.Usize) : RustM Std.Usize := do
   rust_primitives.arithmetic.wrapping_sub_usize 0#usize x
 
 /-
 /-- [core_models::num::{core_models::num::usize}::BITS]
-    Source: 'core-models/src/core/num/mod.rs', lines 29:12-29:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1
+    Source: 'core-models/src/core/num/mod.rs', lines 29:12-29:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 696:0-705:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.Usize.BITS : RustM Std.U32 := rust_primitives.arithmetic.SIZE_BITS
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{core_models::num::i8}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::i8}::to_le_bytes::{closure}<'_0>}::call_mut]:
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1 -/
 def num.I8.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   (c : num.I8.to_le_bytes.closure) (tupled_args : Std.Usize) :
   RustM (Std.U8 × num.I8.to_le_bytes.closure)
@@ -10605,7 +11559,7 @@ def num.I8.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   ok (i4, c)
 
 /-- [core_models::num::{core_models::num::i8}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::i8}::to_le_bytes::{closure}<'_0>}::call_once]:
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1 -/
 def
   num.I8.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8.call_once
   (c : num.I8.to_le_bytes.closure) (i : Std.Usize) : RustM Std.U8 := do
@@ -10615,7 +11569,7 @@ def
   ok i1
 
 /-- Trait implementation: [core_models::num::{core_models::num::i8}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::i8}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1 -/
 @[reducible]
 def num.I8.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
   core.ops.function.FnOnce num.I8.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -10624,7 +11578,7 @@ def num.I8.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
 }
 
 /-- Trait implementation: [core_models::num::{core_models::num::i8}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::i8}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1 -/
 @[reducible]
 def num.I8.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
   core.ops.function.FnMut num.I8.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -10635,13 +11589,13 @@ def num.I8.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
 }
 
 /-- [core_models::num::{core_models::num::i8}::saturating_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 305:12-307:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 330:12-332:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.saturating_add (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   rust_primitives.arithmetic.saturating_add_i8 x y
 
 /-- [core_models::num::{core_models::num::i8}::checked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 313:12-320:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 338:12-345:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.checked_add
   (x : Std.I8) (y : Std.I8) : RustM (option.Option Std.I8) := do
@@ -10651,19 +11605,19 @@ def num.I8.checked_add
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i8}::unchecked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 323:12-325:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 348:12-350:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.unchecked_add (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   x + y
 
 /-- [core_models::num::{core_models::num::i8}::saturating_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 331:12-333:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 356:12-358:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.saturating_sub (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   rust_primitives.arithmetic.saturating_sub_i8 x y
 
 /-- [core_models::num::{core_models::num::i8}::checked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 339:12-346:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 364:12-371:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.checked_sub
   (x : Std.I8) (y : Std.I8) : RustM (option.Option Std.I8) := do
@@ -10673,32 +11627,32 @@ def num.I8.checked_sub
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i8}::unchecked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 349:12-351:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 374:12-376:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.unchecked_sub (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   x - y
 
 /-- [core_models::num::{core_models::num::i8}::wrapping_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 373:12-375:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 398:12-400:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.wrapping_mul (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   rust_primitives.arithmetic.wrapping_mul_i8 x y
 
 /-- [core_models::num::{core_models::num::i8}::saturating_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 377:12-379:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 402:12-404:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.saturating_mul (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   rust_primitives.arithmetic.saturating_mul_i8 x y
 
 /-- [core_models::num::{core_models::num::i8}::overflowing_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 381:12-383:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 406:12-408:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.overflowing_mul
   (x : Std.I8) (y : Std.I8) : RustM (Std.I8 × Bool) := do
   rust_primitives.arithmetic.overflowing_mul_i8 x y
 
 /-- [core_models::num::{core_models::num::i8}::checked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 385:12-392:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 410:12-417:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.checked_mul
   (x : Std.I8) (y : Std.I8) : RustM (option.Option Std.I8) := do
@@ -10708,32 +11662,32 @@ def num.I8.checked_mul
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i8}::unchecked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 395:12-397:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 420:12-422:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.unchecked_mul (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   x * y
 
 /-- [core_models::num::{core_models::num::i8}::rem_euclid]:
-    Source: 'core-models/src/core/num/mod.rs', lines 401:12-403:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 426:12-428:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.rem_euclid (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   rust_primitives.arithmetic.rem_euclid_i8 x y
 
 /-- [core_models::num::{core_models::num::i8}::pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 406:12-408:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 431:12-433:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.pow (x : Std.I8) (exp : Std.U32) : RustM Std.I8 := do
   rust_primitives.arithmetic.pow_i8 x exp
 
 /-- [core_models::num::{core_models::num::i8}::overflowing_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 410:12-412:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 435:12-437:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.overflowing_pow
   (x : Std.I8) (exp : Std.U32) : RustM (Std.I8 × Bool) := do
   rust_primitives.arithmetic.overflowing_pow_i8 x exp
 
 /-- [core_models::num::{core_models::num::i8}::checked_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 415:12-422:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 440:12-447:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.checked_pow
   (x : Std.I8) (exp : Std.U32) : RustM (option.Option Std.I8) := do
@@ -10743,7 +11697,7 @@ def num.I8.checked_pow
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i8}::count_ones]: loop body 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 @[rust_loop_body]
 def num.I8.count_ones_loop.body
@@ -10764,7 +11718,7 @@ def num.I8.count_ones_loop.body
     else ok (cont (iter2, n))
 
 /-- [core_models::num::{core_models::num::i8}::count_ones]: loop 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 @[rust_loop]
 def num.I8.count_ones_loop
@@ -10776,14 +11730,14 @@ def num.I8.count_ones_loop
     (iter1, n)
 
 /-- [core_models::num::{core_models::num::i8}::count_ones]:
-    Source: 'core-models/src/core/num/mod.rs', lines 424:12-435:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 449:12-460:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 @[reducible]
 def num.I8.count_ones (x : Std.I8) : RustM Std.U32 := do
   num.I8.count_ones_loop { start := 0#u32, «end» := 8#u32 } x 0#u32
 
 /-- [core_models::num::{core_models::num::i8}::abs]:
-    Source: 'core-models/src/core/num/mod.rs', lines 438:12-440:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 463:12-465:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.abs (x : Std.I8) : RustM Std.I8 := do
   if x < 0#i8
@@ -10791,7 +11745,7 @@ def num.I8.abs (x : Std.I8) : RustM Std.I8 := do
   else ok x
 
 /-- [core_models::num::{core_models::num::i8}::unsigned_abs]:
-    Source: 'core-models/src/core/num/mod.rs', lines 442:12-444:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 467:12-469:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.unsigned_abs (x : Std.I8) : RustM Std.U8 := do
   if x < 0#i8
@@ -10803,56 +11757,56 @@ def num.I8.unsigned_abs (x : Std.I8) : RustM Std.U8 := do
   else ok (IScalar.hcast .U8 x)
 
 /-- [core_models::num::{core_models::num::i8}::rotate_right]:
-    Source: 'core-models/src/core/num/mod.rs', lines 447:12-449:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 472:12-474:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.rotate_right (x : Std.I8) (n : Std.U32) : RustM Std.I8 := do
   rust_primitives.arithmetic.rotate_right_i8 x n
 
 /-- [core_models::num::{core_models::num::i8}::rotate_left]:
-    Source: 'core-models/src/core/num/mod.rs', lines 452:12-454:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 477:12-479:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.rotate_left (x : Std.I8) (n : Std.U32) : RustM Std.I8 := do
   rust_primitives.arithmetic.rotate_left_i8 x n
 
 /-- [core_models::num::{core_models::num::i8}::leading_zeros]:
-    Source: 'core-models/src/core/num/mod.rs', lines 457:12-459:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 482:12-484:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.leading_zeros (x : Std.I8) : RustM Std.U32 := do
   rust_primitives.arithmetic.leading_zeros_i8 x
 
 /-- [core_models::num::{core_models::num::i8}::ilog2]:
-    Source: 'core-models/src/core/num/mod.rs', lines 463:12-465:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 488:12-490:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.ilog2 (x : Std.I8) : RustM Std.U32 := do
   rust_primitives.arithmetic.ilog2_i8 x
 
 /-- [core_models::num::{core_models::num::i8}::from_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 485:12-487:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 510:12-512:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.from_be_bytes (bytes : Array Std.U8 1#usize) : RustM Std.I8 := do
   rust_primitives.arithmetic.from_be_bytes_i8 bytes
 
 /-- [core_models::num::{core_models::num::i8}::from_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 490:12-492:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 515:12-517:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.from_le_bytes (bytes : Array Std.U8 1#usize) : RustM Std.I8 := do
   rust_primitives.arithmetic.from_le_bytes_i8 bytes
 
 /-- [core_models::num::{core_models::num::i8}::to_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 495:12-497:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 520:12-522:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.to_be_bytes (bytes : Std.I8) : RustM (Array Std.U8 1#usize) := do
   rust_primitives.arithmetic.to_be_bytes_i8 bytes
 
 /-- [core_models::num::{core_models::num::i8}::to_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 499:12-505:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 524:12-530:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.to_le_bytes (bytes : Std.I8) : RustM (Array Std.U8 1#usize) := do
   rust_primitives.slice.array_from_fn 1#usize
     num.I8.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 bytes
 
 /-- [core_models::num::{core_models::num::i8}::checked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 507:12-513:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 532:12-538:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.checked_div
   (x : Std.I8) (y : Std.I8) : RustM (option.Option Std.I8) := do
@@ -10869,13 +11823,13 @@ def num.I8.checked_div
          ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::i8}::unchecked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 516:12-518:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 541:12-543:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.unchecked_div (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   x / y
 
 /-- [core_models::num::{core_models::num::i8}::checked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 520:12-526:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 545:12-551:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.checked_rem
   (x : Std.I8) (y : Std.I8) : RustM (option.Option Std.I8) := do
@@ -10892,13 +11846,13 @@ def num.I8.checked_rem
          ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::i8}::unchecked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 529:12-531:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 554:12-556:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.unchecked_rem (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   x % y
 
 /-- [core_models::num::{core_models::num::i8}::signum]:
-    Source: 'core-models/src/core/num/mod.rs', lines 533:12-541:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 558:12-566:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.signum (x : Std.I8) : RustM Std.I8 := do
   if x > 0#i8
@@ -10908,7 +11862,7 @@ def num.I8.signum (x : Std.I8) : RustM Std.I8 := do
        else ok (-1)#i8
 
 /-- [core_models::num::{core_models::num::i8}::div_ceil]:
-    Source: 'core-models/src/core/num/mod.rs', lines 545:12-554:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 570:12-579:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.div_ceil (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
   let d ← x / y
@@ -10929,20 +11883,20 @@ def num.I8.div_ceil (x : Std.I8) (y : Std.I8) : RustM Std.I8 := do
        else ok d
 
 /-- [core_models::num::{core_models::num::i8}::wrapping_neg]:
-    Source: 'core-models/src/core/num/mod.rs', lines 569:12-571:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 594:12-596:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 def num.I8.wrapping_neg (x : Std.I8) : RustM Std.I8 := do
   rust_primitives.arithmetic.wrapping_sub_i8 0#i8 x
 
 /-
 /-- [core_models::num::{core_models::num::i8}::BITS]
-    Source: 'core-models/src/core/num/mod.rs', lines 300:12-300:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1
+    Source: 'core-models/src/core/num/mod.rs', lines 325:12-325:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 707:0-715:1
     Visibility: public -/
 @[global_simps, irreducible] def num.I8.BITS : Std.U32 := 8#u32
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{core_models::num::i16}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::i16}::to_le_bytes::{closure}<'_0>}::call_mut]:
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1 -/
 def num.I16.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   (c : num.I16.to_le_bytes.closure) (tupled_args : Std.Usize) :
   RustM (Std.U8 × num.I16.to_le_bytes.closure)
@@ -10955,7 +11909,7 @@ def num.I16.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   ok (i4, c)
 
 /-- [core_models::num::{core_models::num::i16}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::i16}::to_le_bytes::{closure}<'_0>}::call_once]:
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1 -/
 def
   num.I16.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8.call_once
   (c : num.I16.to_le_bytes.closure) (i : Std.Usize) : RustM Std.U8 := do
@@ -10965,7 +11919,7 @@ def
   ok i1
 
 /-- Trait implementation: [core_models::num::{core_models::num::i16}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::i16}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1 -/
 @[reducible]
 def num.I16.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
   core.ops.function.FnOnce num.I16.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -10974,7 +11928,7 @@ def num.I16.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
 }
 
 /-- Trait implementation: [core_models::num::{core_models::num::i16}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::i16}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1 -/
 @[reducible]
 def num.I16.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
   core.ops.function.FnMut num.I16.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -10985,13 +11939,13 @@ def num.I16.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
 }
 
 /-- [core_models::num::{core_models::num::i16}::saturating_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 305:12-307:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 330:12-332:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.saturating_add (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   rust_primitives.arithmetic.saturating_add_i16 x y
 
 /-- [core_models::num::{core_models::num::i16}::checked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 313:12-320:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 338:12-345:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.checked_add
   (x : Std.I16) (y : Std.I16) : RustM (option.Option Std.I16) := do
@@ -11001,19 +11955,19 @@ def num.I16.checked_add
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i16}::unchecked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 323:12-325:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 348:12-350:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.unchecked_add (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   x + y
 
 /-- [core_models::num::{core_models::num::i16}::saturating_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 331:12-333:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 356:12-358:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.saturating_sub (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   rust_primitives.arithmetic.saturating_sub_i16 x y
 
 /-- [core_models::num::{core_models::num::i16}::checked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 339:12-346:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 364:12-371:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.checked_sub
   (x : Std.I16) (y : Std.I16) : RustM (option.Option Std.I16) := do
@@ -11023,32 +11977,32 @@ def num.I16.checked_sub
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i16}::unchecked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 349:12-351:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 374:12-376:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.unchecked_sub (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   x - y
 
 /-- [core_models::num::{core_models::num::i16}::wrapping_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 373:12-375:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 398:12-400:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.wrapping_mul (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   rust_primitives.arithmetic.wrapping_mul_i16 x y
 
 /-- [core_models::num::{core_models::num::i16}::saturating_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 377:12-379:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 402:12-404:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.saturating_mul (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   rust_primitives.arithmetic.saturating_mul_i16 x y
 
 /-- [core_models::num::{core_models::num::i16}::overflowing_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 381:12-383:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 406:12-408:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.overflowing_mul
   (x : Std.I16) (y : Std.I16) : RustM (Std.I16 × Bool) := do
   rust_primitives.arithmetic.overflowing_mul_i16 x y
 
 /-- [core_models::num::{core_models::num::i16}::checked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 385:12-392:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 410:12-417:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.checked_mul
   (x : Std.I16) (y : Std.I16) : RustM (option.Option Std.I16) := do
@@ -11058,32 +12012,32 @@ def num.I16.checked_mul
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i16}::unchecked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 395:12-397:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 420:12-422:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.unchecked_mul (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   x * y
 
 /-- [core_models::num::{core_models::num::i16}::rem_euclid]:
-    Source: 'core-models/src/core/num/mod.rs', lines 401:12-403:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 426:12-428:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.rem_euclid (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   rust_primitives.arithmetic.rem_euclid_i16 x y
 
 /-- [core_models::num::{core_models::num::i16}::pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 406:12-408:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 431:12-433:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.pow (x : Std.I16) (exp : Std.U32) : RustM Std.I16 := do
   rust_primitives.arithmetic.pow_i16 x exp
 
 /-- [core_models::num::{core_models::num::i16}::overflowing_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 410:12-412:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 435:12-437:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.overflowing_pow
   (x : Std.I16) (exp : Std.U32) : RustM (Std.I16 × Bool) := do
   rust_primitives.arithmetic.overflowing_pow_i16 x exp
 
 /-- [core_models::num::{core_models::num::i16}::checked_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 415:12-422:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 440:12-447:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.checked_pow
   (x : Std.I16) (exp : Std.U32) : RustM (option.Option Std.I16) := do
@@ -11093,7 +12047,7 @@ def num.I16.checked_pow
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i16}::count_ones]: loop body 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 @[rust_loop_body]
 def num.I16.count_ones_loop.body
@@ -11114,7 +12068,7 @@ def num.I16.count_ones_loop.body
     else ok (cont (iter2, n))
 
 /-- [core_models::num::{core_models::num::i16}::count_ones]: loop 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 @[rust_loop]
 def num.I16.count_ones_loop
@@ -11126,14 +12080,14 @@ def num.I16.count_ones_loop
     (iter1, n)
 
 /-- [core_models::num::{core_models::num::i16}::count_ones]:
-    Source: 'core-models/src/core/num/mod.rs', lines 424:12-435:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 449:12-460:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 @[reducible]
 def num.I16.count_ones (x : Std.I16) : RustM Std.U32 := do
   num.I16.count_ones_loop { start := 0#u32, «end» := 16#u32 } x 0#u32
 
 /-- [core_models::num::{core_models::num::i16}::abs]:
-    Source: 'core-models/src/core/num/mod.rs', lines 438:12-440:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 463:12-465:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.abs (x : Std.I16) : RustM Std.I16 := do
   if x < 0#i16
@@ -11141,7 +12095,7 @@ def num.I16.abs (x : Std.I16) : RustM Std.I16 := do
   else ok x
 
 /-- [core_models::num::{core_models::num::i16}::unsigned_abs]:
-    Source: 'core-models/src/core/num/mod.rs', lines 442:12-444:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 467:12-469:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.unsigned_abs (x : Std.I16) : RustM Std.U16 := do
   if x < 0#i16
@@ -11153,56 +12107,56 @@ def num.I16.unsigned_abs (x : Std.I16) : RustM Std.U16 := do
   else ok (IScalar.hcast .U16 x)
 
 /-- [core_models::num::{core_models::num::i16}::rotate_right]:
-    Source: 'core-models/src/core/num/mod.rs', lines 447:12-449:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 472:12-474:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.rotate_right (x : Std.I16) (n : Std.U32) : RustM Std.I16 := do
   rust_primitives.arithmetic.rotate_right_i16 x n
 
 /-- [core_models::num::{core_models::num::i16}::rotate_left]:
-    Source: 'core-models/src/core/num/mod.rs', lines 452:12-454:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 477:12-479:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.rotate_left (x : Std.I16) (n : Std.U32) : RustM Std.I16 := do
   rust_primitives.arithmetic.rotate_left_i16 x n
 
 /-- [core_models::num::{core_models::num::i16}::leading_zeros]:
-    Source: 'core-models/src/core/num/mod.rs', lines 457:12-459:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 482:12-484:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.leading_zeros (x : Std.I16) : RustM Std.U32 := do
   rust_primitives.arithmetic.leading_zeros_i16 x
 
 /-- [core_models::num::{core_models::num::i16}::ilog2]:
-    Source: 'core-models/src/core/num/mod.rs', lines 463:12-465:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 488:12-490:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.ilog2 (x : Std.I16) : RustM Std.U32 := do
   rust_primitives.arithmetic.ilog2_i16 x
 
 /-- [core_models::num::{core_models::num::i16}::from_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 485:12-487:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 510:12-512:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.from_be_bytes (bytes : Array Std.U8 2#usize) : RustM Std.I16 := do
   rust_primitives.arithmetic.from_be_bytes_i16 bytes
 
 /-- [core_models::num::{core_models::num::i16}::from_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 490:12-492:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 515:12-517:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.from_le_bytes (bytes : Array Std.U8 2#usize) : RustM Std.I16 := do
   rust_primitives.arithmetic.from_le_bytes_i16 bytes
 
 /-- [core_models::num::{core_models::num::i16}::to_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 495:12-497:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 520:12-522:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.to_be_bytes (bytes : Std.I16) : RustM (Array Std.U8 2#usize) := do
   rust_primitives.arithmetic.to_be_bytes_i16 bytes
 
 /-- [core_models::num::{core_models::num::i16}::to_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 499:12-505:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 524:12-530:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.to_le_bytes (bytes : Std.I16) : RustM (Array Std.U8 2#usize) := do
   rust_primitives.slice.array_from_fn 2#usize
     num.I16.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 bytes
 
 /-- [core_models::num::{core_models::num::i16}::checked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 507:12-513:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 532:12-538:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.checked_div
   (x : Std.I16) (y : Std.I16) : RustM (option.Option Std.I16) := do
@@ -11219,13 +12173,13 @@ def num.I16.checked_div
          ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::i16}::unchecked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 516:12-518:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 541:12-543:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.unchecked_div (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   x / y
 
 /-- [core_models::num::{core_models::num::i16}::checked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 520:12-526:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 545:12-551:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.checked_rem
   (x : Std.I16) (y : Std.I16) : RustM (option.Option Std.I16) := do
@@ -11242,13 +12196,13 @@ def num.I16.checked_rem
          ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::i16}::unchecked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 529:12-531:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 554:12-556:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.unchecked_rem (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   x % y
 
 /-- [core_models::num::{core_models::num::i16}::signum]:
-    Source: 'core-models/src/core/num/mod.rs', lines 533:12-541:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 558:12-566:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.signum (x : Std.I16) : RustM Std.I16 := do
   if x > 0#i16
@@ -11258,7 +12212,7 @@ def num.I16.signum (x : Std.I16) : RustM Std.I16 := do
        else ok (-1)#i16
 
 /-- [core_models::num::{core_models::num::i16}::div_ceil]:
-    Source: 'core-models/src/core/num/mod.rs', lines 545:12-554:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 570:12-579:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.div_ceil (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
   let d ← x / y
@@ -11279,20 +12233,20 @@ def num.I16.div_ceil (x : Std.I16) (y : Std.I16) : RustM Std.I16 := do
        else ok d
 
 /-- [core_models::num::{core_models::num::i16}::wrapping_neg]:
-    Source: 'core-models/src/core/num/mod.rs', lines 569:12-571:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 594:12-596:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 def num.I16.wrapping_neg (x : Std.I16) : RustM Std.I16 := do
   rust_primitives.arithmetic.wrapping_sub_i16 0#i16 x
 
 /-
 /-- [core_models::num::{core_models::num::i16}::BITS]
-    Source: 'core-models/src/core/num/mod.rs', lines 300:12-300:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1
+    Source: 'core-models/src/core/num/mod.rs', lines 325:12-325:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 717:0-725:1
     Visibility: public -/
 @[global_simps, irreducible] def num.I16.BITS : Std.U32 := 16#u32
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{core_models::num::i32}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::i32}::to_le_bytes::{closure}<'_0>}::call_mut]:
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1 -/
 def num.I32.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   (c : num.I32.to_le_bytes.closure) (tupled_args : Std.Usize) :
   RustM (Std.U8 × num.I32.to_le_bytes.closure)
@@ -11305,7 +12259,7 @@ def num.I32.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   ok (i4, c)
 
 /-- [core_models::num::{core_models::num::i32}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::i32}::to_le_bytes::{closure}<'_0>}::call_once]:
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1 -/
 def
   num.I32.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8.call_once
   (c : num.I32.to_le_bytes.closure) (i : Std.Usize) : RustM Std.U8 := do
@@ -11315,7 +12269,7 @@ def
   ok i1
 
 /-- Trait implementation: [core_models::num::{core_models::num::i32}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::i32}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1 -/
 @[reducible]
 def num.I32.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
   core.ops.function.FnOnce num.I32.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -11324,7 +12278,7 @@ def num.I32.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
 }
 
 /-- Trait implementation: [core_models::num::{core_models::num::i32}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::i32}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1 -/
 @[reducible]
 def num.I32.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
   core.ops.function.FnMut num.I32.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -11335,13 +12289,13 @@ def num.I32.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
 }
 
 /-- [core_models::num::{core_models::num::i32}::saturating_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 305:12-307:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 330:12-332:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.saturating_add (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   rust_primitives.arithmetic.saturating_add_i32 x y
 
 /-- [core_models::num::{core_models::num::i32}::checked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 313:12-320:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 338:12-345:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.checked_add
   (x : Std.I32) (y : Std.I32) : RustM (option.Option Std.I32) := do
@@ -11351,19 +12305,19 @@ def num.I32.checked_add
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i32}::unchecked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 323:12-325:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 348:12-350:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.unchecked_add (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   x + y
 
 /-- [core_models::num::{core_models::num::i32}::saturating_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 331:12-333:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 356:12-358:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.saturating_sub (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   rust_primitives.arithmetic.saturating_sub_i32 x y
 
 /-- [core_models::num::{core_models::num::i32}::checked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 339:12-346:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 364:12-371:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.checked_sub
   (x : Std.I32) (y : Std.I32) : RustM (option.Option Std.I32) := do
@@ -11373,32 +12327,32 @@ def num.I32.checked_sub
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i32}::unchecked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 349:12-351:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 374:12-376:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.unchecked_sub (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   x - y
 
 /-- [core_models::num::{core_models::num::i32}::wrapping_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 373:12-375:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 398:12-400:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.wrapping_mul (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   rust_primitives.arithmetic.wrapping_mul_i32 x y
 
 /-- [core_models::num::{core_models::num::i32}::saturating_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 377:12-379:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 402:12-404:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.saturating_mul (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   rust_primitives.arithmetic.saturating_mul_i32 x y
 
 /-- [core_models::num::{core_models::num::i32}::overflowing_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 381:12-383:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 406:12-408:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.overflowing_mul
   (x : Std.I32) (y : Std.I32) : RustM (Std.I32 × Bool) := do
   rust_primitives.arithmetic.overflowing_mul_i32 x y
 
 /-- [core_models::num::{core_models::num::i32}::checked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 385:12-392:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 410:12-417:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.checked_mul
   (x : Std.I32) (y : Std.I32) : RustM (option.Option Std.I32) := do
@@ -11408,32 +12362,32 @@ def num.I32.checked_mul
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i32}::unchecked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 395:12-397:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 420:12-422:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.unchecked_mul (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   x * y
 
 /-- [core_models::num::{core_models::num::i32}::rem_euclid]:
-    Source: 'core-models/src/core/num/mod.rs', lines 401:12-403:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 426:12-428:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.rem_euclid (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   rust_primitives.arithmetic.rem_euclid_i32 x y
 
 /-- [core_models::num::{core_models::num::i32}::pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 406:12-408:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 431:12-433:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.pow (x : Std.I32) (exp : Std.U32) : RustM Std.I32 := do
   rust_primitives.arithmetic.pow_i32 x exp
 
 /-- [core_models::num::{core_models::num::i32}::overflowing_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 410:12-412:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 435:12-437:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.overflowing_pow
   (x : Std.I32) (exp : Std.U32) : RustM (Std.I32 × Bool) := do
   rust_primitives.arithmetic.overflowing_pow_i32 x exp
 
 /-- [core_models::num::{core_models::num::i32}::checked_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 415:12-422:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 440:12-447:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.checked_pow
   (x : Std.I32) (exp : Std.U32) : RustM (option.Option Std.I32) := do
@@ -11443,7 +12397,7 @@ def num.I32.checked_pow
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i32}::count_ones]: loop body 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 @[rust_loop_body]
 def num.I32.count_ones_loop.body
@@ -11464,7 +12418,7 @@ def num.I32.count_ones_loop.body
     else ok (cont (iter2, n))
 
 /-- [core_models::num::{core_models::num::i32}::count_ones]: loop 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 @[rust_loop]
 def num.I32.count_ones_loop
@@ -11476,14 +12430,14 @@ def num.I32.count_ones_loop
     (iter1, n)
 
 /-- [core_models::num::{core_models::num::i32}::count_ones]:
-    Source: 'core-models/src/core/num/mod.rs', lines 424:12-435:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 449:12-460:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 @[reducible]
 def num.I32.count_ones (x : Std.I32) : RustM Std.U32 := do
   num.I32.count_ones_loop { start := 0#u32, «end» := 32#u32 } x 0#u32
 
 /-- [core_models::num::{core_models::num::i32}::abs]:
-    Source: 'core-models/src/core/num/mod.rs', lines 438:12-440:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 463:12-465:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.abs (x : Std.I32) : RustM Std.I32 := do
   if x < 0#i32
@@ -11491,7 +12445,7 @@ def num.I32.abs (x : Std.I32) : RustM Std.I32 := do
   else ok x
 
 /-- [core_models::num::{core_models::num::i32}::unsigned_abs]:
-    Source: 'core-models/src/core/num/mod.rs', lines 442:12-444:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 467:12-469:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.unsigned_abs (x : Std.I32) : RustM Std.U32 := do
   if x < 0#i32
@@ -11503,56 +12457,56 @@ def num.I32.unsigned_abs (x : Std.I32) : RustM Std.U32 := do
   else ok (IScalar.hcast .U32 x)
 
 /-- [core_models::num::{core_models::num::i32}::rotate_right]:
-    Source: 'core-models/src/core/num/mod.rs', lines 447:12-449:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 472:12-474:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.rotate_right (x : Std.I32) (n : Std.U32) : RustM Std.I32 := do
   rust_primitives.arithmetic.rotate_right_i32 x n
 
 /-- [core_models::num::{core_models::num::i32}::rotate_left]:
-    Source: 'core-models/src/core/num/mod.rs', lines 452:12-454:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 477:12-479:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.rotate_left (x : Std.I32) (n : Std.U32) : RustM Std.I32 := do
   rust_primitives.arithmetic.rotate_left_i32 x n
 
 /-- [core_models::num::{core_models::num::i32}::leading_zeros]:
-    Source: 'core-models/src/core/num/mod.rs', lines 457:12-459:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 482:12-484:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.leading_zeros (x : Std.I32) : RustM Std.U32 := do
   rust_primitives.arithmetic.leading_zeros_i32 x
 
 /-- [core_models::num::{core_models::num::i32}::ilog2]:
-    Source: 'core-models/src/core/num/mod.rs', lines 463:12-465:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 488:12-490:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.ilog2 (x : Std.I32) : RustM Std.U32 := do
   rust_primitives.arithmetic.ilog2_i32 x
 
 /-- [core_models::num::{core_models::num::i32}::from_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 485:12-487:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 510:12-512:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.from_be_bytes (bytes : Array Std.U8 4#usize) : RustM Std.I32 := do
   rust_primitives.arithmetic.from_be_bytes_i32 bytes
 
 /-- [core_models::num::{core_models::num::i32}::from_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 490:12-492:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 515:12-517:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.from_le_bytes (bytes : Array Std.U8 4#usize) : RustM Std.I32 := do
   rust_primitives.arithmetic.from_le_bytes_i32 bytes
 
 /-- [core_models::num::{core_models::num::i32}::to_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 495:12-497:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 520:12-522:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.to_be_bytes (bytes : Std.I32) : RustM (Array Std.U8 4#usize) := do
   rust_primitives.arithmetic.to_be_bytes_i32 bytes
 
 /-- [core_models::num::{core_models::num::i32}::to_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 499:12-505:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 524:12-530:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.to_le_bytes (bytes : Std.I32) : RustM (Array Std.U8 4#usize) := do
   rust_primitives.slice.array_from_fn 4#usize
     num.I32.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 bytes
 
 /-- [core_models::num::{core_models::num::i32}::checked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 507:12-513:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 532:12-538:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.checked_div
   (x : Std.I32) (y : Std.I32) : RustM (option.Option Std.I32) := do
@@ -11569,13 +12523,13 @@ def num.I32.checked_div
          ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::i32}::unchecked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 516:12-518:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 541:12-543:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.unchecked_div (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   x / y
 
 /-- [core_models::num::{core_models::num::i32}::checked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 520:12-526:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 545:12-551:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.checked_rem
   (x : Std.I32) (y : Std.I32) : RustM (option.Option Std.I32) := do
@@ -11592,13 +12546,13 @@ def num.I32.checked_rem
          ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::i32}::unchecked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 529:12-531:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 554:12-556:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.unchecked_rem (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   x % y
 
 /-- [core_models::num::{core_models::num::i32}::signum]:
-    Source: 'core-models/src/core/num/mod.rs', lines 533:12-541:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 558:12-566:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.signum (x : Std.I32) : RustM Std.I32 := do
   if x > 0#i32
@@ -11608,7 +12562,7 @@ def num.I32.signum (x : Std.I32) : RustM Std.I32 := do
        else ok (-1)#i32
 
 /-- [core_models::num::{core_models::num::i32}::div_ceil]:
-    Source: 'core-models/src/core/num/mod.rs', lines 545:12-554:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 570:12-579:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.div_ceil (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
   let d ← x / y
@@ -11629,20 +12583,20 @@ def num.I32.div_ceil (x : Std.I32) (y : Std.I32) : RustM Std.I32 := do
        else ok d
 
 /-- [core_models::num::{core_models::num::i32}::wrapping_neg]:
-    Source: 'core-models/src/core/num/mod.rs', lines 569:12-571:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 594:12-596:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 def num.I32.wrapping_neg (x : Std.I32) : RustM Std.I32 := do
   rust_primitives.arithmetic.wrapping_sub_i32 0#i32 x
 
 /-
 /-- [core_models::num::{core_models::num::i32}::BITS]
-    Source: 'core-models/src/core/num/mod.rs', lines 300:12-300:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1
+    Source: 'core-models/src/core/num/mod.rs', lines 325:12-325:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 727:0-735:1
     Visibility: public -/
 @[global_simps, irreducible] def num.I32.BITS : Std.U32 := 32#u32
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{core_models::num::i64}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::i64}::to_le_bytes::{closure}<'_0>}::call_mut]:
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1 -/
 def num.I64.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   (c : num.I64.to_le_bytes.closure) (tupled_args : Std.Usize) :
   RustM (Std.U8 × num.I64.to_le_bytes.closure)
@@ -11655,7 +12609,7 @@ def num.I64.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   ok (i4, c)
 
 /-- [core_models::num::{core_models::num::i64}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::i64}::to_le_bytes::{closure}<'_0>}::call_once]:
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1 -/
 def
   num.I64.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8.call_once
   (c : num.I64.to_le_bytes.closure) (i : Std.Usize) : RustM Std.U8 := do
@@ -11665,7 +12619,7 @@ def
   ok i1
 
 /-- Trait implementation: [core_models::num::{core_models::num::i64}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::i64}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1 -/
 @[reducible]
 def num.I64.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
   core.ops.function.FnOnce num.I64.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -11674,7 +12628,7 @@ def num.I64.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
 }
 
 /-- Trait implementation: [core_models::num::{core_models::num::i64}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::i64}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1 -/
 @[reducible]
 def num.I64.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
   core.ops.function.FnMut num.I64.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -11685,13 +12639,13 @@ def num.I64.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
 }
 
 /-- [core_models::num::{core_models::num::i64}::saturating_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 305:12-307:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 330:12-332:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.saturating_add (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   rust_primitives.arithmetic.saturating_add_i64 x y
 
 /-- [core_models::num::{core_models::num::i64}::checked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 313:12-320:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 338:12-345:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.checked_add
   (x : Std.I64) (y : Std.I64) : RustM (option.Option Std.I64) := do
@@ -11701,19 +12655,19 @@ def num.I64.checked_add
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i64}::unchecked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 323:12-325:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 348:12-350:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.unchecked_add (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   x + y
 
 /-- [core_models::num::{core_models::num::i64}::saturating_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 331:12-333:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 356:12-358:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.saturating_sub (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   rust_primitives.arithmetic.saturating_sub_i64 x y
 
 /-- [core_models::num::{core_models::num::i64}::checked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 339:12-346:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 364:12-371:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.checked_sub
   (x : Std.I64) (y : Std.I64) : RustM (option.Option Std.I64) := do
@@ -11723,32 +12677,32 @@ def num.I64.checked_sub
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i64}::unchecked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 349:12-351:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 374:12-376:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.unchecked_sub (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   x - y
 
 /-- [core_models::num::{core_models::num::i64}::wrapping_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 373:12-375:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 398:12-400:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.wrapping_mul (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   rust_primitives.arithmetic.wrapping_mul_i64 x y
 
 /-- [core_models::num::{core_models::num::i64}::saturating_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 377:12-379:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 402:12-404:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.saturating_mul (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   rust_primitives.arithmetic.saturating_mul_i64 x y
 
 /-- [core_models::num::{core_models::num::i64}::overflowing_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 381:12-383:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 406:12-408:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.overflowing_mul
   (x : Std.I64) (y : Std.I64) : RustM (Std.I64 × Bool) := do
   rust_primitives.arithmetic.overflowing_mul_i64 x y
 
 /-- [core_models::num::{core_models::num::i64}::checked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 385:12-392:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 410:12-417:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.checked_mul
   (x : Std.I64) (y : Std.I64) : RustM (option.Option Std.I64) := do
@@ -11758,32 +12712,32 @@ def num.I64.checked_mul
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i64}::unchecked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 395:12-397:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 420:12-422:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.unchecked_mul (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   x * y
 
 /-- [core_models::num::{core_models::num::i64}::rem_euclid]:
-    Source: 'core-models/src/core/num/mod.rs', lines 401:12-403:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 426:12-428:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.rem_euclid (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   rust_primitives.arithmetic.rem_euclid_i64 x y
 
 /-- [core_models::num::{core_models::num::i64}::pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 406:12-408:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 431:12-433:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.pow (x : Std.I64) (exp : Std.U32) : RustM Std.I64 := do
   rust_primitives.arithmetic.pow_i64 x exp
 
 /-- [core_models::num::{core_models::num::i64}::overflowing_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 410:12-412:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 435:12-437:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.overflowing_pow
   (x : Std.I64) (exp : Std.U32) : RustM (Std.I64 × Bool) := do
   rust_primitives.arithmetic.overflowing_pow_i64 x exp
 
 /-- [core_models::num::{core_models::num::i64}::checked_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 415:12-422:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 440:12-447:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.checked_pow
   (x : Std.I64) (exp : Std.U32) : RustM (option.Option Std.I64) := do
@@ -11793,7 +12747,7 @@ def num.I64.checked_pow
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i64}::count_ones]: loop body 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 @[rust_loop_body]
 def num.I64.count_ones_loop.body
@@ -11814,7 +12768,7 @@ def num.I64.count_ones_loop.body
     else ok (cont (iter2, n))
 
 /-- [core_models::num::{core_models::num::i64}::count_ones]: loop 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 @[rust_loop]
 def num.I64.count_ones_loop
@@ -11826,14 +12780,14 @@ def num.I64.count_ones_loop
     (iter1, n)
 
 /-- [core_models::num::{core_models::num::i64}::count_ones]:
-    Source: 'core-models/src/core/num/mod.rs', lines 424:12-435:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 449:12-460:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 @[reducible]
 def num.I64.count_ones (x : Std.I64) : RustM Std.U32 := do
   num.I64.count_ones_loop { start := 0#u32, «end» := 64#u32 } x 0#u32
 
 /-- [core_models::num::{core_models::num::i64}::abs]:
-    Source: 'core-models/src/core/num/mod.rs', lines 438:12-440:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 463:12-465:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.abs (x : Std.I64) : RustM Std.I64 := do
   if x < 0#i64
@@ -11841,7 +12795,7 @@ def num.I64.abs (x : Std.I64) : RustM Std.I64 := do
   else ok x
 
 /-- [core_models::num::{core_models::num::i64}::unsigned_abs]:
-    Source: 'core-models/src/core/num/mod.rs', lines 442:12-444:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 467:12-469:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.unsigned_abs (x : Std.I64) : RustM Std.U64 := do
   if x < 0#i64
@@ -11853,56 +12807,56 @@ def num.I64.unsigned_abs (x : Std.I64) : RustM Std.U64 := do
   else ok (IScalar.hcast .U64 x)
 
 /-- [core_models::num::{core_models::num::i64}::rotate_right]:
-    Source: 'core-models/src/core/num/mod.rs', lines 447:12-449:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 472:12-474:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.rotate_right (x : Std.I64) (n : Std.U32) : RustM Std.I64 := do
   rust_primitives.arithmetic.rotate_right_i64 x n
 
 /-- [core_models::num::{core_models::num::i64}::rotate_left]:
-    Source: 'core-models/src/core/num/mod.rs', lines 452:12-454:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 477:12-479:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.rotate_left (x : Std.I64) (n : Std.U32) : RustM Std.I64 := do
   rust_primitives.arithmetic.rotate_left_i64 x n
 
 /-- [core_models::num::{core_models::num::i64}::leading_zeros]:
-    Source: 'core-models/src/core/num/mod.rs', lines 457:12-459:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 482:12-484:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.leading_zeros (x : Std.I64) : RustM Std.U32 := do
   rust_primitives.arithmetic.leading_zeros_i64 x
 
 /-- [core_models::num::{core_models::num::i64}::ilog2]:
-    Source: 'core-models/src/core/num/mod.rs', lines 463:12-465:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 488:12-490:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.ilog2 (x : Std.I64) : RustM Std.U32 := do
   rust_primitives.arithmetic.ilog2_i64 x
 
 /-- [core_models::num::{core_models::num::i64}::from_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 485:12-487:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 510:12-512:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.from_be_bytes (bytes : Array Std.U8 8#usize) : RustM Std.I64 := do
   rust_primitives.arithmetic.from_be_bytes_i64 bytes
 
 /-- [core_models::num::{core_models::num::i64}::from_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 490:12-492:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 515:12-517:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.from_le_bytes (bytes : Array Std.U8 8#usize) : RustM Std.I64 := do
   rust_primitives.arithmetic.from_le_bytes_i64 bytes
 
 /-- [core_models::num::{core_models::num::i64}::to_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 495:12-497:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 520:12-522:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.to_be_bytes (bytes : Std.I64) : RustM (Array Std.U8 8#usize) := do
   rust_primitives.arithmetic.to_be_bytes_i64 bytes
 
 /-- [core_models::num::{core_models::num::i64}::to_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 499:12-505:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 524:12-530:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.to_le_bytes (bytes : Std.I64) : RustM (Array Std.U8 8#usize) := do
   rust_primitives.slice.array_from_fn 8#usize
     num.I64.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 bytes
 
 /-- [core_models::num::{core_models::num::i64}::checked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 507:12-513:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 532:12-538:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.checked_div
   (x : Std.I64) (y : Std.I64) : RustM (option.Option Std.I64) := do
@@ -11919,13 +12873,13 @@ def num.I64.checked_div
          ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::i64}::unchecked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 516:12-518:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 541:12-543:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.unchecked_div (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   x / y
 
 /-- [core_models::num::{core_models::num::i64}::checked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 520:12-526:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 545:12-551:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.checked_rem
   (x : Std.I64) (y : Std.I64) : RustM (option.Option Std.I64) := do
@@ -11942,13 +12896,13 @@ def num.I64.checked_rem
          ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::i64}::unchecked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 529:12-531:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 554:12-556:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.unchecked_rem (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   x % y
 
 /-- [core_models::num::{core_models::num::i64}::signum]:
-    Source: 'core-models/src/core/num/mod.rs', lines 533:12-541:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 558:12-566:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.signum (x : Std.I64) : RustM Std.I64 := do
   if x > 0#i64
@@ -11958,7 +12912,7 @@ def num.I64.signum (x : Std.I64) : RustM Std.I64 := do
        else ok (-1)#i64
 
 /-- [core_models::num::{core_models::num::i64}::div_ceil]:
-    Source: 'core-models/src/core/num/mod.rs', lines 545:12-554:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 570:12-579:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.div_ceil (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
   let d ← x / y
@@ -11979,20 +12933,20 @@ def num.I64.div_ceil (x : Std.I64) (y : Std.I64) : RustM Std.I64 := do
        else ok d
 
 /-- [core_models::num::{core_models::num::i64}::wrapping_neg]:
-    Source: 'core-models/src/core/num/mod.rs', lines 569:12-571:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 594:12-596:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 def num.I64.wrapping_neg (x : Std.I64) : RustM Std.I64 := do
   rust_primitives.arithmetic.wrapping_sub_i64 0#i64 x
 
 /-
 /-- [core_models::num::{core_models::num::i64}::BITS]
-    Source: 'core-models/src/core/num/mod.rs', lines 300:12-300:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1
+    Source: 'core-models/src/core/num/mod.rs', lines 325:12-325:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 737:0-745:1
     Visibility: public -/
 @[global_simps, irreducible] def num.I64.BITS : Std.U32 := 64#u32
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{core_models::num::i128}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::i128}::to_le_bytes::{closure}<'_0>}::call_mut]:
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1 -/
 def
   num.I128.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   (c : num.I128.to_le_bytes.closure) (tupled_args : Std.Usize) :
@@ -12006,7 +12960,7 @@ def
   ok (i4, c)
 
 /-- [core_models::num::{core_models::num::i128}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::i128}::to_le_bytes::{closure}<'_0>}::call_once]:
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1 -/
 def
   num.I128.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8.call_once
   (c : num.I128.to_le_bytes.closure) (i : Std.Usize) : RustM Std.U8 := do
@@ -12016,7 +12970,7 @@ def
   ok i1
 
 /-- Trait implementation: [core_models::num::{core_models::num::i128}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::i128}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1 -/
 @[reducible]
 def num.I128.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
   core.ops.function.FnOnce num.I128.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -12025,7 +12979,7 @@ def num.I128.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
 }
 
 /-- Trait implementation: [core_models::num::{core_models::num::i128}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::i128}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1 -/
 @[reducible]
 def num.I128.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
   core.ops.function.FnMut num.I128.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -12036,65 +12990,65 @@ def num.I128.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
 }
 
 /-- [core_models::num::{core_models::num::i128}::wrapping_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 301:12-303:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.wrapping_add (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   rust_primitives.arithmetic.wrapping_add_i128 x y
 
 /-- [core_models::num::{core_models::num::i128}::saturating_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 305:12-307:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 330:12-332:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.saturating_add
   (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   rust_primitives.arithmetic.saturating_add_i128 x y
 
 /-- [core_models::num::{core_models::num::i128}::unchecked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 323:12-325:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 348:12-350:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.unchecked_add (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   x + y
 
 /-- [core_models::num::{core_models::num::i128}::wrapping_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 327:12-329:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 352:12-354:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.wrapping_sub (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   rust_primitives.arithmetic.wrapping_sub_i128 x y
 
 /-- [core_models::num::{core_models::num::i128}::saturating_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 331:12-333:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 356:12-358:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.saturating_sub
   (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   rust_primitives.arithmetic.saturating_sub_i128 x y
 
 /-- [core_models::num::{core_models::num::i128}::unchecked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 349:12-351:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 374:12-376:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.unchecked_sub (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   x - y
 
 /-- [core_models::num::{core_models::num::i128}::wrapping_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 373:12-375:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 398:12-400:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.wrapping_mul (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   rust_primitives.arithmetic.wrapping_mul_i128 x y
 
 /-- [core_models::num::{core_models::num::i128}::saturating_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 377:12-379:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 402:12-404:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.saturating_mul
   (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   rust_primitives.arithmetic.saturating_mul_i128 x y
 
 /-- [core_models::num::{core_models::num::i128}::overflowing_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 381:12-383:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 406:12-408:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.overflowing_mul
   (x : Std.I128) (y : Std.I128) : RustM (Std.I128 × Bool) := do
   rust_primitives.arithmetic.overflowing_mul_i128 x y
 
 /-- [core_models::num::{core_models::num::i128}::checked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 385:12-392:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 410:12-417:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.checked_mul
   (x : Std.I128) (y : Std.I128) : RustM (option.Option Std.I128) := do
@@ -12104,32 +13058,32 @@ def num.I128.checked_mul
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i128}::unchecked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 395:12-397:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 420:12-422:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.unchecked_mul (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   x * y
 
 /-- [core_models::num::{core_models::num::i128}::rem_euclid]:
-    Source: 'core-models/src/core/num/mod.rs', lines 401:12-403:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 426:12-428:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.rem_euclid (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   rust_primitives.arithmetic.rem_euclid_i128 x y
 
 /-- [core_models::num::{core_models::num::i128}::pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 406:12-408:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 431:12-433:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.pow (x : Std.I128) (exp : Std.U32) : RustM Std.I128 := do
   rust_primitives.arithmetic.pow_i128 x exp
 
 /-- [core_models::num::{core_models::num::i128}::overflowing_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 410:12-412:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 435:12-437:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.overflowing_pow
   (x : Std.I128) (exp : Std.U32) : RustM (Std.I128 × Bool) := do
   rust_primitives.arithmetic.overflowing_pow_i128 x exp
 
 /-- [core_models::num::{core_models::num::i128}::checked_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 415:12-422:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 440:12-447:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.checked_pow
   (x : Std.I128) (exp : Std.U32) : RustM (option.Option Std.I128) := do
@@ -12139,7 +13093,7 @@ def num.I128.checked_pow
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::i128}::count_ones]: loop body 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 @[rust_loop_body]
 def num.I128.count_ones_loop.body
@@ -12160,7 +13114,7 @@ def num.I128.count_ones_loop.body
     else ok (cont (iter2, n))
 
 /-- [core_models::num::{core_models::num::i128}::count_ones]: loop 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 @[rust_loop]
 def num.I128.count_ones_loop
@@ -12172,14 +13126,14 @@ def num.I128.count_ones_loop
     (iter1, n)
 
 /-- [core_models::num::{core_models::num::i128}::count_ones]:
-    Source: 'core-models/src/core/num/mod.rs', lines 424:12-435:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 449:12-460:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 @[reducible]
 def num.I128.count_ones (x : Std.I128) : RustM Std.U32 := do
   num.I128.count_ones_loop { start := 0#u32, «end» := 128#u32 } x 0#u32
 
 /-- [core_models::num::{core_models::num::i128}::abs]:
-    Source: 'core-models/src/core/num/mod.rs', lines 438:12-440:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 463:12-465:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.abs (x : Std.I128) : RustM Std.I128 := do
   if x < 0#i128
@@ -12187,7 +13141,7 @@ def num.I128.abs (x : Std.I128) : RustM Std.I128 := do
   else ok x
 
 /-- [core_models::num::{core_models::num::i128}::unsigned_abs]:
-    Source: 'core-models/src/core/num/mod.rs', lines 442:12-444:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 467:12-469:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.unsigned_abs (x : Std.I128) : RustM Std.U128 := do
   if x < 0#i128
@@ -12199,52 +13153,52 @@ def num.I128.unsigned_abs (x : Std.I128) : RustM Std.U128 := do
   else ok (IScalar.hcast .U128 x)
 
 /-- [core_models::num::{core_models::num::i128}::rotate_right]:
-    Source: 'core-models/src/core/num/mod.rs', lines 447:12-449:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 472:12-474:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.rotate_right (x : Std.I128) (n : Std.U32) : RustM Std.I128 := do
   rust_primitives.arithmetic.rotate_right_i128 x n
 
 /-- [core_models::num::{core_models::num::i128}::rotate_left]:
-    Source: 'core-models/src/core/num/mod.rs', lines 452:12-454:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 477:12-479:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.rotate_left (x : Std.I128) (n : Std.U32) : RustM Std.I128 := do
   rust_primitives.arithmetic.rotate_left_i128 x n
 
 /-- [core_models::num::{core_models::num::i128}::leading_zeros]:
-    Source: 'core-models/src/core/num/mod.rs', lines 457:12-459:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 482:12-484:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.leading_zeros (x : Std.I128) : RustM Std.U32 := do
   rust_primitives.arithmetic.leading_zeros_i128 x
 
 /-- [core_models::num::{core_models::num::i128}::ilog2]:
-    Source: 'core-models/src/core/num/mod.rs', lines 463:12-465:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 488:12-490:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.ilog2 (x : Std.I128) : RustM Std.U32 := do
   rust_primitives.arithmetic.ilog2_i128 x
 
 /-- [core_models::num::{core_models::num::i128}::from_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 485:12-487:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 510:12-512:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.from_be_bytes
   (bytes : Array Std.U8 16#usize) : RustM Std.I128 := do
   rust_primitives.arithmetic.from_be_bytes_i128 bytes
 
 /-- [core_models::num::{core_models::num::i128}::from_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 490:12-492:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 515:12-517:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.from_le_bytes
   (bytes : Array Std.U8 16#usize) : RustM Std.I128 := do
   rust_primitives.arithmetic.from_le_bytes_i128 bytes
 
 /-- [core_models::num::{core_models::num::i128}::to_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 495:12-497:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 520:12-522:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.to_be_bytes
   (bytes : Std.I128) : RustM (Array Std.U8 16#usize) := do
   rust_primitives.arithmetic.to_be_bytes_i128 bytes
 
 /-- [core_models::num::{core_models::num::i128}::to_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 499:12-505:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 524:12-530:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.to_le_bytes
   (bytes : Std.I128) : RustM (Array Std.U8 16#usize) := do
@@ -12253,14 +13207,14 @@ def num.I128.to_le_bytes
 
 /-
 /-- [core_models::num::{core_models::num::i128}::MIN]
-    Source: 'core-models/src/core/num/mod.rs', lines 296:12-296:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 321:12-321:40; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.I128.MIN : Std.I128 := (-170141183460469231731687303715884105728)#i128
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{core_models::num::i128}::checked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 507:12-513:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 532:12-538:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.checked_div
   (x : Std.I128) (y : Std.I128) : RustM (option.Option Std.I128) := do
@@ -12277,13 +13231,13 @@ def num.I128.checked_div
          ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::i128}::unchecked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 516:12-518:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 541:12-543:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.unchecked_div (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   x / y
 
 /-- [core_models::num::{core_models::num::i128}::checked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 520:12-526:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 545:12-551:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.checked_rem
   (x : Std.I128) (y : Std.I128) : RustM (option.Option Std.I128) := do
@@ -12300,13 +13254,13 @@ def num.I128.checked_rem
          ok (option.Option.Some i)
 
 /-- [core_models::num::{core_models::num::i128}::unchecked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 529:12-531:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 554:12-556:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.unchecked_rem (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   x % y
 
 /-- [core_models::num::{core_models::num::i128}::signum]:
-    Source: 'core-models/src/core/num/mod.rs', lines 533:12-541:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 558:12-566:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.signum (x : Std.I128) : RustM Std.I128 := do
   if x > 0#i128
@@ -12316,7 +13270,7 @@ def num.I128.signum (x : Std.I128) : RustM Std.I128 := do
        else ok (-1)#i128
 
 /-- [core_models::num::{core_models::num::i128}::div_ceil]:
-    Source: 'core-models/src/core/num/mod.rs', lines 545:12-554:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 570:12-579:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.div_ceil (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
   let d ← x / y
@@ -12337,20 +13291,20 @@ def num.I128.div_ceil (x : Std.I128) (y : Std.I128) : RustM Std.I128 := do
        else ok d
 
 /-- [core_models::num::{core_models::num::i128}::wrapping_neg]:
-    Source: 'core-models/src/core/num/mod.rs', lines 569:12-571:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 594:12-596:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 def num.I128.wrapping_neg (x : Std.I128) : RustM Std.I128 := do
   rust_primitives.arithmetic.wrapping_sub_i128 0#i128 x
 
 /-
 /-- [core_models::num::{core_models::num::i128}::BITS]
-    Source: 'core-models/src/core/num/mod.rs', lines 300:12-300:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1
+    Source: 'core-models/src/core/num/mod.rs', lines 325:12-325:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 747:0-755:1
     Visibility: public -/
 @[global_simps, irreducible] def num.I128.BITS : Std.U32 := 128#u32
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{core_models::num::isize}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::isize}::to_le_bytes::{closure}<'_0>}::call_mut]:
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1 -/
 def
   num.Isize.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut
   (c : num.Isize.to_le_bytes.closure) (tupled_args : Std.Usize) :
@@ -12365,7 +13319,7 @@ def
   ok (i5, c)
 
 /-- [core_models::num::{core_models::num::isize}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::isize}::to_le_bytes::{closure}<'_0>}::call_once]:
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1 -/
 def
   num.Isize.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8.call_once
   (c : num.Isize.to_le_bytes.closure) (i : Std.Usize) : RustM Std.U8 := do
@@ -12375,7 +13329,7 @@ def
   ok i1
 
 /-- Trait implementation: [core_models::num::{core_models::num::isize}::to_le_bytes::{impl core::ops::function::FnOnce<(usize,), u8> for core_models::num::{core_models::num::isize}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1 -/
 @[reducible]
 def num.Isize.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
   core.ops.function.FnOnce num.Isize.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -12384,7 +13338,7 @@ def num.Isize.to_le_bytes.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU8 :
 }
 
 /-- Trait implementation: [core_models::num::{core_models::num::isize}::to_le_bytes::{impl core::ops::function::FnMut<(usize,), u8> for core_models::num::{core_models::num::isize}::to_le_bytes::{closure}<'_0>}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 525:54-529:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1 -/
 @[reducible]
 def num.Isize.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
   core.ops.function.FnMut num.Isize.to_le_bytes.closure Std.Usize Std.U8 := {
@@ -12395,14 +13349,14 @@ def num.Isize.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 :
 }
 
 /-- [core_models::num::{core_models::num::isize}::saturating_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 305:12-307:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 330:12-332:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.saturating_add
   (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
   rust_primitives.arithmetic.saturating_add_isize x y
 
 /-- [core_models::num::{core_models::num::isize}::checked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 313:12-320:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 338:12-345:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.checked_add
   (x : Std.Isize) (y : Std.Isize) : RustM (option.Option Std.Isize) := do
@@ -12412,21 +13366,21 @@ def num.Isize.checked_add
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::isize}::unchecked_add]:
-    Source: 'core-models/src/core/num/mod.rs', lines 323:12-325:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 348:12-350:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.unchecked_add
   (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
   x + y
 
 /-- [core_models::num::{core_models::num::isize}::saturating_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 331:12-333:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 356:12-358:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.saturating_sub
   (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
   rust_primitives.arithmetic.saturating_sub_isize x y
 
 /-- [core_models::num::{core_models::num::isize}::checked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 339:12-346:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 364:12-371:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.checked_sub
   (x : Std.Isize) (y : Std.Isize) : RustM (option.Option Std.Isize) := do
@@ -12436,35 +13390,35 @@ def num.Isize.checked_sub
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::isize}::unchecked_sub]:
-    Source: 'core-models/src/core/num/mod.rs', lines 349:12-351:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 374:12-376:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.unchecked_sub
   (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
   x - y
 
 /-- [core_models::num::{core_models::num::isize}::wrapping_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 373:12-375:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 398:12-400:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.wrapping_mul
   (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
   rust_primitives.arithmetic.wrapping_mul_isize x y
 
 /-- [core_models::num::{core_models::num::isize}::saturating_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 377:12-379:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 402:12-404:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.saturating_mul
   (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
   rust_primitives.arithmetic.saturating_mul_isize x y
 
 /-- [core_models::num::{core_models::num::isize}::overflowing_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 381:12-383:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 406:12-408:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.overflowing_mul
   (x : Std.Isize) (y : Std.Isize) : RustM (Std.Isize × Bool) := do
   rust_primitives.arithmetic.overflowing_mul_isize x y
 
 /-- [core_models::num::{core_models::num::isize}::checked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 385:12-392:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 410:12-417:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.checked_mul
   (x : Std.Isize) (y : Std.Isize) : RustM (option.Option Std.Isize) := do
@@ -12474,34 +13428,34 @@ def num.Isize.checked_mul
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::isize}::unchecked_mul]:
-    Source: 'core-models/src/core/num/mod.rs', lines 395:12-397:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 420:12-422:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.unchecked_mul
   (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
   x * y
 
 /-- [core_models::num::{core_models::num::isize}::rem_euclid]:
-    Source: 'core-models/src/core/num/mod.rs', lines 401:12-403:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 426:12-428:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.rem_euclid
   (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
   rust_primitives.arithmetic.rem_euclid_isize x y
 
 /-- [core_models::num::{core_models::num::isize}::pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 406:12-408:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 431:12-433:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.pow (x : Std.Isize) (exp : Std.U32) : RustM Std.Isize := do
   rust_primitives.arithmetic.pow_isize x exp
 
 /-- [core_models::num::{core_models::num::isize}::overflowing_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 410:12-412:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 435:12-437:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.overflowing_pow
   (x : Std.Isize) (exp : Std.U32) : RustM (Std.Isize × Bool) := do
   rust_primitives.arithmetic.overflowing_pow_isize x exp
 
 /-- [core_models::num::{core_models::num::isize}::checked_pow]:
-    Source: 'core-models/src/core/num/mod.rs', lines 415:12-422:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 440:12-447:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.checked_pow
   (x : Std.Isize) (exp : Std.U32) : RustM (option.Option Std.Isize) := do
@@ -12511,7 +13465,7 @@ def num.Isize.checked_pow
   else ok (option.Option.Some result1)
 
 /-- [core_models::num::{core_models::num::isize}::count_ones]: loop body 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 @[rust_loop_body]
 def num.Isize.count_ones_loop.body
@@ -12532,7 +13486,7 @@ def num.Isize.count_ones_loop.body
     else ok (cont (iter2, n))
 
 /-- [core_models::num::{core_models::num::isize}::count_ones]: loop 0:
-    Source: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 @[rust_loop]
 def num.Isize.count_ones_loop
@@ -12544,14 +13498,14 @@ def num.Isize.count_ones_loop
     (iter1, n)
 
 /-- [core_models::num::{core_models::num::isize}::count_ones]:
-    Source: 'core-models/src/core/num/mod.rs', lines 424:12-435:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 449:12-460:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.count_ones (x : Std.Isize) : RustM Std.U32 := do
   let i ← rust_primitives.arithmetic.SIZE_BITS
   num.Isize.count_ones_loop { start := 0#u32, «end» := i } x 0#u32
 
 /-- [core_models::num::{core_models::num::isize}::abs]:
-    Source: 'core-models/src/core/num/mod.rs', lines 438:12-440:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 463:12-465:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.abs (x : Std.Isize) : RustM Std.Isize := do
   if x < 0#isize
@@ -12559,7 +13513,7 @@ def num.Isize.abs (x : Std.Isize) : RustM Std.Isize := do
   else ok x
 
 /-- [core_models::num::{core_models::num::isize}::unsigned_abs]:
-    Source: 'core-models/src/core/num/mod.rs', lines 442:12-444:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 467:12-469:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.unsigned_abs (x : Std.Isize) : RustM Std.Usize := do
   if x < 0#isize
@@ -12571,53 +13525,53 @@ def num.Isize.unsigned_abs (x : Std.Isize) : RustM Std.Usize := do
   else ok (IScalar.hcast .Usize x)
 
 /-- [core_models::num::{core_models::num::isize}::rotate_right]:
-    Source: 'core-models/src/core/num/mod.rs', lines 447:12-449:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 472:12-474:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.rotate_right
   (x : Std.Isize) (n : Std.U32) : RustM Std.Isize := do
   rust_primitives.arithmetic.rotate_right_isize x n
 
 /-- [core_models::num::{core_models::num::isize}::rotate_left]:
-    Source: 'core-models/src/core/num/mod.rs', lines 452:12-454:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 477:12-479:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.rotate_left (x : Std.Isize) (n : Std.U32) : RustM Std.Isize := do
   rust_primitives.arithmetic.rotate_left_isize x n
 
 /-- [core_models::num::{core_models::num::isize}::leading_zeros]:
-    Source: 'core-models/src/core/num/mod.rs', lines 457:12-459:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 482:12-484:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.leading_zeros (x : Std.Isize) : RustM Std.U32 := do
   rust_primitives.arithmetic.leading_zeros_isize x
 
 /-- [core_models::num::{core_models::num::isize}::ilog2]:
-    Source: 'core-models/src/core/num/mod.rs', lines 463:12-465:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 488:12-490:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.ilog2 (x : Std.Isize) : RustM Std.U32 := do
   rust_primitives.arithmetic.ilog2_isize x
 
 /-- [core_models::num::{core_models::num::isize}::from_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 485:12-487:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 510:12-512:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.from_be_bytes
   (bytes : Array Std.U8 8#usize) : RustM Std.Isize := do
   rust_primitives.arithmetic.from_be_bytes_isize bytes
 
 /-- [core_models::num::{core_models::num::isize}::from_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 490:12-492:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 515:12-517:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.from_le_bytes
   (bytes : Array Std.U8 8#usize) : RustM Std.Isize := do
   rust_primitives.arithmetic.from_le_bytes_isize bytes
 
 /-- [core_models::num::{core_models::num::isize}::to_be_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 495:12-497:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 520:12-522:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.to_be_bytes
   (bytes : Std.Isize) : RustM (Array Std.U8 8#usize) := do
   rust_primitives.arithmetic.to_be_bytes_isize bytes
 
 /-- [core_models::num::{core_models::num::isize}::to_le_bytes]:
-    Source: 'core-models/src/core/num/mod.rs', lines 499:12-505:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 524:12-530:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.to_le_bytes
   (bytes : Std.Isize) : RustM (Array Std.U8 8#usize) := do
@@ -12625,7 +13579,7 @@ def num.Isize.to_le_bytes
     num.Isize.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8 bytes
 
 /-- [core_models::num::{core_models::num::isize}::checked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 507:12-513:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 532:12-538:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.checked_div
   (x : Std.Isize) (y : Std.Isize) : RustM (option.Option Std.Isize) := do
@@ -12643,14 +13597,14 @@ def num.Isize.checked_div
          ok (option.Option.Some i1)
 
 /-- [core_models::num::{core_models::num::isize}::unchecked_div]:
-    Source: 'core-models/src/core/num/mod.rs', lines 516:12-518:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 541:12-543:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.unchecked_div
   (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
   x / y
 
 /-- [core_models::num::{core_models::num::isize}::checked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 520:12-526:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 545:12-551:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.checked_rem
   (x : Std.Isize) (y : Std.Isize) : RustM (option.Option Std.Isize) := do
@@ -12668,14 +13622,14 @@ def num.Isize.checked_rem
          ok (option.Option.Some i1)
 
 /-- [core_models::num::{core_models::num::isize}::unchecked_rem]:
-    Source: 'core-models/src/core/num/mod.rs', lines 529:12-531:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 554:12-556:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.unchecked_rem
   (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
   x % y
 
 /-- [core_models::num::{core_models::num::isize}::signum]:
-    Source: 'core-models/src/core/num/mod.rs', lines 533:12-541:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 558:12-566:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.signum (x : Std.Isize) : RustM Std.Isize := do
   if x > 0#isize
@@ -12685,7 +13639,7 @@ def num.Isize.signum (x : Std.Isize) : RustM Std.Isize := do
        else ok (-1)#isize
 
 /-- [core_models::num::{core_models::num::isize}::div_ceil]:
-    Source: 'core-models/src/core/num/mod.rs', lines 545:12-554:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 570:12-579:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.div_ceil (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
   let d ← x / y
@@ -12707,183 +13661,183 @@ def num.Isize.div_ceil (x : Std.Isize) (y : Std.Isize) : RustM Std.Isize := do
        else ok d
 
 /-- [core_models::num::{core_models::num::isize}::wrapping_neg]:
-    Source: 'core-models/src/core/num/mod.rs', lines 569:12-571:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 594:12-596:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 def num.Isize.wrapping_neg (x : Std.Isize) : RustM Std.Isize := do
   rust_primitives.arithmetic.wrapping_sub_isize 0#isize x
 
 /-
 /-- [core_models::num::{core_models::num::isize}::BITS]
-    Source: 'core-models/src/core/num/mod.rs', lines 300:12-300:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1
+    Source: 'core-models/src/core/num/mod.rs', lines 325:12-325:57; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 757:0-766:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.Isize.BITS : RustM Std.U32 := rust_primitives.arithmetic.SIZE_BITS
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::num::{impl core_models::default::Default for u8}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 748:16-750:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1
+    Source: 'core-models/src/core/num/mod.rs', lines 773:16-775:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1
     Visibility: public -/
 def U8.Insts.CoreDefaultDefault.default : RustM Std.U8 := do
   ok 0#u8
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for u8}]
-    Source: 'core-models/src/core/num/mod.rs', lines 747:12-751:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 772:12-776:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1 -/
 @[reducible]
 def U8.Insts.CoreDefaultDefault : default.Default Std.U8 := {
   default := U8.Insts.CoreDefaultDefault.default
 }
 
 /-- [core_models::num::{impl core_models::default::Default for u16}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 748:16-750:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1
+    Source: 'core-models/src/core/num/mod.rs', lines 773:16-775:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1
     Visibility: public -/
 def U16.Insts.CoreDefaultDefault.default : RustM Std.U16 := do
   ok 0#u16
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for u16}]
-    Source: 'core-models/src/core/num/mod.rs', lines 747:12-751:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 772:12-776:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1 -/
 @[reducible]
 def U16.Insts.CoreDefaultDefault : default.Default Std.U16 := {
   default := U16.Insts.CoreDefaultDefault.default
 }
 
 /-- [core_models::num::{impl core_models::default::Default for u32}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 748:16-750:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1
+    Source: 'core-models/src/core/num/mod.rs', lines 773:16-775:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1
     Visibility: public -/
 def U32.Insts.CoreDefaultDefault.default : RustM Std.U32 := do
   ok 0#u32
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for u32}]
-    Source: 'core-models/src/core/num/mod.rs', lines 747:12-751:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 772:12-776:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1 -/
 @[reducible]
 def U32.Insts.CoreDefaultDefault : default.Default Std.U32 := {
   default := U32.Insts.CoreDefaultDefault.default
 }
 
 /-- [core_models::num::{impl core_models::default::Default for u64}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 748:16-750:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1
+    Source: 'core-models/src/core/num/mod.rs', lines 773:16-775:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1
     Visibility: public -/
 def U64.Insts.CoreDefaultDefault.default : RustM Std.U64 := do
   ok 0#u64
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for u64}]
-    Source: 'core-models/src/core/num/mod.rs', lines 747:12-751:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 772:12-776:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1 -/
 @[reducible]
 def U64.Insts.CoreDefaultDefault : default.Default Std.U64 := {
   default := U64.Insts.CoreDefaultDefault.default
 }
 
 /-- [core_models::num::{impl core_models::default::Default for u128}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 748:16-750:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1
+    Source: 'core-models/src/core/num/mod.rs', lines 773:16-775:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1
     Visibility: public -/
 def U128.Insts.CoreDefaultDefault.default : RustM Std.U128 := do
   ok 0#u128
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for u128}]
-    Source: 'core-models/src/core/num/mod.rs', lines 747:12-751:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 772:12-776:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1 -/
 @[reducible]
 def U128.Insts.CoreDefaultDefault : default.Default Std.U128 := {
   default := U128.Insts.CoreDefaultDefault.default
 }
 
 /-- [core_models::num::{impl core_models::default::Default for usize}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 748:16-750:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1
+    Source: 'core-models/src/core/num/mod.rs', lines 773:16-775:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1
     Visibility: public -/
 def Usize.Insts.CoreDefaultDefault.default : RustM Std.Usize := do
   ok 0#usize
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for usize}]
-    Source: 'core-models/src/core/num/mod.rs', lines 747:12-751:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 772:12-776:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1 -/
 @[reducible]
 def Usize.Insts.CoreDefaultDefault : default.Default Std.Usize := {
   default := Usize.Insts.CoreDefaultDefault.default
 }
 
 /-- [core_models::num::{impl core_models::default::Default for i8}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 748:16-750:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1
+    Source: 'core-models/src/core/num/mod.rs', lines 773:16-775:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1
     Visibility: public -/
 def I8.Insts.CoreDefaultDefault.default : RustM Std.I8 := do
   ok 0#i8
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for i8}]
-    Source: 'core-models/src/core/num/mod.rs', lines 747:12-751:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 772:12-776:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1 -/
 @[reducible]
 def I8.Insts.CoreDefaultDefault : default.Default Std.I8 := {
   default := I8.Insts.CoreDefaultDefault.default
 }
 
 /-- [core_models::num::{impl core_models::default::Default for i16}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 748:16-750:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1
+    Source: 'core-models/src/core/num/mod.rs', lines 773:16-775:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1
     Visibility: public -/
 def I16.Insts.CoreDefaultDefault.default : RustM Std.I16 := do
   ok 0#i16
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for i16}]
-    Source: 'core-models/src/core/num/mod.rs', lines 747:12-751:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 772:12-776:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1 -/
 @[reducible]
 def I16.Insts.CoreDefaultDefault : default.Default Std.I16 := {
   default := I16.Insts.CoreDefaultDefault.default
 }
 
 /-- [core_models::num::{impl core_models::default::Default for i32}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 748:16-750:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1
+    Source: 'core-models/src/core/num/mod.rs', lines 773:16-775:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1
     Visibility: public -/
 def I32.Insts.CoreDefaultDefault.default : RustM Std.I32 := do
   ok 0#i32
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for i32}]
-    Source: 'core-models/src/core/num/mod.rs', lines 747:12-751:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 772:12-776:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1 -/
 @[reducible]
 def I32.Insts.CoreDefaultDefault : default.Default Std.I32 := {
   default := I32.Insts.CoreDefaultDefault.default
 }
 
 /-- [core_models::num::{impl core_models::default::Default for i64}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 748:16-750:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1
+    Source: 'core-models/src/core/num/mod.rs', lines 773:16-775:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1
     Visibility: public -/
 def I64.Insts.CoreDefaultDefault.default : RustM Std.I64 := do
   ok 0#i64
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for i64}]
-    Source: 'core-models/src/core/num/mod.rs', lines 747:12-751:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 772:12-776:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1 -/
 @[reducible]
 def I64.Insts.CoreDefaultDefault : default.Default Std.I64 := {
   default := I64.Insts.CoreDefaultDefault.default
 }
 
 /-- [core_models::num::{impl core_models::default::Default for i128}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 748:16-750:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1
+    Source: 'core-models/src/core/num/mod.rs', lines 773:16-775:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1
     Visibility: public -/
 def I128.Insts.CoreDefaultDefault.default : RustM Std.I128 := do
   ok 0#i128
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for i128}]
-    Source: 'core-models/src/core/num/mod.rs', lines 747:12-751:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 772:12-776:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1 -/
 @[reducible]
 def I128.Insts.CoreDefaultDefault : default.Default Std.I128 := {
   default := I128.Insts.CoreDefaultDefault.default
 }
 
 /-- [core_models::num::{impl core_models::default::Default for isize}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 748:16-750:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1
+    Source: 'core-models/src/core/num/mod.rs', lines 773:16-775:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1
     Visibility: public -/
 def Isize.Insts.CoreDefaultDefault.default : RustM Std.Isize := do
   ok 0#isize
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for isize}]
-    Source: 'core-models/src/core/num/mod.rs', lines 747:12-751:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 756:0-769:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 772:12-776:13; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 781:0-794:1 -/
 @[reducible]
 def Isize.Insts.CoreDefaultDefault : default.Default Std.Isize := {
   default := Isize.Insts.CoreDefaultDefault.default
 }
 
 /-- [core_models::num::{impl core_models::default::Default for bool}::default]:
-    Source: 'core-models/src/core/num/mod.rs', lines 774:4-776:5
+    Source: 'core-models/src/core/num/mod.rs', lines 799:4-801:5
     Visibility: public -/
 def Bool.Insts.CoreDefaultDefault.default : RustM Bool := do
   ok false
 
 /-- Trait implementation: [core_models::num::{impl core_models::default::Default for bool}]
-    Source: 'core-models/src/core/num/mod.rs', lines 772:0-777:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 797:0-802:1 -/
 @[reducible]
 def Bool.Insts.CoreDefaultDefault : default.Default Bool := {
   default := Bool.Insts.CoreDefaultDefault.default
@@ -14036,6 +14990,64 @@ impl_def PairBoundBound.Insts.CoreOpsRangeRangeBounds (T : Type _) :
     cmpPartialOrdInst1
 }
 
+/-- [core_models::ops::range::derived::{impl core_models::clone::Clone for core_models::ops::range::Range<Idx>}::clone]:
+    Source: 'core-models/src/core/ops.rs', lines 641:12-646:13
+    Visibility: public -/
+def ops.range.Range.Insts.CoreCloneClone.clone
+  {Idx : Type _} (cloneCloneInst : clone.Clone Idx)
+  (self : ops.range.Range Idx) :
+  RustM (ops.range.Range Idx)
+  := do
+  let t ← cloneCloneInst.clone self.start
+  let t1 ← cloneCloneInst.clone self.end
+  ok { start := t, «end» := t1 }
+
+/-- Trait implementation: [core_models::ops::range::derived::{impl core_models::clone::Clone for core_models::ops::range::Range<Idx>}]
+    Source: 'core-models/src/core/ops.rs', lines 640:8-647:9 -/
+@[reducible]
+impl_def ops.range.Range.Insts.CoreCloneClone {Idx : Type _}
+  (cloneCloneInst : clone.Clone Idx) : clone.Clone (ops.range.Range Idx) := {
+  clone := ops.range.Range.Insts.CoreCloneClone.clone cloneCloneInst
+  clone_from := clone.Clone.clone_from.default
+    (ops.range.Range.Insts.CoreCloneClone cloneCloneInst)
+}
+
+/-- [core_models::ops::range::derived::{impl core_models::cmp::PartialEq<core_models::ops::range::Range<Idx>> for core_models::ops::range::Range<Idx>}::eq]:
+    Source: 'core-models/src/core/ops.rs', lines 654:12-656:13
+    Visibility: public -/
+def ops.range.Range.Insts.CoreCmpPartialEqRange.eq
+  {Idx : Type _} (cmpPartialEqInst : cmp.PartialEq Idx Idx)
+  (self : ops.range.Range Idx) (other : ops.range.Range Idx) :
+  RustM Bool
+  := do
+  let b ← cmpPartialEqInst.eq self.start other.start
+  if b
+  then cmpPartialEqInst.eq self.end other.end
+  else ok false
+
+/-- [core_models::ops::range::derived::{impl core_models::cmp::PartialEq<core_models::ops::range::Range<Idx>> for core_models::ops::range::Range<Idx>}::ne]:
+    Source: 'core-models/src/core/ops.rs', lines 651:12-653:13
+    Visibility: public -/
+def ops.range.Range.Insts.CoreCmpPartialEqRange.ne
+  {Idx : Type _} (cmpPartialEqInst : cmp.PartialEq Idx Idx)
+  (self : ops.range.Range Idx) (other : ops.range.Range Idx) :
+  RustM Bool
+  := do
+  let b ←
+    ops.range.Range.Insts.CoreCmpPartialEqRange.eq cmpPartialEqInst self
+      other
+  ok (b = false)
+
+/-- Trait implementation: [core_models::ops::range::derived::{impl core_models::cmp::PartialEq<core_models::ops::range::Range<Idx>> for core_models::ops::range::Range<Idx>}]
+    Source: 'core-models/src/core/ops.rs', lines 650:8-657:9 -/
+@[reducible]
+def ops.range.Range.Insts.CoreCmpPartialEqRange {Idx : Type _}
+  (cmpPartialEqInst : cmp.PartialEq Idx Idx) : cmp.PartialEq (ops.range.Range
+  Idx) (ops.range.Range Idx) := {
+  eq := ops.range.Range.Insts.CoreCmpPartialEqRange.eq cmpPartialEqInst
+  ne := ops.range.Range.Insts.CoreCmpPartialEqRange.ne cmpPartialEqInst
+}
+
 /-- [core_models::option::{impl core_models::fmt::Debug for core_models::option::Option<T>}::fmt]:
     Source: 'core-models/src/core/option.rs', lines 18:4-23:5
     Visibility: public -/
@@ -14956,29 +15968,6 @@ def slice.iter.ChunksExact.new
   := do
   ok { cs, elements }
 
-/-- [core_models::slice::iter::{impl core_models::iter::traits::iterator::Iterator<&'a T> for core_models::slice::iter::Iter<'a, T>}::next]:
-    Source: 'core-models/src/core/slice.rs', lines 47:8-54:9
-    Visibility: public -/
-def slice.iter.Iter.Insts.CoreIterTraitsIteratorIteratorSharedAT.next
-  {T : Type _} (self : slice.iter.Iter T) :
-  RustM ((option.Option T) × (slice.iter.Iter T))
-  := do
-  let i ← rust_primitives.sequence.seq_len self
-  if i = 0#usize
-  then ok (option.Option.None, self)
-  else
-    let (res, s) ← rust_primitives.sequence.seq_remove self 0#usize
-    ok (option.Option.Some res, s)
-
-/-- Trait implementation: [core_models::slice::iter::{impl core_models::iter::traits::iterator::Iterator<&'a T> for core_models::slice::iter::Iter<'a, T>}]
-    Source: 'core-models/src/core/slice.rs', lines 45:4-55:5 -/
-@[reducible]
-def slice.iter.Iter.Insts.CoreIterTraitsIteratorIteratorSharedAT (T :
-  Type _) : iter.traits.iterator.Iterator (slice.iter.Iter T) T := {
-  next :=
-    slice.iter.Iter.Insts.CoreIterTraitsIteratorIteratorSharedAT.next
-}
-
 /-- [core_models::slice::iter::{impl core_models::iter::traits::double_ended::DoubleEndedIterator<&'_ T> for core_models::slice::iter::Iter<'a, T>}::next_back]:
     Source: 'core-models/src/core/slice.rs', lines 62:8-70:9
     Visibility: public -/
@@ -15158,13 +16147,20 @@ def slice.iter.Windows.Insts.CoreIterTraitsIteratorIteratorSharedASlice
     slice.iter.Windows.Insts.CoreIterTraitsIteratorIteratorSharedASlice.next
 }
 
+/-- [core_models::slice::chunk_size_nonzero]:
+    Source: 'core-models/src/core/slice.rs', lines 152:0-156:1 -/
+def slice.chunk_size_nonzero (n : Std.Usize) : RustM Unit := do
+  if n = 0#usize
+  then panicking.internal.panic Unit
+  else ok ()
+
 /-- [core_models::slice::{core_models::slice::Slice<T>}::len]:
-    Source: 'core-models/src/core/slice.rs', lines 153:4-155:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 161:4-163:5 -/
 def slice.Slice.len {T : Type _} (s : Slice T) : RustM Std.Usize := do
   rust_primitives.slice.slice_length s
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::chunks]:
-    Source: 'core-models/src/core/slice.rs', lines 158:4-163:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 166:4-171:5 -/
 def slice.Slice.chunks
   {T : Type _} (s : Slice T) (cs : Std.Usize) :
   RustM (slice.iter.Chunks T)
@@ -15174,15 +16170,8 @@ def slice.Slice.chunks
   else ok ()
   slice.iter.Chunks.new cs s
 
-/-- [core_models::slice::{core_models::slice::Slice<T>}::iter]:
-    Source: 'core-models/src/core/slice.rs', lines 165:4-167:5 -/
-def slice.Slice.iter
-  {T : Type _} (s : Slice T) : RustM (slice.iter.Iter T) := do
-  let s1 ← rust_primitives.sequence.seq_from_slice s
-  ok s1
-
 /-- [core_models::slice::{core_models::slice::Slice<T>}::chunks_exact]:
-    Source: 'core-models/src/core/slice.rs', lines 170:4-175:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 178:4-183:5 -/
 def slice.Slice.chunks_exact
   {T : Type _} (s : Slice T) (cs : Std.Usize) :
   RustM (slice.iter.ChunksExact T)
@@ -15193,7 +16182,7 @@ def slice.Slice.chunks_exact
   slice.iter.ChunksExact.new cs s
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::copy_from_slice]:
-    Source: 'core-models/src/core/slice.rs', lines 178:4-183:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 186:4-191:5 -/
 def slice.Slice.copy_from_slice
   {T : Type _} (coremarkerCopyInst : core.marker.Copy T) (s : Slice T)
   (src : Slice T) :
@@ -15203,7 +16192,7 @@ def slice.Slice.copy_from_slice
     coremarkerCopyInst.cloneCloneInst s src
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::clone_from_slice]:
-    Source: 'core-models/src/core/slice.rs', lines 186:4-191:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 194:4-199:5 -/
 def slice.Slice.clone_from_slice
   {T : Type _} (corecloneCloneInst : core.clone.Clone T) (s : Slice T)
   (src : Slice T) :
@@ -15212,7 +16201,7 @@ def slice.Slice.clone_from_slice
   rust_primitives.slice.slice_clone_from_slice corecloneCloneInst s src
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::split_at]:
-    Source: 'core-models/src/core/slice.rs', lines 194:4-196:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 202:4-204:5 -/
 def slice.Slice.split_at
   {T : Type _} (s : Slice T) (mid : Std.Usize) :
   RustM ((Slice T) × (Slice T))
@@ -15220,7 +16209,7 @@ def slice.Slice.split_at
   rust_primitives.slice.slice_split_at s mid
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::split_at_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 201:4-203:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 209:4-211:5 -/
 def slice.Slice.split_at_mut
   {T : Type _} (s : Slice T) (mid : Std.Usize) :
   RustM (((Slice T) × (Slice T)) × (((Slice T) × (Slice T)) → Slice T))
@@ -15228,7 +16217,7 @@ def slice.Slice.split_at_mut
   rust_primitives.slice.slice_split_at_mut s mid
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::iter_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 207:4-209:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 215:4-217:5 -/
 def slice.Slice.iter_mut
   {T : Type _} (s : Slice T) :
   RustM ((slice.iter.IterMut T) × (slice.iter.IterMut T → Slice T))
@@ -15237,8 +16226,54 @@ def slice.Slice.iter_mut
     rust_primitives.sequence.seq_from_slice_mut s
   ok (s1, seq_from_slice_mut_back)
 
+/-- [core_models::slice::{core_models::slice::Slice<T>}::as_chunks]:
+    Source: 'core-models/src/core/slice.rs', lines 220:4-223:5 -/
+def slice.Slice.as_chunks
+  {T : Type _} (N : Std.Usize) (s : Slice T) :
+  RustM ((Slice (Array T N)) × (Slice T))
+  := do
+  slice.chunk_size_nonzero N
+  rust_primitives.slice.slice_as_chunks N s
+
+/-- [core_models::slice::{core_models::slice::Slice<T>}::as_chunks_mut]:
+    Source: 'core-models/src/core/slice.rs', lines 228:4-231:5 -/
+def slice.Slice.as_chunks_mut
+  {T : Type _} (N : Std.Usize) (s : Slice T) :
+  RustM (((Slice (Array T N)) × (Slice T)) × (((Slice (Array T N)) × (Slice
+    T)) → Slice T))
+  := do
+  slice.chunk_size_nonzero N
+  rust_primitives.slice.slice_as_chunks_mut N s
+
+/-- [core_models::slice::{core_models::slice::Slice<T>}::split_first_chunk]:
+    Source: 'core-models/src/core/slice.rs', lines 233:4-240:5 -/
+def slice.Slice.split_first_chunk
+  {T : Type _} (N : Std.Usize) (s : Slice T) :
+  RustM (option.Option ((Array T N) × (Slice T)))
+  := do
+  let i ← slice.Slice.len s
+  if i < N
+  then ok option.Option.None
+  else
+    let (first, tail) ← slice.Slice.split_at s N
+    let a ← rust_primitives.slice.slice_as_array N first
+    ok (option.Option.Some (a, tail))
+
+/-- [core_models::slice::{core_models::slice::Slice<T>}::as_array]:
+    Source: 'core-models/src/core/slice.rs', lines 242:4-248:5 -/
+def slice.Slice.as_array
+  {T : Type _} (N : Std.Usize) (s : Slice T) :
+  RustM (option.Option (Array T N))
+  := do
+  let i ← slice.Slice.len s
+  if i = N
+  then
+    let a ← rust_primitives.slice.slice_as_array N s
+    ok (option.Option.Some a)
+  else ok option.Option.None
+
 /-- [core_models::slice::{core_models::slice::Slice<T>}::split_at_checked]:
-    Source: 'core-models/src/core/slice.rs', lines 211:4-217:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 250:4-256:5 -/
 def slice.Slice.split_at_checked
   {T : Type _} (s : Slice T) (mid : Std.Usize) :
   RustM (option.Option ((Slice T) × (Slice T)))
@@ -15251,13 +16286,13 @@ def slice.Slice.split_at_checked
   else ok option.Option.None
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::is_empty]:
-    Source: 'core-models/src/core/slice.rs', lines 219:4-221:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 258:4-260:5 -/
 def slice.Slice.is_empty {T : Type _} (s : Slice T) : RustM Bool := do
   let i ← slice.Slice.len s
   ok (i = 0#usize)
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::contains]:
-    Source: 'core-models/src/core/slice.rs', lines 224:4-229:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 263:4-268:5 -/
 def slice.Slice.contains
   {T : Type _} (corecmpPartialEqInst : core.cmp.PartialEq T T) (s : Slice T)
   (v : T) :
@@ -15266,7 +16301,7 @@ def slice.Slice.contains
   rust_primitives.slice.slice_contains corecmpPartialEqInst s v
 
 /-- [core_models::slice::index::end_index]:
-    Source: 'core-models/src/core/slice.rs', lines 813:4-820:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 866:4-873:5 -/
 def slice.index.end_index
   {R : Type _} (opsrangeRangeBoundsRUsizeInst : ops.range.RangeBounds R
   Std.Usize) (range : R) (len : Std.Usize) :
@@ -15279,7 +16314,7 @@ def slice.index.end_index
   | ops.range.Bound.Unbounded => ok (option.Option.Some len)
 
 /-- [core_models::slice::index::start_index]:
-    Source: 'core-models/src/core/slice.rs', lines 803:4-810:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 856:4-863:5 -/
 def slice.index.start_index
   {R : Type _} (opsrangeRangeBoundsRUsizeInst : ops.range.RangeBounds R
   Std.Usize) (range : R) :
@@ -15292,7 +16327,7 @@ def slice.index.start_index
   | ops.range.Bound.Unbounded => ok (option.Option.Some 0#usize)
 
 /-- [core_models::slice::index::try_range]:
-    Source: 'core-models/src/core/slice.rs', lines 782:4-800:5
+    Source: 'core-models/src/core/slice.rs', lines 835:4-853:5
     Visibility: public -/
 def slice.index.try_range
   {R : Type _} (opsrangeRangeBoundsRUsizeInst : ops.range.RangeBounds R
@@ -15316,7 +16351,7 @@ def slice.index.try_range
   | option.Option.None => ok option.Option.None
 
 /-- [core_models::slice::index::range]:
-    Source: 'core-models/src/core/slice.rs', lines 824:4-832:5
+    Source: 'core-models/src/core/slice.rs', lines 877:4-885:5
     Visibility: public -/
 def slice.index.range
   {R : Type _} (opsrangeRangeBoundsRUsizeInst : ops.range.RangeBounds R
@@ -15329,7 +16364,7 @@ def slice.index.range
   | option.Option.None => panicking.internal.panic (ops.range.Range Std.Usize)
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::copy_within]:
-    Source: 'core-models/src/core/slice.rs', lines 237:4-243:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 276:4-282:5 -/
 def slice.Slice.copy_within
   {T : Type _} {R : Type _} (opsrangeRangeBoundsRUsizeInst :
   ops.range.RangeBounds R Std.Usize) (coremarkerCopyInst : core.marker.Copy T)
@@ -15343,7 +16378,7 @@ def slice.Slice.copy_within
     r.end dest
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::binary_search]: loop body 0:
-    Source: 'core-models/src/core/slice.rs', lines 259:8-268:9 -/
+    Source: 'core-models/src/core/slice.rs', lines 298:8-307:9 -/
 @[rust_loop_body]
 def slice.Slice.binary_search_loop.body
   {T : Type _} (cmpOrdInst : cmp.Ord T) (s : Slice T) (x : T)
@@ -15366,7 +16401,7 @@ def slice.Slice.binary_search_loop.body
   else ok (done base)
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::binary_search]: loop 0:
-    Source: 'core-models/src/core/slice.rs', lines 259:8-268:9 -/
+    Source: 'core-models/src/core/slice.rs', lines 298:8-307:9 -/
 @[rust_loop]
 def slice.Slice.binary_search_loop
   {T : Type _} (cmpOrdInst : cmp.Ord T) (s : Slice T) (x : T)
@@ -15379,7 +16414,7 @@ def slice.Slice.binary_search_loop
     (size, base)
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::binary_search]:
-    Source: 'core-models/src/core/slice.rs', lines 250:4-274:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 289:4-313:5 -/
 def slice.Slice.binary_search
   {T : Type _} (cmpOrdInst : cmp.Ord T) (s : Slice T) (x : T) :
   RustM (result.Result Std.Usize Std.Usize)
@@ -15398,7 +16433,7 @@ def slice.Slice.binary_search
     | cmp.Ordering.Greater => ok (result.Result.Err base)
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::get]:
-    Source: 'core-models/src/core/slice.rs', lines 276:4-278:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 315:4-317:5 -/
 def slice.Slice.get
   {T : Type _} {I : Type _} {Clause0_Output : Type _}
   (indexSliceIndexISliceClause0_OutputInst : slice.index.SliceIndex I (Slice T)
@@ -15408,7 +16443,7 @@ def slice.Slice.get
   indexSliceIndexISliceClause0_OutputInst.get index s
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::get_unchecked]:
-    Source: 'core-models/src/core/slice.rs', lines 284:4-286:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 323:4-325:5 -/
 def slice.Slice.get_unchecked
   {T : Type _} {I : Type _} {Clause0_Output : Type _}
   (indexSliceIndexISliceClause0_OutputInst : slice.index.SliceIndex I (Slice T)
@@ -15418,7 +16453,7 @@ def slice.Slice.get_unchecked
   indexSliceIndexISliceClause0_OutputInst.get_unchecked index s
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::get_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 290:4-295:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 329:4-334:5 -/
 def slice.Slice.get_mut
   {T : Type _} {I : Type _} {Clause0_Output : Type _}
   (indexSliceIndexISliceClause0_OutputInst : slice.index.SliceIndex I (Slice T)
@@ -15429,7 +16464,7 @@ def slice.Slice.get_mut
   indexSliceIndexISliceClause0_OutputInst.get_mut index s
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::get_unchecked_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 299:4-304:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 338:4-343:5 -/
 def slice.Slice.get_unchecked_mut
   {T : Type _} {I : Type _} {Clause0_Output : Type _}
   (indexSliceIndexISliceClause0_OutputInst : slice.index.SliceIndex I (Slice T)
@@ -15439,7 +16474,7 @@ def slice.Slice.get_unchecked_mut
   indexSliceIndexISliceClause0_OutputInst.get_unchecked_mut index s
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::first]:
-    Source: 'core-models/src/core/slice.rs', lines 306:4-312:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 345:4-351:5 -/
 def slice.Slice.first
   {T : Type _} (s : Slice T) : RustM (option.Option T) := do
   let b ← slice.Slice.is_empty s
@@ -15450,7 +16485,7 @@ def slice.Slice.first
     ok (option.Option.Some t)
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::last]:
-    Source: 'core-models/src/core/slice.rs', lines 314:4-320:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 353:4-359:5 -/
 def slice.Slice.last {T : Type _} (s : Slice T) : RustM (option.Option T) := do
   let b ← slice.Slice.is_empty s
   if b
@@ -15462,7 +16497,7 @@ def slice.Slice.last {T : Type _} (s : Slice T) : RustM (option.Option T) := do
     ok (option.Option.Some t)
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::swap]:
-    Source: 'core-models/src/core/slice.rs', lines 325:4-327:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 364:4-366:5 -/
 def slice.Slice.swap
   {T : Type _} (s : Slice T) (a : Std.Usize) (b : Std.Usize) :
   RustM (Slice T)
@@ -15470,12 +16505,12 @@ def slice.Slice.swap
   rust_primitives.slice.slice_swap s a b
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::reverse]:
-    Source: 'core-models/src/core/slice.rs', lines 331:4-333:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 370:4-372:5 -/
 def slice.Slice.reverse {T : Type _} (s : Slice T) : RustM (Slice T) := do
   rust_primitives.slice.slice_reverse s
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::windows]:
-    Source: 'core-models/src/core/slice.rs', lines 336:4-341:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 375:4-380:5 -/
 def slice.Slice.windows
   {T : Type _} (s : Slice T) (size : Std.Usize) :
   RustM (slice.iter.Windows T)
@@ -15486,7 +16521,7 @@ def slice.Slice.windows
   slice.iter.Windows.new size s
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::fill]: loop body 0:
-    Source: 'core-models/src/core/slice.rs', lines 354:12-356:13 -/
+    Source: 'core-models/src/core/slice.rs', lines 393:12-395:13 -/
 @[rust_loop_body]
 def slice.Slice.fill_loop.body
   {T : Type _} (corecloneCloneInst : core.clone.Clone T) (value : T)
@@ -15506,7 +16541,7 @@ def slice.Slice.fill_loop.body
     ok (cont (iter2, s2))
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::fill]: loop 0:
-    Source: 'core-models/src/core/slice.rs', lines 354:12-356:13 -/
+    Source: 'core-models/src/core/slice.rs', lines 393:12-395:13 -/
 @[rust_loop]
 def slice.Slice.fill_loop
   {T : Type _} (corecloneCloneInst : core.clone.Clone T)
@@ -15519,7 +16554,7 @@ def slice.Slice.fill_loop
     (iter1, s)
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::fill]:
-    Source: 'core-models/src/core/slice.rs', lines 346:4-359:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 385:4-398:5 -/
 def slice.Slice.fill
   {T : Type _} (corecloneCloneInst : core.clone.Clone T) (s : Slice T)
   (value : T) :
@@ -15538,7 +16573,7 @@ def slice.Slice.fill
   else ok s
 
 /-- [core_models::slice::{impl core_models::cmp::PartialEq<[U]> for [T]}::eq]: loop body 0:
-    Source: 'core-models/src/core/slice.rs', lines 401:12-406:13
+    Source: 'core-models/src/core/slice.rs', lines 440:12-445:13
     Visibility: public -/
 @[rust_loop_body]
 def Slice.Insts.CoreCmpPartialEqSlice.eq_loop.body
@@ -15564,7 +16599,7 @@ def Slice.Insts.CoreCmpPartialEqSlice.eq_loop.body
     else ok (cont (iter2, res))
 
 /-- [core_models::slice::{impl core_models::cmp::PartialEq<[U]> for [T]}::eq]: loop 0:
-    Source: 'core-models/src/core/slice.rs', lines 401:12-406:13
+    Source: 'core-models/src/core/slice.rs', lines 440:12-445:13
     Visibility: public -/
 @[rust_loop]
 def Slice.Insts.CoreCmpPartialEqSlice.eq_loop
@@ -15579,7 +16614,7 @@ def Slice.Insts.CoreCmpPartialEqSlice.eq_loop
     (iter1, res)
 
 /-- [core_models::slice::{impl core_models::cmp::PartialEq<[U]> for [T]}::eq]:
-    Source: 'core-models/src/core/slice.rs', lines 396:4-409:5
+    Source: 'core-models/src/core/slice.rs', lines 435:4-448:5
     Visibility: public -/
 def Slice.Insts.CoreCmpPartialEqSlice.eq
   {U : Type _} {T : Type _} (cmpPartialEqInst : cmp.PartialEq T U)
@@ -15595,7 +16630,7 @@ def Slice.Insts.CoreCmpPartialEqSlice.eq
       { start := 0#usize, «end» := i } self other true
 
 /-- [core_models::slice::{impl core_models::cmp::PartialEq<[U]> for [T]}::ne]:
-    Source: 'core-models/src/core/slice.rs', lines 393:4-395:5
+    Source: 'core-models/src/core/slice.rs', lines 432:4-434:5
     Visibility: public -/
 def Slice.Insts.CoreCmpPartialEqSlice.ne
   {U : Type _} {T : Type _} (cmpPartialEqInst : cmp.PartialEq T U)
@@ -15607,7 +16642,7 @@ def Slice.Insts.CoreCmpPartialEqSlice.ne
   ok (b = false)
 
 /-- Trait implementation: [core_models::slice::{impl core_models::cmp::PartialEq<[U]> for [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 391:0-410:1 -/
+    Source: 'core-models/src/core/slice.rs', lines 430:0-449:1 -/
 @[reducible]
 def Slice.Insts.CoreCmpPartialEqSlice {U : Type _} {T : Type _}
   (cmpPartialEqInst : cmp.PartialEq T U) : cmp.PartialEq (Slice T) (Slice U)
@@ -15617,7 +16652,7 @@ def Slice.Insts.CoreCmpPartialEqSlice {U : Type _} {T : Type _}
 }
 
 /-- Trait implementation: [core_models::slice::{impl core_models::cmp::Eq for [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 413:0-413:49 -/
+    Source: 'core-models/src/core/slice.rs', lines 452:0-452:49 -/
 @[reducible]
 def Slice.Insts.CoreCmpEq {T : Type _} (cmpEqInst : cmp.Eq T) : cmp.Eq
   (Slice T) := {
@@ -15626,7 +16661,7 @@ def Slice.Insts.CoreCmpEq {T : Type _} (cmpEqInst : cmp.Eq T) : cmp.Eq
 }
 
 /-- [core_models::slice::{impl core_models::cmp::PartialOrd<[T]> for [T]}::partial_cmp]: loop body 0:
-    Source: 'core-models/src/core/slice.rs', lines 426:8-440:5
+    Source: 'core-models/src/core/slice.rs', lines 465:8-479:5
     Visibility: public -/
 @[rust_loop_body]
 def Slice.Insts.CoreCmpPartialOrdSlice.partial_cmp_loop.body
@@ -15661,7 +16696,7 @@ def Slice.Insts.CoreCmpPartialOrdSlice.partial_cmp_loop.body
     | option.Option.None => ok (done option.Option.None)
 
 /-- [core_models::slice::{impl core_models::cmp::PartialOrd<[T]> for [T]}::partial_cmp]: loop 0:
-    Source: 'core-models/src/core/slice.rs', lines 426:8-440:5
+    Source: 'core-models/src/core/slice.rs', lines 465:8-479:5
     Visibility: public -/
 @[rust_loop]
 def Slice.Insts.CoreCmpPartialOrdSlice.partial_cmp_loop
@@ -15676,7 +16711,7 @@ def Slice.Insts.CoreCmpPartialOrdSlice.partial_cmp_loop
     iter1
 
 /-- [core_models::slice::{impl core_models::cmp::PartialOrd<[T]> for [T]}::partial_cmp]:
-    Source: 'core-models/src/core/slice.rs', lines 418:4-440:5
+    Source: 'core-models/src/core/slice.rs', lines 457:4-479:5
     Visibility: public -/
 def Slice.Insts.CoreCmpPartialOrdSlice.partial_cmp
   {T : Type _} (cmpPartialOrdInst : cmp.PartialOrd T T) (self : Slice T)
@@ -15692,7 +16727,7 @@ def Slice.Insts.CoreCmpPartialOrdSlice.partial_cmp
     { start := 0#usize, «end» := l } self other
 
 /-- Trait implementation: [core_models::slice::{impl core_models::cmp::PartialOrd<[T]> for [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 417:0-441:1 -/
+    Source: 'core-models/src/core/slice.rs', lines 456:0-480:1 -/
 @[reducible]
 impl_def Slice.Insts.CoreCmpPartialOrdSlice {T : Type _}
   (cmpPartialOrdInst : cmp.PartialOrd T T) : cmp.PartialOrd (Slice T) (Slice T)
@@ -15712,7 +16747,7 @@ impl_def Slice.Insts.CoreCmpPartialOrdSlice {T : Type _}
 }
 
 /-- [core_models::slice::{impl core_models::cmp::Ord for [T]}::cmp]: loop body 0:
-    Source: 'core-models/src/core/slice.rs', lines 454:8-468:5
+    Source: 'core-models/src/core/slice.rs', lines 493:8-507:5
     Visibility: public -/
 @[rust_loop_body]
 def Slice.Insts.CoreCmpOrd.cmp_loop.body
@@ -15743,7 +16778,7 @@ def Slice.Insts.CoreCmpOrd.cmp_loop.body
     | cmp.Ordering.Greater => ok (done cmp.Ordering.Greater)
 
 /-- [core_models::slice::{impl core_models::cmp::Ord for [T]}::cmp]: loop 0:
-    Source: 'core-models/src/core/slice.rs', lines 454:8-468:5
+    Source: 'core-models/src/core/slice.rs', lines 493:8-507:5
     Visibility: public -/
 @[rust_loop]
 def Slice.Insts.CoreCmpOrd.cmp_loop
@@ -15757,7 +16792,7 @@ def Slice.Insts.CoreCmpOrd.cmp_loop
     iter1
 
 /-- [core_models::slice::{impl core_models::cmp::Ord for [T]}::cmp]:
-    Source: 'core-models/src/core/slice.rs', lines 446:4-468:5
+    Source: 'core-models/src/core/slice.rs', lines 485:4-507:5
     Visibility: public -/
 def Slice.Insts.CoreCmpOrd.cmp
   {T : Type _} (cmpOrdInst : cmp.Ord T) (self : Slice T) (other : Slice T) :
@@ -15772,18 +16807,27 @@ def Slice.Insts.CoreCmpOrd.cmp
     { start := 0#usize, «end» := l } self other
 
 /-- Trait implementation: [core_models::slice::{impl core_models::cmp::Ord for [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 445:0-469:1 -/
+    Source: 'core-models/src/core/slice.rs', lines 484:0-508:1 -/
 @[reducible]
-def Slice.Insts.CoreCmpOrd {T : Type _} (cmpOrdInst : cmp.Ord T) :
+impl_def Slice.Insts.CoreCmpOrd {T : Type _} (cmpOrdInst : cmp.Ord T) :
   cmp.Ord (Slice T) := {
   EqInst := Slice.Insts.CoreCmpEq cmpOrdInst.EqInst
   PartialOrdInst := Slice.Insts.CoreCmpPartialOrdSlice
     cmpOrdInst.PartialOrdInst
   cmp := Slice.Insts.CoreCmpOrd.cmp cmpOrdInst
+  max := cmp.Ord.max.default (Slice.Insts.CoreCmpOrd cmpOrdInst)
+  min := cmp.Ord.min.default (Slice.Insts.CoreCmpOrd cmpOrdInst)
+  clamp := cmp.Ord.clamp.default (Slice.Insts.CoreCmpOrd cmpOrdInst)
 }
 
+/-- [core_models::slice::{core_models::slice::SliceArray<T, N>}::as_flattened]:
+    Source: 'core-models/src/core/slice.rs', lines 519:4-521:5 -/
+def slice.SliceArray.as_flattened
+  {T : Type _} {N : Std.Usize} (s : Slice (Array T N)) : RustM (Slice T) := do
+  rust_primitives.slice.slice_as_flattened s
+
 /-- [core_models::slice::{core_models::slice::Slice<T>}::starts_with]:
-    Source: 'core-models/src/core/slice.rs', lines 480:4-486:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 533:4-539:5 -/
 def slice.Slice.starts_with
   {T : Type _} (corecmpPartialEqInst : core.cmp.PartialEq T T) (s : Slice T)
   (needle : Slice T) :
@@ -15798,7 +16842,7 @@ def slice.Slice.starts_with
   else ok false
 
 /-- [core_models::slice::{core_models::slice::Slice<T>}::ends_with]:
-    Source: 'core-models/src/core/slice.rs', lines 490:4-497:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 543:4-550:5 -/
 def slice.Slice.ends_with
   {T : Type _} (corecmpPartialEqInst : core.cmp.PartialEq T T) (s : Slice T)
   (needle : Slice T) :
@@ -15813,17 +16857,8 @@ def slice.Slice.ends_with
     core.Slice.Insts.CoreCmpPartialEqSlice.eq corecmpPartialEqInst s1 needle
   else ok false
 
-/-- [core_models::slice::{impl core_models::iter::traits::collect::IntoIterator<&'a T, core_models::slice::iter::Iter<'a, T>> for &'a [T]}::into_iter]:
-    Source: 'core-models/src/core/slice.rs', lines 505:4-507:5
-    Visibility: public -/
-def
-  SharedASlice.Insts.CoreIterTraitsCollectIntoIteratorSharedATIter.into_iter
-  {T : Type _} (self : Slice T) : RustM (slice.iter.Iter T) := do
-  let i ← slice.Slice.iter self
-  ok i
-
 /-- Trait implementation: [core_models::slice::{impl core_models::iter::traits::collect::IntoIterator<&'a T, core_models::slice::iter::Iter<'a, T>> for &'a [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 502:0-508:1 -/
+    Source: 'core-models/src/core/slice.rs', lines 555:0-561:1 -/
 @[reducible]
 def SharedASlice.Insts.CoreIterTraitsCollectIntoIteratorSharedATIter (T
   : Type _) : iter.traits.collect.IntoIterator (Slice T) T (slice.iter.Iter T)
@@ -15835,7 +16870,7 @@ def SharedASlice.Insts.CoreIterTraitsCollectIntoIteratorSharedATIter (T
 }
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], T> for usize}::index_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 585:8-587:9
+    Source: 'core-models/src/core/slice.rs', lines 638:8-640:9
     Visibility: public -/
 def Usize.Insts.CoreSliceIndexSliceIndexSliceT.index_mut
   {T : Type _} (self : Std.Usize) (slice1 : Slice T) :
@@ -15844,7 +16879,7 @@ def Usize.Insts.CoreSliceIndexSliceIndexSliceT.index_mut
   rust_primitives.slice.slice_index_mut slice1 self
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], T> for usize}::get_unchecked_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 580:8-582:9
+    Source: 'core-models/src/core/slice.rs', lines 633:8-635:9
     Visibility: public -/
 def Usize.Insts.CoreSliceIndexSliceIndexSliceT.get_unchecked_mut
   {T : Type _} (self : Std.Usize) (slice1 : Slice T) :
@@ -15853,7 +16888,7 @@ def Usize.Insts.CoreSliceIndexSliceIndexSliceT.get_unchecked_mut
   rust_primitives.slice.slice_index_mut slice1 self
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], T> for usize}::get_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 571:8-577:9
+    Source: 'core-models/src/core/slice.rs', lines 624:8-630:9
     Visibility: public -/
 def Usize.Insts.CoreSliceIndexSliceIndexSliceT.get_mut
   {T : Type _} (self : Std.Usize) (slice1 : Slice T) :
@@ -15875,21 +16910,21 @@ def Usize.Insts.CoreSliceIndexSliceIndexSliceT.get_mut
        ok (option.Option.None, back)
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], T> for usize}::get_unchecked]:
-    Source: 'core-models/src/core/slice.rs', lines 567:8-569:9
+    Source: 'core-models/src/core/slice.rs', lines 620:8-622:9
     Visibility: public -/
 def Usize.Insts.CoreSliceIndexSliceIndexSliceT.get_unchecked
   {T : Type _} (self : Std.Usize) (slice1 : Slice T) : RustM T := do
   rust_primitives.slice.slice_index slice1 self
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], T> for usize}::index]:
-    Source: 'core-models/src/core/slice.rs', lines 563:8-565:9
+    Source: 'core-models/src/core/slice.rs', lines 616:8-618:9
     Visibility: public -/
 def Usize.Insts.CoreSliceIndexSliceIndexSliceT.index
   {T : Type _} (self : Std.Usize) (slice1 : Slice T) : RustM T := do
   rust_primitives.slice.slice_index slice1 self
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], T> for usize}::get]:
-    Source: 'core-models/src/core/slice.rs', lines 555:8-561:9
+    Source: 'core-models/src/core/slice.rs', lines 608:8-614:9
     Visibility: public -/
 def Usize.Insts.CoreSliceIndexSliceIndexSliceT.get
   {T : Type _} (self : Std.Usize) (slice1 : Slice T) :
@@ -15903,7 +16938,7 @@ def Usize.Insts.CoreSliceIndexSliceIndexSliceT.get
   else ok option.Option.None
 
 /-- Trait implementation: [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], T> for usize}]
-    Source: 'core-models/src/core/slice.rs', lines 553:4-588:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 606:4-641:5 -/
 @[reducible]
 def Usize.Insts.CoreSliceIndexSliceIndexSliceT (T : Type _) :
   slice.index.SliceIndex Std.Usize (Slice T) T := {
@@ -15918,7 +16953,7 @@ def Usize.Insts.CoreSliceIndexSliceIndexSliceT (T : Type _) :
 }
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFull}::index_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 612:8-614:9
+    Source: 'core-models/src/core/slice.rs', lines 665:8-667:9
     Visibility: public -/
 def
   ops.range.RangeFull.Insts.CoreSliceIndexSliceIndexSliceSlice.index_mut
@@ -15928,7 +16963,7 @@ def
   ok (slice1, fun slice2 => slice2)
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFull}::get_unchecked_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 608:8-610:9
+    Source: 'core-models/src/core/slice.rs', lines 661:8-663:9
     Visibility: public -/
 def
   ops.range.RangeFull.Insts.CoreSliceIndexSliceIndexSliceSlice.get_unchecked_mut
@@ -15938,7 +16973,7 @@ def
   ok (slice1, fun slice2 => slice2)
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFull}::get_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 604:8-606:9
+    Source: 'core-models/src/core/slice.rs', lines 657:8-659:9
     Visibility: public -/
 def ops.range.RangeFull.Insts.CoreSliceIndexSliceIndexSliceSlice.get_mut
   {T : Type _} (self : ops.range.RangeFull) (slice1 : Slice T) :
@@ -15950,7 +16985,7 @@ def ops.range.RangeFull.Insts.CoreSliceIndexSliceIndexSliceSlice.get_mut
   ok (option.Option.Some slice1, back)
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFull}::get_unchecked]:
-    Source: 'core-models/src/core/slice.rs', lines 600:8-602:9
+    Source: 'core-models/src/core/slice.rs', lines 653:8-655:9
     Visibility: public -/
 def
   ops.range.RangeFull.Insts.CoreSliceIndexSliceIndexSliceSlice.get_unchecked
@@ -15960,7 +16995,7 @@ def
   ok slice1
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFull}::index]:
-    Source: 'core-models/src/core/slice.rs', lines 597:8-599:9
+    Source: 'core-models/src/core/slice.rs', lines 650:8-652:9
     Visibility: public -/
 def ops.range.RangeFull.Insts.CoreSliceIndexSliceIndexSliceSlice.index
   {T : Type _} (self : ops.range.RangeFull) (slice1 : Slice T) :
@@ -15969,7 +17004,7 @@ def ops.range.RangeFull.Insts.CoreSliceIndexSliceIndexSliceSlice.index
   ok slice1
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFull}::get]:
-    Source: 'core-models/src/core/slice.rs', lines 594:8-596:9
+    Source: 'core-models/src/core/slice.rs', lines 647:8-649:9
     Visibility: public -/
 def ops.range.RangeFull.Insts.CoreSliceIndexSliceIndexSliceSlice.get
   {T : Type _} (self : ops.range.RangeFull) (slice1 : Slice T) :
@@ -15978,7 +17013,7 @@ def ops.range.RangeFull.Insts.CoreSliceIndexSliceIndexSliceSlice.get
   ok (option.Option.Some slice1)
 
 /-- Trait implementation: [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFull}]
-    Source: 'core-models/src/core/slice.rs', lines 592:4-615:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 645:4-668:5 -/
 @[reducible]
 def ops.range.RangeFull.Insts.CoreSliceIndexSliceIndexSliceSlice (T :
   Type _) : slice.index.SliceIndex ops.range.RangeFull (Slice T) (Slice T) := {
@@ -15997,7 +17032,7 @@ def ops.range.RangeFull.Insts.CoreSliceIndexSliceIndexSliceSlice (T :
 }
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFrom<usize>}::index_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 653:8-656:9
+    Source: 'core-models/src/core/slice.rs', lines 706:8-709:9
     Visibility: public -/
 def
   ops.range.RangeFromUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.index_mut
@@ -16008,7 +17043,7 @@ def
   rust_primitives.slice.slice_slice_mut slice1 self.start len
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFrom<usize>}::get_unchecked_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 647:8-650:9
+    Source: 'core-models/src/core/slice.rs', lines 700:8-703:9
     Visibility: public -/
 def
   ops.range.RangeFromUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get_unchecked_mut
@@ -16019,7 +17054,7 @@ def
   rust_primitives.slice.slice_slice_mut slice1 self.start len
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFrom<usize>}::get_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 637:8-644:9
+    Source: 'core-models/src/core/slice.rs', lines 690:8-697:9
     Visibility: public -/
 def
   ops.range.RangeFromUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get_mut
@@ -16042,7 +17077,7 @@ def
        ok (option.Option.None, back)
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFrom<usize>}::get_unchecked]:
-    Source: 'core-models/src/core/slice.rs', lines 633:8-635:9
+    Source: 'core-models/src/core/slice.rs', lines 686:8-688:9
     Visibility: public -/
 def
   ops.range.RangeFromUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get_unchecked
@@ -16053,7 +17088,7 @@ def
   rust_primitives.slice.slice_slice slice1 self.start i
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFrom<usize>}::index]:
-    Source: 'core-models/src/core/slice.rs', lines 629:8-631:9
+    Source: 'core-models/src/core/slice.rs', lines 682:8-684:9
     Visibility: public -/
 def
   ops.range.RangeFromUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.index
@@ -16064,7 +17099,7 @@ def
   rust_primitives.slice.slice_slice slice1 self.start i
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFrom<usize>}::get]:
-    Source: 'core-models/src/core/slice.rs', lines 621:8-627:9
+    Source: 'core-models/src/core/slice.rs', lines 674:8-680:9
     Visibility: public -/
 def
   ops.range.RangeFromUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get
@@ -16079,7 +17114,7 @@ def
   else ok option.Option.None
 
 /-- Trait implementation: [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeFrom<usize>}]
-    Source: 'core-models/src/core/slice.rs', lines 619:4-657:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 672:4-710:5 -/
 @[reducible]
 def ops.range.RangeFromUsize.Insts.CoreSliceIndexSliceIndexSliceSlice (T
   : Type _) : slice.index.SliceIndex (ops.range.RangeFrom Std.Usize) (Slice T)
@@ -16099,7 +17134,7 @@ def ops.range.RangeFromUsize.Insts.CoreSliceIndexSliceIndexSliceSlice (T
 }
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeTo<usize>}::index_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 692:8-694:9
+    Source: 'core-models/src/core/slice.rs', lines 745:8-747:9
     Visibility: public -/
 def
   ops.range.RangeToUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.index_mut
@@ -16109,7 +17144,7 @@ def
   rust_primitives.slice.slice_slice_mut slice1 0#usize self.end
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeTo<usize>}::get_unchecked_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 687:8-689:9
+    Source: 'core-models/src/core/slice.rs', lines 740:8-742:9
     Visibility: public -/
 def
   ops.range.RangeToUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get_unchecked_mut
@@ -16119,7 +17154,7 @@ def
   rust_primitives.slice.slice_slice_mut slice1 0#usize self.end
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeTo<usize>}::get_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 678:8-684:9
+    Source: 'core-models/src/core/slice.rs', lines 731:8-737:9
     Visibility: public -/
 def
   ops.range.RangeToUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get_mut
@@ -16142,7 +17177,7 @@ def
        ok (option.Option.None, back)
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeTo<usize>}::get_unchecked]:
-    Source: 'core-models/src/core/slice.rs', lines 674:8-676:9
+    Source: 'core-models/src/core/slice.rs', lines 727:8-729:9
     Visibility: public -/
 def
   ops.range.RangeToUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get_unchecked
@@ -16152,7 +17187,7 @@ def
   rust_primitives.slice.slice_slice slice1 0#usize self.end
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeTo<usize>}::index]:
-    Source: 'core-models/src/core/slice.rs', lines 670:8-672:9
+    Source: 'core-models/src/core/slice.rs', lines 723:8-725:9
     Visibility: public -/
 def
   ops.range.RangeToUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.index
@@ -16162,7 +17197,7 @@ def
   rust_primitives.slice.slice_slice slice1 0#usize self.end
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeTo<usize>}::get]:
-    Source: 'core-models/src/core/slice.rs', lines 662:8-668:9
+    Source: 'core-models/src/core/slice.rs', lines 715:8-721:9
     Visibility: public -/
 def ops.range.RangeToUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get
   {T : Type _} (self : ops.range.RangeTo Std.Usize) (slice1 : Slice T) :
@@ -16176,7 +17211,7 @@ def ops.range.RangeToUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get
   else ok option.Option.None
 
 /-- Trait implementation: [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::RangeTo<usize>}]
-    Source: 'core-models/src/core/slice.rs', lines 660:4-695:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 713:4-748:5 -/
 @[reducible]
 def ops.range.RangeToUsize.Insts.CoreSliceIndexSliceIndexSliceSlice (T :
   Type _) : slice.index.SliceIndex (ops.range.RangeTo Std.Usize) (Slice T)
@@ -16196,7 +17231,7 @@ def ops.range.RangeToUsize.Insts.CoreSliceIndexSliceIndexSliceSlice (T :
 }
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::Range<usize>}::index_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 730:8-732:9
+    Source: 'core-models/src/core/slice.rs', lines 783:8-785:9
     Visibility: public -/
 def
   ops.range.RangeUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.index_mut
@@ -16206,7 +17241,7 @@ def
   rust_primitives.slice.slice_slice_mut slice1 self.start self.end
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::Range<usize>}::get_unchecked_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 725:8-727:9
+    Source: 'core-models/src/core/slice.rs', lines 778:8-780:9
     Visibility: public -/
 def
   ops.range.RangeUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get_unchecked_mut
@@ -16216,7 +17251,7 @@ def
   rust_primitives.slice.slice_slice_mut slice1 self.start self.end
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::Range<usize>}::get_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 716:8-722:9
+    Source: 'core-models/src/core/slice.rs', lines 769:8-775:9
     Visibility: public -/
 def
   ops.range.RangeUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get_mut
@@ -16243,7 +17278,7 @@ def
        ok (option.Option.None, back)
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::Range<usize>}::get_unchecked]:
-    Source: 'core-models/src/core/slice.rs', lines 712:8-714:9
+    Source: 'core-models/src/core/slice.rs', lines 765:8-767:9
     Visibility: public -/
 def
   ops.range.RangeUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get_unchecked
@@ -16253,7 +17288,7 @@ def
   rust_primitives.slice.slice_slice slice1 self.start self.end
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::Range<usize>}::index]:
-    Source: 'core-models/src/core/slice.rs', lines 708:8-710:9
+    Source: 'core-models/src/core/slice.rs', lines 761:8-763:9
     Visibility: public -/
 def ops.range.RangeUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.index
   {T : Type _} (self : ops.range.Range Std.Usize) (slice1 : Slice T) :
@@ -16262,7 +17297,7 @@ def ops.range.RangeUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.index
   rust_primitives.slice.slice_slice slice1 self.start self.end
 
 /-- [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::Range<usize>}::get]:
-    Source: 'core-models/src/core/slice.rs', lines 700:8-706:9
+    Source: 'core-models/src/core/slice.rs', lines 753:8-759:9
     Visibility: public -/
 def ops.range.RangeUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get
   {T : Type _} (self : ops.range.Range Std.Usize) (slice1 : Slice T) :
@@ -16279,7 +17314,7 @@ def ops.range.RangeUsize.Insts.CoreSliceIndexSliceIndexSliceSlice.get
   else ok option.Option.None
 
 /-- Trait implementation: [core_models::slice::index::{impl core_models::slice::index::SliceIndex<[T], [T]> for core_models::ops::range::Range<usize>}]
-    Source: 'core-models/src/core/slice.rs', lines 698:4-733:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 751:4-786:5 -/
 @[reducible]
 def ops.range.RangeUsize.Insts.CoreSliceIndexSliceIndexSliceSlice (T :
   Type _) : slice.index.SliceIndex (ops.range.Range Std.Usize) (Slice T) (Slice
@@ -16299,7 +17334,7 @@ def ops.range.RangeUsize.Insts.CoreSliceIndexSliceIndexSliceSlice (T :
 }
 
 /-- [core_models::slice::index::{impl core_models::ops::index::Index<I, Clause0_Output> for [T]}::index]:
-    Source: 'core-models/src/core/slice.rs', lines 749:8-754:9
+    Source: 'core-models/src/core/slice.rs', lines 802:8-807:9
     Visibility: public -/
 def Slice.Insts.CoreOpsIndexIndex.index
   {T : Type _} {I : Type _} {Clause0_Output : Type _}
@@ -16313,7 +17348,7 @@ def Slice.Insts.CoreOpsIndexIndex.index
   | option.Option.None => panicking.internal.panic Clause0_Output
 
 /-- Trait implementation: [core_models::slice::index::{impl core_models::ops::index::Index<I, Clause0_Output> for [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 743:4-755:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 796:4-808:5 -/
 @[reducible]
 def Slice.Insts.CoreOpsIndexIndex {T : Type _} {I : Type _}
   {Clause0_Output : Type _} (SliceIndexISliceClause0_OutputInst :
@@ -16324,7 +17359,7 @@ def Slice.Insts.CoreOpsIndexIndex {T : Type _} {I : Type _}
 }
 
 /-- [core_models::slice::index::{impl core_models::ops::index::IndexMut<I, Clause0_Output> for [T]}::index_mut]:
-    Source: 'core-models/src/core/slice.rs', lines 774:8-776:9
+    Source: 'core-models/src/core/slice.rs', lines 827:8-829:9
     Visibility: public -/
 def Slice.Insts.CoreOpsIndexIndexMut.index_mut
   {T : Type _} {I : Type _} {Clause0_Output : Type _}
@@ -16335,7 +17370,7 @@ def Slice.Insts.CoreOpsIndexIndexMut.index_mut
   SliceIndexISliceClause0_OutputInst.get_unchecked_mut i self
 
 /-- Trait implementation: [core_models::slice::index::{impl core_models::ops::index::IndexMut<I, Clause0_Output> for [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 763:4-777:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 816:4-830:5 -/
 @[reducible]
 def Slice.Insts.CoreOpsIndexIndexMut {T : Type _} {I : Type _}
   {Clause0_Output : Type _} (SliceIndexISliceClause0_OutputInst :
@@ -16348,7 +17383,7 @@ def Slice.Insts.CoreOpsIndexIndexMut {T : Type _} {I : Type _}
 }
 
 /-- [core_models::slice::{impl core_models::ops::index::Index<core_models::ops::range::Range<usize>, [T]> for &'_0 [T]}::index]:
-    Source: 'core-models/src/core/slice.rs', lines 847:4-849:5
+    Source: 'core-models/src/core/slice.rs', lines 900:4-902:5
     Visibility: public -/
 def Shared0Slice.Insts.CoreOpsIndexIndexRangeUsizeSlice.index
   {T : Type _} (self : Slice T) (i : ops.range.Range Std.Usize) :
@@ -16357,7 +17392,7 @@ def Shared0Slice.Insts.CoreOpsIndexIndexRangeUsizeSlice.index
   rust_primitives.slice.slice_slice self i.start i.end
 
 /-- Trait implementation: [core_models::slice::{impl core_models::ops::index::Index<core_models::ops::range::Range<usize>, [T]> for &'_0 [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 844:0-850:1 -/
+    Source: 'core-models/src/core/slice.rs', lines 897:0-903:1 -/
 @[reducible]
 def Shared0Slice.Insts.CoreOpsIndexIndexRangeUsizeSlice (T : Type _) :
   ops.index.Index (Slice T) (ops.range.Range Std.Usize) (Slice T) := {
@@ -16365,7 +17400,7 @@ def Shared0Slice.Insts.CoreOpsIndexIndexRangeUsizeSlice (T : Type _) :
 }
 
 /-- [core_models::slice::{impl core_models::ops::index::Index<core_models::ops::range::RangeTo<usize>, [T]> for &'_0 [T]}::index]:
-    Source: 'core-models/src/core/slice.rs', lines 856:4-858:5
+    Source: 'core-models/src/core/slice.rs', lines 909:4-911:5
     Visibility: public -/
 def Shared0Slice.Insts.CoreOpsIndexIndexRangeToUsizeSlice.index
   {T : Type _} (self : Slice T) (i : ops.range.RangeTo Std.Usize) :
@@ -16374,7 +17409,7 @@ def Shared0Slice.Insts.CoreOpsIndexIndexRangeToUsizeSlice.index
   rust_primitives.slice.slice_slice self 0#usize i.end
 
 /-- Trait implementation: [core_models::slice::{impl core_models::ops::index::Index<core_models::ops::range::RangeTo<usize>, [T]> for &'_0 [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 853:0-859:1 -/
+    Source: 'core-models/src/core/slice.rs', lines 906:0-912:1 -/
 @[reducible]
 def Shared0Slice.Insts.CoreOpsIndexIndexRangeToUsizeSlice (T : Type _) :
   ops.index.Index (Slice T) (ops.range.RangeTo Std.Usize) (Slice T) := {
@@ -16382,7 +17417,7 @@ def Shared0Slice.Insts.CoreOpsIndexIndexRangeToUsizeSlice (T : Type _) :
 }
 
 /-- [core_models::slice::{impl core_models::ops::index::Index<core_models::ops::range::RangeFrom<usize>, [T]> for &'_0 [T]}::index]:
-    Source: 'core-models/src/core/slice.rs', lines 865:4-867:5
+    Source: 'core-models/src/core/slice.rs', lines 918:4-920:5
     Visibility: public -/
 def Shared0Slice.Insts.CoreOpsIndexIndexRangeFromUsizeSlice.index
   {T : Type _} (self : Slice T) (i : ops.range.RangeFrom Std.Usize) :
@@ -16392,7 +17427,7 @@ def Shared0Slice.Insts.CoreOpsIndexIndexRangeFromUsizeSlice.index
   rust_primitives.slice.slice_slice self i.start i1
 
 /-- Trait implementation: [core_models::slice::{impl core_models::ops::index::Index<core_models::ops::range::RangeFrom<usize>, [T]> for &'_0 [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 862:0-868:1 -/
+    Source: 'core-models/src/core/slice.rs', lines 915:0-921:1 -/
 @[reducible]
 def Shared0Slice.Insts.CoreOpsIndexIndexRangeFromUsizeSlice (T : Type _)
   : ops.index.Index (Slice T) (ops.range.RangeFrom Std.Usize) (Slice T) := {
@@ -16400,7 +17435,7 @@ def Shared0Slice.Insts.CoreOpsIndexIndexRangeFromUsizeSlice (T : Type _)
 }
 
 /-- [core_models::slice::{impl core_models::ops::index::Index<core_models::ops::range::RangeFull, [T]> for &'_0 [T]}::index]:
-    Source: 'core-models/src/core/slice.rs', lines 873:4-875:5
+    Source: 'core-models/src/core/slice.rs', lines 926:4-928:5
     Visibility: public -/
 def Shared0Slice.Insts.CoreOpsIndexIndexRangeFullSlice.index
   {T : Type _} (self : Slice T) (i : ops.range.RangeFull) :
@@ -16410,7 +17445,7 @@ def Shared0Slice.Insts.CoreOpsIndexIndexRangeFullSlice.index
   rust_primitives.slice.slice_slice self 0#usize i1
 
 /-- Trait implementation: [core_models::slice::{impl core_models::ops::index::Index<core_models::ops::range::RangeFull, [T]> for &'_0 [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 871:0-876:1 -/
+    Source: 'core-models/src/core/slice.rs', lines 924:0-929:1 -/
 @[reducible]
 def Shared0Slice.Insts.CoreOpsIndexIndexRangeFullSlice (T : Type _) :
   ops.index.Index (Slice T) ops.range.RangeFull (Slice T) := {
@@ -16418,14 +17453,14 @@ def Shared0Slice.Insts.CoreOpsIndexIndexRangeFullSlice (T : Type _) :
 }
 
 /-- [core_models::slice::{impl core_models::ops::index::Index<usize, T> for &'_0 [T]}::index]:
-    Source: 'core-models/src/core/slice.rs', lines 883:4-885:5
+    Source: 'core-models/src/core/slice.rs', lines 936:4-938:5
     Visibility: public -/
 def Shared0Slice.Insts.CoreOpsIndexIndexUsizeT.index
   {T : Type _} (self : Slice T) (i : Std.Usize) : RustM T := do
   rust_primitives.slice.slice_index self i
 
 /-- Trait implementation: [core_models::slice::{impl core_models::ops::index::Index<usize, T> for &'_0 [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 880:0-886:1 -/
+    Source: 'core-models/src/core/slice.rs', lines 933:0-939:1 -/
 @[reducible]
 def Shared0Slice.Insts.CoreOpsIndexIndexUsizeT (T : Type _) :
   ops.index.Index (Slice T) Std.Usize T := {
@@ -16433,7 +17468,7 @@ def Shared0Slice.Insts.CoreOpsIndexIndexUsizeT (T : Type _) :
 }
 
 /-- [core_models::slice::equality::{impl core_models::cmp::PartialEq<[U; N]> for [T]}::eq]: loop body 0:
-    Source: 'core-models/src/core/slice.rs', lines 905:16-910:17
+    Source: 'core-models/src/core/slice.rs', lines 958:16-963:17
     Visibility: public -/
 @[rust_loop_body]
 def Slice.Insts.CoreCmpPartialEqArray.eq_loop.body
@@ -16459,7 +17494,7 @@ def Slice.Insts.CoreCmpPartialEqArray.eq_loop.body
     else ok (cont (iter2, res))
 
 /-- [core_models::slice::equality::{impl core_models::cmp::PartialEq<[U; N]> for [T]}::eq]: loop 0:
-    Source: 'core-models/src/core/slice.rs', lines 905:16-910:17
+    Source: 'core-models/src/core/slice.rs', lines 958:16-963:17
     Visibility: public -/
 @[rust_loop]
 def Slice.Insts.CoreCmpPartialEqArray.eq_loop
@@ -16474,7 +17509,7 @@ def Slice.Insts.CoreCmpPartialEqArray.eq_loop
     (iter1, res)
 
 /-- [core_models::slice::equality::{impl core_models::cmp::PartialEq<[U; N]> for [T]}::eq]:
-    Source: 'core-models/src/core/slice.rs', lines 900:8-913:9
+    Source: 'core-models/src/core/slice.rs', lines 953:8-966:9
     Visibility: public -/
 def Slice.Insts.CoreCmpPartialEqArray.eq
   {T : Type _} {U : Type _} {N : Std.Usize} (cmpPartialEqInst : cmp.PartialEq T
@@ -16489,7 +17524,7 @@ def Slice.Insts.CoreCmpPartialEqArray.eq
       { start := 0#usize, «end» := N } self other true
 
 /-- [core_models::slice::equality::{impl core_models::cmp::PartialEq<[U; N]> for [T]}::ne]:
-    Source: 'core-models/src/core/slice.rs', lines 897:8-899:9
+    Source: 'core-models/src/core/slice.rs', lines 950:8-952:9
     Visibility: public -/
 def Slice.Insts.CoreCmpPartialEqArray.ne
   {T : Type _} {U : Type _} {N : Std.Usize} (cmpPartialEqInst : cmp.PartialEq T
@@ -16501,7 +17536,7 @@ def Slice.Insts.CoreCmpPartialEqArray.ne
   ok (b = false)
 
 /-- Trait implementation: [core_models::slice::equality::{impl core_models::cmp::PartialEq<[U; N]> for [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 895:4-914:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 948:4-967:5 -/
 @[reducible]
 def Slice.Insts.CoreCmpPartialEqArray {T : Type _} {U : Type _} (N :
   Std.Usize) (cmpPartialEqInst : cmp.PartialEq T U) : cmp.PartialEq (Slice T)
@@ -16511,7 +17546,7 @@ def Slice.Insts.CoreCmpPartialEqArray {T : Type _} {U : Type _} (N :
 }
 
 /-- [core_models::slice::equality::{impl core_models::cmp::PartialEq<[U; N]> for &'_0 [T]}::eq]:
-    Source: 'core-models/src/core/slice.rs', lines 925:8-927:9
+    Source: 'core-models/src/core/slice.rs', lines 978:8-980:9
     Visibility: public -/
 def Shared0Slice.Insts.CoreCmpPartialEqArray.eq
   {T : Type _} {U : Type _} {N : Std.Usize} (cmpPartialEqInst : cmp.PartialEq T
@@ -16521,7 +17556,7 @@ def Shared0Slice.Insts.CoreCmpPartialEqArray.eq
   Slice.Insts.CoreCmpPartialEqArray.eq cmpPartialEqInst self other
 
 /-- [core_models::slice::equality::{impl core_models::cmp::PartialEq<[U; N]> for &'_0 [T]}::ne]:
-    Source: 'core-models/src/core/slice.rs', lines 922:8-924:9
+    Source: 'core-models/src/core/slice.rs', lines 975:8-977:9
     Visibility: public -/
 def Shared0Slice.Insts.CoreCmpPartialEqArray.ne
   {T : Type _} {U : Type _} {N : Std.Usize} (cmpPartialEqInst : cmp.PartialEq T
@@ -16534,7 +17569,7 @@ def Shared0Slice.Insts.CoreCmpPartialEqArray.ne
   ok (b = false)
 
 /-- Trait implementation: [core_models::slice::equality::{impl core_models::cmp::PartialEq<[U; N]> for &'_0 [T]}]
-    Source: 'core-models/src/core/slice.rs', lines 920:4-928:5 -/
+    Source: 'core-models/src/core/slice.rs', lines 973:4-981:5 -/
 @[reducible]
 def Shared0Slice.Insts.CoreCmpPartialEqArray {T : Type _} {U : Type _}
   (N : Std.Usize) (cmpPartialEqInst : cmp.PartialEq T U) : cmp.PartialEq (Slice

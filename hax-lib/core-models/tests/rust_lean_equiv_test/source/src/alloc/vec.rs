@@ -519,3 +519,13 @@ pub fn test_vec_ne_goes_through_the_dictionary() -> bool {
     b.push(keyed(1, 2));
     (a != b) == false
 }
+
+#[rust_lean_test]
+pub fn test_vec_into_iter_sum() -> bool {
+    let v: Vec<u64> = vec![1, 2, 3];
+    let mut total = 0u64;
+    for x in v {
+        total += x;
+    }
+    total == 6
+}
