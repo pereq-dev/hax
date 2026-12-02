@@ -453,24 +453,28 @@ end new_tests.legacy__hoisting__lib.control_flow_capture
 
 namespace new_tests.legacy__hoisting__lib.short_circuit_panic
 
+set_option compiler.extract_closed false in
 @[spec]
 def index (v : (RustSlice u8)) (i : usize) : RustM Bool := do
   (rust_primitives.hax.logical_op.or_else
     (← (i >=? (← (core_models.slice.Impl.len u8 v))))
     (fun _ => do ((← v[i]_?) >? (0 : u8))))
 
+set_option compiler.extract_closed false in
 @[spec]
 def division (a : u8) (b : u8) : RustM Bool := do
   (rust_primitives.hax.logical_op.or_else
     (← (b ==? (0 : u8)))
     (fun _ => do ((← (a /? b)) >? (1 : u8))))
 
+set_option compiler.extract_closed false in
 @[spec]
 def overflow (a : u8) (b : u8) : RustM Bool := do
   (rust_primitives.hax.logical_op.or_else
     (← (a >? (200 : u8)))
     (fun _ => do ((← (a +? b)) >? (3 : u8))))
 
+set_option compiler.extract_closed false in
 @[spec]
 def nested (a : Bool) (v : (RustSlice u8)) (i : usize) : RustM Bool := do
   (rust_primitives.hax.logical_op.and_then
@@ -506,6 +510,7 @@ def while_condition (n : u8) (m : u8) : RustM u8 := do
         RustM (rust_primitives.hax.Tuple2 u8 u8))));
   (pure i)
 
+set_option compiler.extract_closed false in
 --  @fail(extraction): coq(HAX0001, HAX0001), ssprove(HAX0001), proverif(HAX0001)
 @[spec]
 def while_condition_len (v : (RustSlice u8)) (n : usize) : RustM usize := do
@@ -528,6 +533,7 @@ def while_condition_len (v : (RustSlice u8)) (n : usize) : RustM usize := do
         (do let i : usize ← (i +? (1 : usize)); (pure i) : RustM usize)));
   (pure i)
 
+set_option compiler.extract_closed false in
 --  @fail(extraction): proverif(HAX0001)
 @[spec]
 def recursive_or (n : u8) : RustM Bool := do
@@ -536,6 +542,7 @@ def recursive_or (n : u8) : RustM Bool := do
     (fun _ => do (recursive_or (← (n -? (1 : u8))))))
 partial_fixpoint
 
+set_option compiler.extract_closed false in
 --  @fail(extraction): proverif(HAX0001)
 @[spec]
 def recursive_and (n : u8) : RustM Bool := do

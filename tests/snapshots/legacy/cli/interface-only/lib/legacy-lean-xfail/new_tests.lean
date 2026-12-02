@@ -162,6 +162,7 @@ def Impl_5.d_hoisted.spec (_ : rust_primitives.hax.Tuple0) :
 instance Impl_5 : T2 u8 where
   d := (Impl_5.d_hoisted)
 
+set_option compiler.extract_closed false in
 --  @fail(extraction): proverif(HAX0001)
 def padlen (b : (RustSlice u8)) (n : usize) : RustM usize := do
   if

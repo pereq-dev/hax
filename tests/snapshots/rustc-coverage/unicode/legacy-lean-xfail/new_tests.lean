@@ -23,6 +23,7 @@ def サビ (_ : rust_primitives.hax.Tuple0) :
     RustM rust_primitives.hax.Tuple0 := do
   (pure rust_primitives.hax.Tuple0.mk)
 
+set_option compiler.extract_closed false in
 --  @fail(extraction): ssprove(HAX0001)
 @[spec]
 def main (_ : rust_primitives.hax.Tuple0) :

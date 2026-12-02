@@ -262,6 +262,7 @@ def Impl_1.mul_hoisted.spec (self : Foo) (rhs : Foo) :
   contract := by hax_mvcgen [Impl_1.mul_hoisted] <;> bv_decide
 }
 
+set_option compiler.extract_closed false in
 @[reducible] instance Impl_1.AssociatedTypes :
   core_models.ops.arith.Mul.AssociatedTypes Foo Foo
   where

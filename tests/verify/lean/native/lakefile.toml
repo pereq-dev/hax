@@ -1,0 +1,14 @@
+name = "native"
+defaultTargets = ["native"]
+
+[[require]]
+name = "Hax"
+path = "../../../../hax-lib/proof-libs/legacy-lean"
+
+[[lean_lib]]
+name = "new_tests"
+srcDir = "../../../snapshots/legacy/lean-native/lib/legacy-lean"
+
+[[lean_exe]]
+name = "native"
+root = "Main"

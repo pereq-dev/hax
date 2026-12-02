@@ -19,6 +19,7 @@ def say (message : String) : RustM rust_primitives.hax.Tuple0 := do
   let _ ← (core_models.hint.black_box String message);
   (pure rust_primitives.hax.Tuple0.mk)
 
+set_option compiler.extract_closed false in
 @[spec]
 def nested_if_in_condition (a : Bool) (b : Bool) (c : Bool) :
     RustM rust_primitives.hax.Tuple0 := do
@@ -33,6 +34,7 @@ def nested_if_in_condition (a : Bool) (b : Bool) (c : Bool) :
     let _ ← (say "no");
     (pure rust_primitives.hax.Tuple0.mk)
 
+set_option compiler.extract_closed false in
 @[spec]
 def doubly_nested_if_in_condition (a : Bool) (b : Bool) (c : Bool) (d : Bool) :
     RustM rust_primitives.hax.Tuple0 := do
@@ -54,6 +56,7 @@ def doubly_nested_if_in_condition (a : Bool) (b : Bool) (c : Bool) (d : Bool) :
     let _ ← (say "no");
     (pure rust_primitives.hax.Tuple0.mk)
 
+set_option compiler.extract_closed false in
 @[spec]
 def nested_single_condition_decision (a : Bool) (b : Bool) :
     RustM rust_primitives.hax.Tuple0 := do
@@ -67,6 +70,7 @@ def nested_single_condition_decision (a : Bool) (b : Bool) :
     let _ ← (say "no");
     (pure rust_primitives.hax.Tuple0.mk)
 
+set_option compiler.extract_closed false in
 @[spec]
 def nested_in_then_block_in_condition
     (a : Bool)
