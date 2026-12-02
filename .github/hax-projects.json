@@ -87,7 +87,7 @@
     "packages": "protobuf-compiler",
     "stage": "prove",
     "extract": "python3 hax.py extract-proverif",
-    "prove": "python3 hax.py check-proverif epochs=4",
+    "prove": "cat proofs/proverif/extraction/missingdecl.pvl >> proofs/proverif/extraction-model/handwritten_lib.pvl && python3 hax.py check-proverif epochs=4",
     "timeout": 180
   },
   {
