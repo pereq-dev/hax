@@ -434,28 +434,28 @@ structure hash.Hash (Self : Type _) where
   hash : forall {H : Type} (HasherInst : hash.Hasher H), Self → H → RustM H
 
 /-- [core_models::iter::adapters::fuse::Fuse]
-    Source: 'core-models/src/core/iter.rs', lines 1048:8-1051:9
+    Source: 'core-models/src/core/iter.rs', lines 1120:8-1123:9
     Visibility: public -/
 structure iter.adapters.fuse.Fuse (I : Type _) where
   iter : I
   done : Bool
 
 /-- [core_models::iter::adapters::inspect::Inspect]
-    Source: 'core-models/src/core/iter.rs', lines 1021:8-1024:9
+    Source: 'core-models/src/core/iter.rs', lines 1093:8-1096:9
     Visibility: public -/
 structure iter.adapters.inspect.Inspect (I : Type _) (F : Type _) where
   iter : I
   f : F
 
 /-- [core_models::iter::adapters::map_while::MapWhile]
-    Source: 'core-models/src/core/iter.rs', lines 997:8-1000:9
+    Source: 'core-models/src/core/iter.rs', lines 1069:8-1072:9
     Visibility: public -/
 structure iter.adapters.map_while.MapWhile (I : Type _) (F : Type _) where
   iter : I
   f : F
 
 /-- [core_models::iter::adapters::skip_while::SkipWhile]
-    Source: 'core-models/src/core/iter.rs', lines 960:8-964:9
+    Source: 'core-models/src/core/iter.rs', lines 1032:8-1036:9
     Visibility: public -/
 structure iter.adapters.skip_while.SkipWhile (I : Type _) (P : Type _) where
   iter : I
@@ -463,7 +463,7 @@ structure iter.adapters.skip_while.SkipWhile (I : Type _) (P : Type _) where
   predicate : P
 
 /-- [core_models::iter::adapters::take_while::TakeWhile]
-    Source: 'core-models/src/core/iter.rs', lines 920:8-924:9
+    Source: 'core-models/src/core/iter.rs', lines 992:8-996:9
     Visibility: public -/
 structure iter.adapters.take_while.TakeWhile (I : Type _) (P : Type _) where
   iter : I
@@ -471,42 +471,42 @@ structure iter.adapters.take_while.TakeWhile (I : Type _) (P : Type _) where
   predicate : P
 
 /-- [core_models::iter::adapters::filter_map::FilterMap]
-    Source: 'core-models/src/core/iter.rs', lines 889:8-892:9
+    Source: 'core-models/src/core/iter.rs', lines 961:8-964:9
     Visibility: public -/
 structure iter.adapters.filter_map.FilterMap (I : Type _) (F : Type _) where
   iter : I
   f : F
 
 /-- [core_models::iter::adapters::skip::Skip]
-    Source: 'core-models/src/core/iter.rs', lines 859:8-862:9
+    Source: 'core-models/src/core/iter.rs', lines 931:8-934:9
     Visibility: public -/
 structure iter.adapters.skip.Skip (I : Type _) where
   iter : I
   n : Std.Usize
 
 /-- [core_models::iter::adapters::chain::Chain]
-    Source: 'core-models/src/core/iter.rs', lines 826:8-829:9
+    Source: 'core-models/src/core/iter.rs', lines 898:8-901:9
     Visibility: public -/
 structure iter.adapters.chain.Chain (A : Type _) (B : Type _) where
   a : option.Option A
   b : B
 
 /-- [core_models::iter::adapters::filter::Filter]
-    Source: 'core-models/src/core/iter.rs', lines 792:8-795:9
+    Source: 'core-models/src/core/iter.rs', lines 864:8-867:9
     Visibility: public -/
 structure iter.adapters.filter.Filter (I : Type _) (P : Type _) where
   iter : I
   predicate : P
 
 /-- [core_models::iter::adapters::zip::Zip]
-    Source: 'core-models/src/core/iter.rs', lines 763:8-766:9
+    Source: 'core-models/src/core/iter.rs', lines 835:8-838:9
     Visibility: public -/
 structure iter.adapters.zip.Zip (I1 : Type _) (I2 : Type _) where
   it1 : I1
   it2 : I2
 
 /-- [core_models::iter::adapters::flatten::Flatten]
-    Source: 'core-models/src/core/iter.rs', lines 717:8-723:9
+    Source: 'core-models/src/core/iter.rs', lines 789:8-795:9
     Visibility: public -/
 structure iter.adapters.flatten.Flatten (I : Type _) (Clause0_Item : Type _)
   (Clause1_Item : Type _) where
@@ -514,7 +514,7 @@ structure iter.adapters.flatten.Flatten (I : Type _) (Clause0_Item : Type _)
   current : option.Option Clause0_Item
 
 /-- [core_models::iter::adapters::flat_map::FlatMap]
-    Source: 'core-models/src/core/iter.rs', lines 677:8-681:9
+    Source: 'core-models/src/core/iter.rs', lines 749:8-753:9
     Visibility: public -/
 structure iter.adapters.flat_map.FlatMap (I : Type _) (U : Type _) (F : Type _)
   where
@@ -523,28 +523,28 @@ structure iter.adapters.flat_map.FlatMap (I : Type _) (U : Type _) (F : Type _)
   current : option.Option U
 
 /-- [core_models::iter::adapters::take::Take]
-    Source: 'core-models/src/core/iter.rs', lines 649:8-652:9
+    Source: 'core-models/src/core/iter.rs', lines 721:8-724:9
     Visibility: public -/
 structure iter.adapters.take.Take (I : Type _) where
   iter : I
   n : Std.Usize
 
 /-- [core_models::iter::adapters::map::Map]
-    Source: 'core-models/src/core/iter.rs', lines 616:8-619:9
+    Source: 'core-models/src/core/iter.rs', lines 688:8-691:9
     Visibility: public -/
 structure iter.adapters.map.Map (I : Type _) (F : Type _) where
   iter : I
   f : F
 
 /-- [core_models::iter::adapters::step_by::StepBy]
-    Source: 'core-models/src/core/iter.rs', lines 580:8-583:9
+    Source: 'core-models/src/core/iter.rs', lines 652:8-655:9
     Visibility: public -/
 structure iter.adapters.step_by.StepBy (I : Type _) where
   iter : I
   step : Std.Usize
 
 /-- [core_models::iter::adapters::enumerate::Enumerate]
-    Source: 'core-models/src/core/iter.rs', lines 489:8-492:9
+    Source: 'core-models/src/core/iter.rs', lines 561:8-564:9
     Visibility: public -/
 structure iter.adapters.enumerate.Enumerate (I : Type _) where
   iter : I
@@ -654,14 +654,29 @@ structure iter.traits.exact_size.ExactSizeIterator (Self : Type _)
   iteratorIteratorInst : iter.traits.iterator.Iterator Self Self_Clause0_Item
   len : Self → RustM Std.Usize
 
+/-- Trait declaration: [core_models::iter::traits::collect::Extend]
+    Source: 'core-models/src/core/iter.rs', lines 484:8-487:9
+    Visibility: public -/
+structure iter.traits.collect.Extend (Self : Type _) (A : Type _) where
+  extend : forall {T : Type} {Clause0_IntoIter : Type} (IntoIteratorInst :
+    iter.traits.collect.IntoIterator T A Clause0_IntoIter), Self → T →
+    RustM Self
+
+/-- Trait declaration: [core_models::iter::traits::accum::Sum]
+    Source: 'core-models/src/core/iter.rs', lines 497:8-500:9
+    Visibility: public -/
+structure iter.traits.accum.Sum (Self : Type _) (A : Type _) where
+  sum : forall {I : Type} (iteratorIteratorInst : iter.traits.iterator.Iterator
+    I A), I → RustM Self
+
 /-- [core_models::iter::adapters::rev::Rev]
-    Source: 'core-models/src/core/iter.rs', lines 556:8-558:9
+    Source: 'core-models/src/core/iter.rs', lines 628:8-630:9
     Visibility: public -/
 structure iter.adapters.rev.Rev (I : Type _) where
   iter : I
 
 /-- Trait declaration: [core_models::iter::range::Step]
-    Source: 'core-models/src/core/iter.rs', lines 1085:4-1105:5
+    Source: 'core-models/src/core/iter.rs', lines 1157:4-1177:5
     Visibility: public -/
 structure iter.range.Step (Self : Type _) where
   cloneCloneInst : clone.Clone Self

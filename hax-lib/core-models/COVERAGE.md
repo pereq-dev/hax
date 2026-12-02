@@ -8,7 +8,7 @@ Some platform and runtime modules are not targeted and taken out of the count. S
 
 ## `core`
 
-**Targeted coverage: 816/3802 items (21%) across 35 modules — 23 have at least a partial model.**
+**Targeted coverage: 820/3802 items (22%) across 35 modules — 23 have at least a partial model.**
 
 | module | covered | total | coverage |
 |---|--:|--:|---|
@@ -34,7 +34,7 @@ Some platform and runtime modules are not targeted and taken out of the count. S
 | `hash` | 5 | 29 | 17% |
 | `hint` | 2 | 9 | 22% |
 | `index` | 0 | 2 | 0% |
-| `iter` | 38 | 169 | 22% |
+| `iter` | 42 | 169 | 25% |
 | `marker` | 6 | 35 | 17% |
 | `mem` | 19 | 60 | 32% |
 | `num` | 495 | 1815 | 27% |
@@ -47,7 +47,7 @@ Some platform and runtime modules are not targeted and taken out of the count. S
 | `result` | 30 | 42 | 71% |
 | `slice` | 15 | 198 | 8% |
 | `str` | 6 | 160 | 4% |
-| **subtotal** | **816** | **3802** | **21%** |
+| **subtotal** | **820** | **3802** | **22%** |
 
 <details><summary>Non-targeted modules: 20 modules, 7/14738 items</summary>
 

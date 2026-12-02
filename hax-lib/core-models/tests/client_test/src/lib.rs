@@ -648,6 +648,15 @@ pub fn slice_iter_any(x: &[u8]) -> bool {
 //       it.collect()
 //   }
 
+// Exceptions: `fold` and `sum` are exposed as `Iterator` dictionary projections.
+pub fn poly_sum<I: Iterator<Item = u32>>(it: I) -> u32 {
+    it.sum()
+}
+
+pub fn poly_fold_u32<I: Iterator<Item = u32>>(it: I) -> u32 {
+    it.fold(0u32, |a, x| a.wrapping_add(x))
+}
+
 // A COLLECTION, not an iterator, as the argument: only resolves because the
 // shims take the faithful `U: IntoIterator` bound.
 pub fn iter_zip_slice(x: &[u8], y: &[u8]) -> usize {

@@ -1169,10 +1169,31 @@ pub mod vec {
         }
     }
 
+    /// See [`std::iter::Extend`] for `Vec<T>`
+    // std also calls `size_hint` to grow the vector; the two agree because hax
+    // rejects `size_hint` overrides (see `cargo-hax`'s `trait_models`).
+    impl<T> std::iter::Extend<T> for Vec<T> {
+        fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) {
+            for el in iter {
+                self.push(el)
+            }
+        }
+    }
+
     /// See [`std::borrow::Borrow`] `<[T]>` for `Vec<T>`
     impl<T> core::borrow::Borrow<[T]> for Vec<T> {
         fn borrow(&self) -> &[T] {
             seq_to_slice(&self.0)
+        }
+    }
+
+    /// See [`std::iter::Extend`] for `Vec<T>`, over references
+    // As above, with `size_hint`.
+    impl<'a, T: Copy + 'a> std::iter::Extend<&'a T> for Vec<T> {
+        fn extend<I: IntoIterator<Item = &'a T>>(&mut self, iter: I) {
+            for el in iter {
+                self.push(*el)
+            }
         }
     }
 

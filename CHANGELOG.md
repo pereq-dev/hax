@@ -32,6 +32,10 @@ Lean backend and library:
 
 ### Fixed
 
+Lean backend and library:
+ - A crate's own `Iterator` impl extracts even when the crate calls provided
+   `Iterator` methods; overriding one other than `next` is now an error
+
 F* backend and library:
  - Non-ASCII `char` literals are no longer extracted as their first UTF-8 byte (#2396)
 

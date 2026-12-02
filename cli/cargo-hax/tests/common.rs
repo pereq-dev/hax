@@ -148,17 +148,18 @@ pub fn path_entries(bin: &Path) -> String {
     )
 }
 
-/// A shell fragment that writes an empty file at the `--dest-file`
-/// argument, satisfying the pipeline's check that charon produced its LLBC
-/// file.
+/// A shell fragment that writes an LLBC file with no items at the
+/// `--dest-file` argument, satisfying the pipeline's check that charon
+/// produced its LLBC file.
 pub const WRITE_DEST_FILE: &str = "prev=''\n\
     for arg in \"$@\"; do\n\
-    \tif [ \"$prev\" = '--dest-file' ]; then : > \"$arg\"; fi\n\
+    \tif [ \"$prev\" = '--dest-file' ]; then \
+    echo '{\"translated\": {\"files\": [], \"item_names\": [], \"fun_decls\": [], \"trait_decls\": [], \"trait_impls\": []}}' > \"$arg\"; fi\n\
     \tprev=\"$arg\"\n\
     done\n";
 
 /// A charon stub: records its invocation in the working directory like
-/// [`stub`] and writes an empty LLBC file at its `--dest-file` argument.
+/// [`stub`] and writes an LLBC file with no items at its `--dest-file` argument.
 pub fn charon_stub() -> String {
     format!("#!/bin/sh\necho \"$@\" > charon-invoked\n{WRITE_DEST_FILE}exit 0\n")
 }
