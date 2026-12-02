@@ -23,38 +23,54 @@ def xor (a b: Bool) : RustM Bool := pure (a ^^ b)
 def not (a :Bool) : RustM Bool := pure (!a)
 
 /-- Boolean conjunction that runs `b` only when `a` holds -/
-def and_then (a : Bool) (b : RustM Bool) : RustM Bool := if a then b else pure false
+def and_then (a : Bool) (b : Unit → RustM Bool) : RustM Bool := if a then b () else pure false
 
 /-- Boolean disjunction that runs `b` only when `a` does not hold -/
-def or_else (a : Bool) (b : RustM Bool) : RustM Bool := if a then pure true else b
+def or_else (a : Bool) (b : Unit → RustM Bool) : RustM Bool := if a then pure true else b ()
+
+open Lean.Order in
+@[partial_fixpoint_monotone]
+theorem and_then.monotone {γ : Sort _} [PartialOrder γ] (a : Bool) (b : γ → Unit → RustM Bool)
+    (hmono : monotone b) : monotone fun x => and_then a (b x) := by
+  cases a
+  · exact monotone_const _
+  · exact monotone_apply () b hmono
+
+open Lean.Order in
+@[partial_fixpoint_monotone]
+theorem or_else.monotone {γ : Sort _} [PartialOrder γ] (a : Bool) (b : γ → Unit → RustM Bool)
+    (hmono : monotone b) : monotone fun x => or_else a (b x) := by
+  cases a
+  · exact monotone_apply () b hmono
+  · exact monotone_const _
 
 open Std.Do in
 /-- Requires `b` to succeed even when it is not run, as the `&&?` it replaces,
 so that it yields a single verification condition -/
 @[spec]
-theorem and_then.spec {a : Bool} {b : RustM Bool}
+theorem and_then.spec {a : Bool} {b : Unit → RustM Bool}
     {Q : PostCond Bool (.except Error (.except PUnit .pure))} :
-    ⦃wp⟦b⟧ (fun r => Q.1 (a && r), ExceptConds.false)⦄ and_then a b ⦃Q⦄ := by
+    ⦃wp⟦b ()⟧ (fun r => Q.1 (a && r), ExceptConds.false)⦄ and_then a b ⦃Q⦄ := by
   cases a
   · simp only [and_then, Bool.false_and, Triple]
-    rcases b with _ | _ | r
+    rcases b () with _ | _ | r
     all_goals simp [wp, ExceptT.run, ExceptConds.false, OptionT.run, Id.run, pure,
       ExceptT.pure, ExceptT.mk]
   · simp only [and_then, Bool.true_and, if_true, Triple]
-    exact (wp b).mono _ _ ⟨fun r => .rfl, ExceptConds.entails_false⟩
+    exact (wp (b ())).mono _ _ ⟨fun r => .rfl, ExceptConds.entails_false⟩
 
 open Std.Do in
 /-- Requires `b` to succeed even when it is not run, as the `||?` it replaces,
 so that it yields a single verification condition -/
 @[spec]
-theorem or_else.spec {a : Bool} {b : RustM Bool}
+theorem or_else.spec {a : Bool} {b : Unit → RustM Bool}
     {Q : PostCond Bool (.except Error (.except PUnit .pure))} :
-    ⦃wp⟦b⟧ (fun r => Q.1 (a || r), ExceptConds.false)⦄ or_else a b ⦃Q⦄ := by
+    ⦃wp⟦b ()⟧ (fun r => Q.1 (a || r), ExceptConds.false)⦄ or_else a b ⦃Q⦄ := by
   cases a
   · simp only [or_else, Bool.false_or, Triple]
-    exact (wp b).mono _ _ ⟨fun r => .rfl, ExceptConds.entails_false⟩
+    exact (wp (b ())).mono _ _ ⟨fun r => .rfl, ExceptConds.entails_false⟩
   · simp only [or_else, Bool.true_or, if_true, Triple]
-    rcases b with _ | _ | r
+    rcases b () with _ | _ | r
     all_goals simp [wp, ExceptT.run, ExceptConds.false, OptionT.run, Id.run, pure,
       ExceptT.pure, ExceptT.mk]
 

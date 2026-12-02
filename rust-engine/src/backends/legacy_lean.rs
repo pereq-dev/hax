@@ -1024,7 +1024,8 @@ const _: () = {
                                 op @ (binops::logical_op_and | binops::logical_op_or),
                             ),
                         ) if may_fail(rhs) => {
-                            // The right operand runs only when the left one does not decide
+                            // The right operand is a thunk, so that it runs only when the left
+                            // one does not decide
                             let combinator = if *op == binops::logical_op_and {
                                 "rust_primitives.hax.logical_op.and_then"
                             } else {
@@ -1039,7 +1040,7 @@ const _: () = {
                                 line!(),
                                 lhs,
                                 line!(),
-                                docs!["do", line!(), rhs].group().parens()
+                                docs!["fun _ => do", line!(), rhs].group().parens()
                             ]
                             .nest(INDENT)
                             .group()

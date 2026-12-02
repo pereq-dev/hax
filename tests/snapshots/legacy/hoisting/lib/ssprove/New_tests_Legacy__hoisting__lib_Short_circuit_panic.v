@@ -64,3 +64,13 @@ Equations while_condition_len (v : both (seq int8)) (n : both uint_size) : both 
     letb i := other loop todo(term) in
     i : both uint_size.
 Fail Next Obligation.
+
+Equations recursive_or (n : both int8) : both 'bool :=
+  recursive_or n  :=
+    orb (n =.? (ret_both (0 : int8))) (recursive_or (n .- (ret_both (1 : int8)))) : both 'bool.
+Fail Next Obligation.
+
+Equations recursive_and (n : both int8) : both 'bool :=
+  recursive_and n  :=
+    andb (n >.? (ret_both (0 : int8))) (recursive_and (n .- (ret_both (1 : int8)))) : both 'bool.
+Fail Next Obligation.
