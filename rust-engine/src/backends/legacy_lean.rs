@@ -118,6 +118,38 @@ fn may_fail(expr: &Expr) -> bool {
     finder.0
 }
 
+/// Whether `expr` is a `&&` or `||` printed with a lazy operator of the Lean
+/// library, i.e. whose right operand may fail
+fn is_lazy_logical_op(expr: &Expr) -> bool {
+    if let ExprKind::App {
+        head,
+        args,
+        generic_args,
+        ..
+    } = expr.kind()
+        && let ExprKind::GlobalId(binops::logical_op_and | binops::logical_op_or) = head.kind()
+        && let [_, rhs] = &args[..]
+    {
+        generic_args.is_empty() && may_fail(rhs)
+    } else {
+        false
+    }
+}
+
+/// Whether `item` contains a lazy `&&` or `||`
+fn uses_lazy_logical_op(item: &Item) -> bool {
+    struct Finder(bool);
+    impl AstVisitor for Finder {
+        fn visit_expr(&mut self, expr: &Expr) {
+            self.0 |= is_lazy_logical_op(expr);
+            self.visit_inner(expr);
+        }
+    }
+    let mut finder = Finder(false);
+    finder.visit_item(item);
+    finder.0
+}
+
 /// The Lean printer
 #[setup_printer_struct]
 #[derive(Default, Clone)]
@@ -2081,7 +2113,14 @@ const _: () = {
                 }
                 ItemKind::Error(e) => docs![e],
             };
-            docs![meta, body]
+            let lazy_logical_ops = if uses_lazy_logical_op(item) {
+                // Keeps the compiler from hoisting a closed right operand of a lazy operator
+                // out of its thunk, which would evaluate it unconditionally
+                docs!["set_option compiler.extract_closed false in", hardline!()]
+            } else {
+                nil!()
+            };
+            docs![lazy_logical_ops, meta, body]
         }
 
         fn impl_item(
