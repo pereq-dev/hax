@@ -25,7 +25,8 @@ def nested_if_in_condition (a : Bool) (b : Bool) (c : Bool) :
   if
   (← (rust_primitives.hax.logical_op.and_then
     a
-    (do if (← (b ||? c)) then do (pure true) else do (pure false)))) then do
+    (fun _ => do if (← (b ||? c)) then do (pure true) else do (pure false))))
+  then do
     let _ ← (say "yes");
     (pure rust_primitives.hax.Tuple0.mk)
   else do
@@ -38,11 +39,12 @@ def doubly_nested_if_in_condition (a : Bool) (b : Bool) (c : Bool) (d : Bool) :
   if
   (← (rust_primitives.hax.logical_op.and_then
     a
-    (do
+    (fun _ => do
     if
     (← (rust_primitives.hax.logical_op.or_else
       b
-      (do if (← (c &&? d)) then do (pure true) else do (pure false)))) then do
+      (fun _ => do if (← (c &&? d)) then do (pure true) else do (pure false))))
+    then do
       (pure false)
     else do
       (pure true)))) then do
@@ -58,7 +60,7 @@ def nested_single_condition_decision (a : Bool) (b : Bool) :
   if
   (← (rust_primitives.hax.logical_op.and_then
     a
-    (do if b then do (pure false) else do (pure true)))) then do
+    (fun _ => do if b then do (pure false) else do (pure true)))) then do
     let _ ← (say "yes");
     (pure rust_primitives.hax.Tuple0.mk)
   else do
@@ -76,7 +78,7 @@ def nested_in_then_block_in_condition
   if
   (← (rust_primitives.hax.logical_op.and_then
     a
-    (do
+    (fun _ => do
     if (← (b ||? c)) then do
       if (← (d &&? e)) then do (pure true) else do (pure false)
     else do

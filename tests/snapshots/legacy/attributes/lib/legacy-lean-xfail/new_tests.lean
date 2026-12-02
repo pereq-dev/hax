@@ -28,7 +28,7 @@ def add3.spec (x : u32) (y : u32) (z : u32) :
         (rust_primitives.hax.logical_op.and_then
           (← ((← ((← (x >? (10 : u32))) &&? (← (y >? (10 : u32)))))
             &&? (← (z >? (10 : u32)))))
-          (do ((← ((← (x +? y)) +? z)) <? u32_max))))
+          (fun _ => do ((← ((← (x +? y)) +? z)) <? u32_max))))
       (ensures := fun
           result => do
           (hax_lib.prop.constructors.implies
@@ -58,7 +58,7 @@ def swap_and_mut_req_ens.spec (x : u32) (y : u32) :
           ⟨x_future, y_future, result⟩ => do
           (rust_primitives.hax.logical_op.and_then
             (← ((← (x_future ==? y)) &&? (← (y_future ==? x))))
-            (do (result ==? (← (x +? y))))))
+            (fun _ => do (result ==? (← (x +? y))))))
       (swap_and_mut_req_ens (x : u32) (y : u32)) := {
   pureRequires := by hax_construct_pure <;> bv_decide
   pureEnsures := by hax_construct_pure <;> bv_decide
@@ -133,8 +133,8 @@ def add3_lemma.spec (x : u32) :
           (rust_primitives.hax.logical_op.or_else
             (← (rust_primitives.hax.logical_op.or_else
               (← (x <=? (10 : u32)))
-              (do (x >=? (← (u32_max /? (3 : u32)))))))
-            (do ((← (add3 x x x)) ==? (← (x *? (3 : u32)))))))
+              (fun _ => do (x >=? (← (u32_max /? (3 : u32)))))))
+            (fun _ => do ((← (add3 x x x)) ==? (← (x *? (3 : u32)))))))
       (add3_lemma (x : u32)) := {
   pureRequires := by hax_construct_pure <;> bv_decide
   pureEnsures := by hax_construct_pure <;> bv_decide
@@ -254,7 +254,7 @@ def Impl_1.mul_hoisted.spec (self : Foo) (rhs : Foo) :
       (requires := do
         (rust_primitives.hax.logical_op.or_else
           (← ((Foo._0 rhs) ==? (0 : u8)))
-          (do ((Foo._0 self) <? (← ((255 : u8) /? (Foo._0 rhs)))))))
+          (fun _ => do ((Foo._0 self) <? (← ((255 : u8) /? (Foo._0 rhs)))))))
       (ensures := fun _ => pure True)
       (Impl_1.mul_hoisted (self : Foo) (rhs : Foo)) := {
   pureRequires := by hax_construct_pure <;> bv_decide
@@ -498,7 +498,7 @@ def two_mut_and_result.spec (a : u8) (b : u64) :
           ((← (rust_primitives.hax.logical_op.and_then
               (← (a_future
                 ==? (← (core_models.num.Impl_6.wrapping_add a (1 : u8)))))
-              (do
+              (fun _ => do
               (b_future
                 ==? (← (core_models.num.Impl_9.wrapping_add b (2 : u64)))))))
             &&? (← (result ==? (← (a_future ==? (0 : u8)))))))
@@ -876,7 +876,7 @@ def
           (← (rust_primitives.hax.int.lt
             (← (rust_primitives.hax.int.from_machine M))
             (← (hax_lib.int.Impl_7._unsafe_from_str "32768"))))
-          (do
+          (fun _ => do
           (rust_primitives.hax.int.eq
             (← (rust_primitives.hax.int.from_machine M))
             (← (rust_primitives.hax.int.mul

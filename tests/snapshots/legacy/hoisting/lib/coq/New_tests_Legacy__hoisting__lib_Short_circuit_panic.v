@@ -71,3 +71,9 @@ Note: the error was labeled with context `FunctionalizeLoops`.
  {
  let i: int = { core_models::ops::arith::f_a..."%string : string)) in
   i.
+
+Fixpoint recursive_or (n : t_u8) : bool :=
+  orb (f_eq (n) ((0 : t_u8))) (recursive_or (f_sub (n) ((1 : t_u8)))).
+
+Fixpoint recursive_and (n : t_u8) : bool :=
+  andb (f_gt (n) ((0 : t_u8))) (recursive_and (f_sub (n) ((1 : t_u8)))).

@@ -335,6 +335,16 @@ mod short_circuit_panic {
         a && (i >= v.len() || v[i] > 0)
     }
 
+    /// @fail(extraction): proverif(HAX0001)
+    fn recursive_or(n: u8) -> bool {
+        n == 0 || recursive_or(n - 1)
+    }
+
+    /// @fail(extraction): proverif(HAX0001)
+    fn recursive_and(n: u8) -> bool {
+        n > 0 && recursive_and(n - 1)
+    }
+
     /// @fail(extraction): coq(HAX0001, HAX0001), ssprove(HAX0001), proverif(HAX0001)
     fn while_condition(n: u8, m: u8) -> u8 {
         let mut i = 0u8;

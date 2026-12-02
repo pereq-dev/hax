@@ -56,3 +56,9 @@ let while_condition_len (v: t_Slice u8) (n: usize) : usize =
           i)
   in
   i
+
+/// @fail(extraction): proverif(HAX0001)
+let rec recursive_or (n: u8) : bool = n =. mk_u8 0 || recursive_or (n -! mk_u8 1 <: u8)
+
+/// @fail(extraction): proverif(HAX0001)
+let rec recursive_and (n: u8) : bool = n >. mk_u8 0 && recursive_and (n -! mk_u8 1 <: u8)

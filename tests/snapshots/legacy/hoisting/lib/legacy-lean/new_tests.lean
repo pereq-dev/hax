@@ -457,28 +457,28 @@ namespace new_tests.legacy__hoisting__lib.short_circuit_panic
 def index (v : (RustSlice u8)) (i : usize) : RustM Bool := do
   (rust_primitives.hax.logical_op.or_else
     (← (i >=? (← (core_models.slice.Impl.len u8 v))))
-    (do ((← v[i]_?) >? (0 : u8))))
+    (fun _ => do ((← v[i]_?) >? (0 : u8))))
 
 @[spec]
 def division (a : u8) (b : u8) : RustM Bool := do
   (rust_primitives.hax.logical_op.or_else
     (← (b ==? (0 : u8)))
-    (do ((← (a /? b)) >? (1 : u8))))
+    (fun _ => do ((← (a /? b)) >? (1 : u8))))
 
 @[spec]
 def overflow (a : u8) (b : u8) : RustM Bool := do
   (rust_primitives.hax.logical_op.or_else
     (← (a >? (200 : u8)))
-    (do ((← (a +? b)) >? (3 : u8))))
+    (fun _ => do ((← (a +? b)) >? (3 : u8))))
 
 @[spec]
 def nested (a : Bool) (v : (RustSlice u8)) (i : usize) : RustM Bool := do
   (rust_primitives.hax.logical_op.and_then
     a
-    (do
+    (fun _ => do
     (rust_primitives.hax.logical_op.or_else
       (← (i >=? (← (core_models.slice.Impl.len u8 v))))
-      (do ((← v[i]_?) >? (0 : u8))))))
+      (fun _ => do ((← v[i]_?) >? (0 : u8))))))
 
 --  @fail(extraction): coq(HAX0001, HAX0001), ssprove(HAX0001), proverif(HAX0001)
 @[spec]
@@ -517,7 +517,7 @@ def while_condition_len (v : (RustSlice u8)) (n : usize) : RustM usize := do
         (do
         (rust_primitives.hax.logical_op.and_then
           (← (i <? n))
-          (do (i <? (← (core_models.slice.Impl.len u8 v))))) :
+          (fun _ => do (i <? (← (core_models.slice.Impl.len u8 v))))) :
         RustM Bool))
       (fun i =>
         (do
@@ -527,6 +527,22 @@ def while_condition_len (v : (RustSlice u8)) (n : usize) : RustM usize := do
       (fun i =>
         (do let i : usize ← (i +? (1 : usize)); (pure i) : RustM usize)));
   (pure i)
+
+--  @fail(extraction): proverif(HAX0001)
+@[spec]
+def recursive_or (n : u8) : RustM Bool := do
+  (rust_primitives.hax.logical_op.or_else
+    (← (n ==? (0 : u8)))
+    (fun _ => do (recursive_or (← (n -? (1 : u8))))))
+partial_fixpoint
+
+--  @fail(extraction): proverif(HAX0001)
+@[spec]
+def recursive_and (n : u8) : RustM Bool := do
+  (rust_primitives.hax.logical_op.and_then
+    (← (n >? (0 : u8)))
+    (fun _ => do (recursive_and (← (n -? (1 : u8))))))
+partial_fixpoint
 
 end new_tests.legacy__hoisting__lib.short_circuit_panic
 

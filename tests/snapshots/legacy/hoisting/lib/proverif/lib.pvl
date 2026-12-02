@@ -55,6 +55,8 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 (*  - Loops containing `return` not supported in ProVerif *)
 (*  - Loops not supported in ProVerif *)
 (*  - Loops not supported in ProVerif *)
+(*  - `new_tests__legacy__hoisting__lib__short_circuit_panic__recursive_or` is recursive; its body is dropped *)
+(*  - `new_tests__legacy__hoisting__lib__short_circuit_panic__recursive_and` is recursive; its body is dropped *)
 (*****************************************************************)
 free hax_extraction_error__new_tests: bitstring.
 query attacker(hax_extraction_error__new_tests).
@@ -117,6 +119,79 @@ letfun new_tests__legacy__hoisting__lib__while_condition__question_mark(wildcard
   let core__ops__control_flow__ControlFlow__Break(ret: bitstring) = hax__scrut0 in ret
   else let core__ops__control_flow__ControlFlow__Continue(n_3: bitstring) = hax__scrut0 in n_3
   else bitstring_err().
+(* src: src/legacy/hoisting/lib.rs:322:4-324:5 new_tests__legacy__hoisting__lib__short_circuit_panic__index *)
+letfun new_tests__legacy__hoisting__lib__short_circuit_panic__index(v: bitstring, i: bitstring) =
+  (* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
+  let hax__cond0 = rust_primitives__hax__machine_int__ge(i, core__slice__Impl__len(v)) in
+  let (=True()) = hax__cond0
+    in True()
+    else let (=False()) = hax__cond0
+    in rust_primitives__hax__machine_int__gt(core__ops__index__Index__index(v, i), nat_0)
+    else logical_or_opaque(hax__cond0).
+(* src: src/legacy/hoisting/lib.rs:326:4-328:5 new_tests__legacy__hoisting__lib__short_circuit_panic__division *)
+letfun new_tests__legacy__hoisting__lib__short_circuit_panic__division(a: bitstring, b: bitstring) =
+  let hax__cond0 = rust_primitives__hax__machine_int__eq(b, nat_0) in
+  let (=True()) = hax__cond0
+    in True()
+    else let (=False()) = hax__cond0
+    in rust_primitives__hax__machine_int__gt(rust_primitives__hax__machine_int__div(a, b), nat_1)
+    else logical_or_opaque(hax__cond0).
+(* src: src/legacy/hoisting/lib.rs:330:4-332:5 new_tests__legacy__hoisting__lib__short_circuit_panic__overflow *)
+letfun new_tests__legacy__hoisting__lib__short_circuit_panic__overflow(a: bitstring, b: bitstring) =
+  (* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
+  let hax__cond0 = rust_primitives__hax__machine_int__gt(a, nat_200) in
+  let (=True()) = hax__cond0
+    in True()
+    else let (=False()) = hax__cond0
+    in rust_primitives__hax__machine_int__gt(rust_primitives__hax__machine_int__add(a, b), nat_3)
+    else logical_or_opaque(hax__cond0).
+(* src: src/legacy/hoisting/lib.rs:334:4-336:5 new_tests__legacy__hoisting__lib__short_circuit_panic__nested *)
+letfun new_tests__legacy__hoisting__lib__short_circuit_panic__nested(
+  a: bitstring,
+  v: bitstring,
+  i: bitstring
+) =
+  let (=True()) = a
+    in ((* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
+    let hax__cond0 = rust_primitives__hax__machine_int__ge(i, core__slice__Impl__len(v)) in
+    let (=True()) = hax__cond0
+      in True()
+      else let (=False()) = hax__cond0
+      in rust_primitives__hax__machine_int__gt(core__ops__index__Index__index(v, i), nat_0)
+      else logical_or_opaque(hax__cond0))
+    else let (=False()) = a
+    in False()
+    else logical_and_opaque(a).
+(* src: src/legacy/hoisting/lib.rs:349:4-357:5 new_tests__legacy__hoisting__lib__short_circuit_panic__while_condition *)
+(*  @fail(extraction): coq(HAX0001, HAX0001), ssprove(HAX0001), proverif(HAX0001) *)
+letfun new_tests__legacy__hoisting__lib__short_circuit_panic__while_condition(
+  n: bitstring,
+  m: bitstring
+) =
+  let rust_primitives__hax__Tuple2__Tuple2(
+    i_3: bitstring,
+    j_3: bitstring
+  ) = (bitstring_err() (* HAX ERROR: Loops not supported in ProVerif *)) in i_3 else bitstring_err().
+(* src: src/legacy/hoisting/lib.rs:360:4-366:5 new_tests__legacy__hoisting__lib__short_circuit_panic__while_condition_len *)
+(*  @fail(extraction): coq(HAX0001, HAX0001), ssprove(HAX0001), proverif(HAX0001) *)
+letfun new_tests__legacy__hoisting__lib__short_circuit_panic__while_condition_len(
+  v: bitstring,
+  n: bitstring
+) = bitstring_err() (* HAX ERROR: Loops not supported in ProVerif *).
+(* src: src/legacy/hoisting/lib.rs:339:4-341:5 new_tests__legacy__hoisting__lib__short_circuit_panic__recursive_or *)
+(*  @fail(extraction): proverif(HAX0001) *)
+(* HAX ERROR: `new_tests__legacy__hoisting__lib__short_circuit_panic__recursive_or` is recursive; its body is dropped *)
+(* It is modelled as an uninterpreted injective one-way symbol, which *)
+(* the real function need not be. Replace with a hand-written model  *)
+(* before trusting any result that depends on it.                    *)
+fun new_tests__legacy__hoisting__lib__short_circuit_panic__recursive_or(bitstring): bitstring.
+(* src: src/legacy/hoisting/lib.rs:344:4-346:5 new_tests__legacy__hoisting__lib__short_circuit_panic__recursive_and *)
+(*  @fail(extraction): proverif(HAX0001) *)
+(* HAX ERROR: `new_tests__legacy__hoisting__lib__short_circuit_panic__recursive_and` is recursive; its body is dropped *)
+(* It is modelled as an uninterpreted injective one-way symbol, which *)
+(* the real function need not be. Replace with a hand-written model  *)
+(* before trusting any result that depends on it.                    *)
+fun new_tests__legacy__hoisting__lib__short_circuit_panic__recursive_and(bitstring): bitstring.
 (* src: src/legacy/hoisting/lib.rs:6:4-9:5 new_tests__legacy__hoisting__lib__issue_2336__change *)
 letfun new_tests__legacy__hoisting__lib__issue_2336__change(value: bitstring) =
   rust_primitives__hax__Tuple2__Tuple2(True(), False()).
@@ -538,62 +613,3 @@ letfun new_tests__legacy__hoisting__lib__control_flow_capture__shadowing_let(b: 
     let hoist30 = hax__scrut0 in
       let (=True()) = hoist30 in x_1 else rust_primitives__hax__machine_int__add(x, x_1))
     else rust_primitives__hax__machine_int__add(x, nat_2).
-(* src: src/legacy/hoisting/lib.rs:322:4-324:5 new_tests__legacy__hoisting__lib__short_circuit_panic__index *)
-letfun new_tests__legacy__hoisting__lib__short_circuit_panic__index(v: bitstring, i: bitstring) =
-  (* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
-  let hax__cond0 = rust_primitives__hax__machine_int__ge(i, core__slice__Impl__len(v)) in
-  let (=True()) = hax__cond0
-    in True()
-    else let (=False()) = hax__cond0
-    in rust_primitives__hax__machine_int__gt(core__ops__index__Index__index(v, i), nat_0)
-    else logical_or_opaque(hax__cond0).
-(* src: src/legacy/hoisting/lib.rs:326:4-328:5 new_tests__legacy__hoisting__lib__short_circuit_panic__division *)
-letfun new_tests__legacy__hoisting__lib__short_circuit_panic__division(a: bitstring, b: bitstring) =
-  let hax__cond0 = rust_primitives__hax__machine_int__eq(b, nat_0) in
-  let (=True()) = hax__cond0
-    in True()
-    else let (=False()) = hax__cond0
-    in rust_primitives__hax__machine_int__gt(rust_primitives__hax__machine_int__div(a, b), nat_1)
-    else logical_or_opaque(hax__cond0).
-(* src: src/legacy/hoisting/lib.rs:330:4-332:5 new_tests__legacy__hoisting__lib__short_circuit_panic__overflow *)
-letfun new_tests__legacy__hoisting__lib__short_circuit_panic__overflow(a: bitstring, b: bitstring) =
-  (* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
-  let hax__cond0 = rust_primitives__hax__machine_int__gt(a, nat_200) in
-  let (=True()) = hax__cond0
-    in True()
-    else let (=False()) = hax__cond0
-    in rust_primitives__hax__machine_int__gt(rust_primitives__hax__machine_int__add(a, b), nat_3)
-    else logical_or_opaque(hax__cond0).
-(* src: src/legacy/hoisting/lib.rs:334:4-336:5 new_tests__legacy__hoisting__lib__short_circuit_panic__nested *)
-letfun new_tests__legacy__hoisting__lib__short_circuit_panic__nested(
-  a: bitstring,
-  v: bitstring,
-  i: bitstring
-) =
-  let (=True()) = a
-    in ((* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
-    let hax__cond0 = rust_primitives__hax__machine_int__ge(i, core__slice__Impl__len(v)) in
-    let (=True()) = hax__cond0
-      in True()
-      else let (=False()) = hax__cond0
-      in rust_primitives__hax__machine_int__gt(core__ops__index__Index__index(v, i), nat_0)
-      else logical_or_opaque(hax__cond0))
-    else let (=False()) = a
-    in False()
-    else logical_and_opaque(a).
-(* src: src/legacy/hoisting/lib.rs:339:4-347:5 new_tests__legacy__hoisting__lib__short_circuit_panic__while_condition *)
-(*  @fail(extraction): coq(HAX0001, HAX0001), ssprove(HAX0001), proverif(HAX0001) *)
-letfun new_tests__legacy__hoisting__lib__short_circuit_panic__while_condition(
-  n: bitstring,
-  m: bitstring
-) =
-  let rust_primitives__hax__Tuple2__Tuple2(
-    i_3: bitstring,
-    j_3: bitstring
-  ) = (bitstring_err() (* HAX ERROR: Loops not supported in ProVerif *)) in i_3 else bitstring_err().
-(* src: src/legacy/hoisting/lib.rs:350:4-356:5 new_tests__legacy__hoisting__lib__short_circuit_panic__while_condition_len *)
-(*  @fail(extraction): coq(HAX0001, HAX0001), ssprove(HAX0001), proverif(HAX0001) *)
-letfun new_tests__legacy__hoisting__lib__short_circuit_panic__while_condition_len(
-  v: bitstring,
-  n: bitstring
-) = bitstring_err() (* HAX ERROR: Loops not supported in ProVerif *).
