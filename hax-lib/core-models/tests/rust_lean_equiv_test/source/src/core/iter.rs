@@ -142,7 +142,13 @@ mod iterator_methods {
     }
 }
 
-// ----- RangeInclusive, RangeFrom ---------------------------------------------
+// ----- sum, RangeInclusive, RangeFrom ----------------------------------------
+
+#[rust_lean_test]
+pub fn test_sum_refs() -> bool {
+    let a: [usize; 3] = [1, 2, 3];
+    a.iter().sum::<usize>() == 6
+}
 
 #[rust_lean_test]
 pub fn test_range_inclusive_iter() -> bool {
@@ -202,4 +208,44 @@ pub fn test_range_from_near_max() -> bool {
 pub fn test_range_from_at_max_panics() -> bool {
     let mut r = 255u8..;
     r.next() == Some(255)
+}
+
+#[rust_lean_test(panics)]
+pub fn test_sum_overflow_panics() -> bool {
+    let a: [u8; 2] = [200, 100];
+    a.iter().sum::<u8>() == 44
+}
+
+// ----- provided methods on a local iterator ----------------------------------
+
+pub struct Once {
+    done: bool,
+}
+
+impl Iterator for Once {
+    type Item = u8;
+    fn next(&mut self) -> Option<u8> {
+        if self.done {
+            None
+        } else {
+            self.done = true;
+            Some(3)
+        }
+    }
+}
+
+impl DoubleEndedIterator for Once {
+    fn next_back(&mut self) -> Option<u8> {
+        self.next()
+    }
+}
+
+#[rust_lean_test]
+pub fn test_sum_local_iterator() -> bool {
+    Once { done: false }.sum::<u8>() == 3
+}
+
+#[rust_lean_test]
+pub fn test_rev_fold_local_iterator() -> bool {
+    Once { done: false }.rev().fold(1u8, |a, x| a + x) == 4
 }

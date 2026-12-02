@@ -16,6 +16,7 @@ use std::{fs, process};
 use super::tools;
 
 pub(crate) mod package;
+mod trait_models;
 
 const BACKEND_DIR: &str = "lean";
 
@@ -583,6 +584,41 @@ pub fn run(
         return true;
     }
 
+    let overrides = fs::read_to_string(&llbc_file)
+        .map_err(|e| e.to_string())
+        .and_then(|llbc| trait_models::dropped_overrides(&llbc).map_err(|e| e.to_string()));
+    match overrides {
+        Ok(overrides) if overrides.is_empty() => (),
+        Ok(overrides) => {
+            for found in overrides {
+                HaxMessage::GenericError {
+                    message: format!(
+                        "{found}, a provided method hax's Lean model of the trait does not \
+                         dispatch to: the model's other provided methods would ignore the \
+                         override. Remove it, or extract with another backend."
+                    ),
+                }
+                .report(message_format, None);
+            }
+            return true;
+        }
+        Err(e) => {
+            HaxMessage::GenericError {
+                message: format!("failed to read {}: {}", llbc_file.display(), e),
+            }
+            .report(message_format, None);
+            return true;
+        }
+    }
+    let trait_models_file = llbc_dir.join("trait_models.json");
+    if let Err(e) = fs::write(&trait_models_file, trait_models::MODELS) {
+        HaxMessage::GenericError {
+            message: format!("failed to write {}: {}", trait_models_file.display(), e),
+        }
+        .report(message_format, None);
+        return true;
+    }
+
     // Running Aeneas
 
     // The output-layout flags are reserved: overriding them moves the output
@@ -690,7 +726,9 @@ pub fn run(
     // files) separately, and `-subdir <LibName>/Extraction` so they land in
     // `<lean_dir>/<LibName>/Extraction/` with import paths prefixed by
     // `<LibName>.Extraction.`. The files are Lean modules (aeneas's default),
-    // like the hax Lean library they import.
+    // like the hax Lean library they import. `-external-names` and
+    // `-filter-trait-methods` keep impls to the fields of the library's
+    // structures (see `trait_models`).
     let subdir = format!("{lib_name}/Extraction");
     let mut aeneas_cmd = process::Command::new(&aeneas);
     aeneas_cmd.args([
@@ -705,6 +743,9 @@ pub fn run(
         lean_dir.to_str().expect("non-UTF8 path"),
         "-subdir",
         &subdir,
+        "-external-names",
+        trait_models_file.to_str().expect("non-UTF8 path"),
+        "-filter-trait-methods",
     ]);
     aeneas_cmd.args(&user_aeneas_args);
     if verbose > 0 {

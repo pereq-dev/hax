@@ -1053,19 +1053,153 @@ def vec.Vec.Insts.CoreConvertFromArray (T : Type _) (N : Std.Usize) :
   «from» := vec.Vec.Insts.CoreConvertFromArray.from
 }
 
+/-- [alloc::vec::{impl core::iter::traits::collect::Extend<T> for alloc::vec::Vec<T>}::extend]: loop body 0:
+    Source: 'src/lib.rs', lines 1177:12-1179:13
+    Visibility: public -/
+@[rust_loop_body]
+def vec.Vec.Insts.CoreIterTraitsCollectExtend.extend_loop.body
+  {T : Type _} {I : Type _} {Clause0_IntoIter : Type _}
+  (coreitertraitscollectIntoIteratorInst :
+  core.iter.traits.collect.IntoIterator I T Clause0_IntoIter)
+  (iter_ : Clause0_IntoIter) (self : vec.Vec T) :
+  RustM (ControlFlow (Clause0_IntoIter × (vec.Vec T)) (vec.Vec T))
+  := do
+  let (o, iter1) ←
+    coreitertraitscollectIntoIteratorInst.iteratorIteratorInst.next iter_
+  match o with
+  | core.option.Option.None => ok (done self)
+  | core.option.Option.Some el =>
+    let self1 ← vec.Vec.push self el
+    ok (cont (iter1, self1))
+
+/-- [alloc::vec::{impl core::iter::traits::collect::Extend<T> for alloc::vec::Vec<T>}::extend]: loop 0:
+    Source: 'src/lib.rs', lines 1177:12-1179:13
+    Visibility: public -/
+@[rust_loop]
+def vec.Vec.Insts.CoreIterTraitsCollectExtend.extend_loop
+  {T : Type _} {I : Type _} {Clause0_IntoIter : Type _}
+  (coreitertraitscollectIntoIteratorInst :
+  core.iter.traits.collect.IntoIterator I T Clause0_IntoIter)
+  (iter_ : Clause0_IntoIter) (self : vec.Vec T) :
+  RustM (vec.Vec T)
+  := do
+  loop
+    (fun (iter1, self1) =>
+      vec.Vec.Insts.CoreIterTraitsCollectExtend.extend_loop.body
+      coreitertraitscollectIntoIteratorInst iter1 self1)
+    (iter_, self)
+
+/-- [alloc::vec::{impl core::iter::traits::collect::Extend<T> for alloc::vec::Vec<T>}::extend]:
+    Source: 'src/lib.rs', lines 1176:8-1180:9
+    Visibility: public -/
+def vec.Vec.Insts.CoreIterTraitsCollectExtend.extend
+  {T : Type _} {I : Type _} {Clause0_IntoIter : Type _}
+  (coreitertraitscollectIntoIteratorInst :
+  core.iter.traits.collect.IntoIterator I T Clause0_IntoIter)
+  (self : vec.Vec T) (iter_ : I) :
+  RustM (vec.Vec T)
+  := do
+  let iter1 ← coreitertraitscollectIntoIteratorInst.into_iter iter_
+  vec.Vec.Insts.CoreIterTraitsCollectExtend.extend_loop
+    coreitertraitscollectIntoIteratorInst iter1 self
+
+/-- Trait implementation: [alloc::vec::{impl core::iter::traits::collect::Extend<T> for alloc::vec::Vec<T>}]
+    Source: 'src/lib.rs', lines 1175:4-1181:5 -/
+@[reducible]
+def vec.Vec.Insts.CoreIterTraitsCollectExtend (T : Type _) :
+  core.iter.traits.collect.Extend (vec.Vec T) T := {
+  extend := fun {I : Type} {Clause0_IntoIter : Type}
+    (coreitertraitscollectIntoIteratorInst :
+    core.iter.traits.collect.IntoIterator I T Clause0_IntoIter) =>
+    vec.Vec.Insts.CoreIterTraitsCollectExtend.extend
+    coreitertraitscollectIntoIteratorInst
+}
+
 /-- [alloc::vec::{impl core::borrow::Borrow<[T]> for alloc::vec::Vec<T>}::borrow]:
-    Source: 'src/lib.rs', lines 1174:8-1176:9
+    Source: 'src/lib.rs', lines 1185:8-1187:9
     Visibility: public -/
 def vec.Vec.Insts.CoreBorrowBorrowSlice.borrow
   {T : Type _} (self : vec.Vec T) : RustM (Slice T) := do
   rust_primitives.sequence.seq_to_slice self
 
 /-- Trait implementation: [alloc::vec::{impl core::borrow::Borrow<[T]> for alloc::vec::Vec<T>}]
-    Source: 'src/lib.rs', lines 1173:4-1177:5 -/
+    Source: 'src/lib.rs', lines 1184:4-1188:5 -/
 @[reducible]
 def vec.Vec.Insts.CoreBorrowBorrowSlice (T : Type _) : core.borrow.Borrow
   (vec.Vec T) (Slice T) := {
   borrow := vec.Vec.Insts.CoreBorrowBorrowSlice.borrow
+}
+
+/-- [alloc::vec::{impl core::iter::traits::collect::Extend<&'a T> for alloc::vec::Vec<T>}::extend]: loop body 0:
+    Source: 'src/lib.rs', lines 1194:12-1196:13
+    Visibility: public -/
+@[rust_loop_body]
+def vec.Vec.Insts.CoreIterTraitsCollectExtendSharedAT.extend_loop.body
+  {T : Type _} {I : Type _} {Clause1_IntoIter : Type _} (coremarkerCopyInst :
+  core.marker.Copy T)
+  (coreitertraitscollectIntoIteratorISharedTClause1_IntoIterInst :
+  core.iter.traits.collect.IntoIterator I T Clause1_IntoIter)
+  (iter_ : Clause1_IntoIter) (self : vec.Vec T) :
+  RustM (ControlFlow (Clause1_IntoIter × (vec.Vec T)) (vec.Vec T))
+  := do
+  let (o, iter1) ←
+    coreitertraitscollectIntoIteratorISharedTClause1_IntoIterInst.iteratorIteratorInst.next
+      iter_
+  match o with
+  | core.option.Option.None => ok (done self)
+  | core.option.Option.Some el =>
+    let self1 ← vec.Vec.push self el
+    ok (cont (iter1, self1))
+
+/-- [alloc::vec::{impl core::iter::traits::collect::Extend<&'a T> for alloc::vec::Vec<T>}::extend]: loop 0:
+    Source: 'src/lib.rs', lines 1194:12-1196:13
+    Visibility: public -/
+@[rust_loop]
+def vec.Vec.Insts.CoreIterTraitsCollectExtendSharedAT.extend_loop
+  {T : Type _} {I : Type _} {Clause1_IntoIter : Type _} (coremarkerCopyInst :
+  core.marker.Copy T)
+  (coreitertraitscollectIntoIteratorISharedTClause1_IntoIterInst :
+  core.iter.traits.collect.IntoIterator I T Clause1_IntoIter)
+  (iter_ : Clause1_IntoIter) (self : vec.Vec T) :
+  RustM (vec.Vec T)
+  := do
+  loop
+    (fun (iter1, self1) =>
+      vec.Vec.Insts.CoreIterTraitsCollectExtendSharedAT.extend_loop.body
+      coremarkerCopyInst
+      coreitertraitscollectIntoIteratorISharedTClause1_IntoIterInst iter1
+      self1)
+    (iter_, self)
+
+/-- [alloc::vec::{impl core::iter::traits::collect::Extend<&'a T> for alloc::vec::Vec<T>}::extend]:
+    Source: 'src/lib.rs', lines 1193:8-1197:9
+    Visibility: public -/
+def vec.Vec.Insts.CoreIterTraitsCollectExtendSharedAT.extend
+  {T : Type _} {I : Type _} {Clause1_IntoIter : Type _} (coremarkerCopyInst :
+  core.marker.Copy T)
+  (coreitertraitscollectIntoIteratorISharedATClause1_IntoIterInst :
+  core.iter.traits.collect.IntoIterator I T Clause1_IntoIter)
+  (self : vec.Vec T) (iter_ : I) :
+  RustM (vec.Vec T)
+  := do
+  let iter1 ←
+    coreitertraitscollectIntoIteratorISharedATClause1_IntoIterInst.into_iter
+      iter_
+  vec.Vec.Insts.CoreIterTraitsCollectExtendSharedAT.extend_loop
+    coremarkerCopyInst
+    coreitertraitscollectIntoIteratorISharedATClause1_IntoIterInst iter1 self
+
+/-- Trait implementation: [alloc::vec::{impl core::iter::traits::collect::Extend<&'a T> for alloc::vec::Vec<T>}]
+    Source: 'src/lib.rs', lines 1192:4-1198:5 -/
+@[reducible]
+def vec.Vec.Insts.CoreIterTraitsCollectExtendSharedAT {T : Type _}
+  (coremarkerCopyInst : core.marker.Copy T) : core.iter.traits.collect.Extend
+  (vec.Vec T) T := {
+  extend := fun {I : Type} {Clause0_IntoIter : Type}
+    (coreitertraitscollectIntoIteratorPShared0IPInst :
+    core.iter.traits.collect.IntoIterator I T Clause0_IntoIter) =>
+    vec.Vec.Insts.CoreIterTraitsCollectExtendSharedAT.extend coremarkerCopyInst
+    coreitertraitscollectIntoIteratorPShared0IPInst
 }
 
 end CoreModels.alloc
