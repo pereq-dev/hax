@@ -334,3 +334,64 @@ letfun new_tests__legacy__hoisting__lib__issue_2336__chained(
     value_2,
     hax_temp_output
   ) else bitstring_err().
+(* src: src/legacy/hoisting/lib.rs:201:4-206:5 new_tests__legacy__hoisting__lib__issue_1734__hoisted_let *)
+letfun new_tests__legacy__hoisting__lib__issue_1734__hoisted_let(x: bitstring) =
+  rust_primitives__hax__machine_int__add(nat_0, x).
+(* src: src/legacy/hoisting/lib.rs:208:4-214:5 new_tests__legacy__hoisting__lib__issue_1734__hoisted_let_rhs *)
+letfun new_tests__legacy__hoisting__lib__issue_1734__hoisted_let_rhs(x: bitstring) =
+  core__num__Impl_6__wrapping_add(
+    core__num__Impl_6__wrapping_mul(core__num__Impl_6__wrapping_add(x, nat_1), nat_2),
+    x
+  ).
+(* src: src/legacy/hoisting/lib.rs:216:4-218:5 new_tests__legacy__hoisting__lib__issue_1734__add *)
+letfun new_tests__legacy__hoisting__lib__issue_1734__add(a: bitstring, b: bitstring) =
+  core__num__Impl_6__wrapping_add(a, b).
+(* src: src/legacy/hoisting/lib.rs:220:4-234:5 new_tests__legacy__hoisting__lib__issue_1734__two_hoisted_lets *)
+letfun new_tests__legacy__hoisting__lib__issue_1734__two_hoisted_lets(x: bitstring) =
+  new_tests__legacy__hoisting__lib__issue_1734__add(
+    new_tests__legacy__hoisting__lib__issue_1734__add(nat_1, nat_2),
+    x
+  ).
+(* src: src/legacy/hoisting/lib.rs:168:4-170:5 new_tests__legacy__hoisting__lib__evaluation_order__add *)
+letfun new_tests__legacy__hoisting__lib__evaluation_order__add(a: bitstring, b: bitstring) =
+  core__num__Impl_6__wrapping_add(a, b).
+(* src: src/legacy/hoisting/lib.rs:172:4-175:5 new_tests__legacy__hoisting__lib__evaluation_order__bump *)
+letfun new_tests__legacy__hoisting__lib__evaluation_order__bump(v: bitstring) =
+  rust_primitives__hax__Tuple2__Tuple2(core__num__Impl_6__wrapping_add(v, nat_1), nat_1).
+(* src: src/legacy/hoisting/lib.rs:177:4-180:5 new_tests__legacy__hoisting__lib__evaluation_order__set_kw *)
+letfun new_tests__legacy__hoisting__lib__evaluation_order__set_kw(v: bitstring) =
+  rust_primitives__hax__Tuple2__Tuple2(nat_7, nat_2).
+(* src: src/legacy/hoisting/lib.rs:182:4-188:5 new_tests__legacy__hoisting__lib__evaluation_order__read_then_assign *)
+letfun new_tests__legacy__hoisting__lib__evaluation_order__read_then_assign(wildcard: bitstring) =
+  new_tests__legacy__hoisting__lib__evaluation_order__add(nat_0, nat_1).
+(* src: src/legacy/hoisting/lib.rs:190:4-192:5 new_tests__legacy__hoisting__lib__evaluation_order__read_then_mut_ref *)
+letfun new_tests__legacy__hoisting__lib__evaluation_order__read_then_mut_ref(v: bitstring) =
+  let rust_primitives__hax__Tuple2__Tuple2(
+    tmp0: bitstring,
+    out_kw: bitstring
+  ) = new_tests__legacy__hoisting__lib__evaluation_order__bump(
+    v
+  ) in rust_primitives__hax__Tuple2__Tuple2(
+    tmp0,
+    new_tests__legacy__hoisting__lib__evaluation_order__add(v, out_kw)
+  ) else bitstring_err().
+(* src: src/legacy/hoisting/lib.rs:194:4-196:5 new_tests__legacy__hoisting__lib__evaluation_order__two_mut_refs *)
+letfun new_tests__legacy__hoisting__lib__evaluation_order__two_mut_refs(
+  a: bitstring,
+  b: bitstring
+) =
+  let rust_primitives__hax__Tuple2__Tuple2(
+    tmp0: bitstring,
+    out_kw: bitstring
+  ) = new_tests__legacy__hoisting__lib__evaluation_order__bump(
+    a
+  ) in (let rust_primitives__hax__Tuple2__Tuple2(
+    tmp0_1: bitstring,
+    out_kw_1: bitstring
+  ) = new_tests__legacy__hoisting__lib__evaluation_order__set_kw(
+    b
+  ) in rust_primitives__hax__Tuple3__Tuple3(
+    tmp0,
+    tmp0_1,
+    new_tests__legacy__hoisting__lib__evaluation_order__add(out_kw, out_kw_1)
+  ) else bitstring_err()) else bitstring_err().
