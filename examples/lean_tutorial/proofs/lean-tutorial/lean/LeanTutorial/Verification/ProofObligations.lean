@@ -5,7 +5,6 @@ open Aeneas.Std hiding namespace core alloc
 open RustM ControlFlow Error
 open Std.Do
 
-set_option mvcgen.warning false
 set_option hax_mvcgen.warnings false
 
 namespace lean_tutorial

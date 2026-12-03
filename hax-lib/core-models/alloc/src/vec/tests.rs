@@ -207,6 +207,12 @@ proptest! {
     }
 
     #[test]
+    fn test_from_elem_global(x in any::<u8>(), len in 0usize..100) {
+        let model = super::from_elem_global(x, len);
+        prop_assert_eq!(model, vec![x; len].inject());
+    }
+
+    #[test]
     fn test_from_iter(v in prop::collection::vec(any::<u8>(), 0..50)) {
         let model: super::Vec<u8> = v.iter().copied().collect();
         prop_assert_eq!(model, v.inject());

@@ -2,7 +2,7 @@
 lean:
 	cargo hax extract loop-equivalence
 	(cd proofs/loop-equivalence/lean && \
-   elan default v4.35.0 && \
+   elan default v4.36.0 && \
    lake exe cache get && \
    lake build)
 

@@ -348,7 +348,7 @@ pub fn vec_extend_from_slice(mut v: Vec<u8>, s: &[u8]) -> Vec<u8> {
     v
 }
 
-/// `vec![x; n]` lowers to a call to `alloc::vec::from_elem`.
+/// `vec![x; n]` lowers to a call to `alloc::vec::from_elem_global`.
 pub fn vec_from_elem(x: u32, n: usize) -> Vec<u32> {
     vec![x; n]
 }

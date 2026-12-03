@@ -5,8 +5,6 @@ public import Hax
 
 /-! # Tests for `Hax.Tactic.ForLoopWithInvariantSpec` -/
 
-set_option mvcgen.warning false
-
 open CoreModels Aeneas
 open Aeneas.Std hiding namespace core alloc
 open RustM ControlFlow Error

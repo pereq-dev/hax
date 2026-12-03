@@ -90,7 +90,7 @@ def vec.Vec (T : Type _) := rust_primitives.sequence.Seq T
 def vec.into_iter.IntoIter (T : Type _) := rust_primitives.sequence.Seq T
 
 /-- [alloc::vec::drain::Drain]
-    Source: 'src/lib.rs', lines 917:8-917:76
+    Source: 'src/lib.rs', lines 924:8-924:76
     Visibility: public -/
 def vec.drain.Drain (T : Type _) (A : Type _) :=
   rust_primitives.sequence.Seq T × core.marker.PhantomData A

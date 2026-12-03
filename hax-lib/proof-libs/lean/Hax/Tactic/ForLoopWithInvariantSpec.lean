@@ -10,7 +10,6 @@ The user-facing `forLoopWithInvariant_spec*` lemmas reduce to the `loop_range_sp
 `core.«%S».Insts.CoreIterRangeStep.next_spec` lemmas in `CoreModels.Spec.Core.Iter`. -/
 
 set_option autoImplicit false
-set_option mvcgen.warning false
 set_option linter.deprecated.syntax false
 
 open CoreModels Aeneas

@@ -801,6 +801,13 @@ pub mod vec {
         Vec(seq_create(item, len))
     }
 
+    /// What `vec![item; len]` expands to on the nightly charon extracts with
+    /// (nightly-2026-11-25). Older nightlies, including hax's own, expand it to
+    /// `from_elem` instead, so both are modeled.
+    fn from_elem_global<T: Clone>(item: T, len: usize) -> Vec<T> {
+        from_elem(item, len)
+    }
+
     #[hax_lib::attributes]
     impl<T> Vec<T> {
         pub fn new() -> Vec<T> {
@@ -1061,6 +1068,11 @@ pub mod vec {
 
     fn from_elem<T: Clone>(item: T, len: usize) -> Vec<T, Global> {
         Vec(seq_create(item, len), PhantomData)
+    }
+
+    /// See the `from_elem_global` in the non-F* `vec` module.
+    fn from_elem_global<T: Clone>(item: T, len: usize) -> Vec<T, Global> {
+        from_elem(item, len)
     }
 
     #[hax_lib::attributes]

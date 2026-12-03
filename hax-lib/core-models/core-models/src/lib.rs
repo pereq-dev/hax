@@ -30,7 +30,7 @@
 // `cargo llvm-cov`, so normal builds and extraction never see this.
 #![cfg_attr(coverage_nightly, feature(coverage_attribute))]
 // int_roundings: lets the proptests call std's still-unstable signed `div_ceil`.
-// `fmt_helpers_for_derive`: the proptests compare against std's
+// `fmt_helpers_for_derive`: the F* configuration's tests compare against std's
 // `Formatter::debug_struct_fields_finish`, which is unstable.
 // `slice_range`: the proptests compare against std's `slice::try_range`.
 #![cfg_attr(

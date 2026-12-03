@@ -14,13 +14,30 @@ pub struct Formatter;
 
 // `Formatter::debug_struct_field{1..5}_finish`: one arity per field count, as
 // real `core` spells them out.
+//
+// The two variants follow the two Rust toolchains the models are extracted
+// with. The F* backend uses hax's toolchain (nightly-2025-11-08), where the
+// struct name and each field name are separate arguments. The other backends
+// use charon's toolchain (nightly-2026-11-25), where `names` packs them into
+// one space-separated string such as `"S a b"`.
 macro_rules! debug_struct_field_finish {
     ($( $name:ident : $( ($T:ident, $key:ident, $value:ident) ),+ );+ $(;)?) => {$(
         #[doc = concat!("See [`std::fmt::Formatter::", stringify!($name), "`]")]
+        #[cfg(hax_backend_fstar)]
         pub fn $name<$($T: Debug),+>(
             &mut self,
             struct_name: &str,
             $($key: &str, $value: &$T),+
+        ) -> Result {
+            Result::Ok(())
+        }
+
+        #[doc = concat!("See [`std::fmt::Formatter::", stringify!($name), "`]")]
+        #[cfg(not(hax_backend_fstar))]
+        pub fn $name<$($T: Debug),+>(
+            &mut self,
+            names: &str,
+            $($value: &$T),+
         ) -> Result {
             Result::Ok(())
         }
@@ -50,6 +67,7 @@ impl Formatter {
     ///
     /// Real `core` asserts that the two slices have the same length; the model
     /// keeps that panic, since it is the only observable behaviour left.
+    #[cfg(hax_backend_fstar)]
     pub fn debug_struct_fields_finish<T: Debug>(
         &mut self,
         struct_name: &str,
@@ -64,7 +82,39 @@ impl Formatter {
         Result::Ok(())
     }
 
+    /// See [`std::fmt::Formatter::debug_struct_fields_finish`]
+    ///
+    /// DEVIATION(std): real `core` panics when `names` holds fewer field names
+    /// than there are `values`. The model does not, because the Lean library
+    /// has no string primitives to split `names` with. `#[derive(Debug)]`
+    /// always passes matching names, so only hand-written calls can differ.
+    #[cfg(not(hax_backend_fstar))]
+    pub fn debug_struct_fields_finish<T: Debug>(&mut self, names: &str, values: &[&T]) -> Result {
+        Result::Ok(())
+    }
+
+    /// See [`std::fmt::Formatter::debug_c_like_enum_write_str`]
+    ///
+    /// What `#[derive(Debug)]` expands to on charon's toolchain for an enum
+    /// with at least two variants and no fields: `names` holds all variant
+    /// names separated by spaces, and `start_index` is the byte offset of the
+    /// variant to print. hax's toolchain calls `write_str` instead.
+    ///
+    /// DEVIATION(std): real `core` panics when `start_index` is past the end of
+    /// `names` or not on a char boundary. The model does not, for the same
+    /// reason as `debug_struct_fields_finish`. `#[derive(Debug)]` always
+    /// passes the offset of a variant name, so only hand-written calls can
+    /// differ.
+    #[cfg(not(hax_backend_fstar))]
+    pub fn debug_c_like_enum_write_str(&mut self, names: &str, start_index: usize) -> Result {
+        Result::Ok(())
+    }
+
     /// See [`std::fmt::Formatter::debug_tuple_field1_finish`]
+    ///
+    /// Only hax's toolchain has it: on charon's, `#[derive(Debug)]` formats
+    /// tuple structs with the `debug_struct_*` helpers as well.
+    #[cfg(hax_backend_fstar)]
     pub fn debug_tuple_field1_finish<T1: Debug>(
         &mut self,
         struct_name: &str,
@@ -426,6 +476,7 @@ mod tests {
 
     /// The `debug_*_finish` family: `#[derive(Debug)]`'s entry points. Like
     /// everything else here they render nothing and succeed.
+    #[cfg(hax_backend_fstar)]
     #[test]
     fn test_debug_finish_family() {
         let mut f = Formatter;
@@ -456,9 +507,40 @@ mod tests {
         assert!(f.debug_struct_fields_finish("S", &names, &values).is_ok());
     }
 
+    /// The same family with charon's toolchain's signatures, where `names`
+    /// packs the struct and field names into one string.
+    #[cfg(not(hax_backend_fstar))]
+    #[test]
+    fn test_debug_finish_family() {
+        let mut f = Formatter;
+        assert!(f.debug_struct_field1_finish("S a", &1u8).is_ok());
+        assert!(f.debug_struct_field2_finish("S a b", &1u8, &2u16).is_ok());
+        assert!(
+            f.debug_struct_field3_finish("S a b c", &1u8, &2u16, &3u32)
+                .is_ok()
+        );
+        assert!(
+            f.debug_struct_field4_finish("S a b c d", &1u8, &2u16, &3u32, &4u64)
+                .is_ok()
+        );
+        assert!(
+            f.debug_struct_field5_finish("S a b c d e", &1u8, &2u16, &3u32, &4u64, &5u128)
+                .is_ok()
+        );
+
+        let (v1, v2) = (1u8, 2u8);
+        let values: [&u8; 2] = [&v1, &v2];
+        assert!(f.debug_struct_fields_finish("S a b", &values).is_ok());
+        assert!(f.debug_c_like_enum_write_str("A B C", 2).is_ok());
+    }
+
     /// `debug_struct_fields_finish` asserts that the two slices agree in
     /// length; real `core` panics too, which is what the std side below shows
-    /// (its version is only reachable from inside a `Debug` impl).
+    /// (its version is only reachable from inside a `Debug` impl). Only built
+    /// for the F* backend: its tests always run on hax's toolchain, whose std
+    /// has this signature, while the default configuration is also tested on
+    /// charon's toolchain.
+    #[cfg(hax_backend_fstar)]
     #[test]
     fn test_debug_struct_fields_finish_length_mismatch() {
         struct Mismatch;

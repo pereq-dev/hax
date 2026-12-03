@@ -171,12 +171,29 @@ pub fn test_vec_extend_from_slice_applies_clone() -> bool {
     }
 }
 
-// ----- from_elem (`vec![x; n]`) ---------------------------------------------
+// ----- from_elem_global (`vec![x; n]`) --------------------------------------
 
 #[rust_lean_test]
 pub fn test_vec_from_elem_zero_len() -> bool {
     let v: Vec<u8> = vec![9u8; 0];
     v.len() == 0 && v.is_empty()
+}
+
+#[rust_lean_test]
+pub fn test_vec_from_elem_contents() -> bool {
+    let mut v: Vec<u8> = vec![5u8; 3];
+    let a = v.pop();
+    let b = v.pop();
+    let c = v.pop();
+    let d = v.pop();
+    a == Some(5u8) && b == Some(5u8) && c == Some(5u8) && d == None
+}
+
+#[rust_lean_test]
+pub fn test_vec_from_elem_one() -> bool {
+    let mut v: Vec<u8> = vec![8u8; 1];
+    let a = v.pop();
+    a == Some(8u8) && v.is_empty()
 }
 
 // std clones all but the last element, so this is `[Bumped(2), Bumped(1)]`.

@@ -140,10 +140,13 @@ meta def haxMvcgenAt (mainGoal : MVarId) (hyp : LocalDecl) (cfgStx : TSyntax `Le
       trace `Hax.hax_mvcgen_at fun () => m!"assign newHypGoal {i}"
       newHypGoals[i]!.assign newHypGoalProofs[i]!
 
-    -- Discharge side goals with `mvcgen`'s trivial discharger:
+    -- Discharge side goals with `mvcgen`'s trivial discharger. Its syntax is deprecated together
+    -- with the `Std.Do` proof mode; the warning is silenced for the same reason as in
+    -- `evalMvcgenAt`.
     trace `Hax.hax_mvcgen_at fun () => m!"discharge side goals"
-    let sideGoalsList ← sideGoals.toList.flatMapM
-      fun sideGoal => do evalTacticAt (←  `(tactic| mvcgen_trivial)) sideGoal
+    let tac ← `(tactic| mvcgen_trivial)
+    let sideGoalsList ← sideGoals.toList.flatMapM fun sideGoal =>
+      withOptions (·.setBool `linter.deprecated.syntax false) (evalTacticAt tac sideGoal)
 
     if !sideGoalsList.isEmpty then
       trace `Hax.hax_mvcgen_at fun () => m!"hax_mvcgen at: nontrivial side goals generated: {sideGoalsList}"

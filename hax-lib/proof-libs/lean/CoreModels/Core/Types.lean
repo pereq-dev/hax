@@ -138,7 +138,7 @@ def fmt.Formatter := Unit
 def fmt.Error := Unit
 
 /-- Trait declaration: [core_models::fmt::Debug]
-    Source: 'core-models/src/core/fmt.rs', lines 84:0-90:1
+    Source: 'core-models/src/core/fmt.rs', lines 134:0-140:1
     Visibility: public -/
 structure fmt.Debug (Self : Type _) where
   fmt : Self → fmt.Formatter → RustM ((result.Result Unit fmt.Error) ×
@@ -348,7 +348,7 @@ def convert.TryFromArrayShared0SliceTryFromSliceError.try_from.closure (T :
 def num.error.TryFromIntError := Unit
 
 /-- Trait declaration: [core_models::fmt::Display]
-    Source: 'core-models/src/core/fmt.rs', lines 78:0-81:1
+    Source: 'core-models/src/core/fmt.rs', lines 128:0-131:1
     Visibility: public -/
 structure fmt.Display (Self : Type _) where
   fmt : Self → fmt.Formatter → RustM ((result.Result Unit fmt.Error) ×
@@ -367,25 +367,25 @@ structure error.Error (Self : Type _) where
 def f32.f32 := Unit
 
 /-- [core_models::fmt::Arguments]
-    Source: 'core-models/src/core/fmt.rs', lines 93:0-93:33
+    Source: 'core-models/src/core/fmt.rs', lines 143:0-143:33
     Visibility: public -/
 @[reducible]
 def fmt.Arguments := Unit
 
 /-- [core_models::fmt::rt::ArgumentType]
-    Source: 'core-models/src/core/fmt.rs', lines 281:4-288:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 331:4-338:5 -/
 @[discriminant isize]
 inductive fmt.rt.ArgumentType where
 | Placeholder : core.marker.PhantomData Unit → fmt.rt.ArgumentType
 
 /-- [core_models::fmt::rt::Argument]
-    Source: 'core-models/src/core/fmt.rs', lines 290:4-292:5
+    Source: 'core-models/src/core/fmt.rs', lines 340:4-342:5
     Visibility: public -/
 structure fmt.rt.Argument where
   ty : fmt.rt.ArgumentType
 
 /-- [core_models::fmt::rt::Count]
-    Source: 'core-models/src/core/fmt.rs', lines 371:4-375:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 421:4-425:5 -/
 @[discriminant isize]
 inductive fmt.rt.Count where
 | Is : Std.U16 → fmt.rt.Count
@@ -393,7 +393,7 @@ inductive fmt.rt.Count where
 | Implied : fmt.rt.Count
 
 /-- [core_models::fmt::rt::Placeholder]
-    Source: 'core-models/src/core/fmt.rs', lines 377:4-382:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 427:4-432:5 -/
 structure fmt.rt.Placeholder where
   position : Std.Usize
   flags : Std.U32
@@ -401,7 +401,7 @@ structure fmt.rt.Placeholder where
   width : fmt.rt.Count
 
 /-- [core_models::fmt::rt::UnsafeArg]
-    Source: 'core-models/src/core/fmt.rs', lines 384:4-384:21 -/
+    Source: 'core-models/src/core/fmt.rs', lines 434:4-434:21 -/
 @[reducible]
 def fmt.rt.UnsafeArg := Unit
 

@@ -136,6 +136,8 @@ val impl_Formatter__debug_struct_fields_finish
       (fun _ -> Prims.l_True)
 
 /// See [`std::fmt::Formatter::debug_tuple_field1_finish`]
+/// Only hax's toolchain has it: on charon's, `#[derive(Debug)]` formats
+/// tuple structs with the `debug_struct_*` helpers as well.
 val impl_Formatter__debug_tuple_field1_finish
       (#v_T1: Type0)
       {| i0: t_Debug v_T1 |}
