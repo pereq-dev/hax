@@ -93,6 +93,23 @@ impl Formatter {
         Result::Ok(())
     }
 
+    /// See [`std::fmt::Formatter::debug_c_like_enum_write_str`]
+    ///
+    /// What `#[derive(Debug)]` expands to on charon's toolchain for an enum
+    /// with at least two variants and no fields: `names` holds all variant
+    /// names separated by spaces, and `start_index` is the byte offset of the
+    /// variant to print. hax's toolchain calls `write_str` instead.
+    ///
+    /// DEVIATION(std): real `core` panics when `start_index` is past the end of
+    /// `names` or not on a char boundary. The model does not, for the same
+    /// reason as `debug_struct_fields_finish`. `#[derive(Debug)]` always
+    /// passes the offset of a variant name, so only hand-written calls can
+    /// differ.
+    #[cfg(not(hax_backend_fstar))]
+    pub fn debug_c_like_enum_write_str(&mut self, names: &str, start_index: usize) -> Result {
+        Result::Ok(())
+    }
+
     /// See [`std::fmt::Formatter::debug_tuple_field1_finish`]
     ///
     /// Only hax's toolchain has it: on charon's, `#[derive(Debug)]` formats
@@ -514,6 +531,7 @@ mod tests {
         let (v1, v2) = (1u8, 2u8);
         let values: [&u8; 2] = [&v1, &v2];
         assert!(f.debug_struct_fields_finish("S a b", &values).is_ok());
+        assert!(f.debug_c_like_enum_write_str("A B C", 2).is_ok());
     }
 
     /// `debug_struct_fields_finish` asserts that the two slices agree in

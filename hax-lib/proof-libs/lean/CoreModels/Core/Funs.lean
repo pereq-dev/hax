@@ -4414,8 +4414,17 @@ def fmt.Formatter.debug_struct_fields_finish
   := do
   ok (result.Result.Ok (), self)
 
+/-- [core_models::fmt::{core_models::fmt::Formatter}::debug_c_like_enum_write_str]:
+    Source: 'core-models/src/core/fmt.rs', lines 109:4-111:5
+    Visibility: public -/
+def fmt.Formatter.debug_c_like_enum_write_str
+  (self : fmt.Formatter) (names : Str) (start_index : Std.Usize) :
+  RustM ((result.Result Unit fmt.Error) × fmt.Formatter)
+  := do
+  ok (result.Result.Ok (), self)
+
 /-- [core_models::fmt::{impl core_models::fmt::Debug for &'_0 T}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 142:4-144:5
+    Source: 'core-models/src/core/fmt.rs', lines 159:4-161:5
     Visibility: public -/
 def Shared0T.Insts.CoreFmtDebug.fmt
   {T : Type _} (DebugInst : fmt.Debug T) (self : T) (f : fmt.Formatter) :
@@ -4424,7 +4433,7 @@ def Shared0T.Insts.CoreFmtDebug.fmt
   DebugInst.fmt self f
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Debug for &'_0 T}]
-    Source: 'core-models/src/core/fmt.rs', lines 141:0-145:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 158:0-162:1 -/
 @[reducible]
 def Shared0T.Insts.CoreFmtDebug {T : Type _} (DebugInst : fmt.Debug T) :
   fmt.Debug T := {
@@ -4432,7 +4441,7 @@ def Shared0T.Insts.CoreFmtDebug {T : Type _} (DebugInst : fmt.Debug T) :
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Debug for core_models::fmt::Error}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 150:4-152:5
+    Source: 'core-models/src/core/fmt.rs', lines 167:4-169:5
     Visibility: public -/
 def fmt.Error.Insts.CoreFmtDebug.fmt
   (self : fmt.Error) (f : fmt.Formatter) :
@@ -4441,14 +4450,14 @@ def fmt.Error.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Debug for core_models::fmt::Error}]
-    Source: 'core-models/src/core/fmt.rs', lines 149:0-153:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 166:0-170:1 -/
 @[reducible]
 def fmt.Error.Insts.CoreFmtDebug : fmt.Debug fmt.Error := {
   fmt := fmt.Error.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Debug for bool}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 158:4-160:5
+    Source: 'core-models/src/core/fmt.rs', lines 175:4-177:5
     Visibility: public -/
 def Bool.Insts.CoreFmtDebug.fmt
   (self : Bool) (f : fmt.Formatter) :
@@ -4457,14 +4466,14 @@ def Bool.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Debug for bool}]
-    Source: 'core-models/src/core/fmt.rs', lines 157:0-161:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 174:0-178:1 -/
 @[reducible]
 def Bool.Insts.CoreFmtDebug : fmt.Debug Bool := {
   fmt := Bool.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Debug for ()}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 166:4-168:5
+    Source: 'core-models/src/core/fmt.rs', lines 183:4-185:5
     Visibility: public -/
 def Tuple.Insts.CoreFmtDebug.fmt
   (_ : Unit) (f : fmt.Formatter) :
@@ -4473,14 +4482,14 @@ def Tuple.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Debug for ()}]
-    Source: 'core-models/src/core/fmt.rs', lines 165:0-169:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 182:0-186:1 -/
 @[reducible]
 def Tuple.Insts.CoreFmtDebug : fmt.Debug Unit := {
   fmt := Tuple.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Debug for str}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 174:4-176:5
+    Source: 'core-models/src/core/fmt.rs', lines 191:4-193:5
     Visibility: public -/
 def Str.Insts.CoreFmtDebug.fmt
   (self : Str) (f : fmt.Formatter) :
@@ -4489,14 +4498,14 @@ def Str.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Debug for str}]
-    Source: 'core-models/src/core/fmt.rs', lines 173:0-177:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 190:0-194:1 -/
 @[reducible]
 def Str.Insts.CoreFmtDebug : fmt.Debug Str := {
   fmt := Str.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Debug for [T]}::fmt]: loop body 0:
-    Source: 'core-models/src/core/fmt.rs', lines 186:8-191:9
+    Source: 'core-models/src/core/fmt.rs', lines 203:8-208:9
     Visibility: public -/
 @[rust_loop_body]
 def Slice.Insts.CoreFmtDebug.fmt_loop.body
@@ -4521,7 +4530,7 @@ def Slice.Insts.CoreFmtDebug.fmt_loop.body
   else ok (done (res, f))
 
 /-- [core_models::fmt::{impl core_models::fmt::Debug for [T]}::fmt]: loop 0:
-    Source: 'core-models/src/core/fmt.rs', lines 186:8-191:9
+    Source: 'core-models/src/core/fmt.rs', lines 203:8-208:9
     Visibility: public -/
 @[rust_loop]
 def Slice.Insts.CoreFmtDebug.fmt_loop
@@ -4535,7 +4544,7 @@ def Slice.Insts.CoreFmtDebug.fmt_loop
     (f, res, i)
 
 /-- [core_models::fmt::{impl core_models::fmt::Debug for [T]}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 182:4-193:5
+    Source: 'core-models/src/core/fmt.rs', lines 199:4-210:5
     Visibility: public -/
 @[reducible]
 def Slice.Insts.CoreFmtDebug.fmt
@@ -4546,7 +4555,7 @@ def Slice.Insts.CoreFmtDebug.fmt
     ()) 0#usize
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Debug for [T]}]
-    Source: 'core-models/src/core/fmt.rs', lines 181:0-194:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 198:0-211:1 -/
 @[reducible]
 def Slice.Insts.CoreFmtDebug {T : Type _} (DebugInst : fmt.Debug T) :
   fmt.Debug (Slice T) := {
@@ -4554,7 +4563,7 @@ def Slice.Insts.CoreFmtDebug {T : Type _} (DebugInst : fmt.Debug T) :
 }
 
 /-- [core_models::fmt::num::{impl core_models::fmt::Debug for i128}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 207:20-209:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5
+    Source: 'core-models/src/core/fmt.rs', lines 224:20-226:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5
     Visibility: public -/
 def I128.Insts.CoreFmtDebug.fmt
   (self : Std.I128) (f : fmt.Formatter) :
@@ -4563,14 +4572,14 @@ def I128.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::num::{impl core_models::fmt::Debug for i128}]
-    Source: 'core-models/src/core/fmt.rs', lines 206:16-210:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 223:16-227:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5 -/
 @[reducible]
 def I128.Insts.CoreFmtDebug : fmt.Debug Std.I128 := {
   fmt := I128.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::num::{impl core_models::fmt::Debug for i16}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 207:20-209:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5
+    Source: 'core-models/src/core/fmt.rs', lines 224:20-226:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5
     Visibility: public -/
 def I16.Insts.CoreFmtDebug.fmt
   (self : Std.I16) (f : fmt.Formatter) :
@@ -4579,14 +4588,14 @@ def I16.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::num::{impl core_models::fmt::Debug for i16}]
-    Source: 'core-models/src/core/fmt.rs', lines 206:16-210:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 223:16-227:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5 -/
 @[reducible]
 def I16.Insts.CoreFmtDebug : fmt.Debug Std.I16 := {
   fmt := I16.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::num::{impl core_models::fmt::Debug for i32}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 207:20-209:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5
+    Source: 'core-models/src/core/fmt.rs', lines 224:20-226:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5
     Visibility: public -/
 def I32.Insts.CoreFmtDebug.fmt
   (self : Std.I32) (f : fmt.Formatter) :
@@ -4595,14 +4604,14 @@ def I32.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::num::{impl core_models::fmt::Debug for i32}]
-    Source: 'core-models/src/core/fmt.rs', lines 206:16-210:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 223:16-227:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5 -/
 @[reducible]
 def I32.Insts.CoreFmtDebug : fmt.Debug Std.I32 := {
   fmt := I32.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::num::{impl core_models::fmt::Debug for i64}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 207:20-209:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5
+    Source: 'core-models/src/core/fmt.rs', lines 224:20-226:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5
     Visibility: public -/
 def I64.Insts.CoreFmtDebug.fmt
   (self : Std.I64) (f : fmt.Formatter) :
@@ -4611,14 +4620,14 @@ def I64.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::num::{impl core_models::fmt::Debug for i64}]
-    Source: 'core-models/src/core/fmt.rs', lines 206:16-210:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 223:16-227:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5 -/
 @[reducible]
 def I64.Insts.CoreFmtDebug : fmt.Debug Std.I64 := {
   fmt := I64.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::num::{impl core_models::fmt::Debug for i8}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 207:20-209:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5
+    Source: 'core-models/src/core/fmt.rs', lines 224:20-226:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5
     Visibility: public -/
 def I8.Insts.CoreFmtDebug.fmt
   (self : Std.I8) (f : fmt.Formatter) :
@@ -4627,14 +4636,14 @@ def I8.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::num::{impl core_models::fmt::Debug for i8}]
-    Source: 'core-models/src/core/fmt.rs', lines 206:16-210:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 223:16-227:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5 -/
 @[reducible]
 def I8.Insts.CoreFmtDebug : fmt.Debug Std.I8 := {
   fmt := I8.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::num::{impl core_models::fmt::Debug for isize}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 207:20-209:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5
+    Source: 'core-models/src/core/fmt.rs', lines 224:20-226:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5
     Visibility: public -/
 def Isize.Insts.CoreFmtDebug.fmt
   (self : Std.Isize) (f : fmt.Formatter) :
@@ -4643,14 +4652,14 @@ def Isize.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::num::{impl core_models::fmt::Debug for isize}]
-    Source: 'core-models/src/core/fmt.rs', lines 206:16-210:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 223:16-227:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5 -/
 @[reducible]
 def Isize.Insts.CoreFmtDebug : fmt.Debug Std.Isize := {
   fmt := Isize.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::num::{impl core_models::fmt::Debug for u128}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 207:20-209:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5
+    Source: 'core-models/src/core/fmt.rs', lines 224:20-226:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5
     Visibility: public -/
 def U128.Insts.CoreFmtDebug.fmt
   (self : Std.U128) (f : fmt.Formatter) :
@@ -4659,14 +4668,14 @@ def U128.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::num::{impl core_models::fmt::Debug for u128}]
-    Source: 'core-models/src/core/fmt.rs', lines 206:16-210:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 223:16-227:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5 -/
 @[reducible]
 def U128.Insts.CoreFmtDebug : fmt.Debug Std.U128 := {
   fmt := U128.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::num::{impl core_models::fmt::Debug for u16}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 207:20-209:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5
+    Source: 'core-models/src/core/fmt.rs', lines 224:20-226:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5
     Visibility: public -/
 def U16.Insts.CoreFmtDebug.fmt
   (self : Std.U16) (f : fmt.Formatter) :
@@ -4675,14 +4684,14 @@ def U16.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::num::{impl core_models::fmt::Debug for u16}]
-    Source: 'core-models/src/core/fmt.rs', lines 206:16-210:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 223:16-227:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5 -/
 @[reducible]
 def U16.Insts.CoreFmtDebug : fmt.Debug Std.U16 := {
   fmt := U16.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::num::{impl core_models::fmt::Debug for u32}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 207:20-209:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5
+    Source: 'core-models/src/core/fmt.rs', lines 224:20-226:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5
     Visibility: public -/
 def U32.Insts.CoreFmtDebug.fmt
   (self : Std.U32) (f : fmt.Formatter) :
@@ -4691,14 +4700,14 @@ def U32.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::num::{impl core_models::fmt::Debug for u32}]
-    Source: 'core-models/src/core/fmt.rs', lines 206:16-210:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 223:16-227:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5 -/
 @[reducible]
 def U32.Insts.CoreFmtDebug : fmt.Debug Std.U32 := {
   fmt := U32.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::num::{impl core_models::fmt::Debug for u64}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 207:20-209:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5
+    Source: 'core-models/src/core/fmt.rs', lines 224:20-226:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5
     Visibility: public -/
 def U64.Insts.CoreFmtDebug.fmt
   (self : Std.U64) (f : fmt.Formatter) :
@@ -4707,14 +4716,14 @@ def U64.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::num::{impl core_models::fmt::Debug for u64}]
-    Source: 'core-models/src/core/fmt.rs', lines 206:16-210:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 223:16-227:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5 -/
 @[reducible]
 def U64.Insts.CoreFmtDebug : fmt.Debug Std.U64 := {
   fmt := U64.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::num::{impl core_models::fmt::Debug for u8}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 207:20-209:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5
+    Source: 'core-models/src/core/fmt.rs', lines 224:20-226:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5
     Visibility: public -/
 def U8.Insts.CoreFmtDebug.fmt
   (self : Std.U8) (f : fmt.Formatter) :
@@ -4723,14 +4732,14 @@ def U8.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::num::{impl core_models::fmt::Debug for u8}]
-    Source: 'core-models/src/core/fmt.rs', lines 206:16-210:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 223:16-227:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5 -/
 @[reducible]
 def U8.Insts.CoreFmtDebug : fmt.Debug Std.U8 := {
   fmt := U8.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::num::{impl core_models::fmt::Debug for usize}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 207:20-209:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5
+    Source: 'core-models/src/core/fmt.rs', lines 224:20-226:21; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5
     Visibility: public -/
 def Usize.Insts.CoreFmtDebug.fmt
   (self : Std.Usize) (f : fmt.Formatter) :
@@ -4739,14 +4748,14 @@ def Usize.Insts.CoreFmtDebug.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::num::{impl core_models::fmt::Debug for usize}]
-    Source: 'core-models/src/core/fmt.rs', lines 206:16-210:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 215:4-228:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 223:16-227:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 232:4-245:5 -/
 @[reducible]
 def Usize.Insts.CoreFmtDebug : fmt.Debug Std.Usize := {
   fmt := Usize.Insts.CoreFmtDebug.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Display for i128}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 237:16-239:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1
+    Source: 'core-models/src/core/fmt.rs', lines 254:16-256:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1
     Visibility: public -/
 def I128.Insts.CoreFmtDisplay.fmt
   (self : Std.I128) (f : fmt.Formatter) :
@@ -4755,14 +4764,14 @@ def I128.Insts.CoreFmtDisplay.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Display for i128}]
-    Source: 'core-models/src/core/fmt.rs', lines 236:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 253:12-257:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1 -/
 @[reducible]
 def I128.Insts.CoreFmtDisplay : fmt.Display Std.I128 := {
   fmt := I128.Insts.CoreFmtDisplay.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Display for i16}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 237:16-239:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1
+    Source: 'core-models/src/core/fmt.rs', lines 254:16-256:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1
     Visibility: public -/
 def I16.Insts.CoreFmtDisplay.fmt
   (self : Std.I16) (f : fmt.Formatter) :
@@ -4771,14 +4780,14 @@ def I16.Insts.CoreFmtDisplay.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Display for i16}]
-    Source: 'core-models/src/core/fmt.rs', lines 236:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 253:12-257:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1 -/
 @[reducible]
 def I16.Insts.CoreFmtDisplay : fmt.Display Std.I16 := {
   fmt := I16.Insts.CoreFmtDisplay.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Display for i32}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 237:16-239:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1
+    Source: 'core-models/src/core/fmt.rs', lines 254:16-256:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1
     Visibility: public -/
 def I32.Insts.CoreFmtDisplay.fmt
   (self : Std.I32) (f : fmt.Formatter) :
@@ -4787,14 +4796,14 @@ def I32.Insts.CoreFmtDisplay.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Display for i32}]
-    Source: 'core-models/src/core/fmt.rs', lines 236:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 253:12-257:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1 -/
 @[reducible]
 def I32.Insts.CoreFmtDisplay : fmt.Display Std.I32 := {
   fmt := I32.Insts.CoreFmtDisplay.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Display for i64}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 237:16-239:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1
+    Source: 'core-models/src/core/fmt.rs', lines 254:16-256:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1
     Visibility: public -/
 def I64.Insts.CoreFmtDisplay.fmt
   (self : Std.I64) (f : fmt.Formatter) :
@@ -4803,14 +4812,14 @@ def I64.Insts.CoreFmtDisplay.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Display for i64}]
-    Source: 'core-models/src/core/fmt.rs', lines 236:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 253:12-257:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1 -/
 @[reducible]
 def I64.Insts.CoreFmtDisplay : fmt.Display Std.I64 := {
   fmt := I64.Insts.CoreFmtDisplay.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Display for i8}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 237:16-239:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1
+    Source: 'core-models/src/core/fmt.rs', lines 254:16-256:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1
     Visibility: public -/
 def I8.Insts.CoreFmtDisplay.fmt
   (self : Std.I8) (f : fmt.Formatter) :
@@ -4819,14 +4828,14 @@ def I8.Insts.CoreFmtDisplay.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Display for i8}]
-    Source: 'core-models/src/core/fmt.rs', lines 236:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 253:12-257:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1 -/
 @[reducible]
 def I8.Insts.CoreFmtDisplay : fmt.Display Std.I8 := {
   fmt := I8.Insts.CoreFmtDisplay.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Display for isize}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 237:16-239:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1
+    Source: 'core-models/src/core/fmt.rs', lines 254:16-256:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1
     Visibility: public -/
 def Isize.Insts.CoreFmtDisplay.fmt
   (self : Std.Isize) (f : fmt.Formatter) :
@@ -4835,14 +4844,14 @@ def Isize.Insts.CoreFmtDisplay.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Display for isize}]
-    Source: 'core-models/src/core/fmt.rs', lines 236:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 253:12-257:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1 -/
 @[reducible]
 def Isize.Insts.CoreFmtDisplay : fmt.Display Std.Isize := {
   fmt := Isize.Insts.CoreFmtDisplay.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Display for u128}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 237:16-239:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1
+    Source: 'core-models/src/core/fmt.rs', lines 254:16-256:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1
     Visibility: public -/
 def U128.Insts.CoreFmtDisplay.fmt
   (self : Std.U128) (f : fmt.Formatter) :
@@ -4851,14 +4860,14 @@ def U128.Insts.CoreFmtDisplay.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Display for u128}]
-    Source: 'core-models/src/core/fmt.rs', lines 236:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 253:12-257:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1 -/
 @[reducible]
 def U128.Insts.CoreFmtDisplay : fmt.Display Std.U128 := {
   fmt := U128.Insts.CoreFmtDisplay.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Display for u16}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 237:16-239:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1
+    Source: 'core-models/src/core/fmt.rs', lines 254:16-256:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1
     Visibility: public -/
 def U16.Insts.CoreFmtDisplay.fmt
   (self : Std.U16) (f : fmt.Formatter) :
@@ -4867,14 +4876,14 @@ def U16.Insts.CoreFmtDisplay.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Display for u16}]
-    Source: 'core-models/src/core/fmt.rs', lines 236:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 253:12-257:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1 -/
 @[reducible]
 def U16.Insts.CoreFmtDisplay : fmt.Display Std.U16 := {
   fmt := U16.Insts.CoreFmtDisplay.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Display for u32}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 237:16-239:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1
+    Source: 'core-models/src/core/fmt.rs', lines 254:16-256:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1
     Visibility: public -/
 def U32.Insts.CoreFmtDisplay.fmt
   (self : Std.U32) (f : fmt.Formatter) :
@@ -4883,14 +4892,14 @@ def U32.Insts.CoreFmtDisplay.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Display for u32}]
-    Source: 'core-models/src/core/fmt.rs', lines 236:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 253:12-257:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1 -/
 @[reducible]
 def U32.Insts.CoreFmtDisplay : fmt.Display Std.U32 := {
   fmt := U32.Insts.CoreFmtDisplay.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Display for u64}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 237:16-239:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1
+    Source: 'core-models/src/core/fmt.rs', lines 254:16-256:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1
     Visibility: public -/
 def U64.Insts.CoreFmtDisplay.fmt
   (self : Std.U64) (f : fmt.Formatter) :
@@ -4899,14 +4908,14 @@ def U64.Insts.CoreFmtDisplay.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Display for u64}]
-    Source: 'core-models/src/core/fmt.rs', lines 236:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 253:12-257:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1 -/
 @[reducible]
 def U64.Insts.CoreFmtDisplay : fmt.Display Std.U64 := {
   fmt := U64.Insts.CoreFmtDisplay.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Display for u8}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 237:16-239:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1
+    Source: 'core-models/src/core/fmt.rs', lines 254:16-256:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1
     Visibility: public -/
 def U8.Insts.CoreFmtDisplay.fmt
   (self : Std.U8) (f : fmt.Formatter) :
@@ -4915,14 +4924,14 @@ def U8.Insts.CoreFmtDisplay.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Display for u8}]
-    Source: 'core-models/src/core/fmt.rs', lines 236:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 253:12-257:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1 -/
 @[reducible]
 def U8.Insts.CoreFmtDisplay : fmt.Display Std.U8 := {
   fmt := U8.Insts.CoreFmtDisplay.fmt
 }
 
 /-- [core_models::fmt::{impl core_models::fmt::Display for usize}::fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 237:16-239:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1
+    Source: 'core-models/src/core/fmt.rs', lines 254:16-256:17; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1
     Visibility: public -/
 def Usize.Insts.CoreFmtDisplay.fmt
   (self : Std.Usize) (f : fmt.Formatter) :
@@ -4931,14 +4940,14 @@ def Usize.Insts.CoreFmtDisplay.fmt
   ok (result.Result.Ok (), f)
 
 /-- Trait implementation: [core_models::fmt::{impl core_models::fmt::Display for usize}]
-    Source: 'core-models/src/core/fmt.rs', lines 236:12-240:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 245:0-258:1 -/
+    Source: 'core-models/src/core/fmt.rs', lines 253:12-257:13; this code is generated from a macro invocation at: 'core-models/src/core/fmt.rs', lines 262:0-275:1 -/
 @[reducible]
 def Usize.Insts.CoreFmtDisplay : fmt.Display Std.Usize := {
   fmt := Usize.Insts.CoreFmtDisplay.fmt
 }
 
 /-- [core_models::fmt::{core_models::fmt::Formatter}::write_str]:
-    Source: 'core-models/src/core/fmt.rs', lines 271:4-273:5
+    Source: 'core-models/src/core/fmt.rs', lines 288:4-290:5
     Visibility: public -/
 def fmt.Formatter.write_str
   (self : fmt.Formatter) (data : Str) :
@@ -4947,7 +4956,7 @@ def fmt.Formatter.write_str
   ok (result.Result.Ok (), self)
 
 /-- [core_models::fmt::{core_models::fmt::Arguments<'a>}::write_fmt]:
-    Source: 'core-models/src/core/fmt.rs', lines 276:4-278:5 -/
+    Source: 'core-models/src/core/fmt.rs', lines 293:4-295:5 -/
 def fmt.Arguments.write_fmt
   (f : fmt.Formatter) (args : fmt.Arguments) :
   RustM ((result.Result Unit fmt.Error) × fmt.Formatter)
@@ -4955,7 +4964,7 @@ def fmt.Arguments.write_fmt
   ok (result.Result.Ok (), f)
 
 /-- [core_models::fmt::rt::{core_models::fmt::rt::Argument<'a>}::none]:
-    Source: 'core-models/src/core/fmt.rs', lines 365:8-367:9 -/
+    Source: 'core-models/src/core/fmt.rs', lines 382:8-384:9 -/
 def fmt.rt.Argument.none : RustM (Array fmt.rt.Argument 0#usize) := do
   ok (Std.Array.empty fmt.rt.Argument)
 
