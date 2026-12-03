@@ -25,6 +25,14 @@ let from_elem
   <:
   t_Vec v_T Alloc.Alloc.t_Global
 
+/// See the `from_elem_global` in the non-F* `vec` module.
+let from_elem_global
+      (#v_T: Type0)
+      (#[FStar.Tactics.Typeclasses.tcresolve ()] i0: Core_models.Clone.t_Clone v_T)
+      (item: v_T)
+      (len: usize)
+    : t_Vec v_T Alloc.Alloc.t_Global = from_elem #v_T item len
+
 let impl__new (#v_T: Type0) (_: Prims.unit) : t_Vec v_T Alloc.Alloc.t_Global =
   Vec (Rust_primitives.Sequence.seq_empty #v_T ())
     (Core_models.Marker.PhantomData <: Core_models.Marker.t_PhantomData Alloc.Alloc.t_Global)

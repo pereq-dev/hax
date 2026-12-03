@@ -10,8 +10,6 @@ open Aeneas
 open Aeneas.Std hiding namespace core alloc
 open Std.Do WP RustM ScalarElab
 
-set_option mvcgen.warning false
-
 /-! # Specs for `rust_primitives::arithmetic` -/
 
 /-! ## `pow` -/

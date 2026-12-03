@@ -339,13 +339,13 @@ def slice.Dummy.concat
   vec.from_seq out1
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::as_slice]:
-    Source: 'src/lib.rs', lines 849:8-851:9
+    Source: 'src/lib.rs', lines 856:8-858:9
     Visibility: public -/
 def vec.Vec.as_slice {T : Type _} (self : vec.Vec T) : RustM (Slice T) := do
   rust_primitives.sequence.seq_to_slice self
 
 /-- [alloc::vec::{impl core::ops::deref::Deref<[T]> for alloc::vec::Vec<T>}::deref]:
-    Source: 'src/lib.rs', lines 1000:8-1002:9
+    Source: 'src/lib.rs', lines 1007:8-1009:9
     Visibility: public -/
 def vec.Vec.Insts.CoreOpsDerefDerefSlice.deref
   {T : Type _} (self : vec.Vec T) : RustM (Slice T) := do
@@ -409,7 +409,7 @@ impl_def vec.Vec.Insts.CoreCloneClone {T : Type _} (corecloneCloneInst :
 }
 
 /-- [alloc::vec::{impl core::ops::index::Index<I, Clause0_Output> for alloc::vec::Vec<T>}::index]:
-    Source: 'src/lib.rs', lines 975:8-977:9
+    Source: 'src/lib.rs', lines 982:8-984:9
     Visibility: public -/
 def vec.Vec.Insts.CoreOpsIndexIndex.index
   {T : Type _} {I : Type _} {Clause0_Output : Type _}
@@ -423,7 +423,7 @@ def vec.Vec.Insts.CoreOpsIndexIndex.index
     coresliceindexSliceIndexISliceClause0_OutputInst s i
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::len]:
-    Source: 'src/lib.rs', lines 823:8-825:9
+    Source: 'src/lib.rs', lines 830:8-832:9
     Visibility: public -/
 def vec.Vec.len {T : Type _} (self : vec.Vec T) : RustM Std.Usize := do
   rust_primitives.sequence.seq_len self
@@ -562,29 +562,38 @@ def vec.from_elem
   let s ← rust_primitives.sequence.seq_create corecloneCloneInst item len
   ok s
 
+/-- [alloc::vec::from_elem_global]:
+    Source: 'src/lib.rs', lines 807:4-809:5 -/
+def vec.from_elem_global
+  {T : Type _} (corecloneCloneInst : core.clone.Clone T) (item : T)
+  (len : Std.Usize) :
+  RustM (vec.Vec T)
+  := do
+  vec.from_elem corecloneCloneInst item len
+
 /-- [alloc::vec::{alloc::vec::Vec<T>}::new]:
-    Source: 'src/lib.rs', lines 806:8-808:9
+    Source: 'src/lib.rs', lines 813:8-815:9
     Visibility: public -/
 def vec.Vec.new (T : Type _) : RustM (vec.Vec T) := do
   let s ← rust_primitives.sequence.seq_empty T
   ok s
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::with_capacity]:
-    Source: 'src/lib.rs', lines 809:8-811:9
+    Source: 'src/lib.rs', lines 816:8-818:9
     Visibility: public -/
 def vec.Vec.with_capacity
   (T : Type _) (_c : Std.Usize) : RustM (vec.Vec T) := do
   vec.Vec.new T
 
 /-- [alloc::vec::{impl core::default::Default for alloc::vec::Vec<T>}::default]:
-    Source: 'src/lib.rs', lines 816:8-818:9
+    Source: 'src/lib.rs', lines 823:8-825:9
     Visibility: public -/
 def vec.Vec.Insts.CoreDefaultDefault.default
   (T : Type _) : RustM (vec.Vec T) := do
   vec.Vec.new T
 
 /-- Trait implementation: [alloc::vec::{impl core::default::Default for alloc::vec::Vec<T>}]
-    Source: 'src/lib.rs', lines 815:4-819:5 -/
+    Source: 'src/lib.rs', lines 822:4-826:5 -/
 @[reducible]
 def vec.Vec.Insts.CoreDefaultDefault (T : Type _) : core.default.Default
   (vec.Vec T) := {
@@ -592,7 +601,7 @@ def vec.Vec.Insts.CoreDefaultDefault (T : Type _) : core.default.Default
 }
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::push]:
-    Source: 'src/lib.rs', lines 827:8-829:9
+    Source: 'src/lib.rs', lines 834:8-836:9
     Visibility: public -/
 def vec.Vec.push
   {T : Type _} (self : vec.Vec T) (x : T) : RustM (vec.Vec T) := do
@@ -600,7 +609,7 @@ def vec.Vec.push
   ok s
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::pop]:
-    Source: 'src/lib.rs', lines 830:8-838:9
+    Source: 'src/lib.rs', lines 837:8-845:9
     Visibility: public -/
 def vec.Vec.pop
   {T : Type _} (self : vec.Vec T) :
@@ -615,14 +624,14 @@ def vec.Vec.pop
   else ok (core.option.Option.None, self)
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::is_empty]:
-    Source: 'src/lib.rs', lines 839:8-841:9
+    Source: 'src/lib.rs', lines 846:8-848:9
     Visibility: public -/
 def vec.Vec.is_empty {T : Type _} (self : vec.Vec T) : RustM Bool := do
   let i ← rust_primitives.sequence.seq_len self
   ok (i = 0#usize)
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::insert]:
-    Source: 'src/lib.rs', lines 843:8-848:9
+    Source: 'src/lib.rs', lines 850:8-855:9
     Visibility: public -/
 def vec.Vec.insert
   {T : Type _} (self : vec.Vec T) (index : Std.Usize) (element : T) :
@@ -635,7 +644,7 @@ def vec.Vec.insert
   ok s2
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::as_mut_slice]:
-    Source: 'src/lib.rs', lines 855:8-857:9
+    Source: 'src/lib.rs', lines 862:8-864:9
     Visibility: public -/
 def vec.Vec.as_mut_slice
   {T : Type _} (self : vec.Vec T) :
@@ -648,7 +657,7 @@ def vec.Vec.as_mut_slice
   ok (s, back)
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::truncate]:
-    Source: 'src/lib.rs', lines 859:8-864:9
+    Source: 'src/lib.rs', lines 866:8-871:9
     Visibility: public -/
 def vec.Vec.truncate
   {T : Type _} (self : vec.Vec T) (n : Std.Usize) : RustM (vec.Vec T) := do
@@ -659,7 +668,7 @@ def vec.Vec.truncate
   else ok self
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::swap_remove]:
-    Source: 'src/lib.rs', lines 867:8-877:9
+    Source: 'src/lib.rs', lines 874:8-884:9
     Visibility: public -/
 def vec.Vec.swap_remove
   {T : Type _} (self : vec.Vec T) (n : Std.Usize) :
@@ -676,7 +685,7 @@ def vec.Vec.swap_remove
     ok (removed, self1)
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::remove]:
-    Source: 'src/lib.rs', lines 882:8-884:9
+    Source: 'src/lib.rs', lines 889:8-891:9
     Visibility: public -/
 def vec.Vec.remove
   {T : Type _} (self : vec.Vec T) (index : Std.Usize) :
@@ -686,14 +695,14 @@ def vec.Vec.remove
   ok (t, s)
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::clear]:
-    Source: 'src/lib.rs', lines 886:8-888:9
+    Source: 'src/lib.rs', lines 893:8-895:9
     Visibility: public -/
 def vec.Vec.clear {T : Type _} (self : vec.Vec T) : RustM (vec.Vec T) := do
   let s ← rust_primitives.sequence.seq_empty T
   ok s
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::append]:
-    Source: 'src/lib.rs', lines 890:8-893:9
+    Source: 'src/lib.rs', lines 897:8-900:9
     Visibility: public -/
 def vec.Vec.append
   {T : Type _} (self : vec.Vec T) (other : vec.Vec T) :
@@ -704,7 +713,7 @@ def vec.Vec.append
   ok (s, s1)
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::split_off]:
-    Source: 'src/lib.rs', lines 897:8-900:9
+    Source: 'src/lib.rs', lines 904:8-907:9
     Visibility: public -/
 def vec.Vec.split_off
   {T : Type _} (self : vec.Vec T) («at» : Std.Usize) :
@@ -715,7 +724,7 @@ def vec.Vec.split_off
   ok (s, s1)
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::drain]:
-    Source: 'src/lib.rs', lines 904:8-913:9
+    Source: 'src/lib.rs', lines 911:8-920:9
     Visibility: public -/
 def vec.Vec.drain
   {T : Type _} (A : Type _) {R : Type _} (coreopsrangeRangeBoundsRUsizeInst :
@@ -730,7 +739,7 @@ def vec.Vec.drain
   ok ((s, core.marker.PhantomData.mk), s1)
 
 /-- [alloc::vec::drain::{impl core::iter::traits::iterator::Iterator<T> for alloc::vec::drain::Drain<T, A>}::next]:
-    Source: 'src/lib.rs', lines 920:12-927:13
+    Source: 'src/lib.rs', lines 927:12-934:13
     Visibility: public -/
 def vec.drain.Drain.Insts.CoreIterTraitsIteratorIterator.next
   {T : Type _} {A : Type _} (self : vec.drain.Drain T A) :
@@ -745,7 +754,7 @@ def vec.drain.Drain.Insts.CoreIterTraitsIteratorIterator.next
     ok (core.option.Option.Some res, (s1, pd))
 
 /-- Trait implementation: [alloc::vec::drain::{impl core::iter::traits::iterator::Iterator<T> for alloc::vec::drain::Drain<T, A>}]
-    Source: 'src/lib.rs', lines 918:8-928:9 -/
+    Source: 'src/lib.rs', lines 925:8-935:9 -/
 @[reducible]
 def vec.drain.Drain.Insts.CoreIterTraitsIteratorIterator (T : Type _) (A :
   Type _) : core.iter.traits.iterator.Iterator (vec.drain.Drain T A) T := {
@@ -753,7 +762,7 @@ def vec.drain.Drain.Insts.CoreIterTraitsIteratorIterator (T : Type _) (A :
 }
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::extend_from_slice]:
-    Source: 'src/lib.rs', lines 938:8-940:9 -/
+    Source: 'src/lib.rs', lines 945:8-947:9 -/
 def vec.Vec.extend_from_slice
   {T : Type _} (corecloneCloneInst : core.clone.Clone T) (self : vec.Vec T)
   (other : Slice T) :
@@ -763,7 +772,7 @@ def vec.Vec.extend_from_slice
   ok s
 
 /-- [alloc::vec::{alloc::vec::Vec<T>}::resize]:
-    Source: 'src/lib.rs', lines 945:8-953:9
+    Source: 'src/lib.rs', lines 952:8-960:9
     Visibility: public -/
 def vec.Vec.resize
   {T : Type _} (corecloneCloneInst : core.clone.Clone T) (self : vec.Vec T)
@@ -782,7 +791,7 @@ def vec.Vec.resize
        ok s
 
 /-- Trait implementation: [alloc::vec::{impl core::ops::index::Index<I, Clause0_Output> for alloc::vec::Vec<T>}]
-    Source: 'src/lib.rs', lines 969:4-978:5 -/
+    Source: 'src/lib.rs', lines 976:4-985:5 -/
 @[reducible]
 def vec.Vec.Insts.CoreOpsIndexIndex {T : Type _} {I : Type _} {Clause0_Output :
   Type _} (coresliceindexSliceIndexISliceClause0_OutputInst :
@@ -793,7 +802,7 @@ def vec.Vec.Insts.CoreOpsIndexIndex {T : Type _} {I : Type _} {Clause0_Output :
 }
 
 /-- [alloc::vec::{impl core::ops::index::IndexMut<I, Clause0_Output> for alloc::vec::Vec<T>}::index_mut]:
-    Source: 'src/lib.rs', lines 991:8-993:9
+    Source: 'src/lib.rs', lines 998:8-1000:9
     Visibility: public -/
 def vec.Vec.Insts.CoreOpsIndexIndexMut.index_mut
   {T : Type _} {I : Type _} {Clause0_Output : Type _}
@@ -814,7 +823,7 @@ def vec.Vec.Insts.CoreOpsIndexIndexMut.index_mut
   ok (t, back)
 
 /-- Trait implementation: [alloc::vec::{impl core::ops::index::IndexMut<I, Clause0_Output> for alloc::vec::Vec<T>}]
-    Source: 'src/lib.rs', lines 985:4-994:5 -/
+    Source: 'src/lib.rs', lines 992:4-1001:5 -/
 @[reducible]
 def vec.Vec.Insts.CoreOpsIndexIndexMut {T : Type _} {I : Type _}
   {Clause0_Output : Type _} (coresliceindexSliceIndexISliceClause0_OutputInst :
@@ -827,7 +836,7 @@ def vec.Vec.Insts.CoreOpsIndexIndexMut {T : Type _} {I : Type _}
 }
 
 /-- Trait implementation: [alloc::vec::{impl core::ops::deref::Deref<[T]> for alloc::vec::Vec<T>}]
-    Source: 'src/lib.rs', lines 997:4-1003:5 -/
+    Source: 'src/lib.rs', lines 1004:4-1010:5 -/
 @[reducible]
 def vec.Vec.Insts.CoreOpsDerefDerefSlice (T : Type _) : core.ops.deref.Deref
   (vec.Vec T) (Slice T) := {
@@ -835,7 +844,7 @@ def vec.Vec.Insts.CoreOpsDerefDerefSlice (T : Type _) : core.ops.deref.Deref
 }
 
 /-- [alloc::vec::{impl core::ops::deref::DerefMut<[T]> for alloc::vec::Vec<T>}::deref_mut]:
-    Source: 'src/lib.rs', lines 1010:8-1012:9
+    Source: 'src/lib.rs', lines 1017:8-1019:9
     Visibility: public -/
 def vec.Vec.Insts.CoreOpsDerefDerefMutSlice.deref_mut
   {T : Type _} (self : vec.Vec T) :
@@ -844,7 +853,7 @@ def vec.Vec.Insts.CoreOpsDerefDerefMutSlice.deref_mut
   vec.Vec.as_mut_slice self
 
 /-- Trait implementation: [alloc::vec::{impl core::ops::deref::DerefMut<[T]> for alloc::vec::Vec<T>}]
-    Source: 'src/lib.rs', lines 1009:4-1013:5 -/
+    Source: 'src/lib.rs', lines 1016:4-1020:5 -/
 @[reducible]
 def vec.Vec.Insts.CoreOpsDerefDerefMutSlice (T : Type _) :
   core.ops.deref.DerefMut (vec.Vec T) (Slice T) := {
@@ -853,7 +862,7 @@ def vec.Vec.Insts.CoreOpsDerefDerefMutSlice (T : Type _) :
 }
 
 /-- [alloc::vec::{impl core::convert::From<[T; N]> for alloc::vec::Vec<T>}::from]:
-    Source: 'src/lib.rs', lines 1017:8-1019:9
+    Source: 'src/lib.rs', lines 1024:8-1026:9
     Visibility: public -/
 def vec.Vec.Insts.CoreConvertFromArray.from
   {T : Type _} {N : Std.Usize} (a : Array T N) : RustM (vec.Vec T) := do
@@ -861,7 +870,7 @@ def vec.Vec.Insts.CoreConvertFromArray.from
   ok s
 
 /-- Trait implementation: [alloc::vec::{impl core::convert::From<[T; N]> for alloc::vec::Vec<T>}]
-    Source: 'src/lib.rs', lines 1016:4-1020:5 -/
+    Source: 'src/lib.rs', lines 1023:4-1027:5 -/
 @[reducible]
 def vec.Vec.Insts.CoreConvertFromArray (T : Type _) (N : Std.Usize) :
   core.convert.From (vec.Vec T) (Array T N) := {

@@ -9,17 +9,17 @@
 
 [tools]
 # Managed tools, pinned by upstream release tag.
-aeneas = "build-2b9e3ea"
-charon = "nightly-2026.10.31"
+aeneas = "build-cfd79c8"
+charon = "nightly-2026.12.03"
 
 [versions]
 # Declared-only versions: known to hax, but not installed by it.
 # The Lean toolchain, written verbatim into generated `lean-toolchain` files.
-lean = "leanprover/lean4:v4.35.0"
+lean = "leanprover/lean4:v4.36.0"
 # The Lean library that extracted code builds against. This is a tag in
 # `cryspen/hax-lean`, pushed by `.github/workflows/hax-lean-deploy.yml`; it
 # must match `version` in `hax-lib/proof-libs/lean/lakefile.toml`.
-hax-lean-lib = "v0.3.43"
+hax-lean-lib = "v0.3.44"
 
 # The default opaque set for proof scenarios: trait impls that are
 # routinely derived but rarely worth translating. Applied to every Lean
