@@ -11,7 +11,6 @@ namespace CoreModels
 open Aeneas
 open Aeneas.Std hiding namespace core alloc
 open Std.Do WP RustM
-set_option mvcgen.warning false
 set_option linter.deprecated.syntax false
 
 open ScalarElab
@@ -118,8 +117,7 @@ theorem core.Array.Insts.CoreCloneClone.clone_spec {T : Type} {N : Std.Usize}
   apply triple_in_hypothesis _ (h i (by have := arr.property; omega))
   mvcgen [core.array.CloneArray.clone.closure.Insts.CoreOpsFunctionFnMutTupleTT.call_mut, hclone]
   intro h'
-  rw [← h']
-  assumption
+  rwa [← h']
 
 /-! Cloning an array of integers or `bool`s returns the same array. -/
 

@@ -6,7 +6,6 @@ namespace sha3
 open Std.Do Aeneas implementation
 open Aeneas.Std hiding namespace core alloc
 open CoreModels
-set_option mvcgen.warning false
 
 abbrev inst := U64.Insts.Sha3ImplementationKeccakItem1
 

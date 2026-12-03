@@ -162,6 +162,21 @@ url = "https://github.com/pereq-dev/aeneas/releases/download/build-2b9e3ea/aenea
 sha256 = "0d71e3d81d3eeaa573d48876e412811a0a01f25bfc9bc0966ea1ab65c74fd287"
 entry_points = { aeneas = "aeneas" }
 
+[tools.aeneas."build-ece7575".linux-x86_64]
+url = "https://github.com/pereq-dev/aeneas/releases/download/build-ece7575/aeneas-linux-x86_64.tar.gz"
+sha256 = "235f768f25529ceb757e9dbe4ae0a161b8247bcb95bfc8582ec57480d3dab462"
+entry_points = { aeneas = "aeneas" }
+
+[tools.aeneas."build-ece7575".linux-aarch64]
+url = "https://github.com/pereq-dev/aeneas/releases/download/build-ece7575/aeneas-linux-aarch64.tar.gz"
+sha256 = "8093f3cb5f1b882a267ba7ebbe2e99548a4204658dcdfd4b401b3fcfd85b0bae"
+entry_points = { aeneas = "aeneas" }
+
+[tools.aeneas."build-ece7575".macos-aarch64]
+url = "https://github.com/pereq-dev/aeneas/releases/download/build-ece7575/aeneas-macos-aarch64.tar.gz"
+sha256 = "eaf110878d1ed6caa88777d77ac3ace3da4c17e19379d4cf8154bbf24214a267"
+entry_points = { aeneas = "aeneas" }
+
 # ---- charon -----------------------------------------------------------------
 # Provenance: upstream AeneasVerif/charon nightly releases. Archives are
 # flat: `charon`, `charon-driver` and a `rust-toolchain` file at the root.
@@ -269,6 +284,21 @@ entry_points = { charon = "charon", charon-driver = "charon-driver" }
 [tools.charon."nightly-2026.10.31".macos-aarch64]
 url = "https://github.com/AeneasVerif/charon/releases/download/nightly-2026.10.31/charon-macos-aarch64.tar.gz"
 sha256 = "93c621e92417541e887de3c52850d03b17ab3306a621578b62a1b565f31ebe25"
+entry_points = { charon = "charon", charon-driver = "charon-driver" }
+
+[tools.charon."nightly-2026.12.03".linux-x86_64]
+url = "https://github.com/AeneasVerif/charon/releases/download/nightly-2026.12.03/charon-linux-x86_64.tar.gz"
+sha256 = "458fb291249d6ef6742a8dd981d55c944625c0239f64f975f14c57c44fd7edec"
+entry_points = { charon = "charon", charon-driver = "charon-driver" }
+
+[tools.charon."nightly-2026.12.03".linux-aarch64]
+url = "https://github.com/AeneasVerif/charon/releases/download/nightly-2026.12.03/charon-linux-aarch64.tar.gz"
+sha256 = "71515b82b821132ce6de9ff300caffe8b3b458b2c3885755fd530ba4a6ba189d"
+entry_points = { charon = "charon", charon-driver = "charon-driver" }
+
+[tools.charon."nightly-2026.12.03".macos-aarch64]
+url = "https://github.com/AeneasVerif/charon/releases/download/nightly-2026.12.03/charon-macos-aarch64.tar.gz"
+sha256 = "ae8b099d091eb3bfc69ab6127eea24a8a43b896cc19b2ff98f297f8fb3be0fe1"
 entry_points = { charon = "charon", charon-driver = "charon-driver" }
 
 # ---- fallback templates -----------------------------------------------------

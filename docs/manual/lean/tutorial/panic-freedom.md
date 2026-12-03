@@ -196,15 +196,3 @@ def square.spec (x : Std.U8) : Prop :=
   ⦃ ⇓ res => ⌜ (square.post x res).holds ⌝ ⦄
 ```
 Finally, run `lake build` again. This time Lean accepts the proof!
-
-However, we now get a couple of warnings of the form
-```
-warning: HaxTutorial/Verification/ProofObligations.lean:27:2: The `mvcgen` tactic is experimental and still under development. Avoid using it in production projects.
-```
-They are harmless. You can deactivate them by adding the lines
-```
-[leanOptions]
-mvcgen.warning = false
-```
-to the file `proofs/lean/lakefile.toml`.
-

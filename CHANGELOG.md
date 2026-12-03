@@ -22,6 +22,8 @@ Lean backend and library:
    `Hax.IteratorRange_next_spec_usize` are replaced by
    `core.<T>.Insts.CoreIterRangeStep.next_spec` for every integer type `<T>`,
    which takes the range as a single argument
+ - Update aeneas to `build-ece7575` and charon to `nightly-2026.12.03`, which
+   move to Lean v4.36.0 and Rust nightly-2026-11-25
 
 ### Fixed
 

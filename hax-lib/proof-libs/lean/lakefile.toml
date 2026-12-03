@@ -1,5 +1,5 @@
 name = "hax"
-version = "0.3.43"
+version = "0.3.44"
 defaultTargets = ["Hax", "CoreModels"]
 
 [[lean_lib]]
@@ -16,4 +16,4 @@ name = "Tests"
 [[require]]
 name = "aeneas"
 git = { url = "https://github.com/pereq-dev/aeneas", subDir = "backends/lean" }
-rev = "2b9e3ea4662b48c19262be759dbb704f20c24364"
+rev = "ece75758f6ce693d005452c5c9ed58aaf51576ac"

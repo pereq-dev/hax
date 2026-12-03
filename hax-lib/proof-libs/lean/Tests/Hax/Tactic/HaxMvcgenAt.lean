@@ -5,7 +5,6 @@ public import Hax
 
 /-! # Tests for `Hax.Tactic.HaxMvcgenAt` -/
 
-set_option mvcgen.warning false
 -- Metavariable indices are not stable under unrelated edits, so print them as `?_`.
 set_option pp.mvars false
 
