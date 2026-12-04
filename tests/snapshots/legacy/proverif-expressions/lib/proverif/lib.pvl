@@ -175,12 +175,12 @@ letfun new_tests__legacy__proverif_expressions__lib__Code_cast_to_repr(x: bitstr
   else bitstring_err().
 (* src: src/legacy/proverif-expressions/lib.rs:72:0-74:1 new_tests__legacy__proverif_expressions__lib__discriminant *)
 letfun new_tests__legacy__proverif_expressions__lib__discriminant(c: bitstring) =
-  (* HAX WARNING: `as` cast modelled as the identity, although it may change the value *) new_tests__legacy__proverif_expressions__lib__Code_cast_to_repr(
+  (* HAX WARNING: `as` cast modelled as the identity, although it may change the value *) (new_tests__legacy__proverif_expressions__lib__Code_cast_to_repr(
     c
-  ).
+  )).
 (* src: src/legacy/proverif-expressions/lib.rs:76:0-78:1 new_tests__legacy__proverif_expressions__lib__cast *)
 letfun new_tests__legacy__proverif_expressions__lib__cast(x: bitstring) =
-  (* HAX WARNING: `as` cast modelled as the identity, although it may change the value *) x.
+  (* HAX WARNING: `as` cast modelled as the identity, although it may change the value *) (x).
 (* src: src/legacy/proverif-expressions/lib.rs:80:0-90:1 new_tests__legacy__proverif_expressions__lib__literals *)
 letfun new_tests__legacy__proverif_expressions__lib__literals(wildcard: bitstring) =
   rust_primitives__hax__Tuple7__Tuple7(
@@ -276,13 +276,13 @@ letfun new_tests__legacy__proverif_expressions__lib__widen(x: bitstring) = x.
 (* src: src/legacy/proverif-expressions/lib.rs:200:0-202:1 new_tests__legacy__proverif_expressions__lib__narrow_roundtrip *)
 letfun new_tests__legacy__proverif_expressions__lib__narrow_roundtrip(x: bitstring) =
   rust_primitives__hax__machine_int__eq(
-    (* HAX WARNING: `as` cast modelled as the identity, although it may change the value *) x,
+    (* HAX WARNING: `as` cast modelled as the identity, although it may change the value *) (x),
     x
   ).
 (* src: src/legacy/proverif-expressions/lib.rs:204:0-206:1 new_tests__legacy__proverif_expressions__lib__sign_change *)
 letfun new_tests__legacy__proverif_expressions__lib__sign_change(x: bitstring) =
   rust_primitives__hax__machine_int__eq(
-    (* HAX WARNING: `as` cast modelled as the identity, although it may change the value *) x,
+    (* HAX WARNING: `as` cast modelled as the identity, although it may change the value *) (x),
     nat_255
   ).
 (* src: src/legacy/proverif-expressions/lib.rs:209:0-212:1 new_tests__legacy__proverif_expressions__lib__range_bounds *)

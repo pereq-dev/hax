@@ -41,6 +41,8 @@ ProVerif backend and library:
    pattern
  - Evaluate the message of a panic, and the call of a function returning
    `!`, before ending the trace
+ - Warn of the conversions the library models as the identity, between
+   types represented differently
 
 ## [0.5.0] - 2026-11-09
 
