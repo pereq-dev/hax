@@ -61,6 +61,18 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 free hax_extraction_error__new_tests: bitstring.
 query attacker(hax_extraction_error__new_tests).
 
+(*****************************************************************)
+(*  WARNINGS — branches the model may not follow as Rust does.   *)
+(*                                                               *)
+(*  Each `HAX WARNING` below marks an `if` or `match` on a value *)
+(*  the model cannot always evaluate. When it cannot, no arm of  *)
+(*  a `match` is taken (the trace ends) and an `if` takes its    *)
+(*  `else` branch, whatever Rust does. A query about the other   *)
+(*  branch may then hold for lack of any trace.                  *)
+(*                                                               *)
+(*  - 1 × `new_tests__legacy__proverif_loops__lib__opaque_accumulator` is abstract: its value matches no pattern but its own, so every path that destructures it as a value of its Rust type is lost *)
+(*****************************************************************)
+
 (* src: src/legacy/proverif-loops/lib.rs:143:4-143:23 new_tests__legacy__proverif_loops__lib__quoted__quoted_loop *)
 letfun new_tests__legacy__proverif_loops__lib__quoted__quoted_loop(wildcard: bitstring) =
   rust_primitives__hax__Tuple0__Tuple0.
@@ -132,6 +144,7 @@ letfun new_tests__legacy__proverif_loops__lib__around_rejected(v: bitstring) =
   let s_1 = (bitstring_err() (* HAX ERROR: this loop updates variables, but the model runs a bounded number of iterations, and none over an iterator that is not a list, after which their values match no pattern; compute them without a loop, or model the function by hand; the body of this loop may be observable, but the model runs a bounded number of iterations, and none over an iterator that is not a list; move the observable calls out of the loop *)) in
   s_1.
 (* src: src/legacy/proverif-loops/lib.rs:101:0-107:1 new_tests__legacy__proverif_loops__lib__opaque_accumulator *)
+(* HAX WARNING: `new_tests__legacy__proverif_loops__lib__opaque_accumulator` is abstract: its value matches no pattern but its own, so every path that destructures it as a value of its Rust type is lost *)
 (* opaque *)
 fun new_tests__legacy__proverif_loops__lib__opaque_accumulator(bitstring): bitstring [data].
 (* src: src/legacy/proverif-loops/lib.rs:110:0-116:1 new_tests__legacy__proverif_loops__lib__handwritten_accumulator *)
