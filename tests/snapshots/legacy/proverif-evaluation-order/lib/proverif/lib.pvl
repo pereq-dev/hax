@@ -247,10 +247,12 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__Never_cast_to_repr(x: 
 (* src: src/legacy/proverif-evaluation-order/lib.rs:132:0-135:1 new_tests__legacy__proverif_evaluation_order__lib__stuck *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__stuck(x: bitstring) =
   let wildcard = new_tests__legacy__proverif_evaluation_order__lib__record(x) in
-  bitstring_err().
+  (let hax__never = (core__panicking__panic(string_lit__explicit_x20panic)) in bitstring_err()).
 (* src: src/legacy/proverif-evaluation-order/lib.rs:137:0-139:1 new_tests__legacy__proverif_evaluation_order__lib__match_never *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__match_never(x: bitstring) =
-  bitstring_err().
+  (let hax__never = ((let hax__never = (new_tests__legacy__proverif_evaluation_order__lib__stuck(
+    x
+  )) in bitstring_err())) in bitstring_err()).
 (* src: src/legacy/proverif-evaluation-order/lib.rs:143:0-146:1 new_tests__legacy__proverif_evaluation_order__lib__bump *)
 letfun new_tests__legacy__proverif_evaluation_order__lib__bump(x: bitstring, y: bitstring) =
   let x_1 = rust_primitives__hax__machine_int__add(x, y) in
