@@ -52,7 +52,9 @@ Definition test_append '(_ : unit) : t_Vec ((t_u8)) ((t_Global)) :=
   let vec1 := tmp0 in
   let vec2 := tmp1 in
   let _ := tt in
-  let vec1 := impl_1__append (vec1) (build_vec (tt)) in
+  let (tmp0,_) := impl_1__append (vec1) (build_vec (tt)) in
+  let vec1 := tmp0 in
+  let _ := tt in
   vec1.
 
 Definition f '(_ : unit) : t_Vec ((t_u8)) ((t_Global)) :=

@@ -30,6 +30,10 @@ Lean backend and library:
 F* backend and library:
  - Non-ASCII `char` literals are no longer extracted as their first UTF-8 byte (#2396)
 
+ProVerif backend and library:
+ - Keep the Rust evaluation order of arguments, record fields and the
+   operands of `&&` and `||`
+
 ## [0.5.0] - 2026-11-09
 
 ### Added
