@@ -67,6 +67,7 @@ query attacker(hax_extraction_error__new_tests).
 (*  branch may then hold for lack of any trace.                  *)
 (*                                                               *)
 (*  - 4 × branch on a result of `core__fmt__Impl_11__write_fmt`, which the model does not define *)
+(*  - 1 × this library function uses a hand-written impl of the crate, which its model does not run, so the value it computes may differ *)
 (*****************************************************************)
 
 (* src: src/rustc-coverage/loops_branches.rs:7:0-7:17 new_tests__rustc_coverage__loops_branches__DebugTest *)
@@ -131,6 +132,7 @@ letfun new_tests__rustc_coverage__loops_branches__Impl_1__fmt(self: bitstring, f
     else bitstring_err()) else bitstring_err()).
 (* src: src/rustc-coverage/loops_branches.rs:61:0-66:1 new_tests__rustc_coverage__loops_branches__main *)
 (*  @fail(extraction): ssprove(HAX0001) *)
+(* HAX WARNING: this library function uses a hand-written impl of the crate, which its model does not run, so the value it computes may differ *)
 letfun new_tests__rustc_coverage__loops_branches__main(wildcard: bitstring) =
   let wildcard_1 = std__io__stdio__u_print(
     core__fmt__rt__Impl_1__new_v1(

@@ -106,6 +106,7 @@ where
     a == b
 }
 
+/// @fail(extraction): proverif(HAX0001)
 impl PartialEq for Pair {
     fn eq(&self, other: &Self) -> bool {
         self.0 == other.0 && self.1 == other.1

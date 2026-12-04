@@ -70,6 +70,7 @@ fn describe_boxed(b: Boxed<u16>) -> u8 {
 
 struct W(u8);
 
+/// @fail(extraction): proverif(HAX0001)
 impl PartialEq for W {
     fn eq(&self, other: &Self) -> bool {
         self.0 == other.0
@@ -135,20 +136,23 @@ impl Iterator for Countdown {
     }
 }
 
-// `count` is a default method of a std trait: an undefined symbol of the trait,
-// with a warning.
+// `count` walks an iterator of the crate, which the model does not walk: the
+// call is rejected.
+/// @fail(extraction): proverif(HAX0001)
 fn count_down(c: Countdown) -> usize {
     c.count()
 }
 
 struct W2(u8);
 
+/// @fail(extraction): proverif(HAX0001)
 impl PartialEq<u8> for W2 {
     fn eq(&self, other: &u8) -> bool {
         self.0 == *other
     }
 }
 
+/// @fail(extraction): proverif(HAX0001)
 impl PartialEq<u8> for &W2 {
     fn eq(&self, other: &u8) -> bool {
         self.0 != *other
