@@ -41,6 +41,7 @@ fn say(message: &str) {
 }
 
 #[coverage(off)]
+/// @fail(extraction): proverif(HAX0001, HAX0001, HAX0001)
 fn main() {
     if_let(Some("x"));
     if_let(Some("x"));

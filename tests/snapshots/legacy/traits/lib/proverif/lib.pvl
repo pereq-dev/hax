@@ -52,6 +52,7 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 (*  - use of the trait item `associated_function` that resolves to no impl of the crate (e.g. on a generic type) *)
 (*  - use of the trait item `to_t` that resolves to no impl of the crate (e.g. on a generic type) *)
 (*  - use of the trait item `bar` that resolves to no impl of the crate (e.g. on a generic type) *)
+(*  - this loop updates variables, but the model runs a bounded number of iterations, and none over an iterator that is not a list, after which their values match no pattern; compute them without a loop, or model the function by hand *)
 (*  - Closures not supported in ProVerif *)
 (*  - use of the trait item `assoc_f` that resolves to no impl of the crate (e.g. on a generic type) *)
 (*  - use of the trait item `method_f` that resolves to no impl of the crate (e.g. on a generic type) *)
@@ -77,38 +78,38 @@ query attacker(hax_extraction_error__new_tests).
 (*****************************************************************)
 
 
-(* src: src/legacy/traits/lib.rs:177:8-177:26 new_tests__legacy__traits__lib__implicit_dependencies_issue_667__define_type__MyType *)
+(* src: src/legacy/traits/lib.rs:178:8-178:26 new_tests__legacy__traits__lib__implicit_dependencies_issue_667__define_type__MyType *)
 fun new_tests__legacy__traits__lib__implicit_dependencies_issue_667__define_type__MyType__MyType(
 
 ): bitstring [data].
 
-(* src: src/legacy/traits/lib.rs:140:4-140:16 new_tests__legacy__traits__lib__unconstrainted_types_issue_677__Plus *)
+(* src: src/legacy/traits/lib.rs:141:4-141:16 new_tests__legacy__traits__lib__unconstrainted_types_issue_677__Plus *)
 fun new_tests__legacy__traits__lib__unconstrainted_types_issue_677__Plus__Plus(): bitstring [data].
-(* src: src/legacy/traits/lib.rs:142:8-144:9 new_tests__legacy__traits__lib__unconstrainted_types_issue_677__Impl__op *)
+(* src: src/legacy/traits/lib.rs:143:8-145:9 new_tests__legacy__traits__lib__unconstrainted_types_issue_677__Impl__op *)
 letfun new_tests__legacy__traits__lib__unconstrainted_types_issue_677__Impl__op(
   x: bitstring,
   y: bitstring
 ) = rust_primitives__hax__machine_int__add(x, y).
-(* src: src/legacy/traits/lib.rs:147:4-147:17 new_tests__legacy__traits__lib__unconstrainted_types_issue_677__Times *)
+(* src: src/legacy/traits/lib.rs:148:4-148:17 new_tests__legacy__traits__lib__unconstrainted_types_issue_677__Times *)
 fun new_tests__legacy__traits__lib__unconstrainted_types_issue_677__Times__Times(
 
 ): bitstring [data].
-(* src: src/legacy/traits/lib.rs:149:8-151:9 new_tests__legacy__traits__lib__unconstrainted_types_issue_677__Impl_1__op *)
+(* src: src/legacy/traits/lib.rs:150:8-152:9 new_tests__legacy__traits__lib__unconstrainted_types_issue_677__Impl_1__op *)
 letfun new_tests__legacy__traits__lib__unconstrainted_types_issue_677__Impl_1__op(
   x: bitstring,
   y: bitstring
 ) = rust_primitives__hax__machine_int__mul(x, y).
-(* src: src/legacy/traits/lib.rs:155:4-157:5 new_tests__legacy__traits__lib__unconstrainted_types_issue_677__twice *)
+(* src: src/legacy/traits/lib.rs:156:4-158:5 new_tests__legacy__traits__lib__unconstrainted_types_issue_677__twice *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__traits__lib__unconstrainted_types_issue_677__twice(x: bitstring) =
   bitstring_err() (* HAX ERROR: use of the trait item `op` that resolves to no impl of the crate (e.g. on a generic type) *).
-(* src: src/legacy/traits/lib.rs:159:4-161:5 new_tests__legacy__traits__lib__unconstrainted_types_issue_677__both *)
+(* src: src/legacy/traits/lib.rs:160:4-162:5 new_tests__legacy__traits__lib__unconstrainted_types_issue_677__both *)
 letfun new_tests__legacy__traits__lib__unconstrainted_types_issue_677__both(x: bitstring) =
   rust_primitives__hax__Tuple2__Tuple2(
     new_tests__legacy__traits__lib__unconstrainted_types_issue_677__twice(x),
     new_tests__legacy__traits__lib__unconstrainted_types_issue_677__twice(x)
   ).
-(* src: src/legacy/traits/lib.rs:279:4-279:48 new_tests__legacy__traits__lib__type_alias_bounds_issue_707__StructWithGenericBounds *)
+(* src: src/legacy/traits/lib.rs:280:4-280:48 new_tests__legacy__traits__lib__type_alias_bounds_issue_707__StructWithGenericBounds *)
 fun new_tests__legacy__traits__lib__type_alias_bounds_issue_707__StructWithGenericBounds__StructWithGenericBounds(
   bitstring
 ): bitstring [data].
@@ -122,19 +123,19 @@ reduc forall v_0: bitstring;
 
 
 
-(* src: src/legacy/traits/lib.rs:194:4-194:68 new_tests__legacy__traits__lib__interlaced_consts_types__Bar *)
+(* src: src/legacy/traits/lib.rs:195:4-195:68 new_tests__legacy__traits__lib__interlaced_consts_types__Bar *)
 fun new_tests__legacy__traits__lib__interlaced_consts_types__Bar__Bar(bitstring): bitstring [data].
 reduc forall v_0: bitstring;
   new_tests__legacy__traits__lib__interlaced_consts_types__Bar__Bar__0(
     new_tests__legacy__traits__lib__interlaced_consts_types__Bar__Bar(v_0)
   ) = v_0.
 
-(* src: src/legacy/traits/lib.rs:201:8-201:97 new_tests__legacy__traits__lib__interlaced_consts_types__Impl__fun_kw *)
+(* src: src/legacy/traits/lib.rs:202:8-202:97 new_tests__legacy__traits__lib__interlaced_consts_types__Impl__fun_kw *)
 letfun new_tests__legacy__traits__lib__interlaced_consts_types__Impl__fun_kw(
   x: bitstring,
   y: bitstring
 ) = rust_primitives__hax__Tuple0__Tuple0.
-(* src: src/legacy/traits/lib.rs:207:4-209:5 new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__Type *)
+(* src: src/legacy/traits/lib.rs:208:4-210:5 new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__Type *)
 fun new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__Type__Type(
   bitstring
 ): bitstring [data].
@@ -143,19 +144,19 @@ reduc forall v_0: bitstring;
     new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__Type__Type(v_0)
   ) = v_0.
 
-(* src: src/legacy/traits/lib.rs:225:8-230:9 new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__Impl__method *)
+(* src: src/legacy/traits/lib.rs:226:8-231:9 new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__Impl__method *)
 letfun new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__Impl__method(
   self: bitstring,
   value_TypeArg: bitstring,
   value_Type: bitstring
 ) = rust_primitives__hax__Tuple0__Tuple0.
-(* src: src/legacy/traits/lib.rs:231:8-236:9 new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__Impl__associated_function *)
+(* src: src/legacy/traits/lib.rs:232:8-237:9 new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__Impl__associated_function *)
 letfun new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__Impl__associated_function(
   u_self: bitstring,
   value_TypeArg: bitstring,
   value_Type: bitstring
 ) = rust_primitives__hax__Tuple0__Tuple0.
-(* src: src/legacy/traits/lib.rs:244:4-256:5 new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__method_caller *)
+(* src: src/legacy/traits/lib.rs:245:4-257:5 new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__method_caller *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__method_caller(
   x: bitstring,
@@ -164,7 +165,7 @@ letfun new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__me
 ) =
   let wildcard = (bitstring_err() (* HAX ERROR: use of the trait item `method` that resolves to no impl of the crate (e.g. on a generic type) *)) in
   rust_primitives__hax__Tuple0__Tuple0.
-(* src: src/legacy/traits/lib.rs:259:4-275:5 new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__associated_function_caller *)
+(* src: src/legacy/traits/lib.rs:260:4-276:5 new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__associated_function_caller *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__associated_function_caller(
   x: bitstring,
@@ -174,11 +175,11 @@ letfun new_tests__legacy__traits__lib__implicit_explicit_calling_conventions__as
   let wildcard = (bitstring_err() (* HAX ERROR: use of the trait item `associated_function` that resolves to no impl of the crate (e.g. on a generic type) *)) in
   rust_primitives__hax__Tuple0__Tuple0.
 
-(* src: src/legacy/traits/lib.rs:181:12-181:33 new_tests__legacy__traits__lib__implicit_dependencies_issue_667__impl_type__Impl__my_method *)
+(* src: src/legacy/traits/lib.rs:182:12-182:33 new_tests__legacy__traits__lib__implicit_dependencies_issue_667__impl_type__Impl__my_method *)
 letfun new_tests__legacy__traits__lib__implicit_dependencies_issue_667__impl_type__Impl__my_method(
   self: bitstring
 ) = rust_primitives__hax__Tuple0__Tuple0.
-(* src: src/legacy/traits/lib.rs:328:4-328:24 new_tests__legacy__traits__lib__implement_arithmetic_trait__Wrapped *)
+(* src: src/legacy/traits/lib.rs:329:4-329:24 new_tests__legacy__traits__lib__implement_arithmetic_trait__Wrapped *)
 fun new_tests__legacy__traits__lib__implement_arithmetic_trait__Wrapped__Wrapped(
   bitstring
 ): bitstring [data].
@@ -187,7 +188,7 @@ reduc forall v_0: bitstring;
     new_tests__legacy__traits__lib__implement_arithmetic_trait__Wrapped__Wrapped(v_0)
   ) = v_0.
 
-(* src: src/legacy/traits/lib.rs:332:8-334:9 new_tests__legacy__traits__lib__implement_arithmetic_trait__Impl__add *)
+(* src: src/legacy/traits/lib.rs:333:8-335:9 new_tests__legacy__traits__lib__implement_arithmetic_trait__Impl__add *)
 letfun new_tests__legacy__traits__lib__implement_arithmetic_trait__Impl__add(
   self: bitstring,
   rhs: bitstring
@@ -198,7 +199,7 @@ letfun new_tests__legacy__traits__lib__implement_arithmetic_trait__Impl__add(
       new_tests__legacy__traits__lib__implement_arithmetic_trait__Wrapped__Wrapped__0(rhs)
     )
   ).
-(* src: src/legacy/traits/lib.rs:337:4-339:5 new_tests__legacy__traits__lib__implement_arithmetic_trait__test *)
+(* src: src/legacy/traits/lib.rs:338:4-340:5 new_tests__legacy__traits__lib__implement_arithmetic_trait__test *)
 letfun new_tests__legacy__traits__lib__implement_arithmetic_trait__test(
   x: bitstring,
   y: bitstring
@@ -209,7 +210,7 @@ letfun new_tests__legacy__traits__lib__implement_arithmetic_trait__test(
 
 
 
-(* src: src/legacy/traits/lib.rs:382:4-382:13 new_tests__legacy__traits__lib__gat_bounds_issue_1907__S *)
+(* src: src/legacy/traits/lib.rs:383:4-383:13 new_tests__legacy__traits__lib__gat_bounds_issue_1907__S *)
 fun new_tests__legacy__traits__lib__gat_bounds_issue_1907__S__S(): bitstring [data].
 
 
@@ -217,7 +218,7 @@ fun new_tests__legacy__traits__lib__gat_bounds_issue_1907__S__S(): bitstring [da
 (*  @fail(extraction): legacy-lean(HAX0001) *)
 
 
-(* src: src/legacy/traits/lib.rs:106:4-108:5 new_tests__legacy__traits__lib__for_clauses__u_f *)
+(* src: src/legacy/traits/lib.rs:107:4-109:5 new_tests__legacy__traits__lib__for_clauses__u_f *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__traits__lib__for_clauses__u_f(x: bitstring) =
   let wildcard = (bitstring_err() (* HAX ERROR: use of the trait item `to_t` that resolves to no impl of the crate (e.g. on a generic type) *)) in
@@ -239,26 +240,11 @@ fun new_tests__legacy__traits__lib__Struct__Struct(): bitstring [data].
 (* src: src/legacy/traits/lib.rs:57:4-59:5 new_tests__legacy__traits__lib__Impl_2__method *)
 letfun new_tests__legacy__traits__lib__Impl_2__method(x: bitstring) =
   bitstring_err() (* HAX ERROR: use of the trait item `bar` that resolves to no impl of the crate (e.g. on a generic type) *).
-(* src: src/legacy/traits/lib.rs:62:0-64:1 new_tests__legacy__traits__lib__closure_impl_expr *)
+(* src: src/legacy/traits/lib.rs:63:0-65:1 new_tests__legacy__traits__lib__closure_impl_expr *)
+(*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__traits__lib__closure_impl_expr(it: bitstring) =
-  (let bl__seq0 = (it) in let bl__acc0 = (rust_primitives__hax__array_nil()) in 
-  let rust_primitives__hax__array_cons(x, bl__seq1) = bl__seq0 in (let u__map_acc = bl__acc0 in
-  let bl__acc1 = (alloc__vec__Impl_2__extend_from_slice(
-    u__map_acc,
-    rust_primitives__hax__array_cons(x, rust_primitives__hax__array_nil())
-  )) in
-  let rust_primitives__hax__array_cons(x, bl__seq2) = bl__seq1 in (let u__map_acc = bl__acc1 in
-  let bl__acc2 = (alloc__vec__Impl_2__extend_from_slice(
-    u__map_acc,
-    rust_primitives__hax__array_cons(x, rust_primitives__hax__array_nil())
-  )) in
-  let rust_primitives__hax__array_cons(x, bl__seq3) = bl__seq2 in (let u__map_acc = bl__acc2 in
-  let bl__acc3 = (alloc__vec__Impl_2__extend_from_slice(
-    u__map_acc,
-    rust_primitives__hax__array_cons(x, rust_primitives__hax__array_nil())
-  )) in
-  let rust_primitives__hax__array_cons(bl__xh, bl__xt) = bl__seq3 in hax_loop_unbounded(bl__acc3, bl__seq3) (* more than LOOP_BOUND elements *) else (let rust_primitives__hax__array_nil() = bl__seq3 in bl__acc3 else hax_loop_opaque_seq(bl__acc3, bl__seq3) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq2 in bl__acc2 else hax_loop_opaque_seq(bl__acc2, bl__seq2) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq1 in bl__acc1 else hax_loop_opaque_seq(bl__acc1, bl__seq1) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq0 in bl__acc0 else hax_loop_opaque_seq(bl__acc0, bl__seq0) (* iterator is not a cons-list *))).
-(* src: src/legacy/traits/lib.rs:67:0-69:1 new_tests__legacy__traits__lib__closure_impl_expr_fngen *)
+  bitstring_err() (* HAX ERROR: this loop updates variables, but the model runs a bounded number of iterations, and none over an iterator that is not a list, after which their values match no pattern; compute them without a loop, or model the function by hand *).
+(* src: src/legacy/traits/lib.rs:68:0-70:1 new_tests__legacy__traits__lib__closure_impl_expr_fngen *)
 (*  @fail(extraction): legacy-lean(HAX0001) *)
 letfun new_tests__legacy__traits__lib__closure_impl_expr_fngen(it: bitstring, f: bitstring) =
   (* HAX WARNING: use of the trait item `collect` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *) core__iter__traits__iterator__Iterator__collect(
@@ -267,19 +253,19 @@ letfun new_tests__legacy__traits__lib__closure_impl_expr_fngen(it: bitstring, f:
       f
     )
   ).
-(* src: src/legacy/traits/lib.rs:77:0-79:1 new_tests__legacy__traits__lib__Error *)
+(* src: src/legacy/traits/lib.rs:78:0-80:1 new_tests__legacy__traits__lib__Error *)
 fun new_tests__legacy__traits__lib__Error__Fail(): bitstring [data].
-(* src: src/legacy/traits/lib.rs:77:0-79:1 new_tests__legacy__traits__lib__Error_cast_to_repr *)
+(* src: src/legacy/traits/lib.rs:78:0-80:1 new_tests__legacy__traits__lib__Error_cast_to_repr *)
 letfun new_tests__legacy__traits__lib__Error_cast_to_repr(x: bitstring) =
   let new_tests__legacy__traits__lib__Error__Fail() = x in nat_0
   else bitstring_err().
-(* src: src/legacy/traits/lib.rs:84:4-86:5 new_tests__legacy__traits__lib__Impl_3__for_application_callback *)
+(* src: src/legacy/traits/lib.rs:85:4-87:5 new_tests__legacy__traits__lib__Impl_3__for_application_callback *)
 letfun new_tests__legacy__traits__lib__Impl_3__for_application_callback(wildcard: bitstring) =
   bitstring_err() (* HAX ERROR: Closures not supported in ProVerif *).
-(* src: src/legacy/traits/lib.rs:90:0-92:1 new_tests__legacy__traits__lib__iter_option *)
+(* src: src/legacy/traits/lib.rs:91:0-93:1 new_tests__legacy__traits__lib__iter_option *)
 letfun new_tests__legacy__traits__lib__iter_option(x: bitstring) =
   core__iter__traits__collect__IntoIterator__into_iter(core__option__Impl__as_ref(x)).
-(* src: src/legacy/traits/lib.rs:95:0-98:1 new_tests__legacy__traits__lib__use_impl_trait *)
+(* src: src/legacy/traits/lib.rs:96:0-99:1 new_tests__legacy__traits__lib__use_impl_trait *)
 letfun new_tests__legacy__traits__lib__use_impl_trait(wildcard: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     tmp0: bitstring,
@@ -332,15 +318,15 @@ letfun new_tests__legacy__traits__lib__Impl_1__assoc_type(wildcard: bitstring) =
 
 
 
-(* src: src/legacy/traits/lib.rs:368:4-368:30 new_tests__legacy__traits__lib__typenum_perf__u_f *)
+(* src: src/legacy/traits/lib.rs:369:4-369:30 new_tests__legacy__traits__lib__typenum_perf__u_f *)
 letfun new_tests__legacy__traits__lib__typenum_perf__u_f(wildcard: bitstring) =
   rust_primitives__hax__Tuple0__Tuple0.
-(* src: src/legacy/traits/lib.rs:185:8-188:9 new_tests__legacy__traits__lib__implicit_dependencies_issue_667__use_type__some_function *)
+(* src: src/legacy/traits/lib.rs:186:8-189:9 new_tests__legacy__traits__lib__implicit_dependencies_issue_667__use_type__some_function *)
 letfun new_tests__legacy__traits__lib__implicit_dependencies_issue_667__use_type__some_function(
   x: bitstring
 ) = new_tests__legacy__traits__lib__implicit_dependencies_issue_667__impl_type__Impl__my_method(x).
-(* src: src/legacy/traits/lib.rs:116:8-118:9 new_tests__legacy__traits__lib__for_clauses__issue_495__original_function_from_495 *)
-(*  @fail(extraction): proverif(HAX0001) *)
+(* src: src/legacy/traits/lib.rs:117:8-119:9 new_tests__legacy__traits__lib__for_clauses__issue_495__original_function_from_495 *)
+(*  @fail(extraction): proverif(HAX0001, HAX0001) *)
 letfun new_tests__legacy__traits__lib__for_clauses__issue_495__original_function_from_495(
   list: bitstring
 ) =
@@ -351,7 +337,7 @@ letfun new_tests__legacy__traits__lib__for_clauses__issue_495__original_function
     )
   ) in
   rust_primitives__hax__Tuple0__Tuple0.
-(* src: src/legacy/traits/lib.rs:121:8-123:9 new_tests__legacy__traits__lib__for_clauses__issue_495__minimized_1 *)
+(* src: src/legacy/traits/lib.rs:122:8-124:9 new_tests__legacy__traits__lib__for_clauses__issue_495__minimized_1 *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__traits__lib__for_clauses__issue_495__minimized_1(list: bitstring) =
   core__iter__traits__iterator__Iterator__collect(
@@ -360,7 +346,7 @@ letfun new_tests__legacy__traits__lib__for_clauses__issue_495__minimized_1(list:
       bitstring_err() (* HAX ERROR: Closures not supported in ProVerif *)
     )
   ).
-(* src: src/legacy/traits/lib.rs:124:8-126:9 new_tests__legacy__traits__lib__for_clauses__issue_495__minimized_2 *)
+(* src: src/legacy/traits/lib.rs:125:8-127:9 new_tests__legacy__traits__lib__for_clauses__issue_495__minimized_2 *)
 letfun new_tests__legacy__traits__lib__for_clauses__issue_495__minimized_2(it: bitstring) =
   let u_indices = core__iter__traits__iterator__Iterator__collect(it) in
   rust_primitives__hax__Tuple0__Tuple0.

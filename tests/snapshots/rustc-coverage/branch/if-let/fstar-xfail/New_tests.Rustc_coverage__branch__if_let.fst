@@ -53,6 +53,7 @@ let if_let_chain (a b: Core_models.Option.t_Option string) : Prims.unit =
   let _:Prims.unit = say "done" in
   ()
 
+/// @fail(extraction): proverif(HAX0001, HAX0001, HAX0001)
 let main (_: Prims.unit) : Prims.unit =
   let _:Prims.unit =
     if_let (Core_models.Option.Option_Some "x" <: Core_models.Option.t_Option string)

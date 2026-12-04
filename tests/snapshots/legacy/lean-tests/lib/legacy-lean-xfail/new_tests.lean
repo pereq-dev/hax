@@ -471,6 +471,7 @@ end new_tests.legacy__lean_tests__lib.ite
 
 namespace new_tests.legacy__lean_tests__lib.loops
 
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def loop1 (_ : rust_primitives.hax.Tuple0) : RustM u32 := do
   let x : u32 := (0 : u32);
@@ -612,7 +613,7 @@ def loop3 (_ : rust_primitives.hax.Tuple0) :
     | (core_models.ops.control_flow.ControlFlow.Continue  x) => do
       (pure (core_models.result.Result.Ok x))
 
---  @fail(extraction): proverif(HAX0001, HAX0001, HAX0001)
+--  @fail(extraction): proverif(HAX0001, HAX0001)
 @[spec]
 def loop4 (_ : rust_primitives.hax.Tuple0) :
     RustM

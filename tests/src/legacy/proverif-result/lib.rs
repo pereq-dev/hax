@@ -432,9 +432,9 @@ fn early_return_before_use(c: bool, x: u8) -> Result<u8, Error> {
 /// @fail(extraction): proverif(HAX0001)
 fn pure_loop_before_use(x: u8) -> Result<u8, Error> {
     let r = check(x);
-    let mut n = 0;
+    let n = 1;
     for i in 0..x {
-        n += i;
+        let _ = i + n;
     }
     let v = r?;
     Ok(v + n)
@@ -878,7 +878,7 @@ fn return_ok_on_err(x: u8) -> Result<u8, Error> {
     }
 }
 
-/// @fail(extraction): proverif(HAX0001)
+/// @fail(extraction): proverif(HAX0001, HAX0001)
 fn continue_on_err(xs: [u8; 2]) -> Result<u8, Error> {
     let mut n = 0;
     for x in xs {
