@@ -594,6 +594,7 @@ mod tests {
 
         #[test]
         fn test_int_neq(x in any::<u8>(), y in any::<u8>()) {
+            prop_assert!(!super::Neq::neq(&x.inject(), &x.inject()));
             prop_assert_eq!(
                 super::Neq::neq(&x.inject(), &y.inject()),
                 x != y
