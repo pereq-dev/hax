@@ -712,136 +712,240 @@ structure num.error.ParseIntError where
   kind : num.error.IntErrorKind
 
 /-- [core_models::num::u8]
-    Source: 'core-models/src/core/num/mod.rs', lines 582:0-582:14
+    Source: 'core-models/src/core/num/mod.rs', lines 594:0-594:14
     Visibility: public -/
 @[reducible]
 def num.u8 := Unit
 
 /-- [core_models::num::u16]
-    Source: 'core-models/src/core/num/mod.rs', lines 585:0-585:15
+    Source: 'core-models/src/core/num/mod.rs', lines 597:0-597:15
     Visibility: public -/
 @[reducible]
 def num.u16 := Unit
 
 /-- [core_models::num::u32]
-    Source: 'core-models/src/core/num/mod.rs', lines 588:0-588:15
+    Source: 'core-models/src/core/num/mod.rs', lines 600:0-600:15
     Visibility: public -/
 @[reducible]
 def num.u32 := Unit
 
 /-- [core_models::num::u64]
-    Source: 'core-models/src/core/num/mod.rs', lines 591:0-591:15
+    Source: 'core-models/src/core/num/mod.rs', lines 603:0-603:15
     Visibility: public -/
 @[reducible]
 def num.u64 := Unit
 
 /-- [core_models::num::u128]
-    Source: 'core-models/src/core/num/mod.rs', lines 594:0-594:16
+    Source: 'core-models/src/core/num/mod.rs', lines 606:0-606:16
     Visibility: public -/
 @[reducible]
 def num.u128 := Unit
 
 /-- [core_models::num::usize]
-    Source: 'core-models/src/core/num/mod.rs', lines 597:0-597:17
+    Source: 'core-models/src/core/num/mod.rs', lines 609:0-609:17
     Visibility: public -/
 @[reducible]
 def num.usize := Unit
 
 /-- [core_models::num::i8]
-    Source: 'core-models/src/core/num/mod.rs', lines 600:0-600:14
+    Source: 'core-models/src/core/num/mod.rs', lines 612:0-612:14
     Visibility: public -/
 @[reducible]
 def num.i8 := Unit
 
 /-- [core_models::num::i16]
-    Source: 'core-models/src/core/num/mod.rs', lines 603:0-603:15
+    Source: 'core-models/src/core/num/mod.rs', lines 615:0-615:15
     Visibility: public -/
 @[reducible]
 def num.i16 := Unit
 
 /-- [core_models::num::i32]
-    Source: 'core-models/src/core/num/mod.rs', lines 606:0-606:15
+    Source: 'core-models/src/core/num/mod.rs', lines 618:0-618:15
     Visibility: public -/
 @[reducible]
 def num.i32 := Unit
 
 /-- [core_models::num::i64]
-    Source: 'core-models/src/core/num/mod.rs', lines 609:0-609:15
+    Source: 'core-models/src/core/num/mod.rs', lines 621:0-621:15
     Visibility: public -/
 @[reducible]
 def num.i64 := Unit
 
 /-- [core_models::num::i128]
-    Source: 'core-models/src/core/num/mod.rs', lines 612:0-612:16
+    Source: 'core-models/src/core/num/mod.rs', lines 624:0-624:16
     Visibility: public -/
 @[reducible]
 def num.i128 := Unit
 
 /-- [core_models::num::isize]
-    Source: 'core-models/src/core/num/mod.rs', lines 615:0-615:17
+    Source: 'core-models/src/core/num/mod.rs', lines 627:0-627:17
     Visibility: public -/
 @[reducible]
 def num.isize := Unit
 
 /-- [core_models::num::{core_models::num::u8}::to_le_bytes::{closure}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 631:0-637:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 222:54-225:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 643:0-649:1 -/
 @[reducible]
 def num.U8.to_le_bytes.closure := Std.U8
 
 /-- [core_models::num::{core_models::num::u16}::to_le_bytes::{closure}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 639:0-645:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 222:54-225:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 651:0-657:1 -/
 @[reducible]
 def num.U16.to_le_bytes.closure := Std.U16
 
 /-- [core_models::num::{core_models::num::u32}::to_le_bytes::{closure}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 647:0-653:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 222:54-225:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 659:0-665:1 -/
 @[reducible]
 def num.U32.to_le_bytes.closure := Std.U32
 
 /-- [core_models::num::{core_models::num::u64}::to_le_bytes::{closure}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 655:0-661:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 222:54-225:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 667:0-673:1 -/
 @[reducible]
 def num.U64.to_le_bytes.closure := Std.U64
 
 /-- [core_models::num::{core_models::num::u128}::to_le_bytes::{closure}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 663:0-669:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 222:54-225:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 675:0-681:1 -/
 @[reducible]
 def num.U128.to_le_bytes.closure := Std.U128
 
 /-- [core_models::num::{core_models::num::usize}::to_le_bytes::{closure}]
-    Source: 'core-models/src/core/num/mod.rs', lines 210:54-213:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 671:0-680:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 222:54-225:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 683:0-692:1 -/
 @[reducible]
 def num.Usize.to_le_bytes.closure := Std.Usize
 
 /-- [core_models::num::{core_models::num::i8}::to_le_bytes::{closure}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 682:0-690:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 512:54-516:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 694:0-702:1 -/
 @[reducible]
 def num.I8.to_le_bytes.closure := Std.I8
 
 /-- [core_models::num::{core_models::num::i16}::to_le_bytes::{closure}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 692:0-700:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 512:54-516:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 704:0-712:1 -/
 @[reducible]
 def num.I16.to_le_bytes.closure := Std.I16
 
 /-- [core_models::num::{core_models::num::i32}::to_le_bytes::{closure}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 702:0-710:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 512:54-516:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 714:0-722:1 -/
 @[reducible]
 def num.I32.to_le_bytes.closure := Std.I32
 
 /-- [core_models::num::{core_models::num::i64}::to_le_bytes::{closure}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 712:0-720:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 512:54-516:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 724:0-732:1 -/
 @[reducible]
 def num.I64.to_le_bytes.closure := Std.I64
 
 /-- [core_models::num::{core_models::num::i128}::to_le_bytes::{closure}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 722:0-730:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 512:54-516:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 734:0-742:1 -/
 @[reducible]
 def num.I128.to_le_bytes.closure := Std.I128
 
 /-- [core_models::num::{core_models::num::isize}::to_le_bytes::{closure}]
-    Source: 'core-models/src/core/num/mod.rs', lines 500:54-504:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 732:0-741:1 -/
+    Source: 'core-models/src/core/num/mod.rs', lines 512:54-516:17; this code is generated from a macro invocation at: 'core-models/src/core/num/mod.rs', lines 744:0-753:1 -/
 @[reducible]
 def num.Isize.to_le_bytes.closure := Std.Isize
+
+/-- [core_models::num::niche_types::NonZeroI128Inner]
+    Source: 'core-models/src/core/num/niche_types.rs', lines 14:8-14:42; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
+    Visibility: public -/
+@[reducible]
+def num.niche_types.NonZeroI128Inner := Std.I128
+
+/-- [core_models::num::niche_types::NonZeroI16Inner]
+    Source: 'core-models/src/core/num/niche_types.rs', lines 14:8-14:42; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
+    Visibility: public -/
+@[reducible]
+def num.niche_types.NonZeroI16Inner := Std.I16
+
+/-- [core_models::num::niche_types::NonZeroI32Inner]
+    Source: 'core-models/src/core/num/niche_types.rs', lines 14:8-14:42; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
+    Visibility: public -/
+@[reducible]
+def num.niche_types.NonZeroI32Inner := Std.I32
+
+/-- [core_models::num::niche_types::NonZeroI64Inner]
+    Source: 'core-models/src/core/num/niche_types.rs', lines 14:8-14:42; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
+    Visibility: public -/
+@[reducible]
+def num.niche_types.NonZeroI64Inner := Std.I64
+
+/-- [core_models::num::niche_types::NonZeroI8Inner]
+    Source: 'core-models/src/core/num/niche_types.rs', lines 14:8-14:42; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
+    Visibility: public -/
+@[reducible]
+def num.niche_types.NonZeroI8Inner := Std.I8
+
+/-- [core_models::num::niche_types::NonZeroIsizeInner]
+    Source: 'core-models/src/core/num/niche_types.rs', lines 14:8-14:42; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
+    Visibility: public -/
+@[reducible]
+def num.niche_types.NonZeroIsizeInner := Std.Isize
+
+/-- [core_models::num::niche_types::NonZeroU128Inner]
+    Source: 'core-models/src/core/num/niche_types.rs', lines 14:8-14:42; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
+    Visibility: public -/
+@[reducible]
+def num.niche_types.NonZeroU128Inner := Std.U128
+
+/-- [core_models::num::niche_types::NonZeroU16Inner]
+    Source: 'core-models/src/core/num/niche_types.rs', lines 14:8-14:42; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
+    Visibility: public -/
+@[reducible]
+def num.niche_types.NonZeroU16Inner := Std.U16
+
+/-- [core_models::num::niche_types::NonZeroU32Inner]
+    Source: 'core-models/src/core/num/niche_types.rs', lines 14:8-14:42; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
+    Visibility: public -/
+@[reducible]
+def num.niche_types.NonZeroU32Inner := Std.U32
+
+/-- [core_models::num::niche_types::NonZeroU64Inner]
+    Source: 'core-models/src/core/num/niche_types.rs', lines 14:8-14:42; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
+    Visibility: public -/
+@[reducible]
+def num.niche_types.NonZeroU64Inner := Std.U64
+
+/-- [core_models::num::niche_types::NonZeroU8Inner]
+    Source: 'core-models/src/core/num/niche_types.rs', lines 14:8-14:42; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
+    Visibility: public -/
+@[reducible]
+def num.niche_types.NonZeroU8Inner := Std.U8
+
+/-- [core_models::num::niche_types::NonZeroUsizeInner]
+    Source: 'core-models/src/core/num/niche_types.rs', lines 14:8-14:42; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
+    Visibility: public -/
+@[reducible]
+def num.niche_types.NonZeroUsizeInner := Std.Usize
+
+/-- Trait declaration: [core_models::num::nonzero::ZeroablePrimitive]
+    Source: 'core-models/src/core/num/nonzero.rs', lines 15:0-32:1
+    Visibility: public -/
+structure num.nonzero.ZeroablePrimitive (Self : Type _) (Self_NonZeroInner :
+  Type _) where
+  markerCopyInst : marker.Copy Self
+  to_inner : Self → RustM (option.Option Self_NonZeroInner)
+  to_inner_unchecked : Self → RustM Self_NonZeroInner
+  from_inner : Self_NonZeroInner → RustM Self
+  from_inner_ref : Self_NonZeroInner → RustM Self
+
+/-- [core_models::num::nonzero::NonZero]
+    Source: 'core-models/src/core/num/nonzero.rs', lines 70:0-70:58
+    Visibility: public -/
+@[reducible]
+def num.nonzero.NonZero (T : Type _) (Clause0_NonZeroInner : Type _) :=
+  Clause0_NonZeroInner
+
+/-- Trait declaration: [core_models::ops::arith::Div]
+    Source: 'core-models/src/core/ops.rs', lines 18:4-21:5
+    Visibility: public -/
+structure ops.arith.Div (Self : Type _) (Rhs : Type _) (Self_Output : Type _)
+  where
+  div : Self → Rhs → RustM Self_Output
+
+/-- Trait declaration: [core_models::ops::arith::Rem]
+    Source: 'core-models/src/core/ops.rs', lines 28:4-31:5
+    Visibility: public -/
+structure ops.arith.Rem (Self : Type _) (Rhs : Type _) (Self_Output : Type _)
+  where
+  rem : Self → Rhs → RustM Self_Output
 
 /-- Trait declaration: [core_models::ops::arith::Add]
     Source: 'core-models/src/core/ops.rs', lines 3:4-6:5
@@ -864,25 +968,11 @@ structure ops.arith.Mul (Self : Type _) (Rhs : Type _) (Self_Output : Type _)
   where
   mul : Self → Rhs → RustM Self_Output
 
-/-- Trait declaration: [core_models::ops::arith::Div]
-    Source: 'core-models/src/core/ops.rs', lines 18:4-21:5
-    Visibility: public -/
-structure ops.arith.Div (Self : Type _) (Rhs : Type _) (Self_Output : Type _)
-  where
-  div : Self → Rhs → RustM Self_Output
-
 /-- Trait declaration: [core_models::ops::arith::Neg]
     Source: 'core-models/src/core/ops.rs', lines 23:4-26:5
     Visibility: public -/
 structure ops.arith.Neg (Self : Type _) (Self_Output : Type _) where
   neg : Self → RustM Self_Output
-
-/-- Trait declaration: [core_models::ops::arith::Rem]
-    Source: 'core-models/src/core/ops.rs', lines 28:4-31:5
-    Visibility: public -/
-structure ops.arith.Rem (Self : Type _) (Rhs : Type _) (Self_Output : Type _)
-  where
-  rem : Self → Rhs → RustM Self_Output
 
 /-- Trait declaration: [core_models::ops::arith::AddAssign]
     Source: 'core-models/src/core/ops.rs', lines 33:4-35:5
