@@ -26,10 +26,19 @@ Lean backend and library:
  - Update aeneas to `build-cfd79c8` and charon to `nightly-2026.12.03`, which
    move to Lean v4.36.0 and Rust nightly-2026-11-25
 
+Changes to the OCaml engine:
+ - Breaking: `while` loops whose condition has side effects, such as
+   `while f(&mut x)` or `while f()?`, are rejected (#2337)
+
 ### Fixed
 
 F* backend and library:
  - Non-ASCII `char` literals are no longer extracted as their first UTF-8 byte (#2396)
+
+Changes to the OCaml engine:
+ - Evaluate the right operand of `&&` and `||` only when needed (#2336, #2375)
+ - Evaluate the `let`s of a `while` condition at each iteration
+ - A `return` in a closure inside a loop no longer exits the enclosing function
 
 ## [0.5.0] - 2026-11-09
 
