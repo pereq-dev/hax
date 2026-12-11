@@ -916,18 +916,17 @@ def num.niche_types.NonZeroU8Inner := Std.U8
 def num.niche_types.NonZeroUsizeInner := Std.Usize
 
 /-- Trait declaration: [core_models::num::nonzero::ZeroablePrimitive]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 15:0-32:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 15:0-30:1
     Visibility: public -/
 structure num.nonzero.ZeroablePrimitive (Self : Type _) (Self_NonZeroInner :
   Type _) where
   markerCopyInst : marker.Copy Self
   to_inner : Self → RustM (option.Option Self_NonZeroInner)
-  to_inner_unchecked : Self → RustM Self_NonZeroInner
   from_inner : Self_NonZeroInner → RustM Self
   from_inner_ref : Self_NonZeroInner → RustM Self
 
 /-- [core_models::num::nonzero::NonZero]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 70:0-70:58
+    Source: 'core-models/src/core/num/nonzero.rs', lines 65:0-65:58
     Visibility: public -/
 @[reducible]
 def num.nonzero.NonZero (T : Type _) (Clause0_NonZeroInner : Type _) :=

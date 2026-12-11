@@ -34,7 +34,7 @@ macro_rules! nonzero_inner {
 
             #[hax_lib::requires(val != 0)]
             pub fn new_unchecked(val: $int) -> Self {
-                $Name(val)
+                Self::new(val).unwrap()
             }
 
             pub fn as_inner(self) -> $int {
@@ -70,6 +70,13 @@ mod tests {
                 #[test]
                 fn [<test_ $Name:snake _zero>]() {
                     assert!(super::$Name::new(0).is_none());
+                }
+
+                // UB in core; the model panics instead.
+                #[test]
+                #[should_panic]
+                fn [<test_ $Name:snake _new_unchecked_zero_panics>]() {
+                    let _ = super::$Name::new_unchecked(0);
                 }
 
                 proptest! {

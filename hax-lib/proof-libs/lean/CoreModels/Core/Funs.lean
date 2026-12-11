@@ -12904,7 +12904,8 @@ def num.niche_types.NonZeroI128Inner.new
     Visibility: public -/
 def num.niche_types.NonZeroI128Inner.new_unchecked
   (val : Std.I128) : RustM num.niche_types.NonZeroI128Inner := do
-  ok val
+  let o ← num.niche_types.NonZeroI128Inner.new val
+  option.Option.unwrap o
 
 /-- [core_models::num::niche_types::{core_models::num::niche_types::NonZeroI16Inner}::as_inner]:
     Source: 'core-models/src/core/num/niche_types.rs', lines 40:12-42:13; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
@@ -12927,7 +12928,8 @@ def num.niche_types.NonZeroI16Inner.new
     Visibility: public -/
 def num.niche_types.NonZeroI16Inner.new_unchecked
   (val : Std.I16) : RustM num.niche_types.NonZeroI16Inner := do
-  ok val
+  let o ← num.niche_types.NonZeroI16Inner.new val
+  option.Option.unwrap o
 
 /-- [core_models::num::niche_types::{core_models::num::niche_types::NonZeroI32Inner}::as_inner]:
     Source: 'core-models/src/core/num/niche_types.rs', lines 40:12-42:13; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
@@ -12950,7 +12952,8 @@ def num.niche_types.NonZeroI32Inner.new
     Visibility: public -/
 def num.niche_types.NonZeroI32Inner.new_unchecked
   (val : Std.I32) : RustM num.niche_types.NonZeroI32Inner := do
-  ok val
+  let o ← num.niche_types.NonZeroI32Inner.new val
+  option.Option.unwrap o
 
 /-- [core_models::num::niche_types::{core_models::num::niche_types::NonZeroI64Inner}::as_inner]:
     Source: 'core-models/src/core/num/niche_types.rs', lines 40:12-42:13; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
@@ -12973,7 +12976,8 @@ def num.niche_types.NonZeroI64Inner.new
     Visibility: public -/
 def num.niche_types.NonZeroI64Inner.new_unchecked
   (val : Std.I64) : RustM num.niche_types.NonZeroI64Inner := do
-  ok val
+  let o ← num.niche_types.NonZeroI64Inner.new val
+  option.Option.unwrap o
 
 /-- [core_models::num::niche_types::{core_models::num::niche_types::NonZeroI8Inner}::as_inner]:
     Source: 'core-models/src/core/num/niche_types.rs', lines 40:12-42:13; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
@@ -12996,7 +13000,8 @@ def num.niche_types.NonZeroI8Inner.new
     Visibility: public -/
 def num.niche_types.NonZeroI8Inner.new_unchecked
   (val : Std.I8) : RustM num.niche_types.NonZeroI8Inner := do
-  ok val
+  let o ← num.niche_types.NonZeroI8Inner.new val
+  option.Option.unwrap o
 
 /-- [core_models::num::niche_types::{core_models::num::niche_types::NonZeroIsizeInner}::as_inner]:
     Source: 'core-models/src/core/num/niche_types.rs', lines 40:12-42:13; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
@@ -13021,7 +13026,8 @@ def num.niche_types.NonZeroIsizeInner.new
     Visibility: public -/
 def num.niche_types.NonZeroIsizeInner.new_unchecked
   (val : Std.Isize) : RustM num.niche_types.NonZeroIsizeInner := do
-  ok val
+  let o ← num.niche_types.NonZeroIsizeInner.new val
+  option.Option.unwrap o
 
 /-- [core_models::num::niche_types::{core_models::num::niche_types::NonZeroU128Inner}::as_inner]:
     Source: 'core-models/src/core/num/niche_types.rs', lines 40:12-42:13; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
@@ -13046,7 +13052,8 @@ def num.niche_types.NonZeroU128Inner.new
     Visibility: public -/
 def num.niche_types.NonZeroU128Inner.new_unchecked
   (val : Std.U128) : RustM num.niche_types.NonZeroU128Inner := do
-  ok val
+  let o ← num.niche_types.NonZeroU128Inner.new val
+  option.Option.unwrap o
 
 /-- [core_models::num::niche_types::{core_models::num::niche_types::NonZeroU16Inner}::as_inner]:
     Source: 'core-models/src/core/num/niche_types.rs', lines 40:12-42:13; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
@@ -13069,7 +13076,8 @@ def num.niche_types.NonZeroU16Inner.new
     Visibility: public -/
 def num.niche_types.NonZeroU16Inner.new_unchecked
   (val : Std.U16) : RustM num.niche_types.NonZeroU16Inner := do
-  ok val
+  let o ← num.niche_types.NonZeroU16Inner.new val
+  option.Option.unwrap o
 
 /-- [core_models::num::niche_types::{core_models::num::niche_types::NonZeroU32Inner}::as_inner]:
     Source: 'core-models/src/core/num/niche_types.rs', lines 40:12-42:13; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
@@ -13092,7 +13100,8 @@ def num.niche_types.NonZeroU32Inner.new
     Visibility: public -/
 def num.niche_types.NonZeroU32Inner.new_unchecked
   (val : Std.U32) : RustM num.niche_types.NonZeroU32Inner := do
-  ok val
+  let o ← num.niche_types.NonZeroU32Inner.new val
+  option.Option.unwrap o
 
 /-- [core_models::num::niche_types::{core_models::num::niche_types::NonZeroU64Inner}::as_inner]:
     Source: 'core-models/src/core/num/niche_types.rs', lines 40:12-42:13; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
@@ -13115,7 +13124,8 @@ def num.niche_types.NonZeroU64Inner.new
     Visibility: public -/
 def num.niche_types.NonZeroU64Inner.new_unchecked
   (val : Std.U64) : RustM num.niche_types.NonZeroU64Inner := do
-  ok val
+  let o ← num.niche_types.NonZeroU64Inner.new val
+  option.Option.unwrap o
 
 /-- [core_models::num::niche_types::{core_models::num::niche_types::NonZeroU8Inner}::as_inner]:
     Source: 'core-models/src/core/num/niche_types.rs', lines 40:12-42:13; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
@@ -13138,7 +13148,8 @@ def num.niche_types.NonZeroU8Inner.new
     Visibility: public -/
 def num.niche_types.NonZeroU8Inner.new_unchecked
   (val : Std.U8) : RustM num.niche_types.NonZeroU8Inner := do
-  ok val
+  let o ← num.niche_types.NonZeroU8Inner.new val
+  option.Option.unwrap o
 
 /-- [core_models::num::niche_types::{core_models::num::niche_types::NonZeroUsizeInner}::as_inner]:
     Source: 'core-models/src/core/num/niche_types.rs', lines 40:12-42:13; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
@@ -13163,7 +13174,8 @@ def num.niche_types.NonZeroUsizeInner.new
     Visibility: public -/
 def num.niche_types.NonZeroUsizeInner.new_unchecked
   (val : Std.Usize) : RustM num.niche_types.NonZeroUsizeInner := do
-  ok val
+  let o ← num.niche_types.NonZeroUsizeInner.new val
+  option.Option.unwrap o
 
 /-- [core_models::num::niche_types::{impl core_models::clone::Clone for core_models::num::niche_types::NonZeroI128Inner}::clone]:
     Source: 'core-models/src/core/num/niche_types.rs', lines 17:12-19:13; this code is generated from a macro invocation at: 'core-models/src/core/num/niche_types.rs', lines 47:0-60:1
@@ -13493,16 +13505,8 @@ def num.niche_types.NonZeroUsizeInner.Insts.CoreMarkerCopy : marker.Copy
     num.niche_types.NonZeroUsizeInner.Insts.CoreCloneClone
 }
 
-/-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI128Inner> for i128}::to_inner_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 41:12-43:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
-    Visibility: public -/
-def
-  I128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI128Inner.to_inner_unchecked
-  (self : Std.I128) : RustM num.niche_types.NonZeroI128Inner := do
-  ok self
-
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI128Inner> for i128}::to_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 38:12-40:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 36:12-38:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def I128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI128Inner.to_inner
   (self : Std.I128) :
@@ -13511,7 +13515,7 @@ def I128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI128Inner.to_inner
   num.niche_types.NonZeroI128Inner.new self
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI128Inner> for i128}::from_inner_ref]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 47:12-49:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 42:12-44:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   I128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI128Inner.from_inner_ref
@@ -13519,7 +13523,7 @@ def
   ok x
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI128Inner> for i128}::from_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   I128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI128Inner.from_inner
@@ -13527,31 +13531,21 @@ def
   num.niche_types.NonZeroI128Inner.as_inner x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI128Inner> for i128}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 36:8-50:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 34:8-45:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1 -/
 @[reducible]
 def I128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI128Inner :
   num.nonzero.ZeroablePrimitive Std.I128 num.niche_types.NonZeroI128Inner := {
   markerCopyInst := I128.Insts.CoreMarkerCopy
   to_inner :=
     I128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI128Inner.to_inner
-  to_inner_unchecked :=
-    I128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI128Inner.to_inner_unchecked
   from_inner :=
     I128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI128Inner.from_inner
   from_inner_ref :=
     I128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI128Inner.from_inner_ref
 }
 
-/-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI16Inner> for i16}::to_inner_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 41:12-43:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
-    Visibility: public -/
-def
-  I16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI16Inner.to_inner_unchecked
-  (self : Std.I16) : RustM num.niche_types.NonZeroI16Inner := do
-  ok self
-
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI16Inner> for i16}::to_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 38:12-40:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 36:12-38:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def I16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI16Inner.to_inner
   (self : Std.I16) :
@@ -13560,7 +13554,7 @@ def I16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI16Inner.to_inner
   num.niche_types.NonZeroI16Inner.new self
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI16Inner> for i16}::from_inner_ref]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 47:12-49:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 42:12-44:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   I16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI16Inner.from_inner_ref
@@ -13568,38 +13562,28 @@ def
   ok x
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI16Inner> for i16}::from_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def I16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI16Inner.from_inner
   (x : num.niche_types.NonZeroI16Inner) : RustM Std.I16 := do
   num.niche_types.NonZeroI16Inner.as_inner x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI16Inner> for i16}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 36:8-50:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 34:8-45:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1 -/
 @[reducible]
 def I16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI16Inner :
   num.nonzero.ZeroablePrimitive Std.I16 num.niche_types.NonZeroI16Inner := {
   markerCopyInst := I16.Insts.CoreMarkerCopy
   to_inner :=
     I16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI16Inner.to_inner
-  to_inner_unchecked :=
-    I16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI16Inner.to_inner_unchecked
   from_inner :=
     I16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI16Inner.from_inner
   from_inner_ref :=
     I16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI16Inner.from_inner_ref
 }
 
-/-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI32Inner> for i32}::to_inner_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 41:12-43:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
-    Visibility: public -/
-def
-  I32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI32Inner.to_inner_unchecked
-  (self : Std.I32) : RustM num.niche_types.NonZeroI32Inner := do
-  ok self
-
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI32Inner> for i32}::to_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 38:12-40:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 36:12-38:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def I32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI32Inner.to_inner
   (self : Std.I32) :
@@ -13608,7 +13592,7 @@ def I32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI32Inner.to_inner
   num.niche_types.NonZeroI32Inner.new self
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI32Inner> for i32}::from_inner_ref]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 47:12-49:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 42:12-44:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   I32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI32Inner.from_inner_ref
@@ -13616,38 +13600,28 @@ def
   ok x
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI32Inner> for i32}::from_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def I32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI32Inner.from_inner
   (x : num.niche_types.NonZeroI32Inner) : RustM Std.I32 := do
   num.niche_types.NonZeroI32Inner.as_inner x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI32Inner> for i32}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 36:8-50:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 34:8-45:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1 -/
 @[reducible]
 def I32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI32Inner :
   num.nonzero.ZeroablePrimitive Std.I32 num.niche_types.NonZeroI32Inner := {
   markerCopyInst := I32.Insts.CoreMarkerCopy
   to_inner :=
     I32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI32Inner.to_inner
-  to_inner_unchecked :=
-    I32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI32Inner.to_inner_unchecked
   from_inner :=
     I32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI32Inner.from_inner
   from_inner_ref :=
     I32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI32Inner.from_inner_ref
 }
 
-/-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI64Inner> for i64}::to_inner_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 41:12-43:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
-    Visibility: public -/
-def
-  I64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI64Inner.to_inner_unchecked
-  (self : Std.I64) : RustM num.niche_types.NonZeroI64Inner := do
-  ok self
-
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI64Inner> for i64}::to_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 38:12-40:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 36:12-38:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def I64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI64Inner.to_inner
   (self : Std.I64) :
@@ -13656,7 +13630,7 @@ def I64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI64Inner.to_inner
   num.niche_types.NonZeroI64Inner.new self
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI64Inner> for i64}::from_inner_ref]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 47:12-49:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 42:12-44:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   I64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI64Inner.from_inner_ref
@@ -13664,45 +13638,35 @@ def
   ok x
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI64Inner> for i64}::from_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def I64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI64Inner.from_inner
   (x : num.niche_types.NonZeroI64Inner) : RustM Std.I64 := do
   num.niche_types.NonZeroI64Inner.as_inner x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI64Inner> for i64}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 36:8-50:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 34:8-45:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1 -/
 @[reducible]
 def I64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI64Inner :
   num.nonzero.ZeroablePrimitive Std.I64 num.niche_types.NonZeroI64Inner := {
   markerCopyInst := I64.Insts.CoreMarkerCopy
   to_inner :=
     I64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI64Inner.to_inner
-  to_inner_unchecked :=
-    I64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI64Inner.to_inner_unchecked
   from_inner :=
     I64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI64Inner.from_inner
   from_inner_ref :=
     I64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI64Inner.from_inner_ref
 }
 
-/-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI8Inner> for i8}::to_inner_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 41:12-43:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
-    Visibility: public -/
-def
-  I8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI8Inner.to_inner_unchecked
-  (self : Std.I8) : RustM num.niche_types.NonZeroI8Inner := do
-  ok self
-
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI8Inner> for i8}::to_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 38:12-40:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 36:12-38:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def I8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI8Inner.to_inner
   (self : Std.I8) : RustM (option.Option num.niche_types.NonZeroI8Inner) := do
   num.niche_types.NonZeroI8Inner.new self
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI8Inner> for i8}::from_inner_ref]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 47:12-49:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 42:12-44:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   I8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI8Inner.from_inner_ref
@@ -13710,38 +13674,28 @@ def
   ok x
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI8Inner> for i8}::from_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def I8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI8Inner.from_inner
   (x : num.niche_types.NonZeroI8Inner) : RustM Std.I8 := do
   num.niche_types.NonZeroI8Inner.as_inner x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroI8Inner> for i8}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 36:8-50:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 34:8-45:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1 -/
 @[reducible]
 def I8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI8Inner :
   num.nonzero.ZeroablePrimitive Std.I8 num.niche_types.NonZeroI8Inner := {
   markerCopyInst := I8.Insts.CoreMarkerCopy
   to_inner :=
     I8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI8Inner.to_inner
-  to_inner_unchecked :=
-    I8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI8Inner.to_inner_unchecked
   from_inner :=
     I8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI8Inner.from_inner
   from_inner_ref :=
     I8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroI8Inner.from_inner_ref
 }
 
-/-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroIsizeInner> for isize}::to_inner_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 41:12-43:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
-    Visibility: public -/
-def
-  Isize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroIsizeInner.to_inner_unchecked
-  (self : Std.Isize) : RustM num.niche_types.NonZeroIsizeInner := do
-  ok self
-
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroIsizeInner> for isize}::to_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 38:12-40:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 36:12-38:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   Isize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroIsizeInner.to_inner
@@ -13751,7 +13705,7 @@ def
   num.niche_types.NonZeroIsizeInner.new self
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroIsizeInner> for isize}::from_inner_ref]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 47:12-49:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 42:12-44:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   Isize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroIsizeInner.from_inner_ref
@@ -13759,7 +13713,7 @@ def
   ok x
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroIsizeInner> for isize}::from_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   Isize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroIsizeInner.from_inner
@@ -13767,7 +13721,7 @@ def
   num.niche_types.NonZeroIsizeInner.as_inner x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroIsizeInner> for isize}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 36:8-50:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 34:8-45:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1 -/
 @[reducible]
 def Isize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroIsizeInner :
   num.nonzero.ZeroablePrimitive Std.Isize num.niche_types.NonZeroIsizeInner
@@ -13775,24 +13729,14 @@ def Isize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroIsizeInner :
   markerCopyInst := Isize.Insts.CoreMarkerCopy
   to_inner :=
     Isize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroIsizeInner.to_inner
-  to_inner_unchecked :=
-    Isize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroIsizeInner.to_inner_unchecked
   from_inner :=
     Isize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroIsizeInner.from_inner
   from_inner_ref :=
     Isize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroIsizeInner.from_inner_ref
 }
 
-/-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU128Inner> for u128}::to_inner_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 41:12-43:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
-    Visibility: public -/
-def
-  U128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU128Inner.to_inner_unchecked
-  (self : Std.U128) : RustM num.niche_types.NonZeroU128Inner := do
-  ok self
-
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU128Inner> for u128}::to_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 38:12-40:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 36:12-38:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def U128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU128Inner.to_inner
   (self : Std.U128) :
@@ -13801,7 +13745,7 @@ def U128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU128Inner.to_inner
   num.niche_types.NonZeroU128Inner.new self
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU128Inner> for u128}::from_inner_ref]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 47:12-49:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 42:12-44:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   U128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU128Inner.from_inner_ref
@@ -13809,7 +13753,7 @@ def
   ok x
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU128Inner> for u128}::from_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   U128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU128Inner.from_inner
@@ -13817,31 +13761,21 @@ def
   num.niche_types.NonZeroU128Inner.as_inner x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU128Inner> for u128}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 36:8-50:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 34:8-45:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1 -/
 @[reducible]
 def U128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU128Inner :
   num.nonzero.ZeroablePrimitive Std.U128 num.niche_types.NonZeroU128Inner := {
   markerCopyInst := U128.Insts.CoreMarkerCopy
   to_inner :=
     U128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU128Inner.to_inner
-  to_inner_unchecked :=
-    U128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU128Inner.to_inner_unchecked
   from_inner :=
     U128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU128Inner.from_inner
   from_inner_ref :=
     U128.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU128Inner.from_inner_ref
 }
 
-/-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU16Inner> for u16}::to_inner_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 41:12-43:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
-    Visibility: public -/
-def
-  U16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU16Inner.to_inner_unchecked
-  (self : Std.U16) : RustM num.niche_types.NonZeroU16Inner := do
-  ok self
-
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU16Inner> for u16}::to_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 38:12-40:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 36:12-38:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def U16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU16Inner.to_inner
   (self : Std.U16) :
@@ -13850,7 +13784,7 @@ def U16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU16Inner.to_inner
   num.niche_types.NonZeroU16Inner.new self
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU16Inner> for u16}::from_inner_ref]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 47:12-49:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 42:12-44:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   U16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU16Inner.from_inner_ref
@@ -13858,38 +13792,28 @@ def
   ok x
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU16Inner> for u16}::from_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def U16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU16Inner.from_inner
   (x : num.niche_types.NonZeroU16Inner) : RustM Std.U16 := do
   num.niche_types.NonZeroU16Inner.as_inner x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU16Inner> for u16}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 36:8-50:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 34:8-45:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1 -/
 @[reducible]
 def U16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU16Inner :
   num.nonzero.ZeroablePrimitive Std.U16 num.niche_types.NonZeroU16Inner := {
   markerCopyInst := U16.Insts.CoreMarkerCopy
   to_inner :=
     U16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU16Inner.to_inner
-  to_inner_unchecked :=
-    U16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU16Inner.to_inner_unchecked
   from_inner :=
     U16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU16Inner.from_inner
   from_inner_ref :=
     U16.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU16Inner.from_inner_ref
 }
 
-/-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU32Inner> for u32}::to_inner_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 41:12-43:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
-    Visibility: public -/
-def
-  U32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU32Inner.to_inner_unchecked
-  (self : Std.U32) : RustM num.niche_types.NonZeroU32Inner := do
-  ok self
-
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU32Inner> for u32}::to_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 38:12-40:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 36:12-38:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def U32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU32Inner.to_inner
   (self : Std.U32) :
@@ -13898,7 +13822,7 @@ def U32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU32Inner.to_inner
   num.niche_types.NonZeroU32Inner.new self
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU32Inner> for u32}::from_inner_ref]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 47:12-49:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 42:12-44:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   U32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU32Inner.from_inner_ref
@@ -13906,38 +13830,28 @@ def
   ok x
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU32Inner> for u32}::from_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def U32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU32Inner.from_inner
   (x : num.niche_types.NonZeroU32Inner) : RustM Std.U32 := do
   num.niche_types.NonZeroU32Inner.as_inner x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU32Inner> for u32}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 36:8-50:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 34:8-45:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1 -/
 @[reducible]
 def U32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU32Inner :
   num.nonzero.ZeroablePrimitive Std.U32 num.niche_types.NonZeroU32Inner := {
   markerCopyInst := U32.Insts.CoreMarkerCopy
   to_inner :=
     U32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU32Inner.to_inner
-  to_inner_unchecked :=
-    U32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU32Inner.to_inner_unchecked
   from_inner :=
     U32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU32Inner.from_inner
   from_inner_ref :=
     U32.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU32Inner.from_inner_ref
 }
 
-/-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU64Inner> for u64}::to_inner_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 41:12-43:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
-    Visibility: public -/
-def
-  U64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU64Inner.to_inner_unchecked
-  (self : Std.U64) : RustM num.niche_types.NonZeroU64Inner := do
-  ok self
-
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU64Inner> for u64}::to_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 38:12-40:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 36:12-38:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def U64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU64Inner.to_inner
   (self : Std.U64) :
@@ -13946,7 +13860,7 @@ def U64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU64Inner.to_inner
   num.niche_types.NonZeroU64Inner.new self
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU64Inner> for u64}::from_inner_ref]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 47:12-49:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 42:12-44:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   U64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU64Inner.from_inner_ref
@@ -13954,45 +13868,35 @@ def
   ok x
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU64Inner> for u64}::from_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def U64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU64Inner.from_inner
   (x : num.niche_types.NonZeroU64Inner) : RustM Std.U64 := do
   num.niche_types.NonZeroU64Inner.as_inner x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU64Inner> for u64}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 36:8-50:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 34:8-45:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1 -/
 @[reducible]
 def U64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU64Inner :
   num.nonzero.ZeroablePrimitive Std.U64 num.niche_types.NonZeroU64Inner := {
   markerCopyInst := U64.Insts.CoreMarkerCopy
   to_inner :=
     U64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU64Inner.to_inner
-  to_inner_unchecked :=
-    U64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU64Inner.to_inner_unchecked
   from_inner :=
     U64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU64Inner.from_inner
   from_inner_ref :=
     U64.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU64Inner.from_inner_ref
 }
 
-/-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU8Inner> for u8}::to_inner_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 41:12-43:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
-    Visibility: public -/
-def
-  U8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU8Inner.to_inner_unchecked
-  (self : Std.U8) : RustM num.niche_types.NonZeroU8Inner := do
-  ok self
-
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU8Inner> for u8}::to_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 38:12-40:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 36:12-38:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def U8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU8Inner.to_inner
   (self : Std.U8) : RustM (option.Option num.niche_types.NonZeroU8Inner) := do
   num.niche_types.NonZeroU8Inner.new self
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU8Inner> for u8}::from_inner_ref]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 47:12-49:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 42:12-44:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   U8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU8Inner.from_inner_ref
@@ -14000,38 +13904,28 @@ def
   ok x
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU8Inner> for u8}::from_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def U8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU8Inner.from_inner
   (x : num.niche_types.NonZeroU8Inner) : RustM Std.U8 := do
   num.niche_types.NonZeroU8Inner.as_inner x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroU8Inner> for u8}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 36:8-50:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 34:8-45:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1 -/
 @[reducible]
 def U8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU8Inner :
   num.nonzero.ZeroablePrimitive Std.U8 num.niche_types.NonZeroU8Inner := {
   markerCopyInst := U8.Insts.CoreMarkerCopy
   to_inner :=
     U8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU8Inner.to_inner
-  to_inner_unchecked :=
-    U8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU8Inner.to_inner_unchecked
   from_inner :=
     U8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU8Inner.from_inner
   from_inner_ref :=
     U8.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroU8Inner.from_inner_ref
 }
 
-/-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroUsizeInner> for usize}::to_inner_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 41:12-43:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
-    Visibility: public -/
-def
-  Usize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroUsizeInner.to_inner_unchecked
-  (self : Std.Usize) : RustM num.niche_types.NonZeroUsizeInner := do
-  ok self
-
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroUsizeInner> for usize}::to_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 38:12-40:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 36:12-38:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   Usize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroUsizeInner.to_inner
@@ -14041,7 +13935,7 @@ def
   num.niche_types.NonZeroUsizeInner.new self
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroUsizeInner> for usize}::from_inner_ref]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 47:12-49:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 42:12-44:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   Usize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroUsizeInner.from_inner_ref
@@ -14049,7 +13943,7 @@ def
   ok x
 
 /-- [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroUsizeInner> for usize}::from_inner]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 39:12-41:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1
     Visibility: public -/
 def
   Usize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroUsizeInner.from_inner
@@ -14057,7 +13951,7 @@ def
   num.niche_types.NonZeroUsizeInner.as_inner x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::num::nonzero::ZeroablePrimitive<core_models::num::niche_types::NonZeroUsizeInner> for usize}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 36:8-50:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 54:0-67:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 34:8-45:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 49:0-62:1 -/
 @[reducible]
 def Usize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroUsizeInner :
   num.nonzero.ZeroablePrimitive Std.Usize num.niche_types.NonZeroUsizeInner
@@ -14065,8 +13959,6 @@ def Usize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroUsizeInner :
   markerCopyInst := Usize.Insts.CoreMarkerCopy
   to_inner :=
     Usize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroUsizeInner.to_inner
-  to_inner_unchecked :=
-    Usize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroUsizeInner.to_inner_unchecked
   from_inner :=
     Usize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroUsizeInner.from_inner
   from_inner_ref :=
@@ -14074,7 +13966,7 @@ def Usize.Insts.CoreNumNonzeroZeroablePrimitiveNonZeroUsizeInner :
 }
 
 /-- [core_models::num::nonzero::{impl core_models::clone::Clone for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::clone]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 98:4-100:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 93:4-95:5
     Visibility: public -/
 def num.nonzero.NonZero.Insts.CoreCloneClone.clone
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14085,7 +13977,7 @@ def num.nonzero.NonZero.Insts.CoreCloneClone.clone
   ok self
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::clone::Clone for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 97:0-101:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 92:0-96:1 -/
 @[reducible]
 impl_def num.nonzero.NonZero.Insts.CoreCloneClone {T : Type _}
   {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14098,7 +13990,7 @@ impl_def num.nonzero.NonZero.Insts.CoreCloneClone {T : Type _}
 }
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::marker::Copy for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 103:0-103:64 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 98:0-98:64 -/
 @[reducible]
 def num.nonzero.NonZero.Insts.CoreMarkerCopy {T : Type _}
   {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14109,7 +14001,7 @@ def num.nonzero.NonZero.Insts.CoreMarkerCopy {T : Type _}
 }
 
 /-- [core_models::num::nonzero::{impl core_models::cmp::PartialEq<core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>> for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::ne]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 114:4-116:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 109:4-111:5
     Visibility: public -/
 def num.nonzero.NonZero.Insts.CoreCmpPartialEqNonZero.ne
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14123,7 +14015,7 @@ def num.nonzero.NonZero.Insts.CoreCmpPartialEqNonZero.ne
   cmpPartialEqInst.ne t t1
 
 /-- [core_models::num::nonzero::{impl core_models::cmp::PartialEq<core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>> for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::eq]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 108:4-110:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 103:4-105:5
     Visibility: public -/
 def num.nonzero.NonZero.Insts.CoreCmpPartialEqNonZero.eq
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14137,7 +14029,7 @@ def num.nonzero.NonZero.Insts.CoreCmpPartialEqNonZero.eq
   cmpPartialEqInst.eq t t1
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::cmp::PartialEq<core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>> for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 105:0-117:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 100:0-112:1 -/
 @[reducible]
 def num.nonzero.NonZero.Insts.CoreCmpPartialEqNonZero {T : Type _}
   {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14151,7 +14043,7 @@ def num.nonzero.NonZero.Insts.CoreCmpPartialEqNonZero {T : Type _}
 }
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::cmp::Eq for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 119:0-119:76 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 114:0-114:76 -/
 @[reducible]
 def num.nonzero.NonZero.Insts.CoreCmpEq {T : Type _}
   {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14162,7 +14054,7 @@ def num.nonzero.NonZero.Insts.CoreCmpEq {T : Type _}
 }
 
 /-- [core_models::num::nonzero::{impl core_models::cmp::PartialOrd<core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>> for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::ge]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 140:4-142:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 135:4-137:5
     Visibility: public -/
 def num.nonzero.NonZero.Insts.CoreCmpPartialOrdNonZero.ge
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14176,7 +14068,7 @@ def num.nonzero.NonZero.Insts.CoreCmpPartialOrdNonZero.ge
   cmpPartialOrdInst.ge t t1
 
 /-- [core_models::num::nonzero::{impl core_models::cmp::PartialOrd<core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>> for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::gt]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 136:4-138:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 131:4-133:5
     Visibility: public -/
 def num.nonzero.NonZero.Insts.CoreCmpPartialOrdNonZero.gt
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14190,7 +14082,7 @@ def num.nonzero.NonZero.Insts.CoreCmpPartialOrdNonZero.gt
   cmpPartialOrdInst.gt t t1
 
 /-- [core_models::num::nonzero::{impl core_models::cmp::PartialOrd<core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>> for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::le]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 132:4-134:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 127:4-129:5
     Visibility: public -/
 def num.nonzero.NonZero.Insts.CoreCmpPartialOrdNonZero.le
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14204,7 +14096,7 @@ def num.nonzero.NonZero.Insts.CoreCmpPartialOrdNonZero.le
   cmpPartialOrdInst.le t t1
 
 /-- [core_models::num::nonzero::{impl core_models::cmp::PartialOrd<core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>> for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::lt]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 128:4-130:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 123:4-125:5
     Visibility: public -/
 def num.nonzero.NonZero.Insts.CoreCmpPartialOrdNonZero.lt
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14218,7 +14110,7 @@ def num.nonzero.NonZero.Insts.CoreCmpPartialOrdNonZero.lt
   cmpPartialOrdInst.lt t t1
 
 /-- [core_models::num::nonzero::{impl core_models::cmp::PartialOrd<core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>> for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::partial_cmp]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 124:4-126:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 119:4-121:5
     Visibility: public -/
 def num.nonzero.NonZero.Insts.CoreCmpPartialOrdNonZero.partial_cmp
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14232,7 +14124,7 @@ def num.nonzero.NonZero.Insts.CoreCmpPartialOrdNonZero.partial_cmp
   cmpPartialOrdInst.partial_cmp t t1
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::cmp::PartialOrd<core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>> for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 121:0-143:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 116:0-138:1 -/
 @[reducible]
 def num.nonzero.NonZero.Insts.CoreCmpPartialOrdNonZero {T : Type _}
   {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14255,7 +14147,7 @@ def num.nonzero.NonZero.Insts.CoreCmpPartialOrdNonZero {T : Type _}
 }
 
 /-- [core_models::num::nonzero::{impl core_models::cmp::Ord for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::cmp]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 146:4-148:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 141:4-143:5
     Visibility: public -/
 def num.nonzero.NonZero.Insts.CoreCmpOrd.cmp
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14269,7 +14161,7 @@ def num.nonzero.NonZero.Insts.CoreCmpOrd.cmp
   cmpOrdInst.cmp t t1
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::cmp::Ord for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 145:0-149:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 140:0-144:1 -/
 @[reducible]
 def num.nonzero.NonZero.Insts.CoreCmpOrd {T : Type _}
   {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14284,7 +14176,7 @@ def num.nonzero.NonZero.Insts.CoreCmpOrd {T : Type _}
 }
 
 /-- [core_models::num::nonzero::{impl core_models::hash::Hash for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::hash]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 152:4-154:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 147:4-149:5
     Visibility: public -/
 def num.nonzero.NonZero.Insts.CoreHashHash.hash
   {T : Type _} {H : Type _} {Clause0_NonZeroInner : Type _}
@@ -14298,7 +14190,7 @@ def num.nonzero.NonZero.Insts.CoreHashHash.hash
   hashHashInst.hash hashHasherInst t h
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::hash::Hash for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 151:0-155:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 146:0-150:1 -/
 @[reducible]
 def num.nonzero.NonZero.Insts.CoreHashHash {T : Type _}
   {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14310,7 +14202,7 @@ def num.nonzero.NonZero.Insts.CoreHashHash {T : Type _}
 }
 
 /-- [core_models::num::nonzero::{impl core_models::fmt::Debug for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::fmt]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 158:4-160:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 153:4-155:5
     Visibility: public -/
 def num.nonzero.NonZero.Insts.CoreFmtDebug.fmt
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14323,7 +14215,7 @@ def num.nonzero.NonZero.Insts.CoreFmtDebug.fmt
   fmtDebugInst.fmt t f
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::fmt::Debug for core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 157:0-161:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 152:0-156:1 -/
 @[reducible]
 def num.nonzero.NonZero.Insts.CoreFmtDebug {T : Type _}
   {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14334,7 +14226,7 @@ def num.nonzero.NonZero.Insts.CoreFmtDebug {T : Type _}
 }
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::get]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 186:4-188:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 181:4-183:5
     Visibility: public -/
 def num.nonzero.NonZero.get
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14345,7 +14237,7 @@ def num.nonzero.NonZero.get
   ZeroablePrimitiveInst.from_inner self
 
 /-- [core_models::num::nonzero::{impl core_models::convert::From<core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>> for T}::from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 164:4-166:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 159:4-161:5
     Visibility: public -/
 def convert.FromTNonZero.Blanket.from
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14356,7 +14248,7 @@ def convert.FromTNonZero.Blanket.from
   num.nonzero.NonZero.get ZeroablePrimitiveInst x
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::From<core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>> for T}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 163:0-167:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 158:0-162:1 -/
 @[reducible]
 def convert.FromTNonZero.Blanket {T : Type _} {Clause0_NonZeroInner : Type _}
   (ZeroablePrimitiveInst : num.nonzero.ZeroablePrimitive T
@@ -14366,7 +14258,7 @@ def convert.FromTNonZero.Blanket {T : Type _} {Clause0_NonZeroInner : Type _}
 }
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::new]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 172:4-177:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 167:4-172:5
     Visibility: public -/
 def num.nonzero.NonZero.new
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
@@ -14388,30 +14280,30 @@ def option.Option.is_some
   | option.Option.None => ok false
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<T, Clause0_NonZeroInner>}::new_unchecked]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 181:4-183:5
+    Source: 'core-models/src/core/num/nonzero.rs', lines 176:4-178:5
     Visibility: public -/
 def num.nonzero.NonZero.new_unchecked
   {T : Type _} {Clause0_NonZeroInner : Type _} (ZeroablePrimitiveInst :
   num.nonzero.ZeroablePrimitive T Clause0_NonZeroInner) (n : T) :
   RustM (num.nonzero.NonZero T Clause0_NonZeroInner)
   := do
-  let t ← ZeroablePrimitiveInst.to_inner_unchecked n
-  ok t
+  let o ← num.nonzero.NonZero.new ZeroablePrimitiveInst n
+  option.Option.unwrap o
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::bits]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 201:8-203:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 196:8-198:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 def num.nonzero.NonZeroU128NonZeroU128Inner.bits : RustM Std.U32 := do
   ok core.num.U128.BITS
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::BITS]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 197:8-197:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 192:8-192:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU128NonZeroU128Inner.BITS : RustM Std.U32 :=
   num.nonzero.NonZeroU128NonZeroU128Inner.bits
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::from_raw]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 200:8-202:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 def num.nonzero.NonZeroU128NonZeroU128Inner.from_raw
   (x : Std.U128) :
   RustM (num.nonzero.NonZero Std.U128 num.niche_types.NonZeroU128Inner)
@@ -14419,7 +14311,7 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.from_raw
   ok x
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::MAX]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 260:12-260:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 255:12-255:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU128NonZeroU128Inner.MAX
@@ -14427,7 +14319,7 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.MAX
   num.nonzero.NonZeroU128NonZeroU128Inner.from_raw core.num.U128.MAX
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::MIN]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 257:12-257:52; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 252:12-252:52; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU128NonZeroU128Inner.MIN
@@ -14435,7 +14327,7 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.MIN
   num.nonzero.NonZeroU128NonZeroU128Inner.from_raw 1#u128
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::checked_add]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 263:12-268:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 258:12-263:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU128NonZeroU128Inner.checked_add
   (self : num.nonzero.NonZero Std.U128 num.niche_types.NonZeroU128Inner)
@@ -14454,7 +14346,7 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.checked_add
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::checked_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 229:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-229:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU128NonZeroU128Inner.checked_mul
   (self : num.nonzero.NonZero Std.U128 num.niche_types.NonZeroU128Inner)
@@ -14476,7 +14368,7 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.checked_mul
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::checked_pow]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 242:8-247:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-242:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU128NonZeroU128Inner.checked_pow
   (self : num.nonzero.NonZero Std.U128 num.niche_types.NonZeroU128Inner)
@@ -14495,7 +14387,7 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.checked_pow
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::count_ones]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-226:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 219:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU128NonZeroU128Inner.count_ones
   (self : num.nonzero.NonZero Std.U128 num.niche_types.NonZeroU128Inner) :
@@ -14508,7 +14400,7 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.count_ones
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::ilog2]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 281:12-283:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 276:12-278:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU128NonZeroU128Inner.ilog2
   (self : num.nonzero.NonZero Std.U128 num.niche_types.NonZeroU128Inner) :
@@ -14520,7 +14412,7 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.ilog2
   core.num.U128.ilog2 i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::is_power_of_two]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 276:12-278:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 271:12-273:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU128NonZeroU128Inner.is_power_of_two
   (self : num.nonzero.NonZero Std.U128 num.niche_types.NonZeroU128Inner) :
@@ -14532,7 +14424,7 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.is_power_of_two
   core.num.U128.is_power_of_two i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::leading_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-212:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU128NonZeroU128Inner.leading_zeros
   (self : num.nonzero.NonZero Std.U128 num.niche_types.NonZeroU128Inner) :
@@ -14544,7 +14436,7 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.leading_zeros
   core.num.U128.leading_zeros i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::saturating_add]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 271:12-273:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 266:12-268:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU128NonZeroU128Inner.saturating_add
   (self : num.nonzero.NonZero Std.U128 num.niche_types.NonZeroU128Inner)
@@ -14558,7 +14450,7 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.saturating_add
   num.nonzero.NonZeroU128NonZeroU128Inner.from_raw i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::saturating_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-239:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 232:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU128NonZeroU128Inner.saturating_mul
   (self : num.nonzero.NonZero Std.U128 num.niche_types.NonZeroU128Inner)
@@ -14575,7 +14467,7 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.saturating_mul
   num.nonzero.NonZeroU128NonZeroU128Inner.from_raw i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::trailing_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 215:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-216:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU128NonZeroU128Inner.trailing_zeros
   (self : num.nonzero.NonZero Std.U128 num.niche_types.NonZeroU128Inner) :
@@ -14590,19 +14482,19 @@ def num.nonzero.NonZeroU128NonZeroU128Inner.trailing_zeros
   core.num.U128.count_ones i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::bits]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 201:8-203:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 196:8-198:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 def num.nonzero.NonZeroU16NonZeroU16Inner.bits : RustM Std.U32 := do
   ok core.num.U16.BITS
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::BITS]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 197:8-197:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 192:8-192:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU16NonZeroU16Inner.BITS : RustM Std.U32 :=
   num.nonzero.NonZeroU16NonZeroU16Inner.bits
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::from_raw]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 200:8-202:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 def num.nonzero.NonZeroU16NonZeroU16Inner.from_raw
   (x : Std.U16) :
   RustM (num.nonzero.NonZero Std.U16 num.niche_types.NonZeroU16Inner)
@@ -14610,7 +14502,7 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.from_raw
   ok x
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::MAX]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 260:12-260:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 255:12-255:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU16NonZeroU16Inner.MAX
@@ -14618,7 +14510,7 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.MAX
   num.nonzero.NonZeroU16NonZeroU16Inner.from_raw core.num.U16.MAX
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::MIN]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 257:12-257:52; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 252:12-252:52; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU16NonZeroU16Inner.MIN
@@ -14626,7 +14518,7 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.MIN
   num.nonzero.NonZeroU16NonZeroU16Inner.from_raw 1#u16
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::checked_add]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 263:12-268:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 258:12-263:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU16NonZeroU16Inner.checked_add
   (self : num.nonzero.NonZero Std.U16 num.niche_types.NonZeroU16Inner)
@@ -14645,7 +14537,7 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.checked_add
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::checked_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 229:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-229:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU16NonZeroU16Inner.checked_mul
   (self : num.nonzero.NonZero Std.U16 num.niche_types.NonZeroU16Inner)
@@ -14667,7 +14559,7 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.checked_mul
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::checked_pow]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 242:8-247:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-242:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU16NonZeroU16Inner.checked_pow
   (self : num.nonzero.NonZero Std.U16 num.niche_types.NonZeroU16Inner)
@@ -14686,7 +14578,7 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.checked_pow
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::count_ones]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-226:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 219:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU16NonZeroU16Inner.count_ones
   (self : num.nonzero.NonZero Std.U16 num.niche_types.NonZeroU16Inner) :
@@ -14699,7 +14591,7 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.count_ones
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::ilog2]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 281:12-283:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 276:12-278:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU16NonZeroU16Inner.ilog2
   (self : num.nonzero.NonZero Std.U16 num.niche_types.NonZeroU16Inner) :
@@ -14711,7 +14603,7 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.ilog2
   core.num.U16.ilog2 i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::is_power_of_two]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 276:12-278:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 271:12-273:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU16NonZeroU16Inner.is_power_of_two
   (self : num.nonzero.NonZero Std.U16 num.niche_types.NonZeroU16Inner) :
@@ -14723,7 +14615,7 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.is_power_of_two
   core.num.U16.is_power_of_two i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::leading_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-212:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU16NonZeroU16Inner.leading_zeros
   (self : num.nonzero.NonZero Std.U16 num.niche_types.NonZeroU16Inner) :
@@ -14735,7 +14627,7 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.leading_zeros
   core.num.U16.leading_zeros i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::saturating_add]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 271:12-273:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 266:12-268:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU16NonZeroU16Inner.saturating_add
   (self : num.nonzero.NonZero Std.U16 num.niche_types.NonZeroU16Inner)
@@ -14749,7 +14641,7 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.saturating_add
   num.nonzero.NonZeroU16NonZeroU16Inner.from_raw i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::saturating_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-239:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 232:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU16NonZeroU16Inner.saturating_mul
   (self : num.nonzero.NonZero Std.U16 num.niche_types.NonZeroU16Inner)
@@ -14766,7 +14658,7 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.saturating_mul
   num.nonzero.NonZeroU16NonZeroU16Inner.from_raw i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::trailing_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 215:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-216:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU16NonZeroU16Inner.trailing_zeros
   (self : num.nonzero.NonZero Std.U16 num.niche_types.NonZeroU16Inner) :
@@ -14781,19 +14673,19 @@ def num.nonzero.NonZeroU16NonZeroU16Inner.trailing_zeros
   core.num.U16.count_ones i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::bits]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 201:8-203:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 196:8-198:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 def num.nonzero.NonZeroU32NonZeroU32Inner.bits : RustM Std.U32 := do
   ok core.num.U32.BITS
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::BITS]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 197:8-197:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 192:8-192:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU32NonZeroU32Inner.BITS : RustM Std.U32 :=
   num.nonzero.NonZeroU32NonZeroU32Inner.bits
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::from_raw]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 200:8-202:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 def num.nonzero.NonZeroU32NonZeroU32Inner.from_raw
   (x : Std.U32) :
   RustM (num.nonzero.NonZero Std.U32 num.niche_types.NonZeroU32Inner)
@@ -14801,7 +14693,7 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.from_raw
   ok x
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::MAX]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 260:12-260:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 255:12-255:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU32NonZeroU32Inner.MAX
@@ -14809,7 +14701,7 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.MAX
   num.nonzero.NonZeroU32NonZeroU32Inner.from_raw core.num.U32.MAX
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::MIN]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 257:12-257:52; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 252:12-252:52; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU32NonZeroU32Inner.MIN
@@ -14817,7 +14709,7 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.MIN
   num.nonzero.NonZeroU32NonZeroU32Inner.from_raw 1#u32
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::checked_add]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 263:12-268:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 258:12-263:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU32NonZeroU32Inner.checked_add
   (self : num.nonzero.NonZero Std.U32 num.niche_types.NonZeroU32Inner)
@@ -14836,7 +14728,7 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.checked_add
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::checked_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 229:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-229:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU32NonZeroU32Inner.checked_mul
   (self : num.nonzero.NonZero Std.U32 num.niche_types.NonZeroU32Inner)
@@ -14858,7 +14750,7 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.checked_mul
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::checked_pow]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 242:8-247:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-242:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU32NonZeroU32Inner.checked_pow
   (self : num.nonzero.NonZero Std.U32 num.niche_types.NonZeroU32Inner)
@@ -14877,7 +14769,7 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.checked_pow
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::count_ones]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-226:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 219:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU32NonZeroU32Inner.count_ones
   (self : num.nonzero.NonZero Std.U32 num.niche_types.NonZeroU32Inner) :
@@ -14890,7 +14782,7 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.count_ones
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::ilog2]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 281:12-283:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 276:12-278:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU32NonZeroU32Inner.ilog2
   (self : num.nonzero.NonZero Std.U32 num.niche_types.NonZeroU32Inner) :
@@ -14902,7 +14794,7 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.ilog2
   core.num.U32.ilog2 i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::is_power_of_two]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 276:12-278:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 271:12-273:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU32NonZeroU32Inner.is_power_of_two
   (self : num.nonzero.NonZero Std.U32 num.niche_types.NonZeroU32Inner) :
@@ -14914,7 +14806,7 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.is_power_of_two
   core.num.U32.is_power_of_two i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::leading_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-212:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU32NonZeroU32Inner.leading_zeros
   (self : num.nonzero.NonZero Std.U32 num.niche_types.NonZeroU32Inner) :
@@ -14926,7 +14818,7 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.leading_zeros
   core.num.U32.leading_zeros i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::saturating_add]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 271:12-273:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 266:12-268:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU32NonZeroU32Inner.saturating_add
   (self : num.nonzero.NonZero Std.U32 num.niche_types.NonZeroU32Inner)
@@ -14940,7 +14832,7 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.saturating_add
   num.nonzero.NonZeroU32NonZeroU32Inner.from_raw i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::saturating_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-239:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 232:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU32NonZeroU32Inner.saturating_mul
   (self : num.nonzero.NonZero Std.U32 num.niche_types.NonZeroU32Inner)
@@ -14957,7 +14849,7 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.saturating_mul
   num.nonzero.NonZeroU32NonZeroU32Inner.from_raw i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::trailing_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 215:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-216:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU32NonZeroU32Inner.trailing_zeros
   (self : num.nonzero.NonZero Std.U32 num.niche_types.NonZeroU32Inner) :
@@ -14972,19 +14864,19 @@ def num.nonzero.NonZeroU32NonZeroU32Inner.trailing_zeros
   core.num.U32.count_ones i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::bits]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 201:8-203:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 196:8-198:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 def num.nonzero.NonZeroU64NonZeroU64Inner.bits : RustM Std.U32 := do
   ok core.num.U64.BITS
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::BITS]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 197:8-197:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 192:8-192:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU64NonZeroU64Inner.BITS : RustM Std.U32 :=
   num.nonzero.NonZeroU64NonZeroU64Inner.bits
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::from_raw]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 200:8-202:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 def num.nonzero.NonZeroU64NonZeroU64Inner.from_raw
   (x : Std.U64) :
   RustM (num.nonzero.NonZero Std.U64 num.niche_types.NonZeroU64Inner)
@@ -14992,7 +14884,7 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.from_raw
   ok x
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::MAX]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 260:12-260:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 255:12-255:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU64NonZeroU64Inner.MAX
@@ -15000,7 +14892,7 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.MAX
   num.nonzero.NonZeroU64NonZeroU64Inner.from_raw core.num.U64.MAX
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::MIN]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 257:12-257:52; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 252:12-252:52; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU64NonZeroU64Inner.MIN
@@ -15008,7 +14900,7 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.MIN
   num.nonzero.NonZeroU64NonZeroU64Inner.from_raw 1#u64
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::checked_add]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 263:12-268:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 258:12-263:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU64NonZeroU64Inner.checked_add
   (self : num.nonzero.NonZero Std.U64 num.niche_types.NonZeroU64Inner)
@@ -15027,7 +14919,7 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.checked_add
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::checked_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 229:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-229:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU64NonZeroU64Inner.checked_mul
   (self : num.nonzero.NonZero Std.U64 num.niche_types.NonZeroU64Inner)
@@ -15049,7 +14941,7 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.checked_mul
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::checked_pow]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 242:8-247:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-242:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU64NonZeroU64Inner.checked_pow
   (self : num.nonzero.NonZero Std.U64 num.niche_types.NonZeroU64Inner)
@@ -15068,7 +14960,7 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.checked_pow
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::count_ones]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-226:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 219:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU64NonZeroU64Inner.count_ones
   (self : num.nonzero.NonZero Std.U64 num.niche_types.NonZeroU64Inner) :
@@ -15081,7 +14973,7 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.count_ones
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::ilog2]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 281:12-283:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 276:12-278:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU64NonZeroU64Inner.ilog2
   (self : num.nonzero.NonZero Std.U64 num.niche_types.NonZeroU64Inner) :
@@ -15093,7 +14985,7 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.ilog2
   core.num.U64.ilog2 i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::is_power_of_two]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 276:12-278:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 271:12-273:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU64NonZeroU64Inner.is_power_of_two
   (self : num.nonzero.NonZero Std.U64 num.niche_types.NonZeroU64Inner) :
@@ -15105,7 +14997,7 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.is_power_of_two
   core.num.U64.is_power_of_two i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::leading_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-212:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU64NonZeroU64Inner.leading_zeros
   (self : num.nonzero.NonZero Std.U64 num.niche_types.NonZeroU64Inner) :
@@ -15117,7 +15009,7 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.leading_zeros
   core.num.U64.leading_zeros i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::saturating_add]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 271:12-273:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 266:12-268:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU64NonZeroU64Inner.saturating_add
   (self : num.nonzero.NonZero Std.U64 num.niche_types.NonZeroU64Inner)
@@ -15131,7 +15023,7 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.saturating_add
   num.nonzero.NonZeroU64NonZeroU64Inner.from_raw i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::saturating_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-239:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 232:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU64NonZeroU64Inner.saturating_mul
   (self : num.nonzero.NonZero Std.U64 num.niche_types.NonZeroU64Inner)
@@ -15148,7 +15040,7 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.saturating_mul
   num.nonzero.NonZeroU64NonZeroU64Inner.from_raw i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::trailing_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 215:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-216:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU64NonZeroU64Inner.trailing_zeros
   (self : num.nonzero.NonZero Std.U64 num.niche_types.NonZeroU64Inner) :
@@ -15163,19 +15055,19 @@ def num.nonzero.NonZeroU64NonZeroU64Inner.trailing_zeros
   core.num.U64.count_ones i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::bits]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 201:8-203:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 196:8-198:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 def num.nonzero.NonZeroU8NonZeroU8Inner.bits : RustM Std.U32 := do
   ok core.num.U8.BITS
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::BITS]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 197:8-197:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 192:8-192:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU8NonZeroU8Inner.BITS : RustM Std.U32 :=
   num.nonzero.NonZeroU8NonZeroU8Inner.bits
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::from_raw]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 200:8-202:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 def num.nonzero.NonZeroU8NonZeroU8Inner.from_raw
   (x : Std.U8) :
   RustM (num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner)
@@ -15183,7 +15075,7 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.from_raw
   ok x
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::MAX]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 260:12-260:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 255:12-255:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU8NonZeroU8Inner.MAX
@@ -15191,7 +15083,7 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.MAX
   num.nonzero.NonZeroU8NonZeroU8Inner.from_raw core.num.U8.MAX
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::MIN]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 257:12-257:52; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 252:12-252:52; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroU8NonZeroU8Inner.MIN
@@ -15199,7 +15091,7 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.MIN
   num.nonzero.NonZeroU8NonZeroU8Inner.from_raw 1#u8
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::checked_add]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 263:12-268:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 258:12-263:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU8NonZeroU8Inner.checked_add
   (self : num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner)
@@ -15218,7 +15110,7 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.checked_add
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::checked_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 229:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-229:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU8NonZeroU8Inner.checked_mul
   (self : num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner)
@@ -15240,7 +15132,7 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.checked_mul
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::checked_pow]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 242:8-247:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-242:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU8NonZeroU8Inner.checked_pow
   (self : num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner)
@@ -15259,7 +15151,7 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.checked_pow
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::count_ones]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-226:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 219:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU8NonZeroU8Inner.count_ones
   (self : num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner) :
@@ -15272,7 +15164,7 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.count_ones
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::ilog2]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 281:12-283:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 276:12-278:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU8NonZeroU8Inner.ilog2
   (self : num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner) :
@@ -15284,7 +15176,7 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.ilog2
   core.num.U8.ilog2 i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::is_power_of_two]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 276:12-278:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 271:12-273:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU8NonZeroU8Inner.is_power_of_two
   (self : num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner) :
@@ -15296,7 +15188,7 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.is_power_of_two
   core.num.U8.is_power_of_two i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::leading_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-212:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU8NonZeroU8Inner.leading_zeros
   (self : num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner) :
@@ -15308,7 +15200,7 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.leading_zeros
   core.num.U8.leading_zeros i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::saturating_add]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 271:12-273:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 266:12-268:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU8NonZeroU8Inner.saturating_add
   (self : num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner)
@@ -15322,7 +15214,7 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.saturating_add
   num.nonzero.NonZeroU8NonZeroU8Inner.from_raw i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::saturating_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-239:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 232:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU8NonZeroU8Inner.saturating_mul
   (self : num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner)
@@ -15339,7 +15231,7 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.saturating_mul
   num.nonzero.NonZeroU8NonZeroU8Inner.from_raw i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::trailing_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 215:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-216:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroU8NonZeroU8Inner.trailing_zeros
   (self : num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner) :
@@ -15354,19 +15246,19 @@ def num.nonzero.NonZeroU8NonZeroU8Inner.trailing_zeros
   core.num.U8.count_ones i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::bits]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 201:8-203:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 196:8-198:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.bits : RustM Std.U32 := do
   ok core.num.Usize.BITS
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::BITS]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 197:8-197:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 192:8-192:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.BITS : RustM Std.U32 :=
   num.nonzero.NonZeroUsizeNonZeroUsizeInner.bits
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::from_raw]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 200:8-202:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.from_raw
   (x : Std.Usize) :
   RustM (num.nonzero.NonZero Std.Usize num.niche_types.NonZeroUsizeInner)
@@ -15374,7 +15266,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.from_raw
   ok x
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::MAX]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 260:12-260:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 255:12-255:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.MAX
@@ -15382,7 +15274,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.MAX
   num.nonzero.NonZeroUsizeNonZeroUsizeInner.from_raw core.num.Usize.MAX
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::MIN]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 257:12-257:52; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 252:12-252:52; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.MIN
@@ -15390,7 +15282,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.MIN
   num.nonzero.NonZeroUsizeNonZeroUsizeInner.from_raw 1#usize
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::checked_add]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 263:12-268:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 258:12-263:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.checked_add
   (self : num.nonzero.NonZero Std.Usize num.niche_types.NonZeroUsizeInner)
@@ -15409,7 +15301,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.checked_add
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::checked_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 229:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-229:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.checked_mul
   (self : num.nonzero.NonZero Std.Usize num.niche_types.NonZeroUsizeInner)
@@ -15431,7 +15323,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.checked_mul
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::checked_pow]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 242:8-247:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-242:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.checked_pow
   (self : num.nonzero.NonZero Std.Usize num.niche_types.NonZeroUsizeInner)
@@ -15450,7 +15342,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.checked_pow
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::count_ones]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-226:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 219:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.count_ones
   (self : num.nonzero.NonZero Std.Usize num.niche_types.NonZeroUsizeInner) :
@@ -15463,7 +15355,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.count_ones
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::ilog2]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 281:12-283:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 276:12-278:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.ilog2
   (self : num.nonzero.NonZero Std.Usize num.niche_types.NonZeroUsizeInner) :
@@ -15475,7 +15367,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.ilog2
   core.num.Usize.ilog2 i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::is_power_of_two]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 276:12-278:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 271:12-273:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.is_power_of_two
   (self : num.nonzero.NonZero Std.Usize num.niche_types.NonZeroUsizeInner) :
@@ -15487,7 +15379,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.is_power_of_two
   core.num.Usize.is_power_of_two i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::leading_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-212:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.leading_zeros
   (self : num.nonzero.NonZero Std.Usize num.niche_types.NonZeroUsizeInner) :
@@ -15499,7 +15391,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.leading_zeros
   core.num.Usize.leading_zeros i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::saturating_add]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 271:12-273:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 266:12-268:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.saturating_add
   (self : num.nonzero.NonZero Std.Usize num.niche_types.NonZeroUsizeInner)
@@ -15513,7 +15405,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.saturating_add
   num.nonzero.NonZeroUsizeNonZeroUsizeInner.from_raw i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::saturating_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-239:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 232:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.saturating_mul
   (self : num.nonzero.NonZero Std.Usize num.niche_types.NonZeroUsizeInner)
@@ -15530,7 +15422,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.saturating_mul
   num.nonzero.NonZeroUsizeNonZeroUsizeInner.from_raw i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::trailing_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 215:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-216:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def num.nonzero.NonZeroUsizeNonZeroUsizeInner.trailing_zeros
   (self : num.nonzero.NonZero Std.Usize num.niche_types.NonZeroUsizeInner) :
@@ -15545,7 +15437,7 @@ def num.nonzero.NonZeroUsizeNonZeroUsizeInner.trailing_zeros
   core.num.Usize.count_ones i2
 
 /-- [core_models::num::nonzero::{impl core_models::ops::arith::Div<core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>, u128> for u128}::div]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 299:12-301:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 294:12-296:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def U128.Insts.CoreOpsArithDivNonZeroU128NonZeroU128InnerU128.div
   (self : Std.U128)
@@ -15558,7 +15450,7 @@ def U128.Insts.CoreOpsArithDivNonZeroU128NonZeroU128InnerU128.div
   self / i
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::ops::arith::Div<core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>, u128> for u128}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 297:8-302:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 292:8-297:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def U128.Insts.CoreOpsArithDivNonZeroU128NonZeroU128InnerU128 :
   ops.arith.Div Std.U128 (num.nonzero.NonZero Std.U128
@@ -15567,7 +15459,7 @@ def U128.Insts.CoreOpsArithDivNonZeroU128NonZeroU128InnerU128 :
 }
 
 /-- [core_models::num::nonzero::{impl core_models::ops::arith::Div<core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>, u16> for u16}::div]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 299:12-301:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 294:12-296:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def U16.Insts.CoreOpsArithDivNonZeroU16NonZeroU16InnerU16.div
   (self : Std.U16)
@@ -15580,7 +15472,7 @@ def U16.Insts.CoreOpsArithDivNonZeroU16NonZeroU16InnerU16.div
   self / i
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::ops::arith::Div<core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>, u16> for u16}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 297:8-302:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 292:8-297:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def U16.Insts.CoreOpsArithDivNonZeroU16NonZeroU16InnerU16 :
   ops.arith.Div Std.U16 (num.nonzero.NonZero Std.U16
@@ -15589,7 +15481,7 @@ def U16.Insts.CoreOpsArithDivNonZeroU16NonZeroU16InnerU16 :
 }
 
 /-- [core_models::num::nonzero::{impl core_models::ops::arith::Div<core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>, u32> for u32}::div]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 299:12-301:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 294:12-296:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def U32.Insts.CoreOpsArithDivNonZeroU32NonZeroU32InnerU32.div
   (self : Std.U32)
@@ -15602,7 +15494,7 @@ def U32.Insts.CoreOpsArithDivNonZeroU32NonZeroU32InnerU32.div
   self / i
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::ops::arith::Div<core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>, u32> for u32}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 297:8-302:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 292:8-297:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def U32.Insts.CoreOpsArithDivNonZeroU32NonZeroU32InnerU32 :
   ops.arith.Div Std.U32 (num.nonzero.NonZero Std.U32
@@ -15611,7 +15503,7 @@ def U32.Insts.CoreOpsArithDivNonZeroU32NonZeroU32InnerU32 :
 }
 
 /-- [core_models::num::nonzero::{impl core_models::ops::arith::Div<core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>, u64> for u64}::div]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 299:12-301:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 294:12-296:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def U64.Insts.CoreOpsArithDivNonZeroU64NonZeroU64InnerU64.div
   (self : Std.U64)
@@ -15624,7 +15516,7 @@ def U64.Insts.CoreOpsArithDivNonZeroU64NonZeroU64InnerU64.div
   self / i
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::ops::arith::Div<core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>, u64> for u64}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 297:8-302:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 292:8-297:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def U64.Insts.CoreOpsArithDivNonZeroU64NonZeroU64InnerU64 :
   ops.arith.Div Std.U64 (num.nonzero.NonZero Std.U64
@@ -15633,7 +15525,7 @@ def U64.Insts.CoreOpsArithDivNonZeroU64NonZeroU64InnerU64 :
 }
 
 /-- [core_models::num::nonzero::{impl core_models::ops::arith::Div<core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>, u8> for u8}::div]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 299:12-301:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 294:12-296:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def U8.Insts.CoreOpsArithDivNonZeroU8NonZeroU8InnerU8.div
   (self : Std.U8)
@@ -15646,7 +15538,7 @@ def U8.Insts.CoreOpsArithDivNonZeroU8NonZeroU8InnerU8.div
   self / i
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::ops::arith::Div<core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>, u8> for u8}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 297:8-302:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 292:8-297:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def U8.Insts.CoreOpsArithDivNonZeroU8NonZeroU8InnerU8 : ops.arith.Div
   Std.U8 (num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner) Std.U8
@@ -15655,7 +15547,7 @@ def U8.Insts.CoreOpsArithDivNonZeroU8NonZeroU8InnerU8 : ops.arith.Div
 }
 
 /-- [core_models::num::nonzero::{impl core_models::ops::arith::Div<core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>, usize> for usize}::div]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 299:12-301:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 294:12-296:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def Usize.Insts.CoreOpsArithDivNonZeroUsizeNonZeroUsizeInnerUsize.div
   (self : Std.Usize)
@@ -15668,7 +15560,7 @@ def Usize.Insts.CoreOpsArithDivNonZeroUsizeNonZeroUsizeInnerUsize.div
   self / i
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::ops::arith::Div<core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>, usize> for usize}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 297:8-302:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 292:8-297:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def Usize.Insts.CoreOpsArithDivNonZeroUsizeNonZeroUsizeInnerUsize :
   ops.arith.Div Std.Usize (num.nonzero.NonZero Std.Usize
@@ -15678,7 +15570,7 @@ def Usize.Insts.CoreOpsArithDivNonZeroUsizeNonZeroUsizeInnerUsize :
 }
 
 /-- [core_models::num::nonzero::{impl core_models::ops::arith::Rem<core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>, u128> for u128}::rem]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 307:12-309:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 302:12-304:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def U128.Insts.CoreOpsArithRemNonZeroU128NonZeroU128InnerU128.rem
   (self : Std.U128)
@@ -15691,7 +15583,7 @@ def U128.Insts.CoreOpsArithRemNonZeroU128NonZeroU128InnerU128.rem
   self % i
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::ops::arith::Rem<core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>, u128> for u128}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 305:8-310:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 300:8-305:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def U128.Insts.CoreOpsArithRemNonZeroU128NonZeroU128InnerU128 :
   ops.arith.Rem Std.U128 (num.nonzero.NonZero Std.U128
@@ -15700,7 +15592,7 @@ def U128.Insts.CoreOpsArithRemNonZeroU128NonZeroU128InnerU128 :
 }
 
 /-- [core_models::num::nonzero::{impl core_models::ops::arith::Rem<core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>, u16> for u16}::rem]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 307:12-309:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 302:12-304:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def U16.Insts.CoreOpsArithRemNonZeroU16NonZeroU16InnerU16.rem
   (self : Std.U16)
@@ -15713,7 +15605,7 @@ def U16.Insts.CoreOpsArithRemNonZeroU16NonZeroU16InnerU16.rem
   self % i
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::ops::arith::Rem<core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>, u16> for u16}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 305:8-310:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 300:8-305:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def U16.Insts.CoreOpsArithRemNonZeroU16NonZeroU16InnerU16 :
   ops.arith.Rem Std.U16 (num.nonzero.NonZero Std.U16
@@ -15722,7 +15614,7 @@ def U16.Insts.CoreOpsArithRemNonZeroU16NonZeroU16InnerU16 :
 }
 
 /-- [core_models::num::nonzero::{impl core_models::ops::arith::Rem<core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>, u32> for u32}::rem]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 307:12-309:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 302:12-304:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def U32.Insts.CoreOpsArithRemNonZeroU32NonZeroU32InnerU32.rem
   (self : Std.U32)
@@ -15735,7 +15627,7 @@ def U32.Insts.CoreOpsArithRemNonZeroU32NonZeroU32InnerU32.rem
   self % i
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::ops::arith::Rem<core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>, u32> for u32}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 305:8-310:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 300:8-305:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def U32.Insts.CoreOpsArithRemNonZeroU32NonZeroU32InnerU32 :
   ops.arith.Rem Std.U32 (num.nonzero.NonZero Std.U32
@@ -15744,7 +15636,7 @@ def U32.Insts.CoreOpsArithRemNonZeroU32NonZeroU32InnerU32 :
 }
 
 /-- [core_models::num::nonzero::{impl core_models::ops::arith::Rem<core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>, u64> for u64}::rem]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 307:12-309:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 302:12-304:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def U64.Insts.CoreOpsArithRemNonZeroU64NonZeroU64InnerU64.rem
   (self : Std.U64)
@@ -15757,7 +15649,7 @@ def U64.Insts.CoreOpsArithRemNonZeroU64NonZeroU64InnerU64.rem
   self % i
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::ops::arith::Rem<core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>, u64> for u64}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 305:8-310:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 300:8-305:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def U64.Insts.CoreOpsArithRemNonZeroU64NonZeroU64InnerU64 :
   ops.arith.Rem Std.U64 (num.nonzero.NonZero Std.U64
@@ -15766,7 +15658,7 @@ def U64.Insts.CoreOpsArithRemNonZeroU64NonZeroU64InnerU64 :
 }
 
 /-- [core_models::num::nonzero::{impl core_models::ops::arith::Rem<core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>, u8> for u8}::rem]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 307:12-309:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 302:12-304:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def U8.Insts.CoreOpsArithRemNonZeroU8NonZeroU8InnerU8.rem
   (self : Std.U8)
@@ -15779,7 +15671,7 @@ def U8.Insts.CoreOpsArithRemNonZeroU8NonZeroU8InnerU8.rem
   self % i
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::ops::arith::Rem<core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>, u8> for u8}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 305:8-310:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 300:8-305:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def U8.Insts.CoreOpsArithRemNonZeroU8NonZeroU8InnerU8 : ops.arith.Rem
   Std.U8 (num.nonzero.NonZero Std.U8 num.niche_types.NonZeroU8Inner) Std.U8
@@ -15788,7 +15680,7 @@ def U8.Insts.CoreOpsArithRemNonZeroU8NonZeroU8InnerU8 : ops.arith.Rem
 }
 
 /-- [core_models::num::nonzero::{impl core_models::ops::arith::Rem<core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>, usize> for usize}::rem]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 307:12-309:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 302:12-304:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def Usize.Insts.CoreOpsArithRemNonZeroUsizeNonZeroUsizeInnerUsize.rem
   (self : Std.Usize)
@@ -15801,7 +15693,7 @@ def Usize.Insts.CoreOpsArithRemNonZeroUsizeNonZeroUsizeInnerUsize.rem
   self % i
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::ops::arith::Rem<core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>, usize> for usize}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 305:8-310:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 300:8-305:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def Usize.Insts.CoreOpsArithRemNonZeroUsizeNonZeroUsizeInnerUsize :
   ops.arith.Rem Std.Usize (num.nonzero.NonZero Std.Usize
@@ -15811,7 +15703,7 @@ def Usize.Insts.CoreOpsArithRemNonZeroUsizeNonZeroUsizeInnerUsize :
 }
 
 /-- [core_models::num::nonzero::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}::try_from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 288:12-293:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 283:12-288:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def
   num.nonzero.NonZeroU128NonZeroU128Inner.Insts.CoreConvertTryFromU128TryFromIntError.try_from
@@ -15827,7 +15719,7 @@ def
   | option.Option.None => ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<u128, core_models::num::niche_types::NonZeroU128Inner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 286:8-294:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 281:8-289:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def
   num.nonzero.NonZeroU128NonZeroU128Inner.Insts.CoreConvertTryFromU128TryFromIntError
@@ -15838,7 +15730,7 @@ def
 }
 
 /-- [core_models::num::nonzero::{impl core_models::convert::TryFrom<u16, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}::try_from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 288:12-293:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 283:12-288:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def
   num.nonzero.NonZeroU16NonZeroU16Inner.Insts.CoreConvertTryFromU16TryFromIntError.try_from
@@ -15854,7 +15746,7 @@ def
   | option.Option.None => ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::TryFrom<u16, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<u16, core_models::num::niche_types::NonZeroU16Inner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 286:8-294:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 281:8-289:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def
   num.nonzero.NonZeroU16NonZeroU16Inner.Insts.CoreConvertTryFromU16TryFromIntError
@@ -15865,7 +15757,7 @@ def
 }
 
 /-- [core_models::num::nonzero::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}::try_from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 288:12-293:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 283:12-288:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def
   num.nonzero.NonZeroU32NonZeroU32Inner.Insts.CoreConvertTryFromU32TryFromIntError.try_from
@@ -15881,7 +15773,7 @@ def
   | option.Option.None => ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<u32, core_models::num::niche_types::NonZeroU32Inner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 286:8-294:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 281:8-289:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def
   num.nonzero.NonZeroU32NonZeroU32Inner.Insts.CoreConvertTryFromU32TryFromIntError
@@ -15892,7 +15784,7 @@ def
 }
 
 /-- [core_models::num::nonzero::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}::try_from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 288:12-293:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 283:12-288:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def
   num.nonzero.NonZeroU64NonZeroU64Inner.Insts.CoreConvertTryFromU64TryFromIntError.try_from
@@ -15908,7 +15800,7 @@ def
   | option.Option.None => ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<u64, core_models::num::niche_types::NonZeroU64Inner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 286:8-294:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 281:8-289:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def
   num.nonzero.NonZeroU64NonZeroU64Inner.Insts.CoreConvertTryFromU64TryFromIntError
@@ -15919,7 +15811,7 @@ def
 }
 
 /-- [core_models::num::nonzero::{impl core_models::convert::TryFrom<u8, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}::try_from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 288:12-293:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 283:12-288:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def
   num.nonzero.NonZeroU8NonZeroU8Inner.Insts.CoreConvertTryFromU8TryFromIntError.try_from
@@ -15935,7 +15827,7 @@ def
   | option.Option.None => ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::TryFrom<u8, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<u8, core_models::num::niche_types::NonZeroU8Inner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 286:8-294:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 281:8-289:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def
   num.nonzero.NonZeroU8NonZeroU8Inner.Insts.CoreConvertTryFromU8TryFromIntError
@@ -15946,7 +15838,7 @@ def
 }
 
 /-- [core_models::num::nonzero::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}::try_from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 288:12-293:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 283:12-288:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1
     Visibility: public -/
 def
   num.nonzero.NonZeroUsizeNonZeroUsizeInner.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
@@ -15962,7 +15854,7 @@ def
   | option.Option.None => ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<usize, core_models::num::niche_types::NonZeroUsizeInner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 286:8-294:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 383:0-390:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 281:8-289:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 378:0-385:1 -/
 @[reducible]
 def
   num.nonzero.NonZeroUsizeNonZeroUsizeInner.Insts.CoreConvertTryFromUsizeTryFromIntError
@@ -15973,19 +15865,19 @@ def
 }
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::bits]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 201:8-203:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 196:8-198:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.bits : RustM Std.U32 := do
   ok core.num.I128.BITS
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::BITS]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 197:8-197:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 192:8-192:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI128NonZeroI128Inner.BITS : RustM Std.U32 :=
   num.nonzero.NonZeroI128NonZeroI128Inner.bits
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::from_raw]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 200:8-202:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.from_raw
   (x : Std.I128) :
   RustM (num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner)
@@ -15993,7 +15885,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.from_raw
   ok x
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::MAX]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 323:12-323:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 318:12-318:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI128NonZeroI128Inner.MAX
@@ -16001,7 +15893,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.MAX
   num.nonzero.NonZeroI128NonZeroI128Inner.from_raw core.num.I128.MAX
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::MIN]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 320:12-320:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 315:12-315:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI128NonZeroI128Inner.MIN
@@ -16009,7 +15901,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.MIN
   num.nonzero.NonZeroI128NonZeroI128Inner.from_raw core.num.I128.MIN
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 321:12-323:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.abs
   (self : num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner) :
@@ -16022,7 +15914,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.abs
   num.nonzero.NonZeroI128NonZeroI128Inner.from_raw i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::checked_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 336:12-343:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 331:12-338:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.checked_abs
   (self : num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner) :
@@ -16040,7 +15932,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.checked_abs
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::checked_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 229:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-229:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.checked_mul
   (self : num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner)
@@ -16062,7 +15954,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.checked_mul
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::checked_neg]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 361:12-368:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 356:12-363:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.checked_neg
   (self : num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner) :
@@ -16080,7 +15972,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.checked_neg
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::checked_pow]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 242:8-247:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-242:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.checked_pow
   (self : num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner)
@@ -16099,7 +15991,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.checked_pow
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::count_ones]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-226:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 219:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.count_ones
   (self : num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner) :
@@ -16112,7 +16004,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.count_ones
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::is_negative]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 356:12-358:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 351:12-353:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.is_negative
   (self : num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner) :
@@ -16124,7 +16016,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.is_negative
   ok (i < 0#i128)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::leading_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-212:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.leading_zeros
   (self : num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner) :
@@ -16136,7 +16028,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.leading_zeros
   core.num.I128.leading_zeros i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::saturating_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-239:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 232:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.saturating_mul
   (self : num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner)
@@ -16153,7 +16045,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.saturating_mul
   num.nonzero.NonZeroI128NonZeroI128Inner.from_raw i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::trailing_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 215:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-216:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.trailing_zeros
   (self : num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner) :
@@ -16168,7 +16060,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.trailing_zeros
   core.num.I128.count_ones i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::unsigned_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 331:12-333:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.unsigned_abs
   (self : num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner) :
@@ -16181,7 +16073,7 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.unsigned_abs
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::wrapping_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 346:12-353:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 341:12-348:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI128NonZeroI128Inner.wrapping_abs
   (self : num.nonzero.NonZero Std.I128 num.niche_types.NonZeroI128Inner) :
@@ -16197,19 +16089,19 @@ def num.nonzero.NonZeroI128NonZeroI128Inner.wrapping_abs
     num.nonzero.NonZeroI128NonZeroI128Inner.from_raw i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::bits]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 201:8-203:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 196:8-198:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.bits : RustM Std.U32 := do
   ok core.num.I16.BITS
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::BITS]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 197:8-197:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 192:8-192:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI16NonZeroI16Inner.BITS : RustM Std.U32 :=
   num.nonzero.NonZeroI16NonZeroI16Inner.bits
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::from_raw]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 200:8-202:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.from_raw
   (x : Std.I16) :
   RustM (num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner)
@@ -16217,7 +16109,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.from_raw
   ok x
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::MAX]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 323:12-323:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 318:12-318:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI16NonZeroI16Inner.MAX
@@ -16225,7 +16117,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.MAX
   num.nonzero.NonZeroI16NonZeroI16Inner.from_raw core.num.I16.MAX
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::MIN]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 320:12-320:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 315:12-315:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI16NonZeroI16Inner.MIN
@@ -16233,7 +16125,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.MIN
   num.nonzero.NonZeroI16NonZeroI16Inner.from_raw core.num.I16.MIN
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 321:12-323:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.abs
   (self : num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner) :
@@ -16246,7 +16138,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.abs
   num.nonzero.NonZeroI16NonZeroI16Inner.from_raw i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::checked_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 336:12-343:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 331:12-338:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.checked_abs
   (self : num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner) :
@@ -16264,7 +16156,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.checked_abs
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::checked_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 229:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-229:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.checked_mul
   (self : num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner)
@@ -16286,7 +16178,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.checked_mul
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::checked_neg]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 361:12-368:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 356:12-363:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.checked_neg
   (self : num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner) :
@@ -16304,7 +16196,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.checked_neg
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::checked_pow]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 242:8-247:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-242:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.checked_pow
   (self : num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner)
@@ -16323,7 +16215,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.checked_pow
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::count_ones]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-226:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 219:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.count_ones
   (self : num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner) :
@@ -16336,7 +16228,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.count_ones
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::is_negative]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 356:12-358:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 351:12-353:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.is_negative
   (self : num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner) :
@@ -16348,7 +16240,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.is_negative
   ok (i < 0#i16)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::leading_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-212:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.leading_zeros
   (self : num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner) :
@@ -16360,7 +16252,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.leading_zeros
   core.num.I16.leading_zeros i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::saturating_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-239:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 232:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.saturating_mul
   (self : num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner)
@@ -16377,7 +16269,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.saturating_mul
   num.nonzero.NonZeroI16NonZeroI16Inner.from_raw i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::trailing_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 215:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-216:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.trailing_zeros
   (self : num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner) :
@@ -16392,7 +16284,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.trailing_zeros
   core.num.I16.count_ones i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::unsigned_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 331:12-333:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.unsigned_abs
   (self : num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner) :
@@ -16405,7 +16297,7 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.unsigned_abs
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::wrapping_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 346:12-353:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 341:12-348:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI16NonZeroI16Inner.wrapping_abs
   (self : num.nonzero.NonZero Std.I16 num.niche_types.NonZeroI16Inner) :
@@ -16421,19 +16313,19 @@ def num.nonzero.NonZeroI16NonZeroI16Inner.wrapping_abs
     num.nonzero.NonZeroI16NonZeroI16Inner.from_raw i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::bits]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 201:8-203:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 196:8-198:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.bits : RustM Std.U32 := do
   ok core.num.I32.BITS
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::BITS]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 197:8-197:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 192:8-192:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI32NonZeroI32Inner.BITS : RustM Std.U32 :=
   num.nonzero.NonZeroI32NonZeroI32Inner.bits
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::from_raw]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 200:8-202:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.from_raw
   (x : Std.I32) :
   RustM (num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner)
@@ -16441,7 +16333,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.from_raw
   ok x
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::MAX]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 323:12-323:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 318:12-318:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI32NonZeroI32Inner.MAX
@@ -16449,7 +16341,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.MAX
   num.nonzero.NonZeroI32NonZeroI32Inner.from_raw core.num.I32.MAX
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::MIN]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 320:12-320:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 315:12-315:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI32NonZeroI32Inner.MIN
@@ -16457,7 +16349,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.MIN
   num.nonzero.NonZeroI32NonZeroI32Inner.from_raw core.num.I32.MIN
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 321:12-323:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.abs
   (self : num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner) :
@@ -16470,7 +16362,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.abs
   num.nonzero.NonZeroI32NonZeroI32Inner.from_raw i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::checked_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 336:12-343:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 331:12-338:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.checked_abs
   (self : num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner) :
@@ -16488,7 +16380,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.checked_abs
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::checked_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 229:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-229:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.checked_mul
   (self : num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner)
@@ -16510,7 +16402,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.checked_mul
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::checked_neg]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 361:12-368:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 356:12-363:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.checked_neg
   (self : num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner) :
@@ -16528,7 +16420,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.checked_neg
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::checked_pow]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 242:8-247:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-242:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.checked_pow
   (self : num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner)
@@ -16547,7 +16439,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.checked_pow
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::count_ones]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-226:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 219:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.count_ones
   (self : num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner) :
@@ -16560,7 +16452,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.count_ones
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::is_negative]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 356:12-358:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 351:12-353:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.is_negative
   (self : num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner) :
@@ -16572,7 +16464,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.is_negative
   ok (i < 0#i32)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::leading_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-212:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.leading_zeros
   (self : num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner) :
@@ -16584,7 +16476,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.leading_zeros
   core.num.I32.leading_zeros i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::saturating_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-239:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 232:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.saturating_mul
   (self : num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner)
@@ -16601,7 +16493,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.saturating_mul
   num.nonzero.NonZeroI32NonZeroI32Inner.from_raw i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::trailing_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 215:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-216:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.trailing_zeros
   (self : num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner) :
@@ -16616,7 +16508,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.trailing_zeros
   core.num.I32.count_ones i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::unsigned_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 331:12-333:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.unsigned_abs
   (self : num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner) :
@@ -16629,7 +16521,7 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.unsigned_abs
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::wrapping_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 346:12-353:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 341:12-348:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI32NonZeroI32Inner.wrapping_abs
   (self : num.nonzero.NonZero Std.I32 num.niche_types.NonZeroI32Inner) :
@@ -16645,19 +16537,19 @@ def num.nonzero.NonZeroI32NonZeroI32Inner.wrapping_abs
     num.nonzero.NonZeroI32NonZeroI32Inner.from_raw i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::bits]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 201:8-203:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 196:8-198:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.bits : RustM Std.U32 := do
   ok core.num.I64.BITS
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::BITS]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 197:8-197:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 192:8-192:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI64NonZeroI64Inner.BITS : RustM Std.U32 :=
   num.nonzero.NonZeroI64NonZeroI64Inner.bits
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::from_raw]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 200:8-202:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.from_raw
   (x : Std.I64) :
   RustM (num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner)
@@ -16665,7 +16557,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.from_raw
   ok x
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::MAX]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 323:12-323:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 318:12-318:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI64NonZeroI64Inner.MAX
@@ -16673,7 +16565,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.MAX
   num.nonzero.NonZeroI64NonZeroI64Inner.from_raw core.num.I64.MAX
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::MIN]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 320:12-320:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 315:12-315:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI64NonZeroI64Inner.MIN
@@ -16681,7 +16573,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.MIN
   num.nonzero.NonZeroI64NonZeroI64Inner.from_raw core.num.I64.MIN
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 321:12-323:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.abs
   (self : num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner) :
@@ -16694,7 +16586,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.abs
   num.nonzero.NonZeroI64NonZeroI64Inner.from_raw i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::checked_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 336:12-343:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 331:12-338:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.checked_abs
   (self : num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner) :
@@ -16712,7 +16604,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.checked_abs
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::checked_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 229:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-229:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.checked_mul
   (self : num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner)
@@ -16734,7 +16626,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.checked_mul
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::checked_neg]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 361:12-368:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 356:12-363:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.checked_neg
   (self : num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner) :
@@ -16752,7 +16644,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.checked_neg
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::checked_pow]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 242:8-247:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-242:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.checked_pow
   (self : num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner)
@@ -16771,7 +16663,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.checked_pow
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::count_ones]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-226:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 219:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.count_ones
   (self : num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner) :
@@ -16784,7 +16676,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.count_ones
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::is_negative]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 356:12-358:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 351:12-353:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.is_negative
   (self : num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner) :
@@ -16796,7 +16688,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.is_negative
   ok (i < 0#i64)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::leading_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-212:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.leading_zeros
   (self : num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner) :
@@ -16808,7 +16700,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.leading_zeros
   core.num.I64.leading_zeros i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::saturating_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-239:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 232:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.saturating_mul
   (self : num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner)
@@ -16825,7 +16717,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.saturating_mul
   num.nonzero.NonZeroI64NonZeroI64Inner.from_raw i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::trailing_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 215:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-216:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.trailing_zeros
   (self : num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner) :
@@ -16840,7 +16732,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.trailing_zeros
   core.num.I64.count_ones i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::unsigned_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 331:12-333:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.unsigned_abs
   (self : num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner) :
@@ -16853,7 +16745,7 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.unsigned_abs
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::wrapping_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 346:12-353:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 341:12-348:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI64NonZeroI64Inner.wrapping_abs
   (self : num.nonzero.NonZero Std.I64 num.niche_types.NonZeroI64Inner) :
@@ -16869,19 +16761,19 @@ def num.nonzero.NonZeroI64NonZeroI64Inner.wrapping_abs
     num.nonzero.NonZeroI64NonZeroI64Inner.from_raw i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::bits]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 201:8-203:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 196:8-198:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.bits : RustM Std.U32 := do
   ok core.num.I8.BITS
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::BITS]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 197:8-197:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 192:8-192:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI8NonZeroI8Inner.BITS : RustM Std.U32 :=
   num.nonzero.NonZeroI8NonZeroI8Inner.bits
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::from_raw]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 200:8-202:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.from_raw
   (x : Std.I8) :
   RustM (num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner)
@@ -16889,7 +16781,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.from_raw
   ok x
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::MAX]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 323:12-323:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 318:12-318:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI8NonZeroI8Inner.MAX
@@ -16897,7 +16789,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.MAX
   num.nonzero.NonZeroI8NonZeroI8Inner.from_raw core.num.I8.MAX
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::MIN]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 320:12-320:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 315:12-315:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroI8NonZeroI8Inner.MIN
@@ -16905,7 +16797,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.MIN
   num.nonzero.NonZeroI8NonZeroI8Inner.from_raw core.num.I8.MIN
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 321:12-323:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.abs
   (self : num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner) :
@@ -16918,7 +16810,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.abs
   num.nonzero.NonZeroI8NonZeroI8Inner.from_raw i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::checked_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 336:12-343:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 331:12-338:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.checked_abs
   (self : num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner) :
@@ -16936,7 +16828,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.checked_abs
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::checked_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 229:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-229:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.checked_mul
   (self : num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner)
@@ -16958,7 +16850,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.checked_mul
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::checked_neg]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 361:12-368:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 356:12-363:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.checked_neg
   (self : num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner) :
@@ -16976,7 +16868,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.checked_neg
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::checked_pow]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 242:8-247:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-242:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.checked_pow
   (self : num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner)
@@ -16995,7 +16887,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.checked_pow
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::count_ones]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-226:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 219:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.count_ones
   (self : num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner) :
@@ -17008,7 +16900,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.count_ones
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::is_negative]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 356:12-358:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 351:12-353:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.is_negative
   (self : num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner) :
@@ -17020,7 +16912,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.is_negative
   ok (i < 0#i8)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::leading_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-212:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.leading_zeros
   (self : num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner) :
@@ -17032,7 +16924,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.leading_zeros
   core.num.I8.leading_zeros i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::saturating_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-239:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 232:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.saturating_mul
   (self : num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner)
@@ -17049,7 +16941,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.saturating_mul
   num.nonzero.NonZeroI8NonZeroI8Inner.from_raw i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::trailing_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 215:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-216:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.trailing_zeros
   (self : num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner) :
@@ -17064,7 +16956,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.trailing_zeros
   core.num.I8.count_ones i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::unsigned_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 331:12-333:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.unsigned_abs
   (self : num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner) :
@@ -17077,7 +16969,7 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.unsigned_abs
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::wrapping_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 346:12-353:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 341:12-348:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroI8NonZeroI8Inner.wrapping_abs
   (self : num.nonzero.NonZero Std.I8 num.niche_types.NonZeroI8Inner) :
@@ -17093,19 +16985,19 @@ def num.nonzero.NonZeroI8NonZeroI8Inner.wrapping_abs
     num.nonzero.NonZeroI8NonZeroI8Inner.from_raw i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::bits]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 201:8-203:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 196:8-198:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.bits : RustM Std.U32 := do
   ok core.num.Isize.BITS
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::BITS]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 197:8-197:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 192:8-192:43; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.BITS : RustM Std.U32 :=
   num.nonzero.NonZeroIsizeNonZeroIsizeInner.bits
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::from_raw]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 200:8-202:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.from_raw
   (x : Std.Isize) :
   RustM (num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner)
@@ -17113,7 +17005,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.from_raw
   ok x
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::MAX]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 323:12-323:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 318:12-318:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.MAX
@@ -17121,7 +17013,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.MAX
   num.nonzero.NonZeroIsizeNonZeroIsizeInner.from_raw core.num.Isize.MAX
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::MIN]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 320:12-320:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 315:12-315:60; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 @[global_simps, irreducible]
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.MIN
@@ -17129,7 +17021,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.MIN
   num.nonzero.NonZeroIsizeNonZeroIsizeInner.from_raw core.num.Isize.MIN
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 321:12-323:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.abs
   (self : num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner) :
@@ -17142,7 +17034,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.abs
   num.nonzero.NonZeroIsizeNonZeroIsizeInner.from_raw i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::checked_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 336:12-343:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 331:12-338:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.checked_abs
   (self : num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner) :
@@ -17160,7 +17052,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.checked_abs
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::checked_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 229:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-229:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.checked_mul
   (self : num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner)
@@ -17182,7 +17074,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.checked_mul
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::checked_neg]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 361:12-368:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 356:12-363:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.checked_neg
   (self : num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner) :
@@ -17200,7 +17092,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.checked_neg
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::checked_pow]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 242:8-247:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-242:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.checked_pow
   (self : num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner)
@@ -17219,7 +17111,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.checked_pow
     ok (option.Option.Some nz)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::count_ones]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 224:8-226:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 219:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.count_ones
   (self : num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner) :
@@ -17232,7 +17124,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.count_ones
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::is_negative]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 356:12-358:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 351:12-353:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.is_negative
   (self : num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner) :
@@ -17244,7 +17136,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.is_negative
   ok (i < 0#isize)
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::leading_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-212:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 205:8-207:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.leading_zeros
   (self : num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner) :
@@ -17256,7 +17148,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.leading_zeros
   core.num.Isize.leading_zeros i
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::saturating_mul]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 237:8-239:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 232:8-234:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.saturating_mul
   (self : num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner)
@@ -17273,7 +17165,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.saturating_mul
   num.nonzero.NonZeroIsizeNonZeroIsizeInner.from_raw i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::trailing_zeros]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 215:8-221:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 210:8-216:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.trailing_zeros
   (self : num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner) :
@@ -17288,7 +17180,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.trailing_zeros
   core.num.Isize.count_ones i2
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::unsigned_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 331:12-333:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 326:12-328:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.unsigned_abs
   (self : num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner) :
@@ -17301,7 +17193,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.unsigned_abs
   ok i1
 
 /-- [core_models::num::nonzero::{core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::wrapping_abs]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 346:12-353:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 341:12-348:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def num.nonzero.NonZeroIsizeNonZeroIsizeInner.wrapping_abs
   (self : num.nonzero.NonZero Std.Isize num.niche_types.NonZeroIsizeInner) :
@@ -17317,7 +17209,7 @@ def num.nonzero.NonZeroIsizeNonZeroIsizeInner.wrapping_abs
     num.nonzero.NonZeroIsizeNonZeroIsizeInner.from_raw i
 
 /-- [core_models::num::nonzero::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}::try_from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 373:12-378:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 368:12-373:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def
   num.nonzero.NonZeroI128NonZeroI128Inner.Insts.CoreConvertTryFromI128TryFromIntError.try_from
@@ -17333,7 +17225,7 @@ def
   | option.Option.None => ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<i128, core_models::num::niche_types::NonZeroI128Inner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 371:8-379:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 366:8-374:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 @[reducible]
 def
   num.nonzero.NonZeroI128NonZeroI128Inner.Insts.CoreConvertTryFromI128TryFromIntError
@@ -17344,7 +17236,7 @@ def
 }
 
 /-- [core_models::num::nonzero::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}::try_from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 373:12-378:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 368:12-373:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def
   num.nonzero.NonZeroI16NonZeroI16Inner.Insts.CoreConvertTryFromI16TryFromIntError.try_from
@@ -17360,7 +17252,7 @@ def
   | option.Option.None => ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<i16, core_models::num::niche_types::NonZeroI16Inner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 371:8-379:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 366:8-374:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 @[reducible]
 def
   num.nonzero.NonZeroI16NonZeroI16Inner.Insts.CoreConvertTryFromI16TryFromIntError
@@ -17371,7 +17263,7 @@ def
 }
 
 /-- [core_models::num::nonzero::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}::try_from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 373:12-378:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 368:12-373:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def
   num.nonzero.NonZeroI32NonZeroI32Inner.Insts.CoreConvertTryFromI32TryFromIntError.try_from
@@ -17387,7 +17279,7 @@ def
   | option.Option.None => ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<i32, core_models::num::niche_types::NonZeroI32Inner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 371:8-379:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 366:8-374:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 @[reducible]
 def
   num.nonzero.NonZeroI32NonZeroI32Inner.Insts.CoreConvertTryFromI32TryFromIntError
@@ -17398,7 +17290,7 @@ def
 }
 
 /-- [core_models::num::nonzero::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}::try_from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 373:12-378:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 368:12-373:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def
   num.nonzero.NonZeroI64NonZeroI64Inner.Insts.CoreConvertTryFromI64TryFromIntError.try_from
@@ -17414,7 +17306,7 @@ def
   | option.Option.None => ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<i64, core_models::num::niche_types::NonZeroI64Inner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 371:8-379:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 366:8-374:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 @[reducible]
 def
   num.nonzero.NonZeroI64NonZeroI64Inner.Insts.CoreConvertTryFromI64TryFromIntError
@@ -17425,7 +17317,7 @@ def
 }
 
 /-- [core_models::num::nonzero::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}::try_from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 373:12-378:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 368:12-373:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def
   num.nonzero.NonZeroI8NonZeroI8Inner.Insts.CoreConvertTryFromI8TryFromIntError.try_from
@@ -17441,7 +17333,7 @@ def
   | option.Option.None => ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<i8, core_models::num::niche_types::NonZeroI8Inner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 371:8-379:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 366:8-374:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 @[reducible]
 def
   num.nonzero.NonZeroI8NonZeroI8Inner.Insts.CoreConvertTryFromI8TryFromIntError
@@ -17452,7 +17344,7 @@ def
 }
 
 /-- [core_models::num::nonzero::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}::try_from]:
-    Source: 'core-models/src/core/num/nonzero.rs', lines 373:12-378:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1
+    Source: 'core-models/src/core/num/nonzero.rs', lines 368:12-373:13; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1
     Visibility: public -/
 def
   num.nonzero.NonZeroIsizeNonZeroIsizeInner.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
@@ -17468,7 +17360,7 @@ def
   | option.Option.None => ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::num::nonzero::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for core_models::num::nonzero::NonZero<isize, core_models::num::niche_types::NonZeroIsizeInner>}]
-    Source: 'core-models/src/core/num/nonzero.rs', lines 371:8-379:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 392:0-399:1 -/
+    Source: 'core-models/src/core/num/nonzero.rs', lines 366:8-374:9; this code is generated from a macro invocation at: 'core-models/src/core/num/nonzero.rs', lines 387:0-394:1 -/
 @[reducible]
 def
   num.nonzero.NonZeroIsizeNonZeroIsizeInner.Insts.CoreConvertTryFromIsizeTryFromIntError

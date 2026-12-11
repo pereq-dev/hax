@@ -24,8 +24,6 @@ pub trait ZeroablePrimitive: Sized + crate::marker::Copy {
     #[doc(hidden)]
     fn to_inner(self) -> Option<Self::NonZeroInner>;
     #[doc(hidden)]
-    fn to_inner_unchecked(self) -> Self::NonZeroInner;
-    #[doc(hidden)]
     fn from_inner(x: Self::NonZeroInner) -> Self;
     #[doc(hidden)]
     fn from_inner_ref(x: &Self::NonZeroInner) -> Self;
@@ -37,9 +35,6 @@ macro_rules! impl_zeroable_primitive {
             type NonZeroInner = niche_types::$Inner;
             fn to_inner(self) -> Option<Self::NonZeroInner> {
                 niche_types::$Inner::new(self)
-            }
-            fn to_inner_unchecked(self) -> Self::NonZeroInner {
-                niche_types::$Inner(self)
             }
             fn from_inner(x: Self::NonZeroInner) -> Self {
                 x.as_inner()
@@ -179,7 +174,7 @@ impl<T: ZeroablePrimitive> NonZero<T> {
     /// See [`core::num::NonZero::new_unchecked`]
     #[hax_lib::requires(n.to_inner().is_some())]
     pub unsafe fn new_unchecked(n: T) -> Self {
-        NonZero(n.to_inner_unchecked())
+        Self::new(n).unwrap()
     }
 
     /// See [`core::num::NonZero::get`]
@@ -440,6 +435,13 @@ mod tests {
                 fn [<test_ $t _zero>]() {
                     assert_eq!(raw(NonZero::<$t>::new(0)), None);
                     assert!(<NonZero<$t> as crate::convert::TryFrom<$t>>::try_from(0).is_err());
+                }
+
+                // UB in core; the model panics instead.
+                #[test]
+                #[should_panic]
+                fn [<test_ $t _new_unchecked_zero_panics>]() {
+                    let _ = unsafe { NonZero::<$t>::new_unchecked(0) };
                 }
 
                 #[test]
