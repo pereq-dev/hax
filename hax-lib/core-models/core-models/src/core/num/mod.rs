@@ -5,6 +5,18 @@ use crate::result::Result;
 use pastey::paste;
 
 pub mod error;
+// Lean only. F* cannot prove the non-zero operations (`ilog2`, `/`, `%`):
+// nothing in the model's types says the inner value is non-zero. F* keeps its
+// hand-written `Core_models.Num.Niche_types`.
+#[cfg(not(hax_backend_fstar))]
+pub mod niche_types;
+#[cfg(not(hax_backend_fstar))]
+pub mod nonzero;
+#[cfg(not(hax_backend_fstar))]
+pub use nonzero::{
+    NonZero, NonZeroI8, NonZeroI16, NonZeroI32, NonZeroI64, NonZeroI128, NonZeroIsize, NonZeroU8,
+    NonZeroU16, NonZeroU32, NonZeroU64, NonZeroU128, NonZeroUsize, ZeroablePrimitive,
+};
 
 use rust_primitives::arithmetic::*;
 
