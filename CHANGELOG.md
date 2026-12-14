@@ -14,6 +14,8 @@ Lean backend and library:
    conversions, byte encodings and `rem_euclid`
  - Add a spec for `array::from_fn` with a closure whose state changes
  - `@[spec]` for `core::slice::copy_from_slice` on primitive integer types
+ - Add a model of `core::num::NonZero` and its integer aliases
+   (`NonZeroU32`, …); the F* library does not have it
 
 ### Changed
 

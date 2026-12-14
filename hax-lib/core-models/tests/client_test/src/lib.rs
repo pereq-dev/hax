@@ -647,3 +647,12 @@ pub fn iter_zip_slice(x: &[u8], y: &[u8]) -> usize {
 pub fn iter_chain_slice(x: &[u8], y: &[u8]) -> usize {
     x.iter().chain(y).count()
 }
+
+// ----- NonZero --------------------------------------------------------------
+
+/// The NonZero aliases, `new`, `get` and `?` on the `Option` that `new` returns.
+pub fn nonzero_divide(a: u32, b: u32) -> Option<u32> {
+    let d: core::num::NonZeroU32 = core::num::NonZeroU32::new(b)?;
+    let e: core::num::NonZeroI16 = core::num::NonZero::<i16>::new(-3)?;
+    Some(a / d.get() + e.unsigned_abs().get() as u32)
+}

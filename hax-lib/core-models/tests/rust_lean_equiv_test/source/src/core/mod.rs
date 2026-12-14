@@ -7,6 +7,7 @@ pub mod convert;
 pub mod hint;
 pub mod iter;
 pub mod mem;
+pub mod nonzero;
 pub mod num;
 pub mod num_exhaustive;
 pub mod ops;
