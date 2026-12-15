@@ -279,13 +279,40 @@ struct
           ("pglobal_ident: expected to be handled somewhere else: "
          ^ show_global_ident id)
 
+  (* Match the F* lexer's IDENT rule. Constructors have a different rule. *)
+  let local_ident =
+    [%sedlex.regexp?
+      (ll | '_'), Star (ll | lu | lo | lm | '0' .. '9' | '_' | '\'')]
+
+  let escape_local_ident s =
+    let lexbuf = Sedlexing.Utf8.from_string s in
+    let valid =
+      match%sedlex lexbuf with local_ident, eof -> true | _ -> false
+    in
+    (* The apostrophe makes the escape prefix unavailable to Rust identifiers.
+       Escape generated names with this prefix too, so no unchanged name can
+       collide with the hexadecimal encoding of an escaped one. *)
+    let prefix = "hax'" in
+    if valid && not (String.is_prefix s ~prefix) then s
+    else
+      let buf = Buffer.create (String.length prefix + (2 * String.length s)) in
+      Buffer.add_string buf prefix;
+      String.iter s ~f:(fun byte ->
+          Printf.bprintf buf "%02x" (Char.to_int byte));
+      Buffer.contents buf
+
   let plocal_ident_str (e : Local_ident.t) =
-    RenderId.local_ident
-      (match String.chop_prefix ~prefix:"impl " e.name with
-      | Some name ->
-          let name = "impl_" ^ Int.to_string ([%hash: string] name) in
-          { e with name }
-      | _ -> e)
+    if Local_ident.is_final e then e.name
+    else
+      let e =
+        match String.chop_prefix ~prefix:"impl " e.name with
+        | Some name ->
+            (* Preserve the emitted names of synthetic [impl Trait] parameters. *)
+            let name = "impl_" ^ Int.to_string ([%hash: string] name) in
+            { e with name }
+        | None -> e
+      in
+      RenderId.local_ident e |> escape_local_ident
 
   let plocal_ident = plocal_ident_str >> F.id
 
@@ -1143,8 +1170,7 @@ struct
                      ~f:(fun i { pat; typ_span; typ } ->
                        let name =
                          match pat.p with
-                         | PBinding { var; _ } ->
-                             Some (RenderId.local_ident var)
+                         | PBinding { var; _ } -> Some (plocal_ident_str var)
                          | _ ->
                              (* TODO: this might generate bad code,
                                 see

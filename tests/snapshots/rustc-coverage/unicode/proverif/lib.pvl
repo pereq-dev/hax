@@ -38,7 +38,7 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 letfun new_tests__rustc_coverage__unicode__u_xe7_x94_xb3_xe3_x81_x97_xe8_xa8_xb3_xe3_x81_x94_xe3_x81_x96_xe3_x81_x84_xe3_x81_xbe_xe3_x81_x9b_xe3_x82_x93(
   wildcard: bitstring
 ) = core__hint__black_box(False()).
-(* src: src/rustc-coverage/unicode.rs:33:8-33:21 new_tests__rustc_coverage__unicode__u_xe3_x82_xb5_xe3_x83_x93 *)
+(* src: src/rustc-coverage/unicode.rs:33:8-33:19 new_tests__rustc_coverage__unicode__u_xe3_x82_xb5_xe3_x83_x93 *)
 letfun new_tests__rustc_coverage__unicode__u_xe3_x82_xb5_xe3_x83_x93(wildcard: bitstring) =
   rust_primitives__hax__Tuple0__Tuple0.
 (* src: src/rustc-coverage/unicode.rs:17:0-25:1 new_tests__rustc_coverage__unicode__main *)
@@ -74,6 +74,6 @@ letfun new_tests__rustc_coverage__unicode__main(wildcard: bitstring) =
     rust_primitives__hax__Tuple0__Tuple0
   ) in
   rust_primitives__hax__Tuple0__Tuple0.
-(* src: src/rustc-coverage/unicode.rs:33:22-33:33 new_tests__rustc_coverage__unicode__u_xe4_xbb_x96 *)
+(* src: src/rustc-coverage/unicode.rs:33:20-33:30 new_tests__rustc_coverage__unicode__u_xe4_xbb_x96 *)
 letfun new_tests__rustc_coverage__unicode__u_xe4_xbb_x96(wildcard: bitstring) =
   rust_primitives__hax__Tuple0__Tuple0.
