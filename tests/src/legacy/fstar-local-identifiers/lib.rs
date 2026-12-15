@@ -1,4 +1,5 @@
 //! @off: lean, coq, ssprove, proverif, legacy-lean
+//! @cli: into fstar --interfaces '+**'
 
 pub fn distinct_binders(l·: u8, l_: u8) -> (u8, u8) {
     (l·, l_)

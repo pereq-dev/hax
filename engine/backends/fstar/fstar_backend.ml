@@ -1170,8 +1170,7 @@ struct
                      ~f:(fun i { pat; typ_span; typ } ->
                        let name =
                          match pat.p with
-                         | PBinding { var; _ } ->
-                             Some (RenderId.local_ident var)
+                         | PBinding { var; _ } -> Some (plocal_ident_str var)
                          | _ ->
                              (* TODO: this might generate bad code,
                                 see
