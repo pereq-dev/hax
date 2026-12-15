@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Lean backend and library:
  - Better support for partial correctness proofs in core models specs
 
+### Fixed
+
+Changes to cargo-hax:
+ - `cargo hax -C ... ; into lean` passes the `-C` flags to the cargo build
+   charon drives, so feature selections such as `--no-default-features` apply
+
 ## [0.5.1] - 2026-12-14
 
 ### Added
