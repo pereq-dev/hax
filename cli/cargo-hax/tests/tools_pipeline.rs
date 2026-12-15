@@ -96,6 +96,62 @@ fn overriding_charons_dest_file_is_an_error() {
 }
 
 #[test]
+fn cargo_flags_reach_the_cargo_build_charon_drives() {
+    let dir = tempfile::tempdir().unwrap();
+    let crate_dir = dir.path().join("crate");
+    write_crate(&crate_dir);
+    let bin = dir.path().join("bin");
+    stub_pipeline_tools(&bin, &stub("aeneas-invoked"));
+    write_path_entries(&crate_dir, &bin);
+
+    let (output, success) = common::run_hax(
+        &["-C", "--no-default-features", ";", "into", "lean"],
+        &crate_dir,
+        &[],
+    );
+    assert!(success, "{output}");
+    // Charon passes what follows its `--` to cargo.
+    let invocation = std::fs::read_to_string(crate_dir.join("charon-invoked")).unwrap();
+    let (_, cargo_args) = invocation.split_once(" -- ").unwrap();
+    assert!(cargo_args.contains("--no-default-features"), "{invocation}");
+}
+
+#[test]
+fn a_relative_manifest_path_is_resolved_against_the_invocation_directory() {
+    let dir = tempfile::tempdir().unwrap();
+    let crate_dir = dir.path().join("crate");
+    write_crate(&crate_dir);
+    let bin = dir.path().join("bin");
+    stub_pipeline_tools(&bin, &stub("aeneas-invoked"));
+    write_path_entries(&crate_dir, &bin);
+
+    // Run from the crate's parent: charon runs in the crate's directory, so
+    // forwarding the relative path verbatim would name a missing manifest.
+    let (output, success) = common::run_hax(
+        &[
+            "-C",
+            "--manifest-path",
+            "crate/Cargo.toml",
+            ";",
+            "into",
+            "lean",
+        ],
+        dir.path(),
+        &[],
+    );
+    assert!(success, "{output}");
+    let invocation = std::fs::read_to_string(crate_dir.join("charon-invoked")).unwrap();
+    let (_, cargo_args) = invocation.split_once(" -- ").unwrap();
+    // The working directory is reported with symlinks resolved (macOS puts
+    // temp directories behind a `/var` -> `/private/var` symlink).
+    let manifest = dir.path().canonicalize().unwrap().join("crate/Cargo.toml");
+    assert!(
+        cargo_args.contains(&format!("--manifest-path {}", manifest.display())),
+        "{invocation}"
+    );
+}
+
+#[test]
 fn missing_sibling_executable_is_a_clear_error() {
     let dir = tempfile::tempdir().unwrap();
     let crate_dir = dir.path().join("crate");
