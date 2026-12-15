@@ -6,6 +6,7 @@ use crate::sinto_todo;
 #[derive(Clone, Debug, JsonSchema, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Loc {
     pub line: usize,
+    /// Zero-based Unicode character column.
     pub col: usize,
 }
 
@@ -60,7 +61,7 @@ impl From<rustc_span::Loc> for Loc {
     fn from(val: rustc_span::Loc) -> Self {
         Loc {
             line: val.line,
-            col: val.col_display,
+            col: val.col.0,
         }
     }
 }
