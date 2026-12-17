@@ -113,8 +113,9 @@ quantifiers and, with the F\* backend, loop invariants. Specs on inherent impls
 and on traits are only partially supported, and postconditions on mutable
 arguments are not supported (see [the
 documentation](https://github.com/pereq-dev/hax/blob/main/examples/README.md#anodized)
-for details). Better support for mutability and *trait-level specs* is coming in
-the next hax release.
+for details, and [#2203](https://github.com/pereq-dev/hax/issues/2203)). Better
+support for mutability and *trait-level specs* is coming in the next hax
+release.
 
 Ultimately, we plan to have full support of anodized annotations as a frontend
 for `hax_lib`. Going even further, there are discussions to have direct
