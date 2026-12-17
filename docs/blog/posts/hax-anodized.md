@@ -92,9 +92,9 @@ developer of [anodized](https://github.com/anodized-rs/anodized), and started
 planning compatibility between hax and anodized. The result is preliminary
 support for anodized in hax 0.5! Since version 0.8.0, anodized provides a
 hax-specific cfg, `anodized_hax`, under which the anodized macros redirect to
-the `hax_lib` macros. hax sets this cfg during extraction. See the
-[examples](https://github.com/pereq-dev/hax/tree/main/examples/anodized) in the
-hax repo.
+the `hax_lib` macros. hax sets this cfg during extraction.
+
+Thanks to that effort, you can now do that!
 
 ```rust
 use anodized::spec;
@@ -105,6 +105,9 @@ fn double(x: u8) -> u8 {
     x + x
 }
 ```
+
+See the [examples](https://github.com/pereq-dev/hax/tree/main/examples/anodized)
+in the hax repo.
 
 ## Next steps
 
