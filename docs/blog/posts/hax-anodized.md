@@ -119,7 +119,7 @@ the next hax release.
 Ultimately, we plan to have full support of anodized annotations as a frontend
 for `hax_lib`. Going even further, there are discussions to have direct
 interoperability between [charon](https://github.com/AeneasVerif/charon) and
-anodized, which would remove the need for the `hax_lib` annotations
-altogether. We welcome this, as it would simplify our [support for
+anodized, which would remove the need for the `hax_lib` annotations altogether
+in our lean backend. We welcome this, as it would simplify our [support for
 Rust-written specs in
 aeneas](https://github.com/pereq-dev/aeneas/blob/dev/fork/patches/hax-specs.md)!
