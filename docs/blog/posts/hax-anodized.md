@@ -7,7 +7,7 @@ date: 2026-12-17
 ---
 
 hax 0.5 ships with early support for
-[anodized](https://github.com/anodized-rs/anodized), a framework for writing
+[anodized](https://anodized.rs), a framework for writing
 specifications directly in the Rust source, in Rust. We have been supporters of
 this approach for a long time (with our own `hax_lib`), and are happy to
 collaborate on interoperability.
@@ -17,8 +17,7 @@ TL;DR: you can now do that!
 ```rust
 use anodized::spec;
 
-#[spec(requires: x != 0)]
-#[spec(ensures: |output| output <= 11)]
+#[spec(requires: x != 0, ensures: |output| output <= 11)]
 fn foo(x: u8) -> u8 {
     10 / x + 1
 }
@@ -88,7 +87,7 @@ our needs.
 
 At [SVIL 2026](https://cryspen.com/post/software-verification-in-lean-2026/),
 we met with [Máté Kovács](https://www.linkedin.com/in/mate-j-kovacs/), the
-developer of [anodized](https://github.com/anodized-rs/anodized), and started
+developer of [anodized](https://anodized.rs), and started
 planning compatibility between hax and anodized. The result is preliminary
 support for anodized in hax 0.5! Since version 0.8.0, anodized provides a
 hax-specific cfg, `anodized_hax`, under which the anodized macros redirect to
@@ -99,8 +98,7 @@ Thanks to that effort, you can now do that!
 ```rust
 use anodized::spec;
 
-#[spec(requires: x <= u8::MAX / 2)]
-#[spec(ensures: |res| res == 2 * x)]
+#[spec(requires: x <= u8::MAX / 2, ensures: |res| res == 2 * x)]
 fn double(x: u8) -> u8 {
     x + x
 }
