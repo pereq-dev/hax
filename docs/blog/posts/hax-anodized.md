@@ -12,6 +12,8 @@ specifications directly in the Rust source, in Rust. We have been supporters of
 this approach for a long time (with our own `hax_lib`), and are happy to
 collaborate on interoperability.
 
+TL;DR: you can now do that!
+
 ```rust
 use anodized::spec;
 
