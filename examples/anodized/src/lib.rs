@@ -54,6 +54,15 @@ fn early_return(x: u8) -> u8 {
     x
 }
 
+/// Reference for comparison
+#[hax_lib::ensures(|r| r <= x)]
+fn early_return_ref(x: u8) -> u8 {
+    if x > 10 {
+        return 10;
+    }
+    x
+}
+
 // ---------------------------------------------------------------------------
 // List of conditions, per-group binding, destructuring the output
 // ---------------------------------------------------------------------------
@@ -86,11 +95,22 @@ fn maintains_fn(x: &mut u8) {
     }
 }
 
+/// Reference for comparison: the post-invariant reads the final value,
+/// `future(x)`, where anodized emits `*x`.
+#[hax_lib::requires(*x < 200)]
+#[hax_lib::ensures(|_| *future(x) < 200)]
+fn maintains_fn_ref(x: &mut u8) {
+    if *x > 0 {
+        *x -= 1;
+    }
+}
+
 // ---------------------------------------------------------------------------
 // `&mut` arguments and `captures`
 // ---------------------------------------------------------------------------
 
-/// Reference for comparison: hax uses `future(x)` for the final value.
+/// Reference for `known_failures::incr`, which does not compile because
+/// anodized drops `captures`. hax uses `future(x)` for the final value.
 #[hax_lib::requires(*x < 255)]
 #[hax_lib::ensures(|_| *future(x) == *x + 1)]
 fn incr_ref(x: &mut u8) {
@@ -103,6 +123,12 @@ fn incr_ref(x: &mut u8) {
 
 #[spec(ensures: |r| forall(|i: u8| i <= r))]
 fn quantifier() -> u8 {
+    255
+}
+
+/// Reference for comparison
+#[hax_lib::ensures(|r| hax_lib::forall(|i: u8| i <= r))]
+fn quantifier_ref() -> u8 {
     255
 }
 

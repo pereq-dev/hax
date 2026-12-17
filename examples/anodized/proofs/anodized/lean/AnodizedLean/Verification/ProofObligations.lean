@@ -39,6 +39,10 @@ theorem early_return.spec.proof (x : Std.U8) : early_return.spec x := by
   unfold spec post
   hax_mvcgen [early_return] <;> simp_all; scalar_tac
 
+theorem early_return_ref.spec.proof (x : Std.U8) : early_return_ref.spec x := by
+  unfold spec post
+  hax_mvcgen [early_return_ref] <;> simp_all; scalar_tac
+
 theorem sort_pair.spec.proof (x : Std.U8) (y : Std.U8) : sort_pair.spec x y := by
   unfold spec post
   hax_mvcgen [sort_pair] <;> simp_all; scalar_tac
@@ -52,6 +56,10 @@ theorem maintains_fn.spec.proof (x : Std.U8) : maintains_fn.spec x := by
   unfold spec pre post; intro _
   hax_mvcgen [maintains_fn]; simp_all
 
+theorem maintains_fn_ref.spec.proof (x : Std.U8) : maintains_fn_ref.spec x := by
+  unfold spec pre post; intro _
+  hax_mvcgen [maintains_fn_ref] <;> simp_all; scalar_tac
+
 theorem incr_ref.spec.proof (x : Std.U8) : incr_ref.spec x := by
   unfold spec pre post; intro _
   hax_mvcgen [incr_ref] <;> simp_all <;> scalar_tac
@@ -59,7 +67,12 @@ theorem incr_ref.spec.proof (x : Std.U8) : incr_ref.spec x := by
 theorem quantifier.spec.proof : quantifier.spec := by
   unfold spec post
   -- The `forall` body is an extracted closure: unfold its `call` too.
-  hax_mvcgen [quantifier, __16.ensures.closure.Insts.CoreOpsFunctionFnTupleU8Bool.call]
+  hax_mvcgen [quantifier, __19.ensures.closure.Insts.CoreOpsFunctionFnTupleU8Bool.call]
+  simp_all; scalar_tac
+
+theorem quantifier_ref.spec.proof : quantifier_ref.spec := by
+  unfold spec post
+  hax_mvcgen [quantifier_ref, __20.ensures.closure.Insts.CoreOpsFunctionFnTupleU8Bool.call]
   simp_all; scalar_tac
 
 theorem Counter.get.spec.proof (self : Counter) : Counter.get.spec self := by
