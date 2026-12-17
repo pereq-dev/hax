@@ -136,7 +136,7 @@ make
 ## Anodized
 
 The `anodized` example writes specifications with the
-[anodized](https://github.com/anodized-rs/anodized) `#[spec(..)]` attribute
+[anodized](https://anodized.rs) `#[spec(..)]` attribute
 instead of `hax_lib` macros. hax sets the `anodized_hax` cfg, under which
 anodized turns each `#[spec]` into `hax_lib` annotations. Most cases sit next
 to a plain `hax_lib` version for comparison. The extraction and verification
