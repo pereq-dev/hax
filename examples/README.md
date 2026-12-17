@@ -36,7 +36,7 @@ The example showcases array access, bit vector arithmetic, how
 to prove equivalence to a specification, and how to verify nested
 functions one by one.
 
-The two parts that we consider are: 
+The two parts that we consider are:
 - **Part 1:** the `iota` function, and
 - **Part 2:** a single round of `keccak_f`.
 
@@ -98,7 +98,7 @@ make lean
 
   * With Nix, `nix develop .#examples` setups a shell automatically for you.
 
-  * Without Nix: Install [Hax](../README.md#installation) 
+  * Without Nix: Install [Hax](../README.md#installation)
   and [F*](https://github.com/FStarLang/FStar/blob/master/INSTALL.md) `v2025.10.06`<!---FSTAR_VERSION-->
 
 ### Run the examples
@@ -181,9 +181,10 @@ Current support (anodized 0.10.0):
    constraining the output.
 7. The type spec is dropped without a warning.
 
-The cases that do not work are kept, disabled, in the `known_failures` module
-of `src/lib.rs`. Loop cases are hidden from Lean with
-`#[cfg(not(hax_backend_lean))]`.
+The cases that do not work are kept, disabled, in the `known_failures` module of
+`src/lib.rs`. Loop cases are hidden from Lean with
+`#[cfg(not(hax_backend_lean))]`. See
+[#2203](https://github.com/pereq-dev/hax/issues/2203))
 
 ## Checking examples
 
