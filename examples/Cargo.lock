@@ -11,9 +11,9 @@ dependencies = [
 
 [[package]]
 name = "anodized"
-version = "0.8.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "79933632536403ffb0ac407ff5334b1f5568a07b4585c12b285e8fa1a6e58c6a"
+checksum = "da46e41cd5bc4b46c813638f0a2cb44c6b0eb13698c264f952fc15424f86b68b"
 dependencies = [
  "anodized-logic",
  "anodized-macros",
@@ -21,9 +21,9 @@ dependencies = [
 
 [[package]]
 name = "anodized-core"
-version = "0.8.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "40b3ab9425cb61b9916d45b6b4285899ab1b658f58f58568e40e1ea9c96df34d"
+checksum = "4495a60f4d15d5cefb3dd532cf474412889a3a853308a2b1c5331893374fca92"
 dependencies = [
  "bitflags",
  "proc-macro2",
@@ -41,19 +41,21 @@ dependencies = [
 
 [[package]]
 name = "anodized-logic"
-version = "0.8.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eec223e8af98e51e947305771f5977c6a125804f5396ad15406ccc11b0082653"
+checksum = "2c6c798a514887324b4f8f6dbee218a45b40659d05e2a2eacc33128a78fbf3b2"
 dependencies = [
  "anodized-macros",
  "num-bigint",
+ "num-integer",
+ "num-traits",
 ]
 
 [[package]]
 name = "anodized-macros"
-version = "0.8.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6dd17e20e649225fdb73b37f19f5950a869cdba62591bf62794cc6c49af5338e"
+checksum = "490e75cc6bf384c7171ab66abb76190e9ea31f46f39a9c3649d19266678008f0"
 dependencies = [
  "anodized-core",
  "proc-macro2",
@@ -307,7 +309,7 @@ checksum = "f93e7192158dbcda357bdec5fb5788eebf8bbac027f3f33e719d29135ae84156"
 
 [[package]]
 name = "hax-bounded-integers"
-version = "0.4.2"
+version = "0.5.1"
 dependencies = [
  "duplicate",
  "hax-lib",
@@ -316,7 +318,7 @@ dependencies = [
 
 [[package]]
 name = "hax-lib"
-version = "0.4.2"
+version = "0.5.1"
 dependencies = [
  "hax-lib-macros",
  "num-bigint",
@@ -325,7 +327,7 @@ dependencies = [
 
 [[package]]
 name = "hax-lib-macros"
-version = "0.4.2"
+version = "0.5.1"
 dependencies = [
  "hax-lib-macros-types",
  "proc-macro2",
@@ -335,7 +337,7 @@ dependencies = [
 
 [[package]]
 name = "hax-lib-macros-types"
-version = "0.4.2"
+version = "0.5.1"
 dependencies = [
  "proc-macro2",
  "quote",

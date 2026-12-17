@@ -66,6 +66,12 @@ markdown_extensions:
 plugins:
   - glightbox
   - search
-  - blog
+  - blog:
+      # List the posts of each archive (year) page in its right-hand table of
+      # contents. `archive_toc` defaults to `blog_toc`, so it is set explicitly
+      # to keep it while the blog index has none.
+      archive_toc: true
+      # Show every post on one page, so the archive lists are complete.
+      pagination_per_page: 100
   - awesome-nav
   - mkdocs-nav-weight
