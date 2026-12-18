@@ -67,6 +67,7 @@ query attacker(hax_extraction_error__new_tests).
 (*  branch may then hold for lack of any trace.                  *)
 (*                                                               *)
 (*  - 1 × this library function uses a hand-written impl of the crate, which its model does not run, so the value it computes may differ *)
+(*  - 1 × `core__fmt__Impl_11__write_fmt` has no model in hax's libraries: unless a library loaded before lib.pvl defines it, its declaration in missingdecl.pvl matches no pattern, so every path that destructures its value is lost *)
 (*****************************************************************)
 
 (* src: src/rustc-coverage/loops_branches.rs:7:0-7:17 new_tests__rustc_coverage__loops_branches__DebugTest *)
