@@ -19,11 +19,14 @@ use crate::ast::identifiers::global_id::view::PathSegmentPayload;
 use crate::ast::*;
 use crate::ast::{diagnostics::*, visitors::*};
 use crate::backends::proverif::analysis::visit_emitted;
-use crate::backends::proverif::{kept_call_attribute, unextracted_attribute, warning_attribute};
+use crate::backends::proverif::{
+    kept_call_attribute, render_id, unextracted_attribute, warning_attribute,
+};
 use crate::names::core::cmp::PartialEq;
 use crate::names::core::convert;
 use crate::names::core::ops::bit::Not;
 use crate::phase::Phase;
+use crate::phase::proverif_result_soundness::STRUCTURAL_TRAITS;
 use hax_types::cli_options::Namespace;
 
 /// Phase resolving user trait-method calls to their concrete impl methods.
@@ -174,6 +177,27 @@ impl Matcher<'_> {
     }
 }
 
+/// The traits of closures, whose calls the model inlines.
+const FN_TRAITS: &[&str] = &[
+    "core__ops__function__Fn",
+    "core__ops__function__FnMut",
+    "core__ops__function__FnOnce",
+];
+
+/// Whether the impl `i` is, or uses, a bound of a generic function.
+fn through_bound(i: &ImplExpr) -> bool {
+    match &*i.kind {
+        ImplExprKind::LocalBound { .. } => true,
+        ImplExprKind::ImplApp { impl_, args } => {
+            through_bound(impl_) || args.iter().any(through_bound)
+        }
+        ImplExprKind::Parent { impl_, .. } | ImplExprKind::Projection { impl_, .. } => {
+            through_bound(impl_)
+        }
+        _ => false,
+    }
+}
+
 fn peel_refs(ty: &Ty) -> &Ty {
     match ty.kind() {
         TyKind::Ref { inner, .. } => peel_refs(inner),
@@ -214,6 +238,19 @@ impl ResolveTraitCallsVisitor {
             exact
         };
         match candidates[..] {
+            // A bound may be instantiated by another impl of the trait, which
+            // matches only the instance.
+            [_] if !concrete && impls.len() > 1 => {
+                if self.local_traits.contains(&goal.trait_) {
+                    Resolution::Rejected(format!(
+                        "use of the trait item `{method}` through a bound, which several impls of the crate may instantiate"
+                    ))
+                } else {
+                    Resolution::Warned(format!(
+                        "use of the trait item `{method}` through a bound, which several impls may instantiate, so it is modelled as an undefined symbol of the trait"
+                    ))
+                }
+            }
             [candidate] => match candidate.methods.get(method) {
                 Some(m) => Resolution::Method(*m),
                 None if candidate.derived => Resolution::Unknown,
@@ -307,6 +344,21 @@ impl AstVisitorMut for ResolveTraitCallsVisitor {
             ),
             _ => self.resolve(&impl_expr.goal, &mname, concrete),
         };
+        // A library model stands for every impl, but the model of a call
+        // through a bound is the library's whatever impl instantiates it.
+        if matches!(resolution, Resolution::Unknown)
+            && through_bound(impl_expr)
+            && !STRUCTURAL_TRAITS.contains(&render_id(&impl_expr.goal.trait_).as_str())
+            && !FN_TRAITS.contains(&render_id(&impl_expr.goal.trait_).as_str())
+        {
+            let span = expr.meta.span;
+            expr.meta.attributes.push(warning_attribute(
+                &format!(
+                    "use of the trait item `{mname}` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow"
+                ),
+                span,
+            ));
+        }
         match resolution {
             Resolution::Method(method) => with_head(expr, method),
             Resolution::NotEq(eq) => {

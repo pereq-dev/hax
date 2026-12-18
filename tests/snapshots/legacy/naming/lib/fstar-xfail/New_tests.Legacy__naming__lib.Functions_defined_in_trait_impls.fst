@@ -5,6 +5,7 @@ open Core_models
 
 type t_A = | A : t_A
 
+/// @fail(extraction): proverif(HAX0001)
 [@@ FStar.Tactics.Typeclasses.tcinstance]
 let impl: Core_models.Cmp.t_PartialEq t_A t_A =
   {
@@ -20,6 +21,7 @@ let impl: Core_models.Cmp.t_PartialEq t_A t_A =
 
 type t_B = | B : t_B
 
+/// @fail(extraction): proverif(HAX0001)
 [@@ FStar.Tactics.Typeclasses.tcinstance]
 let impl_1: Core_models.Cmp.t_PartialEq t_B t_B =
   {
