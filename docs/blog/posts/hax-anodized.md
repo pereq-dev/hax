@@ -6,12 +6,12 @@ title: "Rust-written specs with anodized"
 date: 2026-12-17
 ---
 
-hax 0.5 ships with early support for [anodized](https://anodized.rs) by
-[the beneficial AI foundation](https://www.beneficialaifoundation.org/), which
-offers a prettier way of annotating Rust code with specifications written in
-Rust. We have long advocated for writing writing specifications as contracts in
-the source code (with our own `hax_lib`) and are delighted to now start
-collaborating on that front.
+hax 0.5 ships with early support for [anodized](https://anodized.rs), a library
+that offers a prettier way of annotating Rust code with specifications written
+in Rust (supported by [the Beneficial AI
+foundation](https://www.beneficialaifoundation.org/)). We have long advocated
+for writing writing specifications as contracts in the source code (with our own
+`hax_lib`) and are delighted to now start collaborating on that front.
 
 TL;DR: you can now do that!
 
