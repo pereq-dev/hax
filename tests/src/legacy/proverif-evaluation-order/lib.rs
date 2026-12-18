@@ -397,6 +397,7 @@ fn make_items(m: u8) -> [u8; 2] {
     [record(m), 0]
 }
 
+/// @fail(extraction): proverif(HAX0001)
 fn any_on_computed(m: u8) -> bool {
     make_items(m).into_iter().any(|x| x == 1)
 }

@@ -155,11 +155,17 @@ fn lib_call(g: &GlobalId, args: &[Expr], ty: &Ty, types: &ResultTypes) -> Option
 /// table.
 pub(crate) const LIBRARY_CRATES: &[&str] = &["alloc", "core", "hax_lib", "rust_primitives", "std"];
 
-/// Whether the model extracts the function with these `meta` and `body`.
-fn is_extracted(meta: &Metadata, body: &Expr) -> bool {
+/// Whether the model prints the body of the function with these `meta`, as
+/// Rust or as a `replace_body` quote, whose Rust expressions it translates.
+pub(crate) fn prints_body(meta: &Metadata, body: &Expr) -> bool {
     let dropped = matches!(&*body.kind, ExprKind::GlobalId(g)
         if *g == crate::names::rust_primitives::hax::dropped_body);
-    !is_late_skip(meta) && !body_is_hidden(meta) && quoted_body(body).is_none() && !dropped
+    !is_late_skip(meta) && !body_is_hidden(meta) && !dropped
+}
+
+/// Whether the model extracts the function with these `meta` and `body`.
+fn is_extracted(meta: &Metadata, body: &Expr) -> bool {
+    prints_body(meta, body) && quoted_body(body).is_none()
 }
 
 /// The verbatim body of a function, as `replace_body` makes it.
@@ -517,7 +523,7 @@ fn escapes(e: &Expr) -> bool {
 /// events or insert in tables, so it may be observable; so may a kept trait
 /// call, which calls the hand-written model of the trait item.
 #[derive(Default)]
-struct Quiet {
+pub(crate) struct Quiet {
     /// The crate's functions.
     crate_fns: HashSet<GlobalId>,
     /// The crate's functions that cannot be observable.
@@ -535,7 +541,7 @@ struct Quiet {
 
 impl Quiet {
     /// The quiet calls of `items`, with the `--keep-trait-calls` paths `kept`.
-    fn new(items: &[Item], kept: &[String]) -> Self {
+    pub(crate) fn new(items: &[Item], kept: &[String]) -> Self {
         let mut quiet = Quiet {
             crate_fns: fn_decls(items).map(|d| d.name).collect(),
             fns: fn_decls(items)
@@ -643,7 +649,7 @@ impl Quiet {
     }
 
     /// Whether evaluating `e` cannot be observable.
-    fn expr(&self, e: &Expr) -> bool {
+    pub(crate) fn expr(&self, e: &Expr) -> bool {
         struct Finder<'a>(&'a Quiet, bool);
         impl AstVisitor for Finder<'_> {
             fn visit_expr(&mut self, e: &Expr) {

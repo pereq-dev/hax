@@ -66,17 +66,24 @@ letfun new_tests__legacy__proverif_inline__lib__run(start: bitstring) =
   ).
 (* src: src/legacy/proverif-inline/lib.rs:37:0-39:1 new_tests__legacy__proverif_inline__lib__run_sum *)
 letfun new_tests__legacy__proverif_inline__lib__run_sum(v: bitstring) =
-  let inl11__acc = ((let bl__seq0 = (core__iter__traits__collect__IntoIterator__into_iter(
-    v
-  )) in let bl__acc0 = (nat_0) in 
-  let rust_primitives__hax__array_cons(inl9__x, bl__seq1) = bl__seq0 in (let inl10__acc = bl__acc0 in
-  let bl__acc1 = (new_tests__legacy__proverif_inline__lib__increment(inl10__acc)) in
-  let rust_primitives__hax__array_cons(inl9__x, bl__seq2) = bl__seq1 in (let inl10__acc = bl__acc1 in
-  let bl__acc2 = (new_tests__legacy__proverif_inline__lib__increment(inl10__acc)) in
-  let rust_primitives__hax__array_cons(inl9__x, bl__seq3) = bl__seq2 in (let inl10__acc = bl__acc2 in
-  let bl__acc3 = (new_tests__legacy__proverif_inline__lib__increment(inl10__acc)) in
-  let rust_primitives__hax__array_cons(bl__xh, bl__xt) = bl__seq3 in hax_loop_unbounded(bl__acc3, bl__seq3) (* more than LOOP_BOUND elements *) else (let rust_primitives__hax__array_nil() = bl__seq3 in bl__acc3 else hax_loop_opaque_seq(bl__acc3, bl__seq3) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq2 in bl__acc2 else hax_loop_opaque_seq(bl__acc2, bl__seq2) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq1 in bl__acc1 else hax_loop_opaque_seq(bl__acc1, bl__seq1) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq0 in bl__acc0 else hax_loop_opaque_seq(bl__acc0, bl__seq0) (* iterator is not a cons-list *)))) in
-  let (=True()) = True() in inl11__acc else inl11__acc.
+  let inl8__acc = new_tests__legacy__proverif_inline__lib__increment(nat_0) in
+  let wildcard = ((let bl__seq0 = (core__iter__traits__collect__IntoIterator__into_iter(
+    core__slice__Impl__iter(v)
+  )) in 
+  let rust_primitives__hax__array_cons(inl9__x, bl__seq1) = bl__seq0 in (let bl__unit0 = (let wildcard_1 = new_tests__legacy__proverif_inline__lib__increment(
+    inl8__acc
+  ) in
+  rust_primitives__hax__Tuple0__Tuple0) in
+  let rust_primitives__hax__array_cons(inl9__x, bl__seq2) = bl__seq1 in (let bl__unit1 = (let wildcard_1 = new_tests__legacy__proverif_inline__lib__increment(
+    inl8__acc
+  ) in
+  rust_primitives__hax__Tuple0__Tuple0) in
+  let rust_primitives__hax__array_cons(inl9__x, bl__seq3) = bl__seq2 in (let bl__unit2 = (let wildcard_1 = new_tests__legacy__proverif_inline__lib__increment(
+    inl8__acc
+  ) in
+  rust_primitives__hax__Tuple0__Tuple0) in
+  rust_primitives__hax__Tuple0__Tuple0 (* more than LOOP_BOUND elements *)) else (rust_primitives__hax__Tuple0__Tuple0)) else (rust_primitives__hax__Tuple0__Tuple0)) else (rust_primitives__hax__Tuple0__Tuple0))) in
+  let (=True()) = True() in inl8__acc else inl8__acc.
 (* src: src/legacy/proverif-inline/lib.rs:47:0-49:1 new_tests__legacy__proverif_inline__lib__run_twice *)
 letfun new_tests__legacy__proverif_inline__lib__run_twice(start: bitstring) =
   new_tests__legacy__proverif_inline__lib__increment(start).
