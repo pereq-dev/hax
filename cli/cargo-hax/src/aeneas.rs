@@ -239,6 +239,36 @@ fn collect_output_lines(output: &process::Output) -> Vec<String> {
 
     lines
 }
+
+/// The `-C ... ;` flags as the cargo build charon drives needs them. That
+/// build runs in the crate's directory, not the invocation's, so the path
+/// values Cargo resolves against the working directory are made absolute.
+fn charon_cargo_flags(cargo_flags: &[String]) -> Vec<String> {
+    const PATH_FLAGS: &[&str] = &["--manifest-path", "--target-dir"];
+    let cwd = std::env::current_dir().expect("Could not get current directory");
+    let absolute = |path: &str| cwd.join(path).to_str().expect("non-UTF8 path").to_string();
+    let mut forwarded = Vec::with_capacity(cargo_flags.len());
+    let mut flags = cargo_flags.iter();
+    while let Some(flag) = flags.next() {
+        if flag == "--" {
+            // Everything after a bare `--` is not Cargo's: keep it verbatim.
+            forwarded.push(flag.clone());
+            forwarded.extend(flags.cloned());
+            break;
+        } else if PATH_FLAGS.contains(&flag.as_str()) {
+            forwarded.push(flag.clone());
+            forwarded.extend(flags.next().map(|path| absolute(path)));
+        } else if let Some((name, path)) = flag.split_once('=')
+            && PATH_FLAGS.contains(&name)
+        {
+            forwarded.push(format!("{name}={}", absolute(path)));
+        } else {
+            forwarded.push(flag.clone());
+        }
+    }
+    forwarded
+}
+
 /// The directory of the crate being processed: the root package of the
 /// current invocation.
 fn crate_dir(project: &tools::project::ProjectContext) -> PathBuf {
@@ -270,9 +300,11 @@ pub fn project_files_enabled(project: &tools::project::ProjectContext) -> bool {
 /// Returns `true` if an error occurred.
 ///
 /// A scenario run carries the package name and the `project-files` override
-/// in `options`; both fall back to the flag-driven behavior.
+/// in `options`; both fall back to the flag-driven behavior. `cargo_flags`
+/// are the invocation's `-C ... ;` flags.
 pub fn run(
     options: &LeanOptions,
+    cargo_flags: &[String],
     output_dir: Option<PathBuf>,
     verbose: u8,
     message_format: MessageFormat,
@@ -532,8 +564,15 @@ pub fn run(
             super::rustflags()
         ),
     );
-    // Scenario feature selection goes to the cargo invocation charon drives.
-    charon_cmd.args(&options.scenario.cargo_args);
+    // The cargo invocation charon drives takes the run's cargo arguments: a
+    // scenario's are derived from its `hax.toml` keys, and a flag-driven
+    // `into` run (whose scenario options are empty) takes the `-C ... ;`
+    // flags, as discovery did.
+    if options.scenario == LeanScenarioOptions::default() {
+        charon_cmd.args(charon_cargo_flags(cargo_flags));
+    } else {
+        charon_cmd.args(&options.scenario.cargo_args);
+    }
     if verbose > 0 {
         HaxMessage::SubprocessOutput {
             prefix: "cmd".into(),

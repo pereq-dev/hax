@@ -900,6 +900,7 @@ fn main() {
             .expect("the lean backend always discovers the project");
         let error = aeneas::run(
             aeneas_opts,
+            &options.cargo_flags,
             backend.output_dir.clone(),
             backend.verbose,
             options.message_format,
