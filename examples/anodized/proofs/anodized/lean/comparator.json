@@ -1,0 +1,29 @@
+{
+    "challenge_module": "AnodizedLean.Extraction.ProofObligations",
+    "solution_module": "AnodizedLean.Verification.ProofObligations",
+    "theorem_names": [
+        "anodized_example.f1.spec.proof",
+        "anodized_example.f2.spec.proof",
+        "anodized_example.f3.spec.proof",
+        "anodized_example.f4.spec.proof",
+        "anodized_example.f5.spec.proof",
+        "anodized_example.mut_local.spec.proof",
+        "anodized_example.mut_local_ref.spec.proof",
+        "anodized_example.early_return.spec.proof",
+        "anodized_example.early_return_ref.spec.proof",
+        "anodized_example.sort_pair.spec.proof",
+        "anodized_example.sort_pair_ref.spec.proof",
+        "anodized_example.maintains_fn.spec.proof",
+        "anodized_example.maintains_fn_ref.spec.proof",
+        "anodized_example.incr_ref.spec.proof",
+        "anodized_example.quantifier.spec.proof",
+        "anodized_example.quantifier_ref.spec.proof",
+        "anodized_example.Counter.get.spec.proof",
+        "anodized_example.Counter.bump.spec.proof",
+        "anodized_example.D.Insts.Anodized_exampleDoubler.double.spec.proof",
+        "anodized_example.D.Insts.Anodized_exampleDoublerRef.double_ref.spec.proof"
+    ],
+    "definition_names": [],
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+    "enable_nanoda": false
+}

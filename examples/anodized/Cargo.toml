@@ -7,4 +7,7 @@ edition = "2021"
 
 [dependencies]
 hax-lib.workspace = true
-anodized = "0.8.0"
+anodized = "0.10.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(hax)', 'cfg(hax_compilation)', 'cfg(hax_backend_fstar)', 'cfg(hax_backend_lean)'] }
