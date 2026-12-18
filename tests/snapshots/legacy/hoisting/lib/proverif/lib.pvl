@@ -395,3 +395,144 @@ letfun new_tests__legacy__hoisting__lib__evaluation_order__two_mut_refs(
     tmp0_1,
     new_tests__legacy__hoisting__lib__evaluation_order__add(out_kw, out_kw_1)
   ) else bitstring_err()) else bitstring_err().
+(* src: src/legacy/hoisting/lib.rs:240:4-242:5 new_tests__legacy__hoisting__lib__control_flow_capture__fallible *)
+letfun new_tests__legacy__hoisting__lib__control_flow_capture__fallible(wildcard: bitstring) =
+  True().
+(* src: src/legacy/hoisting/lib.rs:244:4-248:5 new_tests__legacy__hoisting__lib__control_flow_capture__or_ok *)
+letfun new_tests__legacy__hoisting__lib__control_flow_capture__or_ok(b: bitstring) =
+  let ok = False() in
+  let (=True()) = b
+    in (let (=True()) = ok
+      in True()
+      else let (=False()) = ok
+      in False()
+      else logical_and_opaque(ok))
+    else (let hax__scrut0 = new_tests__legacy__hoisting__lib__control_flow_capture__fallible(
+      rust_primitives__hax__Tuple0__Tuple0
+    ) in
+    let ok_1 = hax__scrut0 in
+      let (=True()) = ok in ok_1 else let (=False()) = ok in False() else logical_and_opaque(ok)).
+(* src: src/legacy/hoisting/lib.rs:250:4-254:5 new_tests__legacy__hoisting__lib__control_flow_capture__if_ok *)
+letfun new_tests__legacy__hoisting__lib__control_flow_capture__if_ok(b: bitstring) =
+  let ok = False() in
+  let (=True()) = b
+    in (let (=True()) = ok
+      in True()
+      else let (=False()) = ok
+      in False()
+      else logical_and_opaque(ok))
+    else (let hax__scrut0 = new_tests__legacy__hoisting__lib__control_flow_capture__fallible(
+      rust_primitives__hax__Tuple0__Tuple0
+    ) in
+    let ok_1 = hax__scrut0 in
+      let (=True()) = ok in ok_1 else let (=False()) = ok in False() else logical_and_opaque(ok)).
+(* src: src/legacy/hoisting/lib.rs:256:4-260:5 new_tests__legacy__hoisting__lib__control_flow_capture__or_some *)
+letfun new_tests__legacy__hoisting__lib__control_flow_capture__or_some(b: bitstring, o: bitstring) =
+  let some = False() in
+  let (=True()) = b
+    in Some(let (=True()) = some
+      in True()
+      else let (=False()) = some
+      in False()
+      else logical_and_opaque(some))
+    else (let Some(some_1) = o in
+      Some(let (=True()) = some
+        in some_1
+        else let (=False()) = some
+        in False()
+        else logical_and_opaque(some))
+    else let None() = o in None()
+    else bitstring_err()).
+(* src: src/legacy/hoisting/lib.rs:262:4-267:5 new_tests__legacy__hoisting__lib__control_flow_capture__fresh_name_taken *)
+letfun new_tests__legacy__hoisting__lib__control_flow_capture__fresh_name_taken(b: bitstring) =
+  let ok = False() in
+  let ok_1 = True() in
+  let (=True()) = b
+    in (let hax__cond0 = (let (=True()) = ok
+      in True()
+      else let (=False()) = ok
+      in False()
+      else logical_and_opaque(ok)) in
+    let (=True()) = hax__cond0
+      in ok_1
+      else let (=False()) = hax__cond0
+      in False()
+      else logical_and_opaque(hax__cond0))
+    else (let hax__scrut1 = new_tests__legacy__hoisting__lib__control_flow_capture__fallible(
+      rust_primitives__hax__Tuple0__Tuple0
+    ) in
+    let ok_2 = hax__scrut1 in
+      let hax__cond2 = (let (=True()) = ok
+        in ok_2
+        else let (=False()) = ok
+        in False()
+        else logical_and_opaque(ok)) in
+      let (=True()) = hax__cond2
+        in ok_1
+        else let (=False()) = hax__cond2
+        in False()
+        else logical_and_opaque(hax__cond2)).
+(* src: src/legacy/hoisting/lib.rs:269:4-271:5 new_tests__legacy__hoisting__lib__control_flow_capture__fb *)
+letfun new_tests__legacy__hoisting__lib__control_flow_capture__fb(x: bitstring) = x.
+(* src: src/legacy/hoisting/lib.rs:273:4-282:5 new_tests__legacy__hoisting__lib__control_flow_capture__mutated_ok *)
+letfun new_tests__legacy__hoisting__lib__control_flow_capture__mutated_ok(b: bitstring) =
+  let (=True()) = b
+    in (let hax__scrut0 = new_tests__legacy__hoisting__lib__control_flow_capture__fb(nat_5) in
+    let ok_1 = hax__scrut0 in
+      let rust_primitives__hax__Tuple2__Tuple2(
+        ok_3: bitstring,
+        r: bitstring
+      ) = rust_primitives__hax__Tuple2__Tuple2(nat_1, ok_1) in core__num__Impl_6__wrapping_add(
+        ok_3,
+        r
+      ) else bitstring_err())
+    else (let rust_primitives__hax__Tuple2__Tuple2(
+      ok_4: bitstring,
+      r_1: bitstring
+    ) = rust_primitives__hax__Tuple2__Tuple2(nat_0, nat_0) in core__num__Impl_6__wrapping_add(
+      ok_4,
+      r_1
+    ) else bitstring_err()).
+(* src: src/legacy/hoisting/lib.rs:284:4-287:5 new_tests__legacy__hoisting__lib__control_flow_capture__bump *)
+letfun new_tests__legacy__hoisting__lib__control_flow_capture__bump(v: bitstring) =
+  let v_1 = core__num__Impl_6__wrapping_add(v, nat_1) in
+  rust_primitives__hax__Tuple2__Tuple2(v_1, v_1).
+(* src: src/legacy/hoisting/lib.rs:289:4-291:5 new_tests__legacy__hoisting__lib__control_flow_capture__add *)
+letfun new_tests__legacy__hoisting__lib__control_flow_capture__add(a: bitstring, b: bitstring) =
+  core__num__Impl_6__wrapping_add(a, b).
+(* src: src/legacy/hoisting/lib.rs:293:4-302:5 new_tests__legacy__hoisting__lib__control_flow_capture__mutated_tmp0 *)
+letfun new_tests__legacy__hoisting__lib__control_flow_capture__mutated_tmp0(
+  b: bitstring,
+  y: bitstring
+) =
+  let rust_primitives__hax__Tuple2__Tuple2(
+    rust_primitives__hax__Tuple2__Tuple2(tmp0_3: bitstring, y_2: bitstring),
+    r: bitstring
+  ) = (let (=True()) = b
+    in (let rust_primitives__hax__Tuple2__Tuple2(
+      tmp0_1: bitstring,
+      out_kw: bitstring
+    ) = new_tests__legacy__hoisting__lib__control_flow_capture__bump(
+      y
+    ) in rust_primitives__hax__Tuple2__Tuple2(
+      rust_primitives__hax__Tuple2__Tuple2(nat_1, tmp0_1),
+      out_kw
+    ) else bitstring_err())
+    else rust_primitives__hax__Tuple2__Tuple2(
+      rust_primitives__hax__Tuple2__Tuple2(nat_0, y),
+      nat_0
+    )) in new_tests__legacy__hoisting__lib__control_flow_capture__add(
+    new_tests__legacy__hoisting__lib__control_flow_capture__add(tmp0_3, r),
+    y_2
+  ) else bitstring_err().
+(* src: src/legacy/hoisting/lib.rs:304:4-316:5 new_tests__legacy__hoisting__lib__control_flow_capture__shadowing_let *)
+letfun new_tests__legacy__hoisting__lib__control_flow_capture__shadowing_let(b: bitstring) =
+  let x = nat_5 in
+  let (=True()) = b
+    in (let x_1 = rust_primitives__hax__machine_int__add(x, nat_1) in
+    let hax__scrut0 = new_tests__legacy__hoisting__lib__control_flow_capture__fallible(
+      rust_primitives__hax__Tuple0__Tuple0
+    ) in
+    let hoist30 = hax__scrut0 in
+      let (=True()) = hoist30 in x_1 else rust_primitives__hax__machine_int__add(x, x_1))
+    else rust_primitives__hax__machine_int__add(x, nat_2).
