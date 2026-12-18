@@ -1737,13 +1737,22 @@ const _: () = {
                 // in `bitstring_err()` when nothing matches.
                 //
                 // A match with no arms (uninhabited scrutinee: `match never {}`,
-                // or the discriminant cast of a variant-less enum) destructures
-                // nothing and is dynamically unreachable. ProVerif cannot spell an
+                // the discriminant cast of a variant-less enum, or arms that all
+                // need an `Err` the default Result model drops) matches
+                // nothing. ProVerif cannot spell an
                 // empty `let`-chain — the arms would render to nothing, leaving a
                 // bare `else bitstring_err()` (a syntax error) — so model the point
-                // directly as the error sink.
-                ExprKind::Match { arms, .. } if arms.is_empty() => {
-                    docs!["bitstring_err()"]
+                // directly as the error sink, after evaluating the scrutinee as
+                // Rust does.
+                ExprKind::Match { scrutinee, arms } if arms.is_empty() => {
+                    if matches!(
+                        &*scrutinee.kind,
+                        ExprKind::LocalId(_) | ExprKind::Literal(_)
+                    ) {
+                        docs!["bitstring_err()"]
+                    } else {
+                        docs!["(let hax__never = (", scrutinee, ") in bitstring_err())"]
+                    }
                 }
                 ExprKind::Match { scrutinee, arms } => {
                     let arm_always_matches = |arm: &Arm| {
@@ -2306,6 +2315,7 @@ impl Backend for ProVerifBackend {
                 TransformHaxLibInline.into(),
                 Specialize.into(),
                 SimplifyQuestionMarks.into(),
+                ProverifSequenceOperands,
                 // Checks the uses of `Result` on code close to the source.
                 result_check,
                 AndMutDefsite.into(),
