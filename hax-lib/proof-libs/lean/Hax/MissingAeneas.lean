@@ -66,8 +66,8 @@ namespace Hax
 /-! ## Loop-over-range specs
 
 `loop`-over-`core.ops.range.Range` characterisations of a Rust `for i in s..e` loop,
-signed (`IScalar ty`) and unsigned (`Usize`). These belong in Aeneas proper; they live
-here until they can be upstreamed. -/
+signed (`IScalar ty`) and unsigned (`UScalar ty`). These belong in Aeneas proper; they
+live here until they can be upstreamed. -/
 
 section loop_range_helpers
 
@@ -150,14 +150,14 @@ theorem loop_range_spec {ty : IScalarTy} {β : Type}
         (by rw [hstart]; omega) (by rw [hstart]; omega) (by rw [hstart]; omega) hinv'
 
 set_option maxHeartbeats 2000000 in
-/-- Loop-over-range spec, unsigned `Usize` index type; induction on `e.val - start.val`. -/
-theorem loop_range_spec_unsigned {β : Type}
-    (body : (core.ops.range.Range Usize × β) →
-      RustM (ControlFlow (core.ops.range.Range Usize × β) β))
-    (init : β) (s e : Usize) (inv : Usize → β → RustM Prop)
+/-- Loop-over-range spec, unsigned index type; induction on `e.val - start.val`. -/
+theorem loop_range_spec_unsigned {ty : UScalarTy} {β : Type}
+    (body : (core.ops.range.Range (UScalar ty) × β) →
+      RustM (ControlFlow (core.ops.range.Range (UScalar ty) × β) β))
+    (init : β) (s e : UScalar ty) (inv : UScalar ty → β → RustM Prop)
     (h_le : s.val ≤ e.val)
     (h_init : (inv s init).holds)
-    (h_step : ∀ acc (i : Usize), s.val ≤ i.val → i.val ≤ e.val →
+    (h_step : ∀ acc (i : UScalar ty), s.val ≤ i.val → i.val ≤ e.val →
       (inv i acc).holds →
       ⦃ ⌜ True ⌝ ⦄
       body ({ start := i, «end» := e }, acc)
@@ -169,7 +169,7 @@ theorem loop_range_spec_unsigned {β : Type}
     ⦃ ⌜ True ⌝ ⦄
     loop body ({ start := s, «end» := e }, init)
     ⦃ ⇓ r => ⌜ (inv e r).holds ⌝ ⦄ := by
-  suffices gen : ∀ (n : Nat) (acc : β) (start : Usize),
+  suffices gen : ∀ (n : Nat) (acc : β) (start : UScalar ty),
     e.val - start.val = n →
     s.val ≤ start.val → start.val ≤ e.val →
     (inv start acc).holds →
