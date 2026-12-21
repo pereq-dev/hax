@@ -766,6 +766,28 @@ pub fn test_reduce_none_none() -> bool {
     none_u8().reduce(none_u8(), |a, b| a + b).is_none()
 }
 
+#[rust_lean_test]
+pub fn test_reduce_none_some() -> bool {
+    none_u8().reduce(Some(2u8), |a, b| a + b) == Some(2)
+}
+
+// ----- zip_with --------------------------------------------------------------
+
+#[rust_lean_test]
+pub fn test_zip_with_some_some() -> bool {
+    Some(1u8).zip_with(Some(2u8), |a, b| a + b) == Some(3)
+}
+
+#[rust_lean_test]
+pub fn test_zip_with_some_none() -> bool {
+    Some(1u8).zip_with(none_u8(), |a, b| a + b).is_none()
+}
+
+#[rust_lean_test]
+pub fn test_zip_with_none_some() -> bool {
+    none_u8().zip_with(Some(2u8), |a, b| a + b).is_none()
+}
+
 // ----- iter / into_iter ------------------------------------------------------
 
 #[rust_lean_test]
@@ -875,6 +897,21 @@ pub fn test_cloned_some() -> bool {
     let v: u8 = 7;
     let o: Option<&u8> = Some(&v);
     o.cloned() == Some(7u8)
+}
+
+#[rust_lean_test]
+pub fn test_cloned_some_applies_clone() -> bool {
+    let b = Bumped(0);
+    let x: Option<&Bumped> = Some(&b);
+    match x.cloned() {
+        Some(c) => c.0 == 1,
+        None => false,
+    }
+}
+
+#[rust_lean_test]
+pub fn test_cloned_none() -> bool {
+    None::<&u8>.cloned().is_none()
 }
 
 #[rust_lean_test]
