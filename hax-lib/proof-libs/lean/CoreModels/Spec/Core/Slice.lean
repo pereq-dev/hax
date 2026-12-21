@@ -43,39 +43,49 @@ theorem core.Shared0Slice.Insts.CoreOpsIndexIndexRangeUsizeSlice.index_spec
 
 /-! ## `copy_from_slice` -/
 
-/-- `s.copy_from_slice(src)`: for an element type whose `clone` returns its argument, the result
-is `src`. The lengths must match, since `copy_from_slice` panics otherwise. -/
-theorem core.slice.Slice.copy_from_slice_spec {T : Type} (inst : core.marker.Copy T)
-    (hclone : ∀ y, ⦃ ⌜ True ⌝ ⦄ inst.cloneCloneInst.clone y ⦃ ⇓ r => ⌜ r = y ⌝ ⦄)
-    (s src : Slice T) (h : s.val.length = src.val.length) :
+/-- `s.copy_from_slice(src)` returns `src` when `clone` returns its argument, and panics when the
+lengths differ. -/
+theorem core.slice.Slice.copy_from_slice_spec {T : Type} {Q : PostCond (Slice T) RustM.postShape}
+    (inst : core.marker.Copy T)
+    (hclone : ∀ y, ⦃ ⌜ True ⌝ ⦄ inst.cloneCloneInst.clone y ⦃ (fun r => ⌜ r = y ⌝, Q.2) ⦄)
+    (s src : Slice T)
+    (hok : s.val.length = src.val.length → PostCond.ok Q src)
+    (hfail : s.val.length ≠ src.val.length → PostCond.fail Q .panic) :
     ⦃ ⌜ True ⌝ ⦄
     core.slice.Slice.copy_from_slice inst s src
-    ⦃ ⇓ r => ⌜ r = src ⌝ ⦄ := by
+    ⦃ Q ⦄ := by
+  -- Cloning `src` returns `src`, or fails or diverges as `Q.2` allows.
+  obtain ⟨hres, hcfail, hcdiv⟩ :=
+    triple_cases (mapM_clone_spec (Q := (fun r => ⌜ r = src.val ⌝, Q.2)) _ hclone src.val rfl)
   mvcgen [core.slice.Slice.copy_from_slice, rust_primitives.slice.slice_clone_from_slice]
-  all_goals
-    -- Cloning `src` returns `src`, which rules out the failing and diverging branches.
-    obtain ⟨_, hmap, rfl⟩ :=
-      triple_iff_exists_ok.1 (mapM_clone_spec _ hclone src.val)
-    rename_i hm
-    simp only [hmap, RustM.match.ok] at hm
-    simp_all [Slice.eq_iff, Slice.from_val]
+  case vc1.hQ =>
+    rename_i hlen cloned h
+    obtain rfl := hres cloned h
+    simpa [Slice.eq_iff, Slice.from_val] using hok (by simpa [Slice.length] using hlen)
+  case vc2.hQ => exact hcfail _ _ ‹_›
+  case vc3.hQ => exact hcdiv ‹_›
+  case vc4.hQ => exact hfail (by simpa [Slice.length] using ‹_›)
 
-uscalar @[spec] theorem core.slice.Slice.«%S».copy_from_slice_spec (s src : Slice «%S»)
-    (h : s.val.length = src.val.length) :
+uscalar @[spec] theorem core.slice.Slice.«%S».copy_from_slice_spec
+    {Q : PostCond (Slice «%S») RustM.postShape} (s src : Slice «%S»)
+    (hok : s.val.length = src.val.length → PostCond.ok Q src)
+    (hfail : s.val.length ≠ src.val.length → PostCond.fail Q .panic) :
     ⦃ ⌜ True ⌝ ⦄
     core.slice.Slice.copy_from_slice core.«%S».Insts.CoreMarkerCopy s src
-    ⦃ ⇓ r => ⌜ r = src ⌝ ⦄ :=
+    ⦃ Q ⦄ :=
   core.slice.Slice.copy_from_slice_spec _
     (fun _ => by mvcgen [core.«%S».Insts.CoreMarkerCopy, core.«%S».Insts.CoreCloneClone.clone])
-    s src h
+    s src hok hfail
 
-iscalar @[spec] theorem core.slice.Slice.«%S».copy_from_slice_spec (s src : Slice «%S»)
-    (h : s.val.length = src.val.length) :
+iscalar @[spec] theorem core.slice.Slice.«%S».copy_from_slice_spec
+    {Q : PostCond (Slice «%S») RustM.postShape} (s src : Slice «%S»)
+    (hok : s.val.length = src.val.length → PostCond.ok Q src)
+    (hfail : s.val.length ≠ src.val.length → PostCond.fail Q .panic) :
     ⦃ ⌜ True ⌝ ⦄
     core.slice.Slice.copy_from_slice core.«%S».Insts.CoreMarkerCopy s src
-    ⦃ ⇓ r => ⌜ r = src ⌝ ⦄ :=
+    ⦃ Q ⦄ :=
   core.slice.Slice.copy_from_slice_spec _
     (fun _ => by mvcgen [core.«%S».Insts.CoreMarkerCopy, core.«%S».Insts.CoreCloneClone.clone])
-    s src h
+    s src hok hfail
 
 end CoreModels

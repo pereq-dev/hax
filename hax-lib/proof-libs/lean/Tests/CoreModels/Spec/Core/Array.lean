@@ -7,7 +7,10 @@ public import CoreModels
 
 Each spec is used once with a partial-correctness postcondition `⇓?`, which accepts every
 failure and divergence, on unconstrained inputs, and once with a total-correctness postcondition
-`⇓`, with the facts that rule out a panic in context. -/
+`⇓`, with the facts that rule out a panic in context.
+
+The `clone` instances are abstract. A partial-correctness triple about them allows them to fail
+or diverge; a total-correctness one does not. -/
 
 open CoreModels Aeneas
 open Aeneas.Std hiding namespace core alloc
@@ -37,5 +40,42 @@ example {T : Type} {N : Usize} (a : Std.Array T N) (r : core.ops.range.Range Usi
   mvcgen
   · omega
   · omega
+
+/-! ## `clone` -/
+
+example {T : Type} {N : Usize} (inst : core.clone.Clone T) (a : Std.Array T N)
+    (hc : ∀ y, ⦃ ⌜ True ⌝ ⦄ inst.clone y ⦃ ⇓? r => ⌜ r = y ⌝ ⦄) :
+    ⦃ ⌜ True ⌝ ⦄ core.Array.Insts.CoreCloneClone.clone inst a ⦃ ⇓? r => ⌜ r = a ⌝ ⦄ := by
+  mvcgen [core.Array.Insts.CoreCloneClone.clone_spec]
+  exact hc _ trivial
+
+example {T : Type} {N : Usize} (inst : core.clone.Clone T) (a : Std.Array T N)
+    (hc : ∀ y, ⦃ ⌜ True ⌝ ⦄ inst.clone y ⦃ ⇓ r => ⌜ r = y ⌝ ⦄) :
+    ⦃ ⌜ True ⌝ ⦄ core.Array.Insts.CoreCloneClone.clone inst a ⦃ ⇓ r => ⌜ r = a ⌝ ⦄ := by
+  mvcgen [core.Array.Insts.CoreCloneClone.clone_spec]
+  exact hc _ trivial
+
+/-! ## `[x; N]` -/
+
+example {T : Type} (N : Usize) (inst : core.clone.Clone T) (x : T)
+    (hc : ∀ y, ⦃ ⌜ True ⌝ ⦄ inst.clone y ⦃ ⇓? r => ⌜ r = y ⌝ ⦄) :
+    ⦃ ⌜ True ⌝ ⦄ core.array.repeat N inst x ⦃ ⇓? r => ⌜ r = Std.Array.repeat N x ⌝ ⦄ := by
+  mvcgen [core.array.repeat_spec]
+  exact hc _ trivial
+
+example {T : Type} (N : Usize) (inst : core.clone.Clone T) (x : T)
+    (hc : ∀ y, ⦃ ⌜ True ⌝ ⦄ inst.clone y ⦃ ⇓ r => ⌜ r = y ⌝ ⦄) :
+    ⦃ ⌜ True ⌝ ⦄ core.array.repeat N inst x ⦃ ⇓ r => ⌜ r = Std.Array.repeat N x ⌝ ⦄ := by
+  mvcgen [core.array.repeat_spec]
+  exact hc _ trivial
+
+/-- A partial-correctness goal with a total `clone`: `mvcgen` weakens the `clone` triple and leaves
+the identity implication between the two success postconditions. -/
+example {T : Type} (N : Usize) (inst : core.clone.Clone T) (x : T)
+    (hc : ∀ y, ⦃ ⌜ True ⌝ ⦄ inst.clone y ⦃ ⇓ r => ⌜ r = y ⌝ ⦄) :
+    ⦃ ⌜ True ⌝ ⦄ core.array.repeat N inst x ⦃ ⇓? r => ⌜ r = Std.Array.repeat N x ⌝ ⦄ := by
+  have h := hc
+  mvcgen [core.array.repeat_spec, h]
+  exact id
 
 end CoreModels.Tests
