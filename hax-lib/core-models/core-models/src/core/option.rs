@@ -636,26 +636,11 @@ impl<'a, T> Option<&'a mut Option<T>> {
 
 #[cfg(test)]
 mod tests {
-    use crate::iter::traits::iterator::Iterator as ModelIterator;
+    #[cfg(not(hax_backend_fstar))]
+    use crate::testing::Cell;
     use crate::testing::Inject;
+    use crate::testing::drain;
     use proptest::prelude::*;
-
-    /// A `DerefMut` target: the model has no `DerefMut` for `&mut T`.
-    #[cfg(not(hax_backend_fstar))]
-    struct Cell(u8);
-    #[cfg(not(hax_backend_fstar))]
-    impl crate::ops::deref::Deref for Cell {
-        type Target = u8;
-        fn deref(&self) -> &u8 {
-            &self.0
-        }
-    }
-    #[cfg(not(hax_backend_fstar))]
-    impl crate::ops::deref::DerefMut for Cell {
-        fn deref_mut(&mut self) -> &mut u8 {
-            &mut self.0
-        }
-    }
 
     /// `Debug` for `Option` forwards to the payload's.
     #[cfg(not(hax_backend_fstar))]
@@ -684,14 +669,6 @@ mod tests {
                 _ => prop_assert!(false, "as_mut disagreed with core"),
             }
         }
-    }
-
-    fn drain<I: ModelIterator>(mut it: I) -> Vec<I::Item> {
-        let mut out = Vec::new();
-        while let super::Option::Some(x) = it.next() {
-            out.push(x);
-        }
-        out
     }
 
     proptest! {

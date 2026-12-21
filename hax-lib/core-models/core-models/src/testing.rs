@@ -321,3 +321,30 @@ impl crate::cmp::PartialOrd<Tripwire> for Tripwire {
         crate::option::Option::Some(self.cmp(other).inject())
     }
 }
+
+/// Drains a model iterator: the model iterators are lazy, so draining them is
+/// what observes them.
+pub fn drain<I: crate::iter::traits::iterator::Iterator>(mut it: I) -> Vec<I::Item> {
+    let mut out = Vec::new();
+    while let crate::option::Option::Some(x) = it.next() {
+        out.push(x);
+    }
+    out
+}
+
+/// A `DerefMut` target: the model has no `DerefMut` for `&mut T`.
+#[cfg(not(hax_backend_fstar))]
+pub struct Cell(pub u8);
+#[cfg(not(hax_backend_fstar))]
+impl crate::ops::deref::Deref for Cell {
+    type Target = u8;
+    fn deref(&self) -> &u8 {
+        &self.0
+    }
+}
+#[cfg(not(hax_backend_fstar))]
+impl crate::ops::deref::DerefMut for Cell {
+    fn deref_mut(&mut self) -> &mut u8 {
+        &mut self.0
+    }
+}

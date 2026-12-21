@@ -931,21 +931,12 @@ pub mod equality {
 #[cfg(test)]
 mod tests {
     use super::Slice;
-    use crate::iter::traits::iterator::Iterator as ModelIterator;
     use crate::option::Option as ModelOption;
     #[cfg(not(hax_backend_fstar))]
     use crate::testing::CloneWitness;
     use crate::testing::Inject;
+    use crate::testing::drain;
     use proptest::prelude::*;
-
-    /// The slice iterators are lazy; draining them is what observes them.
-    fn drain<I: ModelIterator>(mut it: I) -> Vec<I::Item> {
-        let mut out = Vec::new();
-        while let ModelOption::Some(x) = it.next() {
-            out.push(x);
-        }
-        out
-    }
 
     /// `Iter`'s `DoubleEndedIterator`/`ExactSizeIterator` impls, which `rev` and
     /// `Enumerate::next_back` need.

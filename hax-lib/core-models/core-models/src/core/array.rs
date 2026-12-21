@@ -300,7 +300,7 @@ mod tests {
     }
 
     use crate::iter::traits::iterator::Iterator as ModelIterator;
-    use crate::option::Option as ModelOption;
+    use crate::testing::drain;
     use proptest::prelude::*;
 
     #[test]
@@ -404,14 +404,6 @@ mod tests {
                 );
             }
         }
-    }
-
-    fn drain<I: ModelIterator>(mut it: I) -> Vec<I::Item> {
-        let mut out = Vec::new();
-        while let ModelOption::Some(x) = it.next() {
-            out.push(x);
-        }
-        out
     }
 
     proptest! {
