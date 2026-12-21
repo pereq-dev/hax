@@ -866,7 +866,6 @@ mod tests {
         }
 
         // Only `Some`: std's version is UB on `None`.
-
         #[test]
         fn test_unwrap_unchecked(v in any::<u8>()) {
             let opt = Some(v);
@@ -874,15 +873,6 @@ mod tests {
                 unsafe { opt.clone().inject().unwrap_unchecked() },
                 unsafe { opt.unwrap_unchecked() }
             );
-        }
-
-        #[test]
-        fn test_unwrap_unchecked_on_none_panics(_ignored in any::<u8>()) {
-            let panicked = std::panic::catch_unwind(|| unsafe {
-                super::Option::<u8>::None.unwrap_unchecked()
-            })
-            .is_err();
-            prop_assert!(panicked);
         }
 
         #[test]
@@ -1110,5 +1100,13 @@ mod tests {
             || super::Option::<u8>::None.expect("boom"),
             || Option::<u8>::None.expect("boom"),
         );
+    }
+
+    // std's `unwrap_unchecked` is UB on `None`, so there is nothing to compare
+    // against: the model must simply panic.
+    #[test]
+    #[should_panic]
+    fn test_unwrap_unchecked_on_none_panics() {
+        let _ = unsafe { super::Option::<u8>::None.unwrap_unchecked() };
     }
 }

@@ -828,13 +828,7 @@ mod tests {
             ));
         }
 
-        // ----- Try (from_output / branch) -----------------------------------
-        // std's `Try` is unstable, so these pin the model's documented
-        // semantics (which mirror `?`): `from_output` injects into `Ok`,
-        // `branch` sends `Ok(v)` to `Continue(v)` and `Err(e)` to `Break(Err(e))`.
-
         // Only the in-domain half: std's versions are UB on the other variant.
-
         #[test]
         fn test_unwrap_unchecked(v in any::<u8>()) {
             let res: Result<u8, u8> = Ok(v);
@@ -851,21 +845,6 @@ mod tests {
                 unsafe { res.clone().inject().unwrap_err_unchecked() },
                 unsafe { res.unwrap_err_unchecked() }
             );
-        }
-
-        #[test]
-        fn test_unwrap_unchecked_on_err_panics(e in any::<u8>()) {
-            let res: super::Result<u8, u8> = super::Result::Err(e);
-            let panicked = std::panic::catch_unwind(|| unsafe { res.unwrap_unchecked() }).is_err();
-            prop_assert!(panicked);
-        }
-
-        #[test]
-        fn test_unwrap_err_unchecked_on_ok_panics(v in any::<u8>()) {
-            let res: super::Result<u8, u8> = super::Result::Ok(v);
-            let panicked =
-                std::panic::catch_unwind(|| unsafe { res.unwrap_err_unchecked() }).is_err();
-            prop_assert!(panicked);
         }
 
         #[test]
@@ -930,6 +909,11 @@ mod tests {
                 x.as_ref().map(|v| *v).map_err(|e| *e).inject()
             );
         }
+
+        // ----- Try (from_output / branch) -----------------------------------
+        // std's `Try` is unstable, so these pin the model's documented
+        // semantics (which mirror `?`): `from_output` injects into `Ok`,
+        // `branch` sends `Ok(v)` to `Continue(v)` and `Err(e)` to `Break(Err(e))`.
 
         #[test]
         fn test_try_from_output(v in any::<u8>()) {
@@ -1015,6 +999,20 @@ mod tests {
         let residual: super::Result<crate::convert::Infallible, u8> =
             super::Ok(crate::convert::Infallible);
         let _: super::Result<u8, u16> = FromResidual::from_residual(residual);
+    }
+
+    // std's versions are UB on the other variant, so there is nothing to compare
+    // against: the model must simply panic.
+    #[test]
+    #[should_panic]
+    fn test_unwrap_unchecked_on_err_panics() {
+        let _ = unsafe { super::Result::<u8, u8>::Err(1).unwrap_unchecked() };
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_unwrap_err_unchecked_on_ok_panics() {
+        let _ = unsafe { super::Result::<u8, u8>::Ok(1).unwrap_err_unchecked() };
     }
 
     #[test]
