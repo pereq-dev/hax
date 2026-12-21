@@ -119,8 +119,7 @@ theorem core.Array.Insts.CoreCloneClone.clone_spec {T : Type} {N : Std.Usize}
     ⦃ ⌜ True ⌝ ⦄ core.Array.Insts.CoreCloneClone.clone inst arr ⦃ ⇓ r => ⌜ r = arr ⌝ ⦄ := by
   mvcgen [core.Array.Insts.CoreCloneClone.clone, core.array.Array.map,
     core.array.CloneArray.clone.closure.Insts.CoreOpsFunctionFnMutTupleTT.call_mut, hclone]
-  rename_i res
-  intro h
+  rename_i res h
   apply Aeneas.Std.Array.ext
   apply List.ext_getElem (by rw [res.property, arr.property])
   intro i h1 h2
@@ -213,6 +212,7 @@ theorem core.array.repeat_spec {T : Type} (N : Std.Usize) (inst : core.clone.Clo
     rust_primitives.slice.array_from_fn_inv_spec N _
       (fun k c => c.val = List.replicate (N.val - k) x) (fun _ y => y = x) s (by simpa using hs)
       (fun k hk c hc => repeat_call_mut_spec N inst x k hk c hc ⟨BitVec.ofNat _ k⟩)
+      (fun _ h => h)
   mvcgen [core.array.repeat, -rust_primitives.sequence.seq_create,
     -rust_primitives.slice.array_from_fn_spec, hseq, hfrom]
   · -- Every element is `x`.

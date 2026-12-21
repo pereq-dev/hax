@@ -75,7 +75,7 @@ uscalar_no_usize
     have hs := core.num.«%S».to_le_bytes.closure.call_mut_spec x _ ((hidx k hk).symm ▸ hk)
     mvcgen [hs]
     grind
-  · intro h
+  · rename_i h
     apply Aeneas.Std.Array.ext
     apply List.ext_getElem
     · simp [Std.core.num.«%S».to_le_bytes, BitVec.toLEBytes_length]
@@ -135,7 +135,7 @@ theorem core.num.Usize.to_le_bytes_spec (x : Usize)
       core.num.Usize.to_le_bytes.closure.call_mut_spec x _ h64 ((hidx k hk).symm ▸ hk)
     mvcgen [hs]
     grind
-  · intro h
+  · rename_i h
     apply List.ext_getElem
     · simp [hlen]
     · intro i h1 h2
