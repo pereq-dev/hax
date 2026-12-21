@@ -308,25 +308,27 @@ _BARE_OK_RE = re.compile(r"(?<![\w.])ok\b")
 
 
 def qualify_result_monad_impls(text: str) -> str:
-    """Spell the monad's `ok` as `Aeneas.Std.RustM.ok` in the `result.Result.*` defs.
+    """Spell the monad's `ok` as `Aeneas.Std.RustM.ok` in the defs of `Result`'s impls.
 
     Aeneas emits `ok` unqualified, relying on `open RustM`. Inside the
     `result.Result` namespace, Lean resolves it to the model's own
     `result.Result.ok` (Rust's `Result::ok`) instead, so the bodies fail to
-    elaborate. The clash is on the constructor name, not on the monad's: it is
-    already named `RustM`, so only Aeneas qualifying `ok` (or naming it
-    differently) would make this pass unnecessary.
+    elaborate. The clash is on the name of the monad's `ok` constructor, not on
+    the monad's own name (already `RustM`), so only Aeneas qualifying `ok` (or
+    naming it differently) would make this pass unnecessary.
 
-    Applies to everything defined in `core_models::result` (the inherent methods,
-    and the `Iter`/`IntoIter` impls whose `next` mentions `Result`) and to impls
-    for `Result` declared elsewhere. Only standalone `ok` is rewritten; the doc
-    header is kept, and matched on the Rust path it still contains.
+    Applies to the trait impls for `Result` and the inherent methods of `Result`,
+    wherever they are declared. Most land in `result.Result.*`, where the clash
+    occurs; those of specialised impls (`Result<&T, E>`, `Result<Option<T>, E>`)
+    land in `result.ResultShared0TE.*` / `result.ResultOptionE.*`, where the
+    rewrite is harmless. Only standalone `ok` is rewritten; the doc header is
+    kept, and matched on the Rust path it still contains.
     """
     def fn(ident: str, block_lines: list[str]) -> str | None:
-        # Items defined in `core_models::result`, and impls for `Result` declared
-        # elsewhere, land in the `result.*` namespace and hit the bare-`ok` clash.
-        if not ident.startswith("core_models::result::") \
-                and "for core_models::result::Result" not in ident \
+        # Trait impls for `Result` (`... for core_models::result::Result<...>`) and
+        # inherent methods of `Result` (`{core_models::result::Result<...>}::method`)
+        # land mostly in the `result.Result.*` namespace and hit the bare-`ok` clash.
+        if "for core_models::result::Result" not in ident \
                 and "{core_models::result::Result<" not in ident:
             return None
         # Preserve the `/-- ... -/` doc comment; only rewrite the code below it.

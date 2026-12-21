@@ -15206,10 +15206,10 @@ def result.SeqIter.Insts.CoreIterTraitsIteratorIterator.next
   := do
   let i ← rust_primitives.sequence.seq_len self
   if i = 0#usize
-  then Aeneas.Std.RustM.ok (option.Option.None, self)
+  then ok (option.Option.None, self)
   else
     let (t, s) ← rust_primitives.sequence.seq_remove self 0#usize
-    Aeneas.Std.RustM.ok (option.Option.Some t, s)
+    ok (option.Option.Some t, s)
 
 /-- Trait implementation: [core_models::result::{impl core_models::iter::traits::iterator::Iterator<A> for core_models::result::SeqIter<A>}]
     Source: 'core-models/src/core/result.rs', lines 439:0-449:1 -/
@@ -15363,10 +15363,10 @@ def result.Iter.Insts.CoreIterTraitsIteratorIteratorSharedAT.next
   := do
   let i ← rust_primitives.sequence.seq_len self
   if i = 0#usize
-  then Aeneas.Std.RustM.ok (option.Option.None, self)
+  then ok (option.Option.None, self)
   else
     let (t, s) ← rust_primitives.sequence.seq_remove self 0#usize
-    Aeneas.Std.RustM.ok (option.Option.Some t, s)
+    ok (option.Option.Some t, s)
 
 /-- Trait implementation: [core_models::result::{impl core_models::iter::traits::iterator::Iterator<&'a T> for core_models::result::Iter<'a, T>}]
     Source: 'core-models/src/core/result.rs', lines 572:0-581:1 -/
@@ -15385,10 +15385,10 @@ def result.IntoIter.Insts.CoreIterTraitsIteratorIterator.next
   := do
   let i ← rust_primitives.sequence.seq_len self
   if i = 0#usize
-  then Aeneas.Std.RustM.ok (option.Option.None, self)
+  then ok (option.Option.None, self)
   else
     let (t, s) ← rust_primitives.sequence.seq_remove self 0#usize
-    Aeneas.Std.RustM.ok (option.Option.Some t, s)
+    ok (option.Option.Some t, s)
 
 /-- Trait implementation: [core_models::result::{impl core_models::iter::traits::iterator::Iterator<T> for core_models::result::IntoIter<T>}]
     Source: 'core-models/src/core/result.rs', lines 591:0-600:1 -/
