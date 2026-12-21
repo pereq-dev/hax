@@ -580,10 +580,6 @@ impl<'a, T> crate::iter::traits::iterator::Iterator for Iter<'a, T> {
     }
 }
 
-// Stand-in for real core's `Iterator for IterMut`.
-#[hax_lib::attributes]
-impl<T, E> Result<T, E> {}
-
 /// See [`std::result::IntoIter`]
 pub struct IntoIter<T>(pub Seq<T>);
 

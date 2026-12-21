@@ -97,6 +97,6 @@ include Core_models.Bundle {t_IntoIter__from__result as t_IntoIter}
 
 include Core_models.Bundle {IntoIter__from__result as IntoIter}
 
-include Core_models.Bundle {impl_11__from__result as impl_11}
+include Core_models.Bundle {impl_10__from__result as impl_10}
 
-include Core_models.Bundle {impl_12__from__result as impl_12}
+include Core_models.Bundle {impl_11__from__result as impl_11}

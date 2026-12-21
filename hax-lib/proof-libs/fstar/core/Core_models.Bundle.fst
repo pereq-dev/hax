@@ -8541,7 +8541,7 @@ let impl_9__from__result (#v_T: Type0) : t_Iterator (t_Iter__from__result v_T) =
   }
 
 [@@ FStar.Tactics.Typeclasses.tcinstance]
-let impl_11__from__result (#v_T: Type0) : t_Iterator (t_IntoIter__from__result v_T) =
+let impl_10__from__result (#v_T: Type0) : t_Iterator (t_IntoIter__from__result v_T) =
   {
     f_Item = v_T;
     f_next_pre = (fun (self: t_IntoIter__from__result v_T) -> true);
@@ -9199,7 +9199,7 @@ let impl_12__from__option (#v_T: Type0) : t_IntoIterator (t_Option v_T) =
   }
 
 [@@ FStar.Tactics.Typeclasses.tcinstance]
-let impl_12__from__result (#v_T #v_E: Type0) : t_IntoIterator (t_Result v_T v_E) =
+let impl_11__from__result (#v_T #v_E: Type0) : t_IntoIterator (t_Result v_T v_E) =
   {
     f_Item = v_T;
     f_IntoIter = t_IntoIter__from__result v_T;
