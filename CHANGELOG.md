@@ -26,21 +26,36 @@ F* backend and library:
 Changes to the hax-lib crate:
  - The Rust semantics of `implies` is no longer reversed
 
+Lean backend and library:
+ - Breaking: fix the name of `Option::cloned`: `option.Option.cloned` is now
+   `option.OptionShared0T.cloned`
+
+F* backend and library:
+ - Breaking: fix the names of `Option::flatten`, `Result::transpose` and
+   `Result::flatten`: `impl_1__flatten`, `impl_2__transpose` and
+   `impl_3__flatten` are now `impl_44__flatten`, `impl_3__transpose` and
+   `impl_4__flatten`
+
 ### Changed
 
 Lean backend and library:
  - Breaking: the fields `start` and `«end»` of `ops.range.RangeInclusive` are
    now `start_` and `end_`, and `RangeInclusive.start` and `RangeInclusive.end`
    are functions
+ - Breaking: the array `Clone` instance now goes through `array_from_fn`, and
+   the instances of its closure are now
+   `array.CloneArray.clone.closure.Insts.CoreOpsFunctionFnMutTupleUsizeT` and
+   `...FnOnceTupleUsizeT`
 
 F* backend and library:
  - Breaking: the fields `f_start` and `f_end` of `t_RangeInclusive` are now
    `f_start_` and `f_end_`
-
-### Fixed
-
-F* backend and library:
- - Fix the names of `Option::flatten`, `Result::transpose` and `Result::flatten`
+ - Breaking: the blanket `Clone` instance `Core_models.Clone.impl` is now
+   `clone_identity`, and `impl` and `impl_1` are now the `TrivialClone` and
+   `UseCloned` instances
+ - Breaking: `Core_models.Option.impl_3` to `impl_6` are now `impl_5` to
+   `impl_8`, `Core_models.Result.impl_4` to `impl_7` are now `impl_5` to
+   `impl_8`, and `Core_models.Array.Iter.impl` is now `impl_1`
 
 ## [0.4.2] - 2026-10-01
 
