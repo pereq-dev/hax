@@ -174,18 +174,30 @@ private theorem irem_euclid_val {ty : IScalarTy} (x y : IScalar ty) (hy : y.val 
   rw [hpow, Int.emod_eq_of_lt hnn (by omega)]
   split_ifs <;> omega
 
-uscalar @[spec] theorem core.num.«%S».rem_euclid_spec (x y : «%S») (hy : y.val ≠ 0) :
-    ⦃ ⌜ True ⌝ ⦄ core.num.«%S».rem_euclid x y ⦃ ⇓ r => ⌜ r.val = x.val % y.val ⌝ ⦄ := by
+uscalar /-- `x.rem_euclid(y)` returns `x % y`, and panics when `y` is zero. -/
+@[spec] theorem core.num.«%S».rem_euclid_spec {Q : PostCond «%S» RustM.postShape} (x y : «%S»)
+    (hok : y.val ≠ 0 → ∀ r : «%S», r.val = x.val % y.val → PostCond.ok Q r)
+    (hfail : y.val = 0 → PostCond.fail Q .panic) :
+    ⦃ ⌜ True ⌝ ⦄ core.num.«%S».rem_euclid x y ⦃ Q ⦄ := by
   mvcgen [core.num.«%S».rem_euclid, urem_euclid]
-  exact urem_euclid_val x y
+  · exact hfail ‹_›
+  · exact hok ‹_› _ (urem_euclid_val x y)
 
-iscalar @[spec] theorem core.num.«%S».rem_euclid_spec (x y : «%S») (hy : y.val ≠ 0)
-    (hov : ¬ (x.val = «%S».min ∧ y.val = -1)) :
-    ⦃ ⌜ True ⌝ ⦄ core.num.«%S».rem_euclid x y ⦃ ⇓ r => ⌜ r.val = x.val % y.val ⌝ ⦄ := by
+iscalar /-- `x.rem_euclid(y)` returns `x % y`, and panics when `y` is zero or the remainder
+overflows (`MIN % -1`). -/
+@[spec] theorem core.num.«%S».rem_euclid_spec {Q : PostCond «%S» RustM.postShape} (x y : «%S»)
+    (hok : y.val ≠ 0 → ¬ (x.val = «%S».min ∧ y.val = -1) →
+      ∀ r : «%S», r.val = x.val % y.val → PostCond.ok Q r)
+    (hzero : y.val = 0 → PostCond.fail Q .panic)
+    (hov : x.val = «%S».min ∧ y.val = -1 → PostCond.fail Q .panic) :
+    ⦃ ⌜ True ⌝ ⦄ core.num.«%S».rem_euclid x y ⦃ Q ⦄ := by
   -- `irem_euclid` states the `MIN % -1` overflow with `IScalar.min`.
-  have hov : ¬ (x.val = IScalar.min IScalarTy.«%S» ∧ y.val = -1) := by
-    simpa [«%S».min, IScalar.min, «%S».numBits] using hov
+  have hmin : IScalar.min IScalarTy.«%S» = «%S».min := by
+    simp [«%S».min, IScalar.min, «%S».numBits]
   mvcgen [core.num.«%S».rem_euclid, irem_euclid]
-  exact irem_euclid_val x y hy
+  · exact hzero ‹_›
+  · obtain ⟨hx, hy⟩ := ‹_ ∧ _›
+    exact hov (hmin ▸ hx) hy
+  · exact hok ‹_› (hmin ▸ ‹_›) _ (irem_euclid_val x y ‹_›)
 
 end CoreModels

@@ -18,18 +18,28 @@ open ScalarElab
 attribute [spec]
   CoreModels.core.slice.Slice.len
 
+/-- `&s[r]` for a range `r` returns the elements of `s` from `r.start` to `r.end`, and panics when
+the range is reversed or ends past `s`. -/
 @[spec]
 theorem core.Shared0Slice.Insts.CoreOpsIndexIndexRangeUsizeSlice.index_spec
-    {T : Type} (s : Slice T) (r : core.ops.range.Range Std.Usize)
-    (h0 : r.start.val ≤ r.end.val)
-    (h1 : r.end.val ≤ s.val.length) :
+    {T : Type} {Q : PostCond (Slice T) RustM.postShape} (s : Slice T)
+    (r : core.ops.range.Range Std.Usize)
+    (hok : r.start.val ≤ r.end.val → r.end.val ≤ s.val.length →
+      ∀ r' : Slice T, r'.val = s.val.slice r.start.val r.end.val ∧
+        r.start.val + r'.val.length = r.end.val → PostCond.ok Q r')
+    (hfail : r.start.val > r.end.val ∨ r.end.val > s.val.length → PostCond.fail Q .panic) :
     ⦃ ⌜ True ⌝ ⦄
     core.Shared0Slice.Insts.CoreOpsIndexIndexRangeUsizeSlice.index s r
-    ⦃ ⇓ r' => ⌜ r'.val = s.val.slice r.start.val r.end.val ∧
-                r.start.val + r'.val.length = r.end.val ⌝ ⦄ := by
+    ⦃ Q ⦄ := by
   mvcgen [core.Shared0Slice.Insts.CoreOpsIndexIndexRangeUsizeSlice.index,
     rust_primitives.slice.slice_slice, -Slice.subslice_spec.mvcgen_spec, Slice.subslice]
-    <;> grind
+  · rename_i h
+    obtain ⟨h0, h1⟩ := h
+    simp only [Slice.length] at h1
+    exact hok h0 h1 _ (by simp [Slice.from_val]) (by grind)
+  · rename_i h
+    simp only [Slice.length] at h
+    exact hfail (by omega)
 
 /-! ## `copy_from_slice` -/
 

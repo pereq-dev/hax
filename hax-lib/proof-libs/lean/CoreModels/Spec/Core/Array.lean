@@ -82,21 +82,30 @@ iscalar @[spec] theorem «%S».Array.eq_spec {N : Std.Usize} {Q}
   case vc12.hQ => convert h; grind [List.take_eq_self_iff, List.Vector.length_val]
   all_goals grind
 
+/-- `&arr[r]` for a range `r` returns the elements of `arr` from `r.start` to `r.end`, and panics
+when the range is reversed or ends past `arr`. -/
 @[spec]
 theorem Array.index_range_spec
-      {T : Type} {N : Std.Usize} (arr : Std.Array T N)
+      {T : Type} {N : Std.Usize} {Q : PostCond (Slice T) RustM.postShape} (arr : Std.Array T N)
       (r : core.ops.range.Range Std.Usize)
-      (h0 : r.start.val ≤  r.end.val)
-      (h1 : r.end.val ≤ N.val) :
+      (hok : r.start.val ≤ r.end.val → r.end.val ≤ N.val →
+        ∀ r' : Slice T, r'.val = arr.val.slice r.start.val r.end.val ∧
+          r'.val.length + r.start.val = r.end.val → PostCond.ok Q r')
+      (hfail : r.start.val > r.end.val ∨ r.end.val > N.val → PostCond.fail Q .panic) :
     ⦃ ⌜ True ⌝ ⦄
     core.Array.Insts.CoreOpsIndexIndex.index
       (core.Shared0Slice.Insts.CoreOpsIndexIndexRangeUsizeSlice T)
       arr r
-    ⦃ ⇓ r' => ⌜ r'.val = arr.val.slice r.start.val r.end.val ∧
-                r'.val.length + r.start.val = r.end.val ⌝ ⦄ := by
+    ⦃ Q ⦄ := by
+  have hlen := arr.property
   mvcgen [core.Array.Insts.CoreOpsIndexIndex.index, core.array.Array.as_slice,
       rust_primitives.slice.array_as_slice]
-    <;> grind
+  · rename_i h0 h1 r' hr'
+    simp only [Array.to_slice, Slice.from_val] at h1 hr'
+    exact hok h0 (by omega) r' hr'.1 (by omega)
+  · rename_i h
+    simp only [Array.to_slice, Slice.from_val] at h
+    exact hfail (by omega)
 
 attribute [spec] core.array.from_fn core.Array.Insts.CoreCmpPartialEqArray.ne
 
