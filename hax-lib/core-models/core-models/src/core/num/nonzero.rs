@@ -507,6 +507,7 @@ mod tests {
                     ) {
                         let (a, b) = (NonZero::<$t>::new(x).unwrap(), NonZero::<$t>::new(y).unwrap());
                         let (sa, sb) = (std::num::NonZero::<$t>::new(x).unwrap(), std::num::NonZero::<$t>::new(y).unwrap());
+                        prop_assert_eq!(crate::cmp::PartialEq::eq(&a, &a), sa == sa);
                         prop_assert_eq!(crate::cmp::PartialEq::eq(&a, &b), sa == sb);
                         prop_assert_eq!(crate::cmp::PartialOrd::partial_cmp(&a, &b), sa.partial_cmp(&sb).inject());
                         prop_assert_eq!(crate::cmp::Ord::cmp(&a, &b), sa.cmp(&sb).inject());
