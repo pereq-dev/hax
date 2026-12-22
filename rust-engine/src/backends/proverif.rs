@@ -598,6 +598,20 @@ pub(crate) fn render_id(id: &GlobalId) -> String {
     PRINTER.with(|printer| printer.render_string(&id.view()))
 }
 
+/// The user-supplied symbol of a kept call to a modeled library trait.
+pub(crate) fn external_kept_model_name(id: &GlobalId) -> Option<String> {
+    if !is_modelled_library(id) {
+        return None;
+    }
+    let name = render_id(id);
+    // Loading the bundled libraries alone must never satisfy this call.
+    Some(if library_names().contains(&name) {
+        format!("{name}__hax_kept")
+    } else {
+        name
+    })
+}
+
 /// The ProVerif identifier of a local. An `impl Trait` parameter is named
 /// after its bound.
 pub(crate) fn render_local(id: &LocalId) -> String {
@@ -1619,6 +1633,13 @@ const _: () = {
                 );
                 return docs![warning_marker(message), " ", &plain];
             }
+            if is_kept_call(&expr.meta)
+                && let ExprKind::App { head, args, .. } = &*expr.kind
+                && let ExprKind::GlobalId(g) = &*head.kind
+                && let Some(name) = external_kept_model_name(g)
+            {
+                return docs![name, paren_doc!(comma_sep!(args.iter().map(|a| docs![a])))];
+            }
             match &*expr.kind {
                 ExprKind::App { head, args, .. }
                     if is_unextracted_call(&expr.meta)
@@ -2494,7 +2515,7 @@ impl ProVerifBackend {
         let mut keys: Vec<String> = analysis
             .references
             .keys()
-            .filter(|k| !defined.contains(k.as_str()))
+            .filter(|k| !defined.contains(k.as_str()) && !analysis.kept_library_models.contains(*k))
             .cloned()
             .collect();
         keys.sort();

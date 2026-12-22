@@ -37,6 +37,7 @@ mod proverif_reject_higher_order;
 mod proverif_reject_unsupported;
 mod proverif_resolve_trait_calls;
 mod proverif_result_soundness;
+pub(crate) use proverif_result_soundness::is_modelled_library;
 mod proverif_sequence_operands;
 mod proverif_simplify_bindings;
 mod reject_not_do_lean_dsl;

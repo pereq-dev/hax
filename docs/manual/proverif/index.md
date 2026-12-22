@@ -20,6 +20,8 @@ The backend accepts three options (see `cargo hax into proverif --help`):
 - `--result-errors` models errors as values, for protocols that recover from them or react to them (see [Errors](#errors)).
 - `--assume-items <CLAUSES>` extracts only the signature of the selected items, as abstract functions.
 
+For kept calls to modeled library traits, supply a ProVerif definition for the name emitted in `lib.pvl`. If a bundled library already defines the trait method, the kept call uses the suffix `__hax_kept`, for example `rand_core__RngCore__fill_bytes__hax_kept`. These kept calls have no automatic declaration in `missingdecl.pvl`. The user-supplied definition must model every implementation used at those call sites, including observable effects, mutable outputs and the selected `Result` representation.
+
 For a project, store the configuration as a [proof scenario](../tools.md#proof-scenarios) in `hax.toml`, and run it with `cargo hax extract`:
 
 ```toml
