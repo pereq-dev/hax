@@ -17,6 +17,7 @@ MATCHING ?=
 ROOTS  := $(shell find $(SNAPSHOTS) -path '*/legacy-lean/*.lean' \
             | grep -e '$(MATCHING)' | sort)
 OLEANS := $(patsubst $(SNAPSHOTS)/%,$(CACHE_DIR)/%.olean,$(ROOTS))
+NATIVE := $(if $(shell echo legacy/lean-native | grep -e '$(MATCHING)'),native)
 
 ifeq ($(strip $(ROOTS)),)
 ifeq ($(filter clean describe,$(MAKECMDGOALS)),)
@@ -25,16 +26,22 @@ endif
 endif
 
 .DEFAULT_GOAL := all
-.PHONY: all verify oleans proof-lib describe clean
+.PHONY: all verify oleans proof-lib native describe clean
 .DELETE_ON_ERROR:
 
 all verify: proof-lib
-	$(Q)$(MAKE) -f $(firstword $(MAKEFILE_LIST)) oleans
+	$(Q)$(MAKE) -f $(firstword $(MAKEFILE_LIST)) oleans $(NATIVE)
 
 proof-lib:
 	$(Q)cd $(PROOF_LIB) && lake build
 
 oleans: $(OLEANS)
+
+# Compiles the `lean-native` snapshot to an executable and runs it, which
+# checks the laziness of the compiled code
+native:
+	$(Q)printf '[NATIVE] legacy/lean-native\n'
+	$(Q)cd native && lake build && timeout 60 .lake/build/bin/native
 
 $(CACHE_DIR)/%.olean: $(SNAPSHOTS)/% $(HAX_OLEAN) $(firstword $(MAKEFILE_LIST))
 	$(Q)mkdir -p $(dir $@)
@@ -47,6 +54,6 @@ describe:
 	@echo "cache:     $(CACHE_DIR)"
 
 clean:
-	rm -rf $(CACHE_DIR)
+	rm -rf $(CACHE_DIR) native/.lake
 
 Q ?= @
