@@ -64,6 +64,10 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 (*  - this library function uses an impl of the crate that may be observable, which its model does not run *)
 (*  - this library function uses an impl of the crate that may be observable, which its model does not run *)
 (*  - use of the trait item `describe` through a bound, which several impls of the crate may instantiate *)
+(*  - this iterates over an iterator of the crate, which the model does not walk *)
+(*  - this iterates over an iterator of the crate, which the model does not walk *)
+(*  - this iterates over an iterator of the crate, which the model does not walk *)
+(*  - this iterates over an iterator of the crate, which the model does not walk *)
 (*****************************************************************)
 free hax_extraction_error__new_tests: bitstring.
 query attacker(hax_extraction_error__new_tests).
@@ -371,3 +375,96 @@ letfun new_tests__legacy__proverif_skipped_impls__lib__Impl_15__from_str(s: bits
 (* HAX WARNING: this library function uses a hand-written impl of the crate, which its model does not run, so the value it computes may differ *)
 letfun new_tests__legacy__proverif_skipped_impls__lib__quiet_parse(s: bitstring) =
   core__str__Impl__parse(s).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:284:0-284:20 new_tests__legacy__proverif_skipped_impls__lib__Bag *)
+fun new_tests__legacy__proverif_skipped_impls__lib__Bag__Bag(bitstring): bitstring [data].
+reduc forall v_0: bitstring;
+  new_tests__legacy__proverif_skipped_impls__lib__Bag__Bag__0(
+    new_tests__legacy__proverif_skipped_impls__lib__Bag__Bag(v_0)
+  ) = v_0.
+
+
+(* src: src/legacy/proverif-skipped-impls/lib.rs:290:4-292:5 new_tests__legacy__proverif_skipped_impls__lib__Impl_16__into_iter *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__Impl_16__into_iter(self: bitstring) =
+  core__iter__traits__collect__IntoIterator__into_iter(
+    new_tests__legacy__proverif_skipped_impls__lib__Bag__Bag__0(self)
+  ).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:295:0-297:1 new_tests__legacy__proverif_skipped_impls__lib__unwrap_bag *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__unwrap_bag(bag: bitstring) =
+  core__option__Impl__unwrap(bag).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:299:0-301:1 new_tests__legacy__proverif_skipped_impls__lib__expect_bag *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__expect_bag(bag: bitstring) =
+  core__option__Impl__expect(bag, string_lit__missing_x20bag).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:303:0-305:1 new_tests__legacy__proverif_skipped_impls__lib__has_bag *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__has_bag(bag: bitstring) =
+  core__option__Impl__is_some(bag).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:307:0-309:1 new_tests__legacy__proverif_skipped_impls__lib__new_bag_vec *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__new_bag_vec(wildcard: bitstring) =
+  alloc__vec__Impl__new_kw(rust_primitives__hax__Tuple0__Tuple0).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:311:0-314:1 new_tests__legacy__proverif_skipped_impls__lib__push_bag *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__push_bag(bags: bitstring, bag: bitstring) =
+  alloc__vec__Impl_1__push(bags, bag).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:316:0-318:1 new_tests__legacy__proverif_skipped_impls__lib__count_bags *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__count_bags(bags: bitstring) =
+  alloc__vec__Impl_1__len(bags).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:320:0-322:1 new_tests__legacy__proverif_skipped_impls__lib__box_bag *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__box_bag(bag: bitstring) = bag.
+(* src: src/legacy/proverif-skipped-impls/lib.rs:324:0-326:1 new_tests__legacy__proverif_skipped_impls__lib__identity *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__identity(value: bitstring) = value.
+(* src: src/legacy/proverif-skipped-impls/lib.rs:328:0-330:1 new_tests__legacy__proverif_skipped_impls__lib__pass_bag *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__pass_bag(bag: bitstring) =
+  new_tests__legacy__proverif_skipped_impls__lib__identity(bag).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:332:0-334:1 new_tests__legacy__proverif_skipped_impls__lib__wrap *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__wrap(value: bitstring) = Some(value).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:336:0-338:1 new_tests__legacy__proverif_skipped_impls__lib__wrap_bag *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__wrap_bag(bag: bitstring) =
+  new_tests__legacy__proverif_skipped_impls__lib__wrap(bag).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:341:0-344:1 new_tests__legacy__proverif_skipped_impls__lib__extend_from_bag *)
+(*  @fail(extraction): proverif(HAX0001) *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__extend_from_bag(
+  bag: bitstring,
+  out_kw: bitstring
+) =
+  let wildcard = (bitstring_err() (* HAX ERROR: this iterates over an iterator of the crate, which the model does not walk *)) in
+  out_kw.
+(* src: src/legacy/proverif-skipped-impls/lib.rs:346:0-349:1 new_tests__legacy__proverif_skipped_impls__lib__extend_with_bound *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__extend_with_bound(
+  source: bitstring,
+  out_kw: bitstring
+) = core__iter__traits__collect__Extend__extend(out_kw, source).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:353:0-355:1 new_tests__legacy__proverif_skipped_impls__lib__extend_with_bag_bound *)
+(*  @fail(extraction): proverif(HAX0001) *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__extend_with_bag_bound(
+  bag: bitstring,
+  out_kw: bitstring
+) =
+  bitstring_err() (* HAX ERROR: this iterates over an iterator of the crate, which the model does not walk *).
+
+
+(* src: src/legacy/proverif-skipped-impls/lib.rs:361:0-364:1 new_tests__legacy__proverif_skipped_impls__lib__extend_with_supertrait *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__extend_with_supertrait(
+  source: bitstring,
+  out_kw: bitstring
+) = core__iter__traits__collect__Extend__extend(out_kw, source).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:367:0-369:1 new_tests__legacy__proverif_skipped_impls__lib__extend_with_bag_supertrait *)
+(*  @fail(extraction): proverif(HAX0001) *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__extend_with_bag_supertrait(
+  bag: bitstring,
+  out_kw: bitstring
+) =
+  bitstring_err() (* HAX ERROR: this iterates over an iterator of the crate, which the model does not walk *).
+(* src: src/legacy/proverif-skipped-impls/lib.rs:375:0-375:19 new_tests__legacy__proverif_skipped_impls__lib__BagProvider *)
+fun new_tests__legacy__proverif_skipped_impls__lib__BagProvider__BagProvider(): bitstring [data].
+(* src: src/legacy/proverif-skipped-impls/lib.rs:390:0-392:1 new_tests__legacy__proverif_skipped_impls__lib__extend_with_bag_provider *)
+(*  @fail(extraction): proverif(HAX0001) *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__extend_with_bag_provider(
+  bag: bitstring,
+  out_kw: bitstring
+) =
+  bitstring_err() (* HAX ERROR: this iterates over an iterator of the crate, which the model does not walk *).
+
+
+(* src: src/legacy/proverif-skipped-impls/lib.rs:381:0-387:1 new_tests__legacy__proverif_skipped_impls__lib__extend_with_associated_iterator *)
+letfun new_tests__legacy__proverif_skipped_impls__lib__extend_with_associated_iterator(
+  source: bitstring,
+  out_kw: bitstring
+) = core__iter__traits__collect__Extend__extend(out_kw, source).

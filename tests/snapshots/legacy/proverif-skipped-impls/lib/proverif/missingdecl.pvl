@@ -23,3 +23,5 @@ fun core__str__Impl__is_empty(bitstring): bitstring.
 fun core__str__Impl__parse(bitstring): bitstring.
 (* referenced by: new_tests__legacy__proverif_skipped_impls__lib__show_super *)
 const string_lit___empty: bitstring.
+(* referenced by: new_tests__legacy__proverif_skipped_impls__lib__expect_bag *)
+const string_lit__missing_x20bag: bitstring.
