@@ -213,6 +213,12 @@ fn method_name(g: GlobalId) -> Option<String> {
     }
 }
 
+/// Whether a named trait item is selected by `--keep-trait-calls`.
+pub(super) fn keeps_trait_item(g: &GlobalId, kept: &[Namespace]) -> bool {
+    kept.iter().any(|pattern| g.matches_namespace(pattern))
+        && matches!(g.view().last().payload(), PathSegmentPayload::Named(_))
+}
+
 impl ResolveTraitCallsVisitor {
     /// What a call of `method` resolves to, given that its impl is a
     /// `concrete` one rather than a bound.
@@ -318,7 +324,7 @@ impl AstVisitorMut for ResolveTraitCallsVisitor {
         let Some(mname) = method_name(*g) else {
             return;
         };
-        if self.kept.iter().any(|kept| g.matches_namespace(kept)) {
+        if keeps_trait_item(g, &self.kept) {
             let span = expr.meta.span;
             expr.meta.attributes.push(kept_call_attribute(span));
             return;

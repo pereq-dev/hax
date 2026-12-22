@@ -125,9 +125,11 @@ pub(crate) struct Analysis {
     pub(crate) erased_const_generics: HashSet<LocalId>,
     /// How each name used in an expression or a pattern is used.
     pub(crate) references: HashMap<String, RefInfo>,
-    /// Declaration → the names its body uses.
     /// The names the verbatim ProVerif text of the crate declares.
     pub(crate) quote_declared: HashSet<String>,
+    /// Kept library calls require user-supplied models and get no automatic declaration.
+    pub(crate) kept_library_models: HashSet<String>,
+    /// Declaration → the names its body uses.
     pub(crate) calls: HashMap<String, HashSet<String>>,
     /// Name → the declarations using it, sorted.
     pub(crate) reference_sources: HashMap<String, Vec<String>>,
@@ -174,6 +176,10 @@ impl Analysis {
                 calls.insert(name);
             }
             calls.extend(collector.quoted);
+            calls.extend(collector.kept_library_models.iter().cloned());
+            analysis
+                .kept_library_models
+                .extend(collector.kept_library_models);
             analysis.quote_declared.extend(collector.quote_declared);
             for (name, arity) in collector.unextracted {
                 let info = analysis.references.entry(name.clone()).or_default();
@@ -631,6 +637,7 @@ struct ExternRefCollector {
     /// The identifiers of verbatim ProVerif text, which may name a symbol
     /// that another item declares.
     quoted: Vec<String>,
+    kept_library_models: Vec<String>,
     /// The opaque constructors standing for methods of impls that are not
     /// extracted, with their arity.
     unextracted: Vec<(String, usize)>,
@@ -658,6 +665,15 @@ impl ExternRefCollector {
 
 impl AstVisitor for ExternRefCollector {
     fn visit_expr(&mut self, e: &Expr) {
+        if let ExprKind::App { head, args, .. } = &*e.kind
+            && is_kept_call(&e.meta)
+            && let ExprKind::GlobalId(g) = &*head.kind
+            && let Some(name) = external_kept_model_name(g)
+        {
+            self.kept_library_models.push(name);
+            args.iter().for_each(|arg| self.visit_expr(arg));
+            return;
+        }
         if let ExprKind::App { head, args, .. } = &*e.kind
             && let ExprKind::GlobalId(g) = &*head.kind
             && is_unextracted_call(&e.meta)

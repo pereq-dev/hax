@@ -27,12 +27,15 @@ use crate::backends::is_late_skip;
 use crate::backends::proverif::analysis::{
     body_is_hidden, fn_decls, quote_text, scan_declared_names,
 };
-use crate::backends::proverif::{is_kept_call, render_id, warning_attribute};
+use crate::backends::proverif::{
+    external_kept_model_name, is_kept_call, render_id, warning_attribute,
+};
 use crate::names::core::iter::traits::{collect::IntoIterator, iterator::Iterator as RustIterator};
 use crate::names::core::result::Result::Err;
 use crate::names::rust_primitives::hax::never_to_any;
 use crate::phase::Phase;
 use crate::phase::proverif_flatten_binding_subpatterns::is_irrefutable;
+use crate::phase::proverif_resolve_trait_calls::keeps_trait_item;
 use crate::symbol::Symbol;
 use hax_lib_macros_types::AttrPayload;
 use hax_types::cli_options::Namespace;
@@ -617,7 +620,7 @@ impl Quiet {
 
     /// Whether `g` is a trait item that `--keep-trait-calls` keeps.
     fn is_kept(&self, g: &GlobalId) -> bool {
-        self.kept.iter().any(|k| g.matches_namespace(k))
+        keeps_trait_item(g, &self.kept)
     }
 
     /// Whether no method of the impl `i` can be observable.
@@ -808,6 +811,7 @@ impl Check {
             ExprKind::App {
                 head, args, trait_, ..
             } => match &*head.kind {
+                ExprKind::GlobalId(g) if trait_.is_some() && self.quiet.is_kept(g) => holds,
                 ExprKind::GlobalId(g) => match lib_call(g, args, &e.ty, &self.types) {
                     Some(LibCall::KeepErr | LibCall::PanicOnErr) => self.opaque(&args[0]),
                     // Mapping the error keeps the `Ok` payload, which may hold
@@ -827,9 +831,6 @@ impl Check {
                     // The `Ok` payload may hold another unknown error.
                     Some(LibCall::ReadOk) => holds && self.opaque(&args[0]),
                     Some(LibCall::ReadErr) => false,
-                    // A kept trait call calls the hand-written model of the
-                    // trait item.
-                    None if self.quiet.is_kept(g) => holds,
                     None => {
                         let impl_ = trait_.as_ref().map(|(i, _)| i);
                         holds && call(&dispatch(&self.impls, g, impl_).unwrap_or(*g))
@@ -1011,8 +1012,10 @@ impl Check {
         let ExprKind::GlobalId(g) = &*head.kind else {
             return None;
         };
-        let skips_impls = (LIBRARY_CRATES.contains(&g.krate())
-            || MODELLED_CRATES.contains(&g.krate()))
+        if trait_.is_some() && self.quiet.is_kept(g) {
+            return None;
+        }
+        let skips_impls = is_modelled_library(g)
             && !(resolved
                 && [
                     crate::names::core::convert::From::from,
@@ -1244,6 +1247,7 @@ impl Check {
             unreachable!()
         };
         let lib = match &*head.kind {
+            ExprKind::GlobalId(g) if trait_.is_some() && self.quiet.is_kept(g) => None,
             ExprKind::GlobalId(g) => lib_call(g, args, &e.ty, &self.types),
             _ => {
                 self.expr(head, Pos::Value);
@@ -1662,6 +1666,10 @@ const HIDDEN_RESULT: &str = "this impl is for a type that is not a type of the c
 /// without the impls they are given.
 const MODELLED_CRATES: &[&str] = &["hex", "rand", "rand_core"];
 
+pub(crate) fn is_modelled_library(g: &GlobalId) -> bool {
+    LIBRARY_CRATES.contains(&g.krate()) || MODELLED_CRATES.contains(&g.krate())
+}
+
 /// The library traits that the model compares, clones or hashes
 /// structurally in derived impls and library types, so that a hand-written
 /// impl of the crate may not be called where Rust calls it.
@@ -1889,12 +1897,12 @@ impl AstVisitorMut for FunResults {
 
     fn visit_expr(&mut self, expr: &mut Expr) {
         self.visit_inner(expr);
+        let kept = matches!(&*expr.kind, ExprKind::App { head, trait_: Some(_), .. }
+            if matches!(&*head.kind, ExprKind::GlobalId(g) if keeps_trait_item(g, &self.kept)));
         // A trait method call names the impl's method, when it is known.
         let name = match &*expr.kind {
             ExprKind::App { head, trait_, .. } => match &*head.kind {
-                ExprKind::GlobalId(g) if self.kept.iter().any(|k| g.matches_namespace(k)) => {
-                    Some(*g)
-                }
+                ExprKind::GlobalId(g) if kept => Some(*g),
                 ExprKind::GlobalId(g) => {
                     let impl_ = trait_.as_ref().map(|(i, _)| i);
                     Some(dispatch(&self.impls, g, impl_).unwrap_or(*g))
@@ -1918,7 +1926,8 @@ impl AstVisitorMut for FunResults {
             _ => vec![],
         };
         let rendered = render_id(&g);
-        if self.kept.iter().any(|k| g.matches_namespace(k)) {
+        if kept {
+            let rendered = external_kept_model_name(&g).unwrap_or(rendered);
             self.warn(format!(
                 "`{rendered}` is a kept trait call returning a `Result`: unless its hand-written \
                  model returns `hax_result_ok(..)` or `hax_result_err(..)`, every path through \

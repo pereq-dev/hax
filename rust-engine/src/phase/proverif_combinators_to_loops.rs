@@ -13,6 +13,7 @@ use crate::ast::span::Span;
 use crate::ast::*;
 use crate::ast::{diagnostics::*, visitors::*};
 use crate::backends::proverif::generated_local;
+use crate::backends::proverif::is_kept_call;
 use crate::names::alloc::vec;
 use crate::names::core::iter::traits::iterator::Iterator;
 use crate::names::rust_primitives::hax::{array_cons, array_nil, logical_op_or};
@@ -347,6 +348,9 @@ impl AstVisitorMut for ProverifCombinatorsToLoopsVisitor {
     fn visit_expr(&mut self, expr: &mut Expr) {
         self.visit_inner(expr);
 
+        if is_kept_call(&expr.meta) {
+            return;
+        }
         let ExprKind::App { head, args, .. } = &*expr.kind else {
             return;
         };
