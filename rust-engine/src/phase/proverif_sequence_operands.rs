@@ -16,11 +16,13 @@
 
 use std::collections::{HashMap, HashSet};
 
+use crate::ast::identifiers::global_id::view::AnyKind;
 use crate::ast::literals::Literal;
 use crate::ast::visitors::*;
 use crate::ast::*;
 use crate::backends::proverif::analysis::fn_decls;
 use crate::backends::proverif::generated_local;
+use crate::names::core::ops::index::{Index, IndexMut};
 use crate::names::rust_primitives::hax::{logical_op_and, logical_op_or};
 use crate::phase::Phase;
 use crate::phase::proverif_result_soundness::{
@@ -240,8 +242,8 @@ fn mut_ordering(e: &Expr) -> Option<&'static str> {
     if let ExprKind::App { head, args, .. } = &*e.kind
         && matches!(&*head.kind, ExprKind::GlobalId(g)
             if [
-                crate::names::core::ops::index::Index::index,
-                crate::names::core::ops::index::IndexMut::index_mut,
+                Index::index,
+                IndexMut::index_mut,
             ]
             .contains(g))
         && let [base, rest @ ..] = &args[..]
@@ -411,13 +413,13 @@ fn unit_like(ty: &Ty) -> bool {
                 && matches!(&args[..], [GenericValue::Ty(t)] if unit_like(t)))
 }
 
-/// Whether the index `e` is a local, a literal or a constant, which cannot
-/// fail.
+/// Whether evaluating the index expression itself cannot fail.
 fn is_leaf_index(e: &Expr) -> bool {
-    matches!(
-        &*e.kind,
-        ExprKind::LocalId(_) | ExprKind::Literal(_) | ExprKind::GlobalId(_)
-    )
+    match &*e.kind {
+        ExprKind::LocalId(_) | ExprKind::Literal(_) => true,
+        ExprKind::Ascription { e, .. } => is_leaf_index(e),
+        _ => false,
+    }
 }
 
 /// Whether `e` is a `&mut`.
@@ -488,6 +490,8 @@ fn may_fail(e: &Expr) -> bool {
 
 #[derive(Default)]
 struct Sequence {
+    /// Plain Rust constants whose extracted value is an integer literal.
+    literal_constants: HashMap<GlobalId, Literal>,
     /// The declared return type of each function of the crate.
     outputs: HashMap<GlobalId, Ty>,
     /// The position of each field of the crate's constructors in the model,
@@ -498,6 +502,47 @@ struct Sequence {
 }
 
 impl Sequence {
+    /// Use the literal at index sites so lowering can move or repeat it safely.
+    fn normalize_index(&self, index: &mut Expr) {
+        match &mut *index.kind {
+            ExprKind::GlobalId(g) => {
+                if let Some(literal) = self.literal_constants.get(g) {
+                    *index.kind = ExprKind::Literal(literal.clone());
+                }
+            }
+            ExprKind::Ascription { e, .. } => self.normalize_index(e),
+            // A slice range is a struct whose endpoints can be named constants.
+            ExprKind::Construct {
+                fields, base: None, ..
+            } => {
+                for (_, field) in fields {
+                    self.normalize_index(field);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn normalize_place_indices(&self, place: &mut Expr) {
+        match &mut *place.kind {
+            ExprKind::Ascription { e, .. } | ExprKind::Borrow { inner: e, .. } => {
+                self.normalize_place_indices(e);
+            }
+            ExprKind::App { head, args, .. } => {
+                if let [base, rest @ ..] = &mut args[..] {
+                    if matches!(&*head.kind, ExprKind::GlobalId(g)
+                        if [Index::index, IndexMut::index_mut].contains(g))
+                        && let [index] = rest
+                    {
+                        self.normalize_index(index);
+                    }
+                    self.normalize_place_indices(base);
+                }
+            }
+            _ => {}
+        }
+    }
+
     /// Replaces `operand` by a fresh local, and returns the binding.
     fn bind(&mut self, operand: &mut Expr) -> (LocalId, Expr) {
         let var = generated_local(&format!("hax__operand{}", self.fresh));
@@ -626,8 +671,8 @@ fn is_place(e: &Expr) -> bool {
             matches!(&*head.kind, ExprKind::GlobalId(g)
                 if g.is_projector()
                     || [
-                        crate::names::core::ops::index::Index::index,
-                        crate::names::core::ops::index::IndexMut::index_mut,
+                        Index::index,
+                        IndexMut::index_mut,
                         crate::names::core::ops::deref::Deref::deref,
                         crate::names::core::ops::deref::DerefMut::deref_mut,
                         crate::names::rust_primitives::hax::deref_op,
@@ -687,7 +732,22 @@ fn field_order(items: &[Item]) -> HashMap<GlobalId, HashMap<GlobalId, usize>> {
 }
 
 impl AstVisitorMut for Sequence {
+    fn visit_lhs(&mut self, lhs: &mut Lhs) {
+        if let Lhs::ArrayAccessor { index, .. } = lhs {
+            self.normalize_index(index);
+        }
+        self.visit_inner(lhs);
+    }
+
     fn visit_expr(&mut self, e: &mut Expr) {
+        if let ExprKind::Borrow {
+            mutable: true,
+            inner,
+        } = &mut *e.kind
+            && is_place(inner)
+        {
+            self.normalize_place_indices(inner);
+        }
         self.visit_inner(e);
         if let ExprKind::App { head, args, .. } = &mut *e.kind
             && let ExprKind::GlobalId(g) = &*head.kind
@@ -759,6 +819,16 @@ impl Sequence {
 impl Phase for ProverifSequenceOperands {
     fn apply(&self, items: &mut Vec<Item>) {
         let mut sequence = Sequence {
+            literal_constants: fn_decls(items)
+                .filter_map(|decl| {
+                    let ExprKind::Literal(literal @ Literal::Int { .. }) = &*decl.body.kind else {
+                        return None;
+                    };
+                    (matches!(decl.name.view().last().kind(), AnyKind::Const)
+                        && decl.meta.hax_attributes().next().is_none())
+                    .then(|| (decl.name, literal.clone()))
+                })
+                .collect(),
             outputs: fn_decls(items)
                 .map(|d| (d.name, d.body.ty.clone()))
                 .collect(),
