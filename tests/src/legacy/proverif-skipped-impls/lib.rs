@@ -280,3 +280,113 @@ impl core::str::FromStr for Digit {
 fn quiet_parse(s: &str) -> Result<Digit, Error> {
     s.parse()
 }
+
+struct Bag([u8; 2]);
+
+impl IntoIterator for Bag {
+    type Item = u8;
+    type IntoIter = core::array::IntoIter<u8, 2>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.0.into_iter()
+    }
+}
+
+fn unwrap_bag(bag: Option<Bag>) -> Bag {
+    bag.unwrap()
+}
+
+fn expect_bag(bag: Option<Bag>) -> Bag {
+    bag.expect("missing bag")
+}
+
+fn has_bag(bag: Option<Bag>) -> bool {
+    bag.is_some()
+}
+
+fn new_bag_vec() -> Vec<Bag> {
+    Vec::<Bag>::new()
+}
+
+fn push_bag(mut bags: Vec<Bag>, bag: Bag) -> Vec<Bag> {
+    bags.push(bag);
+    bags
+}
+
+fn count_bags(bags: Vec<Bag>) -> usize {
+    bags.len()
+}
+
+fn box_bag(bag: Bag) -> Box<Bag> {
+    Box::new(bag)
+}
+
+fn identity<T>(value: T) -> T {
+    value
+}
+
+fn pass_bag(bag: Bag) -> Bag {
+    identity::<Bag>(bag)
+}
+
+fn wrap<T>(value: T) -> Option<T> {
+    Some(value)
+}
+
+fn wrap_bag(bag: Bag) -> Option<Bag> {
+    wrap(bag)
+}
+
+/// @fail(extraction): proverif(HAX0001)
+fn extend_from_bag(bag: Bag, mut out: Vec<u8>) -> Vec<u8> {
+    out.extend(bag);
+    out
+}
+
+fn extend_with_bound<S: IntoIterator<Item = u8>>(source: S, mut out: Vec<u8>) -> Vec<u8> {
+    out.extend(source);
+    out
+}
+
+// The iterator can reach `extend` through a trait bound as well.
+/// @fail(extraction): proverif(HAX0001)
+fn extend_with_bag_bound(bag: Bag, out: Vec<u8>) -> Vec<u8> {
+    extend_with_bound(bag, out)
+}
+
+trait BagSource: IntoIterator<Item = u8> {}
+
+impl BagSource for Bag {}
+
+fn extend_with_supertrait<S: BagSource>(source: S, mut out: Vec<u8>) -> Vec<u8> {
+    out.extend(source);
+    out
+}
+
+/// @fail(extraction): proverif(HAX0001)
+fn extend_with_bag_supertrait(bag: Bag, out: Vec<u8>) -> Vec<u8> {
+    extend_with_supertrait(bag, out)
+}
+
+trait IteratorSource {
+    type Iter: IntoIterator<Item = u8>;
+}
+
+struct BagProvider;
+
+impl IteratorSource for BagProvider {
+    type Iter = Bag;
+}
+
+fn extend_with_associated_iterator<S: IteratorSource>(
+    source: S::Iter,
+    mut out: Vec<u8>,
+) -> Vec<u8> {
+    out.extend(source);
+    out
+}
+
+/// @fail(extraction): proverif(HAX0001)
+fn extend_with_bag_provider(bag: Bag, out: Vec<u8>) -> Vec<u8> {
+    extend_with_associated_iterator::<BagProvider>(bag, out)
+}
