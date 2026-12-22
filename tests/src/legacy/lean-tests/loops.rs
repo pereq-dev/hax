@@ -3,6 +3,7 @@
 #![allow(unused_variables)]
 
 // Simple for-loop
+/// @fail(extraction): proverif(HAX0001)
 fn loop1() -> u32 {
     let mut x: u32 = 0;
     for i in 1..10 {
@@ -74,7 +75,7 @@ mod errors {
         Ok(x)
     }
 
-/// @fail(extraction): proverif(HAX0001, HAX0001, HAX0001)
+/// @fail(extraction): proverif(HAX0001, HAX0001)
     fn loop4() -> Result<(u32, u32), Error> {
         let mut e = 0;
         let f = |()| 42;

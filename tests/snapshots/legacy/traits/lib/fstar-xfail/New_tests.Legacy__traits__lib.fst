@@ -38,6 +38,7 @@ class t_Bar (v_Self: Type0) = {
 let impl_2__method (#v_T: Type0) (#[FStar.Tactics.Typeclasses.tcresolve ()] i0: t_Bar v_T) (x: v_T)
     : Prims.unit = f_bar #v_T #FStar.Tactics.Typeclasses.solve x
 
+/// @fail(extraction): proverif(HAX0001)
 let cclosure_iimpl_expr
       (#v_I: Type0)
       (#[FStar.Tactics.Typeclasses.tcresolve ()]

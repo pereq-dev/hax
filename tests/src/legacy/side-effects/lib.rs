@@ -9,7 +9,7 @@ fn add3(x: u32, y: u32, z: u32) -> u32 {
 }
 
 /// Exercise local mutation with control flow and loops
-/// @fail(extraction): proverif(HAX0001)
+/// @fail(extraction): proverif(HAX0001, HAX0001)
 fn local_mutation(mut x: u32) -> u32 {
     let mut y = 0;
     if {

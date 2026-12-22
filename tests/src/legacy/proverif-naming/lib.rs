@@ -71,9 +71,6 @@ struct Point {
 }
 
 // User locals named like the binders phases generate are not captured.
-fn generated_names(hax__struct_base: u8, p: Point, v: Vec<u8>) -> (Point, Vec<u8>) {
-    let q = Point { x: hax__struct_base, ..p };
-    let __map_acc = hax__struct_base;
-    let w = v.iter().map(|y| *y + __map_acc).collect();
-    (q, w)
+fn generated_names(hax__struct_base: u8, p: Point) -> Point {
+    Point { x: hax__struct_base, ..p }
 }

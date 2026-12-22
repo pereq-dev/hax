@@ -59,6 +59,7 @@ def if_let_chain
   let _ ← (say "done");
   (pure rust_primitives.hax.Tuple0.mk)
 
+--  @fail(extraction): proverif(HAX0001, HAX0001, HAX0001)
 @[spec]
 def main (_ : rust_primitives.hax.Tuple0) :
     RustM rust_primitives.hax.Tuple0 := do

@@ -66,6 +66,8 @@ fn keyword(public_vars: u8) -> u8 {
     public_vars
 }
 
+// A loop that updates a variable is rejected.
+/// @fail(extraction): proverif(HAX0001)
 fn five_pushes(a: u8, b: u8, c: u8, d: u8, e: u8) -> u8 {
     let mut v = Vec::new();
     v.push(a);

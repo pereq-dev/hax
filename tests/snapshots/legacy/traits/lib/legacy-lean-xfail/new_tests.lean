@@ -76,6 +76,7 @@ def Impl_2.method
     RustM rust_primitives.hax.Tuple0 := do
   (Bar.bar T x)
 
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def closure_impl_expr
     (I : Type)
@@ -199,7 +200,7 @@ end new_tests.legacy__traits__lib.for_clauses
 
 namespace new_tests.legacy__traits__lib.for_clauses.issue_495
 
---  @fail(extraction): proverif(HAX0001)
+--  @fail(extraction): proverif(HAX0001, HAX0001)
 @[spec]
 def original_function_from_495 (list : (alloc.vec.Vec u8 alloc.alloc.Global)) :
     RustM rust_primitives.hax.Tuple0 := do

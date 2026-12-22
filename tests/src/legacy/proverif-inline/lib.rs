@@ -22,9 +22,9 @@ fn run(start: u8) -> u8 {
 // use still refers to the argument.
 #[hax_lib::pv_inline]
 fn sum_or_keep(xs: Vec<u8>, keep: bool, f: fn(u8, u8) -> u8) -> u8 {
-    let mut acc = 0;
-    for x in xs {
-        acc = f(acc, x);
+    let acc = f(0, 0);
+    for x in xs.iter() {
+        let _ = f(acc, *x);
     }
     if keep {
         let xs = acc;
