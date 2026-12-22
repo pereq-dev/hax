@@ -468,6 +468,32 @@ fn index_bound_first() -> u8 {
     a[i]
 }
 
+const TAG: usize = 0;
+const LEN: usize = 2;
+
+fn assign_at_const(mut buf: [u8; 2]) -> [u8; 2] {
+    buf[TAG] = record(1);
+    buf
+}
+
+fn borrow_at_const(mut buf: [u8; 2]) -> u8 {
+    set_at(record(1), &mut buf[TAG])
+}
+
+fn borrow_const_range(mut buf: [u8; 2], x: [u8; 2]) -> [u8; 2] {
+    buf[..LEN].copy_from_slice(&x);
+    buf
+}
+
+#[hax_lib::opaque]
+const OPAQUE_TAG: usize = 0;
+
+/// @fail(extraction): proverif(HAX0001)
+fn reject_opaque_index(mut buf: [u8; 2]) -> [u8; 2] {
+    buf[OPAQUE_TAG] = 1;
+    buf
+}
+
 // Writes through a reference and through `self`, which a later operand makes.
 
 fn write_through(p: &mut u8) -> u8 {
