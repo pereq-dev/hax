@@ -82,36 +82,47 @@ iscalar @[spec] theorem «%S».Array.eq_spec {N : Std.Usize} {Q}
   case vc12.hQ => convert h; grind [List.take_eq_self_iff, List.Vector.length_val]
   all_goals grind
 
+/-- `&arr[r]` for a range `r` returns the elements of `arr` from `r.start` to `r.end`, and panics
+when the range is reversed or ends past `arr`. -/
 @[spec]
 theorem Array.index_range_spec
-      {T : Type} {N : Std.Usize} (arr : Std.Array T N)
+      {T : Type} {N : Std.Usize} {Q : PostCond (Slice T) RustM.postShape} (arr : Std.Array T N)
       (r : core.ops.range.Range Std.Usize)
-      (h0 : r.start.val ≤  r.end.val)
-      (h1 : r.end.val ≤ N.val) :
+      (hok : r.start.val ≤ r.end.val → r.end.val ≤ N.val →
+        ∀ r' : Slice T, r'.val = arr.val.slice r.start.val r.end.val ∧
+          r'.val.length + r.start.val = r.end.val → PostCond.ok Q r')
+      (hfail : r.start.val > r.end.val ∨ r.end.val > N.val → PostCond.fail Q .panic) :
     ⦃ ⌜ True ⌝ ⦄
     core.Array.Insts.CoreOpsIndexIndex.index
       (core.Shared0Slice.Insts.CoreOpsIndexIndexRangeUsizeSlice T)
       arr r
-    ⦃ ⇓ r' => ⌜ r'.val = arr.val.slice r.start.val r.end.val ∧
-                r'.val.length + r.start.val = r.end.val ⌝ ⦄ := by
+    ⦃ Q ⦄ := by
+  have hlen := arr.property
   mvcgen [core.Array.Insts.CoreOpsIndexIndex.index, core.array.Array.as_slice,
       rust_primitives.slice.array_as_slice]
-    <;> grind
+  · rename_i h0 h1 r' hr'
+    simp only [Array.to_slice, Slice.from_val] at h1 hr'
+    exact hok h0 (by omega) r' hr'.1 (by omega)
+  · rename_i h
+    simp only [Array.to_slice, Slice.from_val] at h
+    exact hfail (by omega)
 
 attribute [spec] core.array.from_fn core.Array.Insts.CoreCmpPartialEqArray.ne
 
 /-! ## `clone` -/
 
-/-- Cloning an array clones each element; for an element type whose `clone` returns its
-argument, the array is returned unchanged. -/
+/-- Cloning an array clones each element; when `clone` returns its argument, the array is
+returned unchanged. -/
 theorem core.Array.Insts.CoreCloneClone.clone_spec {T : Type} {N : Std.Usize}
+    {Q : PostCond (Array T N) RustM.postShape}
     (inst : core.clone.Clone T)
-    (hclone : ∀ x, ⦃ ⌜ True ⌝ ⦄ inst.clone x ⦃ ⇓ r => ⌜ r = x ⌝ ⦄) (arr : Array T N) :
-    ⦃ ⌜ True ⌝ ⦄ core.Array.Insts.CoreCloneClone.clone inst arr ⦃ ⇓ r => ⌜ r = arr ⌝ ⦄ := by
+    (hclone : ∀ x, ⦃ ⌜ True ⌝ ⦄ inst.clone x ⦃ (fun r => ⌜ r = x ⌝, Q.2) ⦄) (arr : Array T N)
+    (hok : PostCond.ok Q arr) :
+    ⦃ ⌜ True ⌝ ⦄ core.Array.Insts.CoreCloneClone.clone inst arr ⦃ Q ⦄ := by
   mvcgen [core.Array.Insts.CoreCloneClone.clone, core.array.Array.map,
     core.array.CloneArray.clone.closure.Insts.CoreOpsFunctionFnMutTupleTT.call_mut, hclone]
-  rename_i res
-  intro h
+  rename_i res h
+  suffices hres : res = arr by rw [hres]; exact hok
   apply Aeneas.Std.Array.ext
   apply List.ext_getElem (by rw [res.property, arr.property])
   intro i h1 h2
@@ -127,51 +138,61 @@ uscalar @[spec] theorem core.Array.Insts.CoreCloneClone.«%S».clone_spec {N : S
     ⦃ ⌜ True ⌝ ⦄
     core.Array.Insts.CoreCloneClone.clone core.«%S».Insts.CoreCloneClone arr
     ⦃ ⇓ r => ⌜ r = arr ⌝ ⦄ :=
-  core.Array.Insts.CoreCloneClone.clone_spec _
-    (fun x => by mvcgen [core.«%S».Insts.CoreCloneClone.clone]) arr
+  core.Array.Insts.CoreCloneClone.clone_spec (Q := ⇓ r => ⌜ r = arr ⌝) core.«%S».Insts.CoreCloneClone
+    (fun x => by mvcgen [core.«%S».Insts.CoreCloneClone.clone]) arr rfl
 
 iscalar @[spec] theorem core.Array.Insts.CoreCloneClone.«%S».clone_spec {N : Std.Usize}
     (arr : Array «%S» N) :
     ⦃ ⌜ True ⌝ ⦄
     core.Array.Insts.CoreCloneClone.clone core.«%S».Insts.CoreCloneClone arr
     ⦃ ⇓ r => ⌜ r = arr ⌝ ⦄ :=
-  core.Array.Insts.CoreCloneClone.clone_spec _
-    (fun x => by mvcgen [core.«%S».Insts.CoreCloneClone.clone]) arr
+  core.Array.Insts.CoreCloneClone.clone_spec (Q := ⇓ r => ⌜ r = arr ⌝) core.«%S».Insts.CoreCloneClone
+    (fun x => by mvcgen [core.«%S».Insts.CoreCloneClone.clone]) arr rfl
 
 @[spec] theorem core.Array.Insts.CoreCloneClone.Bool.clone_spec {N : Std.Usize}
     (arr : Array Bool N) :
     ⦃ ⌜ True ⌝ ⦄
     core.Array.Insts.CoreCloneClone.clone core.Bool.Insts.CoreCloneClone arr
     ⦃ ⇓ r => ⌜ r = arr ⌝ ⦄ :=
-  core.Array.Insts.CoreCloneClone.clone_spec _
-    (fun x => by mvcgen [core.Bool.Insts.CoreCloneClone.clone]) arr
+  core.Array.Insts.CoreCloneClone.clone_spec (Q := ⇓ r => ⌜ r = arr ⌝) core.Bool.Insts.CoreCloneClone
+    (fun x => by mvcgen [core.Bool.Insts.CoreCloneClone.clone]) arr rfl
 
 
 /-! ## `repeat` -/
 
-/-- With an identity `clone`, `seq_create` returns `n` copies of `x`. -/
-private theorem seq_create_spec {T : Type} (inst : core.clone.Clone T)
-    (hclone : ∀ y, ⦃ ⌜ True ⌝ ⦄ inst.clone y ⦃ ⇓ r => ⌜ r = y ⌝ ⦄) (x : T) (n : Std.Usize) :
+/-- `seq_create` returns `n` copies of `x` when `clone` returns its argument, and fails or diverges
+as `clone` does. -/
+private theorem seq_create_spec {T : Type} {Q : PostCond (rust_primitives.sequence.Seq T) RustM.postShape}
+    (inst : core.clone.Clone T)
+    (hclone : ∀ y, ⦃ ⌜ True ⌝ ⦄ inst.clone y ⦃ (fun r => ⌜ r = y ⌝, Q.2) ⦄) (x : T) (n : Std.Usize)
+    (hok : ∀ s : rust_primitives.sequence.Seq T, s.val = List.replicate n.val x → PostCond.ok Q s) :
     ⦃ ⌜ True ⌝ ⦄
     rust_primitives.sequence.seq_create inst x n
-    ⦃ ⇓ s => ⌜ s.val = List.replicate n.val x ⌝ ⦄ := by
-  obtain ⟨_, hmap, rfl⟩ :=
-    triple_iff_exists_ok.1 (mapM_clone_spec inst hclone (List.replicate (n.val - 1) x))
-  unfold rust_primitives.sequence.seq_create
-  simp only [hmap, RustM.match.ok]
-  mvcgen
-  · -- `n = 0`: the empty sequence.
-    rename_i hn
-    exact RustM.ok_spec (by simp [hn, PostCond.ok, Slice.new_val]) trivial
-  · -- `n - 1` clones followed by `x` itself.
-    refine RustM.ok_spec ?_ trivial
-    simp only [PostCond.ok, Slice.from_val, ← List.replicate_succ']
-    show List.replicate (n.val - 1 + 1) x = List.replicate n.val x
+    ⦃ Q ⦄ := by
+  -- Cloning `n - 1` copies returns them, or fails or diverges as `Q.2` allows.
+  obtain ⟨hres, hcfail, hcdiv⟩ :=
+    triple_cases (mapM_clone_spec (Q := (fun r => ⌜ r = List.replicate (n.val - 1) x ⌝, Q.2))
+      inst hclone (List.replicate (n.val - 1) x) rfl)
+  mvcgen [rust_primitives.sequence.seq_create]
+  case vc1.isTrue =>
+    -- `n = 0`: the empty sequence.
+    exact RustM.ok_spec (hok _ (by simp [‹n.val = 0›, Slice.new_val])) trivial
+  case vc2.isFalse.h_1.isTrue =>
+    -- `n - 1` clones followed by `x` itself.
+    rename_i cloned hm combined _
+    obtain rfl := hres cloned hm
+    refine RustM.ok_spec (hok _ ?_) trivial
+    simp only [combined, Slice.from_val, ← List.replicate_succ']
     congr 1
     omega
-  · -- `n` copies fit in a `usize`.
-    rename_i hlen
+  case vc3.hQ =>
+    -- `n` copies fit in a `usize`.
+    rename_i cloned hm combined hlen
+    obtain rfl := hres cloned hm
+    simp only [combined] at hlen
     exact absurd (by simp; scalar_tac) hlen
+  case vc4.hQ => exact hcfail _ _ ‹_›
+  case vc5.hQ => exact hcdiv ‹_›
 
 /-- The closure of `array::repeat` hands out the first of the remaining copies. -/
 private theorem repeat_call_mut_spec {T : Type} (N : Std.Usize) (inst : core.clone.Clone T)
@@ -189,50 +210,56 @@ private theorem repeat_call_mut_spec {T : Type} (N : Std.Usize) (inst : core.clo
     rename_i hempty
     exact absurd (by simp [hc]; omega) hempty
 
-/-- `[x; N]`: for an element type whose `clone` returns its argument, the array holds `N` copies
-of `x`. -/
-theorem core.array.repeat_spec {T : Type} (N : Std.Usize) (inst : core.clone.Clone T)
-    (hclone : ∀ y, ⦃ ⌜ True ⌝ ⦄ inst.clone y ⦃ ⇓ r => ⌜ r = y ⌝ ⦄) (x : T) :
-    ⦃ ⌜ True ⌝ ⦄ core.array.repeat N inst x ⦃ ⇓ r => ⌜ r = Array.repeat N x ⌝ ⦄ := by
-  have hseq := seq_create_spec inst hclone x N
+/-- `[x; N]` holds `N` copies of `x` when `clone` returns its argument. -/
+theorem core.array.repeat_spec {T : Type} (N : Std.Usize) {Q : PostCond (Array T N) RustM.postShape}
+    (inst : core.clone.Clone T)
+    (hclone : ∀ y, ⦃ ⌜ True ⌝ ⦄ inst.clone y ⦃ (fun r => ⌜ r = y ⌝, Q.2) ⦄) (x : T)
+    (hok : PostCond.ok Q (Array.repeat N x)) :
+    ⦃ ⌜ True ⌝ ⦄ core.array.repeat N inst x ⦃ Q ⦄ := by
   have hfrom : ∀ s : rust_primitives.sequence.Seq T, s.val = List.replicate N.val x →
       ⦃ ⌜ True ⌝ ⦄
       rust_primitives.slice.array_from_fn N
         (core.array.repeat.closure.Insts.CoreOpsFunctionFnMutTupleUsizeT N inst) s
-      ⦃ ⇓ a => ⌜ ∀ i : Nat, (hi : i < N.val) →
-                  a.val[i]'(by have := a.property; omega) = x ⌝ ⦄ := fun s hs =>
+      ⦃ Q ⦄ := fun s hs =>
     rust_primitives.slice.array_from_fn_inv_spec N _
       (fun k c => c.val = List.replicate (N.val - k) x) (fun _ y => y = x) s (by simpa using hs)
-      (fun k hk c hc => repeat_call_mut_spec N inst x k hk c hc ⟨BitVec.ofNat _ k⟩)
+      (fun k hk c hc => by
+        have h := repeat_call_mut_spec N inst x k hk c hc ⟨BitVec.ofNat _ k⟩
+        mvcgen [h]
+        exact fun h1 h2 => ⟨h1, h2⟩)
+      (fun a h => by
+        -- Every element is `x`.
+        have ha : a = Array.repeat N x := by
+          apply Aeneas.Std.Array.ext
+          apply List.ext_getElem (by rw [a.property, Array.repeat_val, List.length_replicate])
+          intro i h1 _
+          rw [h i (by rw [a.property] at h1; exact h1)]
+          simp [Array.repeat_val]
+        rw [ha]
+        exact hok)
   mvcgen [core.array.repeat, -rust_primitives.sequence.seq_create,
-    -rust_primitives.slice.array_from_fn_spec, hseq, hfrom]
-  · -- Every element is `x`.
-    rename_i a
-    intro h
-    apply Aeneas.Std.Array.ext
-    apply List.ext_getElem (by rw [a.property, Array.repeat_val, List.length_replicate])
-    intro i h1 _
-    rw [h i (by rw [a.property] at h1; exact h1)]
-    simp [Array.repeat_val]
-  · -- `seq_create` returns `N` copies.
-    exact id
+    -rust_primitives.slice.array_from_fn_spec, seq_create_spec, hfrom]
+  exact hclone _ trivial
 
 uscalar @[spec] theorem core.array.«%S».repeat_spec (N : Std.Usize) (x : «%S») :
     ⦃ ⌜ True ⌝ ⦄
     core.array.repeat N core.«%S».Insts.CoreCloneClone x
     ⦃ ⇓ r => ⌜ r = Array.repeat N x ⌝ ⦄ :=
-  core.array.repeat_spec N _ (fun _ => by mvcgen [core.«%S».Insts.CoreCloneClone.clone]) x
+  core.array.repeat_spec N (Q := ⇓ r => ⌜ r = Array.repeat N x ⌝) core.«%S».Insts.CoreCloneClone
+    (fun _ => by mvcgen [core.«%S».Insts.CoreCloneClone.clone]) x rfl
 
 iscalar @[spec] theorem core.array.«%S».repeat_spec (N : Std.Usize) (x : «%S») :
     ⦃ ⌜ True ⌝ ⦄
     core.array.repeat N core.«%S».Insts.CoreCloneClone x
     ⦃ ⇓ r => ⌜ r = Array.repeat N x ⌝ ⦄ :=
-  core.array.repeat_spec N _ (fun _ => by mvcgen [core.«%S».Insts.CoreCloneClone.clone]) x
+  core.array.repeat_spec N (Q := ⇓ r => ⌜ r = Array.repeat N x ⌝) core.«%S».Insts.CoreCloneClone
+    (fun _ => by mvcgen [core.«%S».Insts.CoreCloneClone.clone]) x rfl
 
 @[spec] theorem core.array.Bool.repeat_spec (N : Std.Usize) (x : Bool) :
     ⦃ ⌜ True ⌝ ⦄
     core.array.repeat N core.Bool.Insts.CoreCloneClone x
     ⦃ ⇓ r => ⌜ r = Array.repeat N x ⌝ ⦄ :=
-  core.array.repeat_spec N _ (fun _ => by mvcgen [core.Bool.Insts.CoreCloneClone.clone]) x
+  core.array.repeat_spec N (Q := ⇓ r => ⌜ r = Array.repeat N x ⌝) core.Bool.Insts.CoreCloneClone
+    (fun _ => by mvcgen [core.Bool.Insts.CoreCloneClone.clone]) x rfl
 
 end CoreModels
