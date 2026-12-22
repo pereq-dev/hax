@@ -14,6 +14,11 @@ Lean backend and library:
    signed and unsigned Rust integer types (`u8`..`u128`, `usize`, `i8`..`i128`,
    `isize`) (#2423)
 
+### Changed
+
+Lean backend and library:
+ - Better support for partial correctness proofs in core models specs
+
 ## [0.5.1] - 2026-12-14
 
 ### Added
