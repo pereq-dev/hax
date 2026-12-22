@@ -65,15 +65,3 @@ theorem Hax.forLoopWithInvariant_spec_'S {β : Type}
   unfold RustM.holds at hinv
   mvcgen [hinv, uncurry, h_step]
     <;> grind only [ScalarTac.UScalar.bounds, UScalar.eq_equiv]
-
-namespace Hax
-
-/-! ## Backwards-compatible aliases -/
-
-/-- Alias for `forLoopWithInvariant_spec_I32`. -/
-abbrev forLoopWithInvariant_spec {β : Type} := @forLoopWithInvariant_spec_I32 β
-
-/-- Alias for `forLoopWithInvariant_spec_Usize`. -/
-abbrev forLoopWithInvariant_spec_usize {β : Type} := @forLoopWithInvariant_spec_Usize β
-
-end Hax
