@@ -47,7 +47,11 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 (*  so this shows up in the verification summary. Fix the errors *)
 (*  (or model the items by hand) before trusting any result.     *)
 (*                                                               *)
+(*  - this hand-written impl is not called where the model compares, clones or hashes structurally, in derived impls and library types *)
 (*  - ambiguous use of the trait item `m`: several impls match *)
+(*  - this iterates over an iterator of the crate, which the model does not walk *)
+(*  - this hand-written impl is not called where the model compares, clones or hashes structurally, in derived impls and library types *)
+(*  - this hand-written impl is not called where the model compares, clones or hashes structurally, in derived impls and library types *)
 (*****************************************************************)
 free hax_extraction_error__new_tests: bitstring.
 query attacker(hax_extraction_error__new_tests).
@@ -61,7 +65,6 @@ query attacker(hax_extraction_error__new_tests).
 (*  `else` branch, whatever Rust does. A query about the other   *)
 (*  branch may then hold for lack of any trace.                  *)
 (*                                                               *)
-(*  - 1 × use of the default trait item `count`, modelled as an undefined symbol of the trait *)
 (*  - 1 × ambiguous use of the trait item `eq`: several impls match, so it is modelled as an undefined symbol of the trait *)
 (*****************************************************************)
 
@@ -122,29 +125,27 @@ reduc forall v_0: bitstring;
   new_tests__legacy__proverif_trait_resolution__lib__W__W__0(
     new_tests__legacy__proverif_trait_resolution__lib__W__W(v_0)
   ) = v_0.
-(* src: src/legacy/proverif-trait-resolution/lib.rs:74:4-76:5 new_tests__legacy__proverif_trait_resolution__lib__Impl_5__eq *)
+(*  @fail(extraction): proverif(HAX0001) *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:75:4-77:5 new_tests__legacy__proverif_trait_resolution__lib__Impl_5__eq *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__Impl_5__eq(
   self: bitstring,
   other: bitstring
 ) =
-  rust_primitives__hax__machine_int__eq(
-    new_tests__legacy__proverif_trait_resolution__lib__W__W__0(self),
-    new_tests__legacy__proverif_trait_resolution__lib__W__W__0(other)
-  ).
-(* src: src/legacy/proverif-trait-resolution/lib.rs:80:0-82:1 new_tests__legacy__proverif_trait_resolution__lib__ne_custom *)
+  bitstring_err() (* HAX ERROR: this hand-written impl is not called where the model compares, clones or hashes structurally, in derived impls and library types *).
+(* src: src/legacy/proverif-trait-resolution/lib.rs:81:0-83:1 new_tests__legacy__proverif_trait_resolution__lib__ne_custom *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__ne_custom(a: bitstring, b: bitstring) =
   core__ops__bit__Not__not_kw(new_tests__legacy__proverif_trait_resolution__lib__Impl_5__eq(a, b)).
 
-(* src: src/legacy/proverif-trait-resolution/lib.rs:90:0-90:9 new_tests__legacy__proverif_trait_resolution__lib__A *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:91:0-91:9 new_tests__legacy__proverif_trait_resolution__lib__A *)
 fun new_tests__legacy__proverif_trait_resolution__lib__A__A(): bitstring [data].
-(* src: src/legacy/proverif-trait-resolution/lib.rs:93:4-95:5 new_tests__legacy__proverif_trait_resolution__lib__Impl_6__m *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:94:4-96:5 new_tests__legacy__proverif_trait_resolution__lib__Impl_6__m *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__Impl_6__m(self: bitstring) = nat_1.
 
-(* src: src/legacy/proverif-trait-resolution/lib.rs:102:0-104:1 new_tests__legacy__proverif_trait_resolution__lib__call_default *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:103:0-105:1 new_tests__legacy__proverif_trait_resolution__lib__call_default *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__call_default(a: bitstring) =
   bitstring_err() (* HAX ERROR: ambiguous use of the trait item `m`: several impls match *).
-(* src: src/legacy/proverif-trait-resolution/lib.rs:106:0-106:19 new_tests__legacy__proverif_trait_resolution__lib__Celsius *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:107:0-107:19 new_tests__legacy__proverif_trait_resolution__lib__Celsius *)
 fun new_tests__legacy__proverif_trait_resolution__lib__Celsius__Celsius(
   bitstring
 ): bitstring [data].
@@ -152,7 +153,7 @@ reduc forall v_0: bitstring;
   new_tests__legacy__proverif_trait_resolution__lib__Celsius__Celsius__0(
     new_tests__legacy__proverif_trait_resolution__lib__Celsius__Celsius(v_0)
   ) = v_0.
-(* src: src/legacy/proverif-trait-resolution/lib.rs:107:0-107:22 new_tests__legacy__proverif_trait_resolution__lib__Fahrenheit *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:108:0-108:22 new_tests__legacy__proverif_trait_resolution__lib__Fahrenheit *)
 fun new_tests__legacy__proverif_trait_resolution__lib__Fahrenheit__Fahrenheit(
   bitstring
 ): bitstring [data].
@@ -160,7 +161,7 @@ reduc forall v_0: bitstring;
   new_tests__legacy__proverif_trait_resolution__lib__Fahrenheit__Fahrenheit__0(
     new_tests__legacy__proverif_trait_resolution__lib__Fahrenheit__Fahrenheit(v_0)
   ) = v_0.
-(* src: src/legacy/proverif-trait-resolution/lib.rs:110:4-112:5 new_tests__legacy__proverif_trait_resolution__lib__Impl_8__from *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:111:4-113:5 new_tests__legacy__proverif_trait_resolution__lib__Impl_8__from *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__Impl_8__from(c: bitstring) =
   new_tests__legacy__proverif_trait_resolution__lib__Fahrenheit__Fahrenheit(
     rust_primitives__hax__machine_int__add(
@@ -168,15 +169,15 @@ letfun new_tests__legacy__proverif_trait_resolution__lib__Impl_8__from(c: bitstr
       nat_32
     )
   ).
-(* src: src/legacy/proverif-trait-resolution/lib.rs:116:0-118:1 new_tests__legacy__proverif_trait_resolution__lib__into_user_from *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:117:0-119:1 new_tests__legacy__proverif_trait_resolution__lib__into_user_from *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__into_user_from(c: bitstring) =
   new_tests__legacy__proverif_trait_resolution__lib__Impl_8__from(c).
-(* src: src/legacy/proverif-trait-resolution/lib.rs:120:0-122:1 new_tests__legacy__proverif_trait_resolution__lib__from_user_from *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:121:0-123:1 new_tests__legacy__proverif_trait_resolution__lib__from_user_from *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__from_user_from(c: bitstring) =
   new_tests__legacy__proverif_trait_resolution__lib__Impl_8__from(c).
-(* src: src/legacy/proverif-trait-resolution/lib.rs:125:0-127:1 new_tests__legacy__proverif_trait_resolution__lib__into_std *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:126:0-128:1 new_tests__legacy__proverif_trait_resolution__lib__into_std *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__into_std(x: bitstring) = x.
-(* src: src/legacy/proverif-trait-resolution/lib.rs:129:0-129:21 new_tests__legacy__proverif_trait_resolution__lib__Countdown *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:130:0-130:21 new_tests__legacy__proverif_trait_resolution__lib__Countdown *)
 fun new_tests__legacy__proverif_trait_resolution__lib__Countdown__Countdown(
   bitstring
 ): bitstring [data].
@@ -185,39 +186,34 @@ reduc forall v_0: bitstring;
     new_tests__legacy__proverif_trait_resolution__lib__Countdown__Countdown(v_0)
   ) = v_0.
 
-(* src: src/legacy/proverif-trait-resolution/lib.rs:133:4-135:5 new_tests__legacy__proverif_trait_resolution__lib__Impl_9__next *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:134:4-136:5 new_tests__legacy__proverif_trait_resolution__lib__Impl_9__next *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__Impl_9__next(self: bitstring) =
   rust_primitives__hax__Tuple2__Tuple2(self, None()).
-(* src: src/legacy/proverif-trait-resolution/lib.rs:140:0-142:1 new_tests__legacy__proverif_trait_resolution__lib__count_down *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:142:0-144:1 new_tests__legacy__proverif_trait_resolution__lib__count_down *)
+(*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__count_down(c: bitstring) =
-  (* HAX WARNING: use of the default trait item `count`, modelled as an undefined symbol of the trait *) core__iter__traits__iterator__Iterator__count(
-    c
-  ).
-(* src: src/legacy/proverif-trait-resolution/lib.rs:144:0-144:14 new_tests__legacy__proverif_trait_resolution__lib__W2 *)
+  bitstring_err() (* HAX ERROR: this iterates over an iterator of the crate, which the model does not walk *).
+(* src: src/legacy/proverif-trait-resolution/lib.rs:146:0-146:14 new_tests__legacy__proverif_trait_resolution__lib__W2 *)
 fun new_tests__legacy__proverif_trait_resolution__lib__W2__W2(bitstring): bitstring [data].
 reduc forall v_0: bitstring;
   new_tests__legacy__proverif_trait_resolution__lib__W2__W2__0(
     new_tests__legacy__proverif_trait_resolution__lib__W2__W2(v_0)
   ) = v_0.
-(* src: src/legacy/proverif-trait-resolution/lib.rs:147:4-149:5 new_tests__legacy__proverif_trait_resolution__lib__Impl_10__eq *)
+(*  @fail(extraction): proverif(HAX0001) *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:150:4-152:5 new_tests__legacy__proverif_trait_resolution__lib__Impl_10__eq *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__Impl_10__eq(
   self: bitstring,
   other: bitstring
 ) =
-  rust_primitives__hax__machine_int__eq(
-    new_tests__legacy__proverif_trait_resolution__lib__W2__W2__0(self),
-    other
-  ).
-(* src: src/legacy/proverif-trait-resolution/lib.rs:153:4-155:5 new_tests__legacy__proverif_trait_resolution__lib__Impl_11__eq *)
+  bitstring_err() (* HAX ERROR: this hand-written impl is not called where the model compares, clones or hashes structurally, in derived impls and library types *).
+(*  @fail(extraction): proverif(HAX0001) *)
+(* src: src/legacy/proverif-trait-resolution/lib.rs:157:4-159:5 new_tests__legacy__proverif_trait_resolution__lib__Impl_11__eq *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__Impl_11__eq(
   self: bitstring,
   other: bitstring
 ) =
-  rust_primitives__hax__machine_int__ne(
-    new_tests__legacy__proverif_trait_resolution__lib__W2__W2__0(self),
-    other
-  ).
-(* src: src/legacy/proverif-trait-resolution/lib.rs:160:0-162:1 new_tests__legacy__proverif_trait_resolution__lib__ambiguous_std *)
+  bitstring_err() (* HAX ERROR: this hand-written impl is not called where the model compares, clones or hashes structurally, in derived impls and library types *).
+(* src: src/legacy/proverif-trait-resolution/lib.rs:164:0-166:1 new_tests__legacy__proverif_trait_resolution__lib__ambiguous_std *)
 letfun new_tests__legacy__proverif_trait_resolution__lib__ambiguous_std(w: bitstring) =
   (* HAX WARNING: ambiguous use of the trait item `eq`: several impls match, so it is modelled as an undefined symbol of the trait *) core__cmp__PartialEq__eq(
     w,
