@@ -49,6 +49,7 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 (*                                                               *)
 (*  - a `Result` used here is not propagated: the default Result model ends the trace on every `Err`: return or consume a `Result` at once (`?`, `match`, `unwrap`), and return or panic on an `Err`; or pass `--result-errors`, or mark the function `#[hax_lib::pv_unchecked_results]` *)
 (*  - this library function, which takes a `Result`, has no model: the default Result model ends the trace on every `Err`: return or consume a `Result` at once (`?`, `match`, `unwrap`), and return or panic on an `Err`; or pass `--result-errors`, or mark the function `#[hax_lib::pv_unchecked_results]` *)
+(*  - this assigns a value that assigns, or calls a function taking a `&mut` of, a variable of the assigned place, which the model may read before; bind the value with a `let` first *)
 (*  - this library function, which takes a `Result`, has no model: the default Result model ends the trace on every `Err`: return or consume a `Result` at once (`?`, `match`, `unwrap`), and return or panic on an `Err`; or pass `--result-errors`, or mark the function `#[hax_lib::pv_unchecked_results]` *)
 (*****************************************************************)
 free hax_extraction_error__new_tests: bitstring.
@@ -67,44 +68,44 @@ query attacker(hax_extraction_error__new_tests).
 (*  - 2 × branch on a result of `core__num__Impl_6__wrapping_add`, which the model does not define *)
 (*****************************************************************)
 
-(* src: src/legacy/side-effects/lib.rs:190:4-192:5 new_tests__legacy__side_effects__lib__nested_return__other_fun *)
+(* src: src/legacy/side-effects/lib.rs:191:4-193:5 new_tests__legacy__side_effects__lib__nested_return__other_fun *)
 letfun new_tests__legacy__side_effects__lib__nested_return__other_fun(rng: bitstring) =
   rust_primitives__hax__Tuple2__Tuple2(rng, rust_primitives__hax__Tuple0__Tuple0()).
-(* src: src/legacy/side-effects/lib.rs:194:4-196:5 new_tests__legacy__side_effects__lib__nested_return__fun_kw *)
+(* src: src/legacy/side-effects/lib.rs:195:4-197:5 new_tests__legacy__side_effects__lib__nested_return__fun_kw *)
 letfun new_tests__legacy__side_effects__lib__nested_return__fun_kw(rng: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     tmp0: bitstring,
     out_kw: bitstring
   ) = new_tests__legacy__side_effects__lib__nested_return__other_fun(
     rng
-  ) in (let hoist41 = out_kw in
-    rust_primitives__hax__Tuple2__Tuple2(tmp0, hoist41)) else bitstring_err().
-(* src: src/legacy/side-effects/lib.rs:221:4-223:5 new_tests__legacy__side_effects__lib__issue_1299__Foo *)
+  ) in (let hoist36 = out_kw in
+    rust_primitives__hax__Tuple2__Tuple2(tmp0, hoist36)) else bitstring_err().
+(* src: src/legacy/side-effects/lib.rs:222:4-224:5 new_tests__legacy__side_effects__lib__issue_1299__Foo *)
 fun new_tests__legacy__side_effects__lib__issue_1299__Foo__Foo(bitstring): bitstring [data].
 reduc forall v_0: bitstring;
   new_tests__legacy__side_effects__lib__issue_1299__Foo__Foo__y(
     new_tests__legacy__side_effects__lib__issue_1299__Foo__Foo(v_0)
   ) = v_0.
-(* src: src/legacy/side-effects/lib.rs:213:4-215:5 new_tests__legacy__side_effects__lib__issue_1299__S *)
+(* src: src/legacy/side-effects/lib.rs:214:4-216:5 new_tests__legacy__side_effects__lib__issue_1299__S *)
 fun new_tests__legacy__side_effects__lib__issue_1299__S__S(bitstring): bitstring [data].
 reduc forall v_0: bitstring;
   new_tests__legacy__side_effects__lib__issue_1299__S__S__g(
     new_tests__legacy__side_effects__lib__issue_1299__S__S(v_0)
   ) = v_0.
-(* src: src/legacy/side-effects/lib.rs:217:4-219:5 new_tests__legacy__side_effects__lib__issue_1299__OtherS *)
+(* src: src/legacy/side-effects/lib.rs:218:4-220:5 new_tests__legacy__side_effects__lib__issue_1299__OtherS *)
 fun new_tests__legacy__side_effects__lib__issue_1299__OtherS__OtherS(bitstring): bitstring [data].
 reduc forall v_0: bitstring;
   new_tests__legacy__side_effects__lib__issue_1299__OtherS__OtherS__g(
     new_tests__legacy__side_effects__lib__issue_1299__OtherS__OtherS(v_0)
   ) = v_0.
-(* src: src/legacy/side-effects/lib.rs:226:8-228:9 new_tests__legacy__side_effects__lib__issue_1299__Impl__from *)
+(* src: src/legacy/side-effects/lib.rs:227:8-229:9 new_tests__legacy__side_effects__lib__issue_1299__Impl__from *)
 letfun new_tests__legacy__side_effects__lib__issue_1299__Impl__from(i: bitstring) =
   new_tests__legacy__side_effects__lib__issue_1299__Foo__Foo(
     new_tests__legacy__side_effects__lib__issue_1299__Foo__Foo__y(i)
   ).
-(* src: src/legacy/side-effects/lib.rs:230:4-230:19 new_tests__legacy__side_effects__lib__issue_1299__Error *)
+(* src: src/legacy/side-effects/lib.rs:231:4-231:19 new_tests__legacy__side_effects__lib__issue_1299__Error *)
 fun new_tests__legacy__side_effects__lib__issue_1299__Error__Error(): bitstring [data].
-(* src: src/legacy/side-effects/lib.rs:232:8-236:9 new_tests__legacy__side_effects__lib__issue_1299__Impl_1__from *)
+(* src: src/legacy/side-effects/lib.rs:233:8-237:9 new_tests__legacy__side_effects__lib__issue_1299__Impl_1__from *)
 letfun new_tests__legacy__side_effects__lib__issue_1299__Impl_1__from(i: bitstring) =
   let hax__scrut0 = core__option__Impl__ok_or(
     core__option__Impl__as_ref(
@@ -112,14 +113,14 @@ letfun new_tests__legacy__side_effects__lib__issue_1299__Impl_1__from(i: bitstri
     ),
     new_tests__legacy__side_effects__lib__issue_1299__Error__Error()
   ) in
-  let hoist45 = hax__scrut0 in
+  let hoist40 = hax__scrut0 in
     new_tests__legacy__side_effects__lib__issue_1299__S__S(
-      new_tests__legacy__side_effects__lib__issue_1299__Impl__from(hoist45)
+      new_tests__legacy__side_effects__lib__issue_1299__Impl__from(hoist40)
     ).
 
-(* src: src/legacy/side-effects/lib.rs:170:8-172:9 new_tests__legacy__side_effects__lib__issue_1083__Impl__my_from *)
+(* src: src/legacy/side-effects/lib.rs:171:8-173:9 new_tests__legacy__side_effects__lib__issue_1083__Impl__my_from *)
 letfun new_tests__legacy__side_effects__lib__issue_1083__Impl__my_from(x: bitstring) = x.
-(* src: src/legacy/side-effects/lib.rs:176:4-179:5 new_tests__legacy__side_effects__lib__issue_1083__f *)
+(* src: src/legacy/side-effects/lib.rs:177:4-180:5 new_tests__legacy__side_effects__lib__issue_1083__f *)
 (*  @fail(extraction): proverif(HAX0001, HAX0001) *)
 letfun new_tests__legacy__side_effects__lib__issue_1083__f(x: bitstring) =
   let hax__scrut0 = (bitstring_err() (* HAX ERROR: a `Result` used here is not propagated: the default Result model ends the trace on every `Err`: return or consume a `Result` at once (`?`, `match`, `unwrap`), and return or panic on an `Err`; or pass `--result-errors`, or mark the function `#[hax_lib::pv_unchecked_results]` *)) in
@@ -133,10 +134,10 @@ letfun new_tests__legacy__side_effects__lib__issue_1083__f(x: bitstring) =
 (*  Helper function *)
 letfun new_tests__legacy__side_effects__lib__add3(x: bitstring, y: bitstring, z: bitstring) =
   core__num__Impl_8__wrapping_add(core__num__Impl_8__wrapping_add(x, y), z).
-(* src: src/legacy/side-effects/lib.rs:12:0-46:1 new_tests__legacy__side_effects__lib__local_mutation *)
+(* src: src/legacy/side-effects/lib.rs:13:0-47:1 new_tests__legacy__side_effects__lib__local_mutation *)
 (*  Exercise local mutation with control flow and loops *)
+(*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__side_effects__lib__local_mutation(x: bitstring) =
-  let y = nat_0 in
   let x_1 = core__num__Impl_8__wrapping_add(x, nat_1) in
   (* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
   let hax__cond0 = rust_primitives__hax__machine_int__gt(x_1, nat_3) in
@@ -158,29 +159,9 @@ letfun new_tests__legacy__side_effects__lib__local_mutation(x: bitstring) =
     let bl__acc3 = (core__num__Impl_8__wrapping_add(x_2, i)) in
     let rust_primitives__hax__array_cons(bl__xh, bl__xt) = bl__seq3 in hax_loop_unbounded(bl__acc3, bl__seq3) (* more than LOOP_BOUND elements *) else (let rust_primitives__hax__array_nil() = bl__seq3 in bl__acc3 else hax_loop_opaque_seq(bl__acc3, bl__seq3) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq2 in bl__acc2 else hax_loop_opaque_seq(bl__acc2, bl__seq2) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq1 in bl__acc1 else hax_loop_opaque_seq(bl__acc1, bl__seq1) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq0 in bl__acc0 else hax_loop_opaque_seq(bl__acc0, bl__seq0) (* iterator is not a cons-list *)))) in
     core__num__Impl_8__wrapping_add(x_2, y_4))
-    else (let rust_primitives__hax__Tuple2__Tuple2(
-      rust_primitives__hax__Tuple2__Tuple2(x_4: bitstring, y_6: bitstring),
-      hoist7: bitstring
-    ) = (let (=nat_12) = x_1 in
-      rust_primitives__hax__Tuple2__Tuple2(
-        rust_primitives__hax__Tuple2__Tuple2(x_1, core__num__Impl_8__wrapping_add(x_1, y)),
-        nat_3
-      )
-    else let (=nat_13) = x_1 in
-      (let x_3 = core__num__Impl_8__wrapping_add(x_1, nat_1) in
-      rust_primitives__hax__Tuple2__Tuple2(
-        rust_primitives__hax__Tuple2__Tuple2(x_3, y),
-        new_tests__legacy__side_effects__lib__add3(
-          x_1,
-          core__num__Impl_8__wrapping_add(nat_123, x_3),
-          x_3
-        )
-      ))
-    else rust_primitives__hax__Tuple2__Tuple2(
-      rust_primitives__hax__Tuple2__Tuple2(x_1, y),
-      nat_0
-    )) in core__num__Impl_8__wrapping_add(hoist7, y_6) else bitstring_err()).
-(* src: src/legacy/side-effects/lib.rs:49:0-67:1 new_tests__legacy__side_effects__lib__early_returns *)
+    else (let wildcard = (bitstring_err() (* HAX ERROR: this assigns a value that assigns, or calls a function taking a `&mut` of, a variable of the assigned place, which the model may read before; bind the value with a `let` first *)) in
+    core__num__Impl_8__wrapping_add(x_1, nat_0)).
+(* src: src/legacy/side-effects/lib.rs:50:0-68:1 new_tests__legacy__side_effects__lib__early_returns *)
 (*  Exercise early returns with control flow and loops *)
 letfun new_tests__legacy__side_effects__lib__early_returns(x: bitstring) =
   (* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
@@ -193,23 +174,23 @@ letfun new_tests__legacy__side_effects__lib__early_returns(x: bitstring) =
       in (let (=True()) = True() in nat_34
       else let rust_primitives__hax__Tuple2__Tuple2(
         x_1: bitstring,
-        hoist11: bitstring
+        hoist8: bitstring
       ) = rust_primitives__hax__Tuple2__Tuple2(x, nat_3) in core__num__Impl_8__wrapping_add(
-        core__num__Impl_8__wrapping_add(nat_123, hoist11),
+        core__num__Impl_8__wrapping_add(nat_123, hoist8),
         x_1
       ) else bitstring_err())
       else (let x_2 = rust_primitives__hax__machine_int__add(x, nat_9) in
       let rust_primitives__hax__Tuple2__Tuple2(
         x_3: bitstring,
-        hoist11_1: bitstring
+        hoist8_1: bitstring
       ) = rust_primitives__hax__Tuple2__Tuple2(
         x_2,
         rust_primitives__hax__machine_int__add(x_2, nat_1)
       ) in core__num__Impl_8__wrapping_add(
-        core__num__Impl_8__wrapping_add(nat_123, hoist11_1),
+        core__num__Impl_8__wrapping_add(nat_123, hoist8_1),
         x_3
       ) else bitstring_err())).
-(* src: src/legacy/side-effects/lib.rs:69:0-81:1 new_tests__legacy__side_effects__lib__simplifiable_return *)
+(* src: src/legacy/side-effects/lib.rs:70:0-82:1 new_tests__legacy__side_effects__lib__simplifiable_return *)
 letfun new_tests__legacy__side_effects__lib__simplifiable_return(
   c1: bitstring,
   c2: bitstring,
@@ -222,69 +203,71 @@ letfun new_tests__legacy__side_effects__lib__simplifiable_return(
       let (=True()) = c3 in nat_1 else rust_primitives__hax__machine_int__add(x_1, nat_1))
       else rust_primitives__hax__machine_int__add(x, nat_1))
     else x.
-(* src: src/legacy/side-effects/lib.rs:83:0-87:1 new_tests__legacy__side_effects__lib__simplifiable_question_mark *)
+(* src: src/legacy/side-effects/lib.rs:84:0-88:1 new_tests__legacy__side_effects__lib__simplifiable_question_mark *)
 letfun new_tests__legacy__side_effects__lib__simplifiable_question_mark(
   c: bitstring,
   x: bitstring
 ) =
   let (=True()) = c
-    in (let Some(hoist16) = x in
+    in (let Some(hoist13) = x in
       Some(rust_primitives__hax__machine_int__add(
-        rust_primitives__hax__machine_int__add(hoist16, nat_10),
+        rust_primitives__hax__machine_int__add(hoist13, nat_10),
         nat_20
       ))
     else let None() = x in None()
     else bitstring_err())
     else Some(rust_primitives__hax__machine_int__add(nat_0, nat_20)).
-(* src: src/legacy/side-effects/lib.rs:90:0-93:1 new_tests__legacy__side_effects__lib__direct_result_question_mark *)
+(* src: src/legacy/side-effects/lib.rs:91:0-94:1 new_tests__legacy__side_effects__lib__direct_result_question_mark *)
 (*  Question mark without error coercion *)
 letfun new_tests__legacy__side_effects__lib__direct_result_question_mark(y: bitstring) = nat_0.
-(* src: src/legacy/side-effects/lib.rs:96:0-98:1 new_tests__legacy__side_effects__lib__direct_result_question_mark_coercion *)
+(* src: src/legacy/side-effects/lib.rs:97:0-99:1 new_tests__legacy__side_effects__lib__direct_result_question_mark_coercion *)
 (*  Question mark with an error coercion *)
 letfun new_tests__legacy__side_effects__lib__direct_result_question_mark_coercion(y: bitstring) =
-  let hoist17 = y in hoist17.
-(* src: src/legacy/side-effects/lib.rs:101:0-112:1 new_tests__legacy__side_effects__lib__options *)
+  let hoist14 = y in hoist14.
+(* src: src/legacy/side-effects/lib.rs:102:0-113:1 new_tests__legacy__side_effects__lib__options *)
 (*  Test question mark on `Option`s with some control flow *)
 letfun new_tests__legacy__side_effects__lib__options(x: bitstring, y: bitstring, z: bitstring) =
-  let Some(hoist21) = x in
+  let Some(hoist18) = x in
     ((* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
-    let hax__cond0 = rust_primitives__hax__machine_int__gt(hoist21, nat_10) in
+    let hax__cond0 = rust_primitives__hax__machine_int__gt(hoist18, nat_10) in
     let (=True()) = hax__cond0
-      in (let Some(hoist23) = x in
+      in (let Some(hoist20) = x in
         ((* HAX WARNING: branch on a result of `core__num__Impl_6__wrapping_add`, which the model does not define *)
-        let hax__scrut1 = Some(core__num__Impl_6__wrapping_add(hoist23, nat_3)) in
-        let Some(hoist29) = hax__scrut1 in
-          (let (=nat_3) = hoist29 in
+        let hax__scrut1 = Some(core__num__Impl_6__wrapping_add(hoist20, nat_3)) in
+        let Some(hoist25) = hax__scrut1 in
+          (let (=nat_3) = hoist25 in
             (let hax__scrut2 = None() in
             let Some(some) = hax__scrut2 in
-              (let Some(hoist30) = x in
-                (let hoist32 = core__num__Impl_6__wrapping_add(some, hoist30) in
-                let Some(hoist31) = y in Some(core__num__Impl_6__wrapping_add(hoist32, hoist31))
+              (let Some(hoist26) = x in
+                (let hax__operand1 = core__num__Impl_6__wrapping_add(some, hoist26) in
+                let Some(hoist27) = y in
+                  Some(core__num__Impl_6__wrapping_add(hax__operand1, hoist27))
                 else let None() = y in None()
                 else bitstring_err())
               else let None() = x in None()
               else bitstring_err())
             else let None() = hax__scrut2 in None()
             else bitstring_err())
-          else let (=nat_4) = hoist29 in
-            (let Some(hoist18) = z in
-              (let hoist20 = ((* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
-              let hax__cond3 = rust_primitives__hax__machine_int__gt(hoist18, nat_4) in
+          else let (=nat_4) = hoist25 in
+            (let Some(hoist15) = z in
+              (let hoist17 = ((* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
+              let hax__cond3 = rust_primitives__hax__machine_int__gt(hoist15, nat_4) in
               let (=True()) = hax__cond3 in nat_0 else nat_3) in
-              let v_1 = rust_primitives__hax__machine_int__add(nat_4, hoist20) in
-              let Some(hoist30_1) = x in
-                (let hoist32_1 = core__num__Impl_6__wrapping_add(v_1, hoist30_1) in
-                let Some(hoist31_1) = y in
-                  Some(core__num__Impl_6__wrapping_add(hoist32_1, hoist31_1))
+              let v_1 = rust_primitives__hax__machine_int__add(nat_4, hoist17) in
+              let Some(hoist26_1) = x in
+                (let hax__operand1_1 = core__num__Impl_6__wrapping_add(v_1, hoist26_1) in
+                let Some(hoist27_1) = y in
+                  Some(core__num__Impl_6__wrapping_add(hax__operand1_1, hoist27_1))
                 else let None() = y in None()
                 else bitstring_err())
               else let None() = x in None()
               else bitstring_err())
             else let None() = z in None()
             else bitstring_err())
-          else let Some(hoist30_2) = x in
-            (let hoist32_2 = core__num__Impl_6__wrapping_add(nat_12, hoist30_2) in
-            let Some(hoist31_2) = y in Some(core__num__Impl_6__wrapping_add(hoist32_2, hoist31_2))
+          else let Some(hoist26_2) = x in
+            (let hax__operand1_2 = core__num__Impl_6__wrapping_add(nat_12, hoist26_2) in
+            let Some(hoist27_2) = y in
+              Some(core__num__Impl_6__wrapping_add(hax__operand1_2, hoist27_2))
             else let None() = y in None()
             else bitstring_err())
           else let None() = x in None()
@@ -293,43 +276,44 @@ letfun new_tests__legacy__side_effects__lib__options(x: bitstring, y: bitstring,
         else bitstring_err())
       else let None() = x in None()
       else bitstring_err())
-      else (let Some(hoist26) = x in
-        (let Some(hoist25) = y in
+      else (let Some(hax__operand0) = x in
+        (let Some(hoist22) = y in
           ((* HAX WARNING: branch on a result of `core__num__Impl_6__wrapping_add`, which the model does not define *)
-          let hax__scrut4 = Some(core__num__Impl_6__wrapping_add(hoist26, hoist25)) in
-          let Some(hoist29_1) = hax__scrut4 in
-            (let (=nat_3) = hoist29_1 in
+          let hax__scrut4 = Some(core__num__Impl_6__wrapping_add(hax__operand0, hoist22)) in
+          let Some(hoist25_1) = hax__scrut4 in
+            (let (=nat_3) = hoist25_1 in
               (let hax__scrut5 = None() in
               let Some(some_1) = hax__scrut5 in
-                (let Some(hoist30_3) = x in
-                  (let hoist32_3 = core__num__Impl_6__wrapping_add(some_1, hoist30_3) in
-                  let Some(hoist31_3) = y in
-                    Some(core__num__Impl_6__wrapping_add(hoist32_3, hoist31_3))
+                (let Some(hoist26_3) = x in
+                  (let hax__operand1_3 = core__num__Impl_6__wrapping_add(some_1, hoist26_3) in
+                  let Some(hoist27_3) = y in
+                    Some(core__num__Impl_6__wrapping_add(hax__operand1_3, hoist27_3))
                   else let None() = y in None()
                   else bitstring_err())
                 else let None() = x in None()
                 else bitstring_err())
               else let None() = hax__scrut5 in None()
               else bitstring_err())
-            else let (=nat_4) = hoist29_1 in
-              (let Some(hoist18_1) = z in
-                (let hoist20_1 = ((* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
-                let hax__cond6 = rust_primitives__hax__machine_int__gt(hoist18_1, nat_4) in
+            else let (=nat_4) = hoist25_1 in
+              (let Some(hoist15_1) = z in
+                (let hoist17_1 = ((* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
+                let hax__cond6 = rust_primitives__hax__machine_int__gt(hoist15_1, nat_4) in
                 let (=True()) = hax__cond6 in nat_0 else nat_3) in
-                let v_4 = rust_primitives__hax__machine_int__add(nat_4, hoist20_1) in
-                let Some(hoist30_4) = x in
-                  (let hoist32_4 = core__num__Impl_6__wrapping_add(v_4, hoist30_4) in
-                  let Some(hoist31_4) = y in
-                    Some(core__num__Impl_6__wrapping_add(hoist32_4, hoist31_4))
+                let v_4 = rust_primitives__hax__machine_int__add(nat_4, hoist17_1) in
+                let Some(hoist26_4) = x in
+                  (let hax__operand1_4 = core__num__Impl_6__wrapping_add(v_4, hoist26_4) in
+                  let Some(hoist27_4) = y in
+                    Some(core__num__Impl_6__wrapping_add(hax__operand1_4, hoist27_4))
                   else let None() = y in None()
                   else bitstring_err())
                 else let None() = x in None()
                 else bitstring_err())
               else let None() = z in None()
               else bitstring_err())
-            else let Some(hoist30_5) = x in
-              (let hoist32_5 = core__num__Impl_6__wrapping_add(nat_12, hoist30_5) in
-              let Some(hoist31_5) = y in Some(core__num__Impl_6__wrapping_add(hoist32_5, hoist31_5))
+            else let Some(hoist26_5) = x in
+              (let hax__operand1_5 = core__num__Impl_6__wrapping_add(nat_12, hoist26_5) in
+              let Some(hoist27_5) = y in
+                Some(core__num__Impl_6__wrapping_add(hax__operand1_5, hoist27_5))
               else let None() = y in None()
               else bitstring_err())
             else let None() = x in None()
@@ -342,7 +326,7 @@ letfun new_tests__legacy__side_effects__lib__options(x: bitstring, y: bitstring,
       else bitstring_err()))
   else let None() = x in None()
   else bitstring_err().
-(* src: src/legacy/side-effects/lib.rs:115:0-128:1 new_tests__legacy__side_effects__lib__question_mark *)
+(* src: src/legacy/side-effects/lib.rs:116:0-129:1 new_tests__legacy__side_effects__lib__question_mark *)
 (*  Test question mark on `Result`s with local mutation *)
 letfun new_tests__legacy__side_effects__lib__question_mark(x: bitstring) =
   (* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
@@ -357,20 +341,20 @@ letfun new_tests__legacy__side_effects__lib__question_mark(x: bitstring) =
       let ok = hax__scrut2 in core__num__Impl_8__wrapping_add(nat_3, x_2))
       else core__num__Impl_8__wrapping_add(nat_3, x_2))
     else core__num__Impl_8__wrapping_add(nat_3, x).
-(* src: src/legacy/side-effects/lib.rs:130:0-130:9 new_tests__legacy__side_effects__lib__A *)
+(* src: src/legacy/side-effects/lib.rs:131:0-131:9 new_tests__legacy__side_effects__lib__A *)
 fun new_tests__legacy__side_effects__lib__A__A(): bitstring [data].
-(* src: src/legacy/side-effects/lib.rs:131:0-131:9 new_tests__legacy__side_effects__lib__B *)
+(* src: src/legacy/side-effects/lib.rs:132:0-132:9 new_tests__legacy__side_effects__lib__B *)
 fun new_tests__legacy__side_effects__lib__B__B(): bitstring [data].
-(* src: src/legacy/side-effects/lib.rs:134:0-140:1 new_tests__legacy__side_effects__lib__monad_lifting *)
+(* src: src/legacy/side-effects/lib.rs:135:0-141:1 new_tests__legacy__side_effects__lib__monad_lifting *)
 (*  Combine `?` and early return *)
 letfun new_tests__legacy__side_effects__lib__monad_lifting(x: bitstring) =
   (* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
   let hax__cond0 = rust_primitives__hax__machine_int__gt(x, nat_123) in
   let (=True()) = hax__cond0
     in (let hax__scrut1 = bitstring_err() in
-    let hoist35 = hax__scrut1 in hoist35)
+    let hoist30 = hax__scrut1 in hoist30)
     else new_tests__legacy__side_effects__lib__A__A().
-(* src: src/legacy/side-effects/lib.rs:142:0-145:1 new_tests__legacy__side_effects__lib__Bar *)
+(* src: src/legacy/side-effects/lib.rs:143:0-146:1 new_tests__legacy__side_effects__lib__Bar *)
 fun new_tests__legacy__side_effects__lib__Bar__Bar(bitstring, bitstring): bitstring [data].
 reduc forall v_0: bitstring, v_1: bitstring;
   new_tests__legacy__side_effects__lib__Bar__Bar__a(
@@ -380,7 +364,7 @@ reduc forall v_0: bitstring, v_1: bitstring;
   new_tests__legacy__side_effects__lib__Bar__Bar__b(
     new_tests__legacy__side_effects__lib__Bar__Bar(v_0, v_1)
   ) = v_1.
-(* src: src/legacy/side-effects/lib.rs:146:0-151:1 new_tests__legacy__side_effects__lib__Foo *)
+(* src: src/legacy/side-effects/lib.rs:147:0-152:1 new_tests__legacy__side_effects__lib__Foo *)
 fun new_tests__legacy__side_effects__lib__Foo__Foo(
   bitstring,
   bitstring,
@@ -403,7 +387,7 @@ reduc forall v_0: bitstring, v_1: bitstring, v_2: bitstring, v_3: bitstring;
   new_tests__legacy__side_effects__lib__Foo__Foo__bar(
     new_tests__legacy__side_effects__lib__Foo__Foo(v_0, v_1, v_2, v_3)
   ) = v_3.
-(* src: src/legacy/side-effects/lib.rs:155:0-162:1 new_tests__legacy__side_effects__lib__assign_non_trivial_lhs *)
+(* src: src/legacy/side-effects/lib.rs:156:0-163:1 new_tests__legacy__side_effects__lib__assign_non_trivial_lhs *)
 (*  Test assignation on non-trivial places *)
 (*  @fail(extraction): coq(HAX0002, HAX0002), ssprove(HAX0001) *)
 letfun new_tests__legacy__side_effects__lib__assign_non_trivial_lhs(foo: bitstring) =
@@ -553,15 +537,15 @@ letfun new_tests__legacy__side_effects__lib__assign_non_trivial_lhs(foo: bitstri
     new_tests__legacy__side_effects__lib__Foo__Foo__z(foo_4),
     new_tests__legacy__side_effects__lib__Foo__Foo__bar(foo_4)
   ).
-(* src: src/legacy/side-effects/lib.rs:201:4-209:5 new_tests__legacy__side_effects__lib__issue_1300__fun_kw *)
+(* src: src/legacy/side-effects/lib.rs:202:4-210:5 new_tests__legacy__side_effects__lib__issue_1300__fun_kw *)
 (*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__side_effects__lib__issue_1300__fun_kw(wildcard: bitstring) =
   let hax__scrut0 = (bitstring_err() (* HAX ERROR: this library function, which takes a `Result`, has no model: the default Result model ends the trace on every `Err`: return or consume a `Result` at once (`?`, `match`, `unwrap`), and return or panic on an `Err`; or pass `--result-errors`, or mark the function `#[hax_lib::pv_unchecked_results]` *)) in
   let val = hax__scrut0 in rust_primitives__hax__Tuple0__Tuple0().
-(* src: src/legacy/side-effects/lib.rs:183:4-185:5 new_tests__legacy__side_effects__lib__issue_1089__test *)
+(* src: src/legacy/side-effects/lib.rs:184:4-186:5 new_tests__legacy__side_effects__lib__issue_1089__test *)
 letfun new_tests__legacy__side_effects__lib__issue_1089__test(x: bitstring, y: bitstring) =
   let hax__scrut0 = (let Some(i) = x in
-    Some(let Some(hoist38) = y in Some(rust_primitives__hax__machine_int__add(i, hoist38))
+    Some(let Some(hoist33) = y in Some(rust_primitives__hax__machine_int__add(i, hoist33))
     else let None() = y in None()
     else bitstring_err())
   else let None() = x in None()
