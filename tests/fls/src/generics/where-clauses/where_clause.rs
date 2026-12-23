@@ -3,6 +3,9 @@
 //! @feature: generic-functions
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend cannot resolve the call of the trait item `double` on a type parameter to an impl (`use of the trait item that resolves to no impl of the crate`); the subset section of the ProVerif input-language page.
 
 #[hax_lib::attributes]
 pub trait Half {

@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): extracted
 //! @fstar(reason): F* rejects the tuple pattern the hax engine prints for the coerced value (`Type of pattern does not match type of scrutinee`); the Rust subset of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): parsed
+//! @proverif(reason): ProVerif finds a trace on which the guard does not return `true` (`RESULT not event(GuardFailed) is false`): the symbolic model computes only on constructors, term equality, and `± 1` and the comparisons `<`, `<=`, `>`, `>=` on the literals 0 to 16, and leaves other arithmetic, casts, and the library operations it declares abstractly uninterpreted; the term-model section of the ProVerif input-language page.
 
 pub struct Holder<'a> {
     pub view: &'a [u32],

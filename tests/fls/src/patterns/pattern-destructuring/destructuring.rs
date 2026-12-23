@@ -2,6 +2,7 @@
 //! @title: Destructuring enums, structs, and tuples with underscore and rest patterns
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub enum Token {
     Number(u32, bool),

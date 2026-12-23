@@ -7,6 +7,7 @@
 //! @fstar(tier): supported
 //! @fstar(stage): extracted
 //! @fstar(reason): the hax engine prints the character literal `'\\'` without escaping it, which F* cannot parse (`Syntax error`); the types section of the input-language reference.
+//! @proverif(tier): supported
 
 pub fn plain() -> char {
     'a'

@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): lax-checked
 //! @fstar(reason): F* cannot prove that the recursive call terminates (`Could not prove termination of this recursive call`): the engine passes the `u32` measure to F* as is, which F* does not order, instead of its value as a natural number; the loops section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): ProVerif has no recursive functions, so the backend rejects the recursive function (`ProVerif has no recursive functions`); the subset section of the ProVerif input-language page.
 
 #[hax_lib::requires(n < 1000)]
 #[hax_lib::decreases(n)]

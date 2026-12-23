@@ -4,6 +4,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a `let` that declares a variable before initializing it (`Hax does not support declare-first let bindings`); the ownership model section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects a `let` that declares a variable before initializing it (`Hax does not support declare-first let bindings`); the ownership model section of the input-language reference.
 
 pub struct Token(pub u32);
 

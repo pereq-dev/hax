@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a `const` block (`ConstBlock`); the control flow section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects a `const` block (`ConstBlock`); the control flow section of the input-language reference.
 
 pub enum Level {
     Low = 1 + 2,

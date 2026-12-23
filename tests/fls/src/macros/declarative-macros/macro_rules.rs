@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a `let` that declares a variable before initializing it (`Hax does not support declare-first let bindings`); the Rust subset of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects a `let` that declares a variable before initializing it (`Hax does not support declare-first let bindings`); the Rust subset of the input-language reference.
 
 macro_rules! answer_to_life {
     () => {

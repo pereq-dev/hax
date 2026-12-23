@@ -54,7 +54,7 @@ ids = [
 ]
 
 [lexical-elements.macro-expanded]
-reason = "Macros receive their identifiers normalized and are expanded before the program reaches charon; the suite tests the expansion, not the machinery."
+reason = "Macros receive their identifiers normalized and are expanded before the program reaches hax; the suite tests the expansion, not the machinery."
 ids = ["fls_jejt5z8m1yew"]
 
 [items.out-of-scope]
@@ -62,7 +62,7 @@ reason = "Elaboration describes when a declaration takes effect at runtime; the 
 ids = ["fls_hil5f7y4xdhe"]
 
 [items.macro-expanded]
-reason = "Macro invocations in item position are expanded before the program reaches charon; the suite tests the expansion, not the invocation."
+reason = "Macro invocations in item position are expanded before the program reaches hax; the suite tests the expansion, not the invocation."
 ids = ["fls_s3b1cba9lfj5"]
 
 [types-and-traits.legality]
@@ -489,7 +489,7 @@ ids = [
 ]
 
 [attributes.macro-expanded]
-reason = "Procedural macros and macro export and import are expanded before the program reaches charon; the suite tests the expansion."
+reason = "Procedural macros and macro export and import are expanded before the program reaches hax; the suite tests the expansion."
 ids = [
   "fls_jottio69o9e7", "fls_5i27houut1mu", "fls_b3jobjxmqppy", "fls_c8uqw8p0qrh5",
   "fls_nowfw1ffhupd", "fls_vsix3pqf519x", "fls_xyhoxm30i7wn", "fls_3ma7zkk6john",
@@ -678,7 +678,7 @@ ids = [
 ]
 
 [macros.macro-expanded]
-reason = "The macro machinery (matching, transcription, hygiene, procedural macros) runs before the program reaches charon; the suite tests the expansion, not the machinery."
+reason = "The macro machinery (matching, transcription, hygiene, procedural macros) runs before the program reaches hax; the suite tests the expansion, not the machinery."
 ids = [
   "fls_a5uemz2hnbi8", "fls_0j7VOV4ewfeY", "fls_80cOMpIMU2gx", "fls_8o9mcV2KrKac",
   "fls_BoIGgrFdyhwH", "fls_DFMRwsWI8e5z", "fls_NBbygZwUxjFp", "fls_PxR9vNHsaFnI",

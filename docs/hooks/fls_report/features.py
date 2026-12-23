@@ -25,11 +25,7 @@ INDEX = "index"
 SCOPES = ("supported", "partial", "unsupported")
 
 # The column header of every backend with a runner.
-BACKEND_LABELS = {"lean": "Lean", "fstar": "F\\*"}
-
-# The classification of a supported test whose guard the oracle of its backend
-# does not decide.
-UNCONFIRMED = "unconfirmed"
+BACKEND_LABELS = {"lean": "Lean", "fstar": "F\\*", "proverif": "ProVerif"}
 
 SUPPORTED = "Supported"
 PARTIAL = "Partial"
@@ -220,7 +216,7 @@ def cell(features: Features, row: Row, backend: str) -> str:
         return span(report.UNEXPECTED)
     s = sum(1 for t in tests if t.classification == "supported")
     p = sum(1 for t in tests if t.classification == report.PLANNED)
-    q = sum(1 for t in tests if t.classification == UNCONFIRMED)
+    q = sum(1 for t in tests if t.classification == report.UNCONFIRMED)
     u = sum(1 for t in tests if t.tier == "unsupported")
     if s + p + q == 0:
         return span(UNSUPPORTED)

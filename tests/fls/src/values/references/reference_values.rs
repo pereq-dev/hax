@@ -3,6 +3,7 @@
 //! @feature: references
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub fn read(thin: &u32, fat: &[u32]) -> (u32, u32, usize) {
     let copy = thin;

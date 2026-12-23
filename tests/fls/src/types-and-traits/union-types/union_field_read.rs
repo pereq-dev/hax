@@ -7,6 +7,9 @@
 //! @fstar(tier): unsupported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine fails on the union (`Explicit_def_id: an invariant has been broken`); the outside-the-value-model section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine fails on the union (`Explicit_def_id: an invariant has been broken`); the outside-the-value-model section of the input-language reference.
 
 pub union IntOrBytes {
     pub n: u32,

@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine fails on a `break` out of a block or loop it does not rewrite (`Return/Break/Continue are expected to be gone as this point`); the loops section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend rejects the loop (`Loops not supported in ProVerif`); the subset section of the ProVerif input-language page.
 
 pub fn find(xs: &[u32], target: u32) -> Option<usize> {
     let mut i = 0;

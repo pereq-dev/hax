@@ -7,6 +7,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): extracted
 //! @fstar(reason): F* finds no instance of `Bundle.t_IteratorMethods (Bundle.t_RangeInclusive u32)` in the F* library of hax (`Could not solve typeclass constraint`); the library-surface section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend rejects a field read of `RangeInclusive`, whose model it does not declare (`read of a field of a struct the model does not declare`); the library-surface section of the input-language reference.
 
 use core::ops::{RangeInclusive, RangeToInclusive};
 

@@ -4,6 +4,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a `let` that declares a variable before initializing it (`Hax does not support declare-first let bindings`); the control flow section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects a `let` that declares a variable before initializing it (`Hax does not support declare-first let bindings`); the control flow section of the input-language reference.
 
 pub fn compute(flag: bool) -> u32 {
     let ascribed: u32 = 4;

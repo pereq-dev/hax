@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects an assignment through a dereference (`a node of kind [Arbitrary_lhs] have been found`); the mutation section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects an assignment through a dereference (`a node of kind [Arbitrary_lhs] have been found`); the mutation section of the input-language reference.
 
 pub fn read(r: &u32) -> u32 {
     *r

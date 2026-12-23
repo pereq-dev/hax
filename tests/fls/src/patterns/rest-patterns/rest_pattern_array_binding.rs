@@ -7,6 +7,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects an array pattern (`Pat:Array`); the control flow section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects an array pattern (`Pat:Array`); the control flow section of the input-language reference.
 
 pub fn tail_sum(a: [u32; 4]) -> u32 {
     let [_, rest @ ..] = a;

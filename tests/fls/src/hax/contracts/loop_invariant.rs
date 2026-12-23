@@ -5,6 +5,9 @@
 //! @lean(stage): extracted
 //! @lean(reason): The Lean backend has no definition for `hax_lib::_internal_loop_invariant`, which `loop_invariant!` expands to (`Unknown identifier hax_lib._internal_loop_invariant`), so the extraction fails to elaborate; the contracts section of the input-language reference.
 //! @fstar(tier): supported
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend rejects the closure (`Closures not supported in ProVerif`); the subset section of the ProVerif input-language page.
 
 #[hax_lib::requires(n < 1000)]
 pub fn triangle(n: u32) -> u32 {

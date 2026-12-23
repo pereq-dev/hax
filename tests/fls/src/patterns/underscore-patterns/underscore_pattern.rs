@@ -2,6 +2,7 @@
 //! @title: Underscore patterns as wildcards in let statements and match arms
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub fn second(pair: (u32, u32)) -> u32 {
     let (_, b) = pair;

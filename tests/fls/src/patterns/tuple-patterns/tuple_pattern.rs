@@ -2,6 +2,7 @@
 //! @title: Tuple patterns in let statements and match arms
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub fn swap(pair: (u32, bool)) -> (bool, u32) {
     let (n, flag) = pair;

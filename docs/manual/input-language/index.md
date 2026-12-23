@@ -10,7 +10,7 @@ Maintenance notes. This section states the scope of the input language, what a c
 
 hax accepts a subset of Rust, together with a vocabulary from the `hax-lib` crate for stating the properties you want to prove about it. This manual calls the two together the *input language*, and this section describes both. Properties proved about the extracted output hold of the original Rust program, so the verification applies to the code you ship rather than to a separate model of it.
 
-The input language is the same for every backend, so a crate written in it can be extracted with each of them. This section states what a construct means, independent of any backend. How a backend represents that meaning, and where it deliberately leaves a construct out, is on the representation page of the backend: [Lean](../lean/input-language.md) or [F\*](../fstar/input-language.md). The feature tables give the status of each construct on every backend, as the [status vocabulary](#status-vocabulary) explains.
+The input language is the same for every backend, so a crate written in it can be extracted with each of them. This section states what a construct means, independent of any backend. How a backend represents that meaning, and where it deliberately leaves a construct out, is on the representation page of the backend: [Lean](../lean/input-language.md), [F\*](../fstar/input-language.md), or [ProVerif](../proverif/input-language.md). The feature tables give the status of each construct on every backend, as the [status vocabulary](#status-vocabulary) explains.
 
 ## The basis: the value model and the modeled library {#basis}
 

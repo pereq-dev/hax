@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): typechecked
 //! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the bitwise operations of the F* library of hax (`logand`, `logor`, `logxor`, `lognot`, and the shifts) have no body to unfold; the arithmetic section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): parsed
+//! @proverif(reason): ProVerif finds a trace on which the guard does not return `true` (`RESULT not event(GuardFailed) is false`): the symbolic model computes only on constructors, term equality, and `± 1` and the comparisons `<`, `<=`, `>`, `>=` on the literals 0 to 16, and leaves other arithmetic, casts, and the library operations it declares abstractly uninterpreted; the term-model section of the ProVerif input-language page.
 
 #[hax_lib::requires(x != i32::MIN)]
 pub fn negate(x: i32) -> i32 {

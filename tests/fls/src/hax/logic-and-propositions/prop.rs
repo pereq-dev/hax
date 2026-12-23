@@ -3,6 +3,7 @@
 //! @feature: prop, connectives
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 use hax_lib::Prop;
 

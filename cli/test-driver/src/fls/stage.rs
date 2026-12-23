@@ -50,12 +50,16 @@ impl Display for Tier {
 /// `accepted` is the index of the first stage at which the target language
 /// accepts the output. An unsupported construct that the tools pass through
 /// as an opaque item has no model, so its extraction fails below `accepted`,
-/// and only a stage at or above it is an acceptance.
+/// and only a stage at or above it is an acceptance. `unconfirmed` is the
+/// index of the first stage from which a supported test below the top stage
+/// is classified as unconfirmed rather than planned, for a backend whose
+/// oracle cannot decide every guard of a program it accepts.
 #[derive(Debug)]
 pub struct StageScale {
     pub backend: BackendName,
     pub names: &'static [&'static str],
     pub accepted: usize,
+    pub unconfirmed: Option<usize>,
 }
 
 /// The scale of the Lean backend: charon, then aeneas, then `lake build` of
@@ -70,6 +74,7 @@ pub static LEAN: StageScale = StageScale {
         "checked",
     ],
     accepted: 3,
+    unconfirmed: None,
 };
 
 /// The scale of the F* backend: the hax engine, then a lax check of the
@@ -85,12 +90,28 @@ pub static FSTAR: StageScale = StageScale {
         "checked",
     ],
     accepted: 3,
+    unconfirmed: None,
+};
+
+/// The scale of the ProVerif backend: the hax engine, then `proverif
+/// -parse-only` on the extraction, then a resolution that proves the guard
+/// processes never reach their failure event. The extraction declares every
+/// symbol it does not define, so parsing accepts any extraction; only the
+/// resolution shows that the model gives the program a meaning. The model
+/// leaves most arithmetic uninterpreted, so a parsed test whose guard it does
+/// not decide is unconfirmed.
+pub static PROVERIF: StageScale = StageScale {
+    backend: BackendName::ProVerif,
+    names: &["rejected", "extracted", "parsed", "checked"],
+    accepted: 3,
+    unconfirmed: Some(2),
 };
 
 pub fn scale_of(backend: BackendName) -> Result<&'static StageScale> {
     match backend {
         BackendName::Lean => Ok(&LEAN),
         BackendName::Fstar => Ok(&FSTAR),
+        BackendName::ProVerif => Ok(&PROVERIF),
         other => bail!("the FLS suite has no stage scale for the backend `{other}` yet"),
     }
 }
@@ -137,6 +158,10 @@ impl Stage {
         self.index >= self.scale.accepted
     }
 
+    pub fn is_unconfirmed(self) -> bool {
+        self.scale.unconfirmed.is_some_and(|u| self.index >= u) && !self.is_top()
+    }
+
     pub fn is_top(self) -> bool {
         self == self.scale.top()
     }
@@ -168,6 +193,7 @@ impl Eq for Stage {}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Classification {
     Supported,
+    Unconfirmed,
     Planned,
     Unsupported,
     UnexpectedlyAccepted,
@@ -177,6 +203,7 @@ impl Classification {
     pub fn as_str(self) -> &'static str {
         match self {
             Classification::Supported => "supported",
+            Classification::Unconfirmed => "unconfirmed",
             Classification::Planned => "planned",
             Classification::Unsupported => "unsupported",
             Classification::UnexpectedlyAccepted => "unexpectedly accepted, to be triaged",
@@ -187,6 +214,7 @@ impl Classification {
 pub fn classify(tier: Tier, stage: Stage) -> Classification {
     match tier {
         Tier::Supported if stage.is_top() => Classification::Supported,
+        Tier::Supported if stage.is_unconfirmed() => Classification::Unconfirmed,
         Tier::Supported => Classification::Planned,
         Tier::Unsupported if stage.is_accepted() => Classification::UnexpectedlyAccepted,
         Tier::Unsupported => Classification::Unsupported,
@@ -240,6 +268,26 @@ mod tests {
             classify(Tier::Unsupported, FSTAR.stage("typechecked")),
             Classification::UnexpectedlyAccepted
         );
+        assert_eq!(
+            classify(Tier::Unsupported, PROVERIF.stage("parsed")),
+            Classification::Unsupported
+        );
+        assert_eq!(
+            classify(Tier::Supported, PROVERIF.stage("parsed")),
+            Classification::Unconfirmed
+        );
+        assert_eq!(
+            classify(Tier::Supported, PROVERIF.stage("extracted")),
+            Classification::Planned
+        );
+        assert_eq!(
+            classify(Tier::Supported, FSTAR.stage("typechecked")),
+            Classification::Planned
+        );
+        assert_eq!(
+            classify(Tier::Unsupported, PROVERIF.stage("checked")),
+            Classification::UnexpectedlyAccepted
+        );
     }
 
     #[test]
@@ -261,5 +309,6 @@ mod tests {
         assert!(LEAN.parse("rejected").is_err());
         assert!(FSTAR.parse("elaborates").is_err());
         assert_ne!(LEAN.stage("extracted"), FSTAR.stage("extracted"));
+        assert_ne!(FSTAR.stage("extracted"), PROVERIF.stage("extracted"));
     }
 }

@@ -2,6 +2,7 @@
 //! @title: Record struct patterns with indexed deconstructors on tuple structs and unit variants
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub struct Pair(pub u32, pub u32);
 

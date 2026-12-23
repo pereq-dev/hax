@@ -3,6 +3,7 @@
 //! @feature: attributes-transparent
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 #[cold]
 pub fn fallback() -> u32 {

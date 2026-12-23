@@ -7,6 +7,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): extracted
 //! @fstar(reason): the hax engine prints the trait object type as `dyn`, which F* does not know (`Identifier not found: dyn`); the traits section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend rejects the trait object (`a node of kind [Dyn] have been found`); the subset section of the ProVerif input-language page.
 
 pub trait Tag {
     fn tag(&self) -> u8;

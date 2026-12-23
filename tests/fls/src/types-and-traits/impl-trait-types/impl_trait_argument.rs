@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): extracted
 //! @fstar(reason): the hax engine names two `impl Trait` arguments alike, which F* rejects (`Non-linear patterns are not permitted`); the functions section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend cannot resolve the call of the trait item `weight` on a type parameter to an impl (`use of the trait item that resolves to no impl of the crate`); the subset section of the ProVerif input-language page.
 
 pub trait Weight {
     fn weight(&self) -> u32;

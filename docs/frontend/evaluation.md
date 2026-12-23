@@ -136,7 +136,7 @@ The qualitative evaluation aims at identifying what Rust patterns the frontend c
 
 ### FLS test suite
 
-The FLS test suite tests the Lean and F\* backends: one test per construct of the [FLS](https://rust-lang.github.io/fls/), the Rust project's language specification, under `tests/fls`, each with a recorded support tier per backend and, where the construct has an observable value, a semantic oracle on the backend side. Its README in that directory describes how tests are written and run; the manual's support pages (`manual/<backend>/support`) and its FLS coverage page (`manual/fls-coverage`) are generated from the recorded results.
+The FLS test suite tests the Lean, F\*, and ProVerif backends: one test per construct of the [FLS](https://rust-lang.github.io/fls/), the Rust project's language specification, under `tests/fls`, each with a recorded support tier per backend and, where the construct has an observable value, a semantic oracle on the backend side. Its README in that directory describes how tests are written and run; the manual's support pages (`manual/<backend>/support`) and its FLS coverage page (`manual/fls-coverage`) are generated from the recorded results.
 
 ### Rust printer testing
 

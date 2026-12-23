@@ -4,6 +4,7 @@
 //! @no-equiv: An opaque function extracts as an axiom without a definition to evaluate, so the test checks that the extraction builds.
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 #[hax_lib::opaque]
 pub fn mix(x: u32, y: u32) -> u32 {

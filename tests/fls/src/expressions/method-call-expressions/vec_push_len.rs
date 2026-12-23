@@ -3,6 +3,7 @@
 //! @feature: containers
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub fn push_three() -> Vec<u8> {
     let mut v = Vec::new();

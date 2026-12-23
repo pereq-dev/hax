@@ -3,6 +3,7 @@
 //! @feature: char
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub fn is_newline(c: char) -> bool {
     c == '\n'

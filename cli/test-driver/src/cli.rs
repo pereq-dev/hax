@@ -93,7 +93,7 @@ pub struct Cli {
     /// several times; a test runs when it matches any of them.
     #[clap(long, short)]
     matching: Vec<String>,
-    /// Skip verification (F* / Lean type-checking) and only run extraction.
+    /// Skip verification and only run extraction.
     #[clap(long)]
     no_verify: bool,
 }

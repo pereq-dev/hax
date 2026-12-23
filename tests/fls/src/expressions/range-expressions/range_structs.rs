@@ -3,6 +3,7 @@
 //! @feature: range-expressions
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 use core::ops::{Range, RangeFrom, RangeFull, RangeTo};
 

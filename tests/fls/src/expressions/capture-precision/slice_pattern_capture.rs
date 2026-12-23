@@ -7,6 +7,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a slice pattern (`pat Slice`); the control flow section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects a slice pattern (`pat Slice`), and a closure is outside the ProVerif subset; the subset section of the ProVerif input-language page.
 
 pub fn slice_head(xs: &[u32]) -> u32 {
     let head = || match xs {

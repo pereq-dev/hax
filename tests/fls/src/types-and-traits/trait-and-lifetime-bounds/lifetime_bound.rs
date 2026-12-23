@@ -3,6 +3,7 @@
 //! @feature: lifetimes
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub struct Holder<'a, T: 'a> {
     pub inner: &'a T,

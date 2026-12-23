@@ -6,6 +6,7 @@
 //! @fstar(tier): supported
 //! @fstar(stage): extracted
 //! @fstar(reason): the hax engine prints a call of the foreign function without declaring it (`Identifier not found: foreign_0__llabs`); the supplying-models section of the input-language reference.
+//! @proverif(tier): supported
 
 unsafe extern "C" {
     pub safe fn llabs(x: i64) -> i64;

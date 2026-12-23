@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -167,6 +168,25 @@ class ParsingTest(unittest.TestCase):
             report.parse_fstar_tools(lock), {"fstar": "v2025.10.06", "z3": report.FSTAR_Z3}
         )
 
+    def test_proverif_tools(self):
+        # `nixpkgs` is the input of F*; the root's own input gets a suffix.
+        lock = json.dumps(
+            {
+                "nodes": {
+                    "root": {"inputs": {"nixpkgs": "nixpkgs_2"}},
+                    "nixpkgs": {"locked": {"rev": "fedcba9876543210"}},
+                    "nixpkgs_2": {"locked": {"rev": "0123456789abcdef"}},
+                }
+            }
+        )
+        self.assertEqual(report.parse_proverif_tools(lock), {"proverif": "nixpkgs 0123456789"})
+
+    def test_classify_proverif(self):
+        self.assertEqual(report.classify("unsupported", "parsed", "proverif"), "unsupported")
+        self.assertEqual(report.classify("unsupported", "checked", "proverif"), report.UNEXPECTED)
+        self.assertEqual(report.classify("supported", "parsed", "proverif"), report.UNCONFIRMED)
+        self.assertEqual(report.classify("supported", "extracted", "proverif"), report.PLANNED)
+
     def test_exclusions(self):
         pending, tables = report.parse_exclusions(EXCLUDED)
         self.assertEqual(pending, ["general", "hax"])
@@ -192,8 +212,10 @@ class BackendPageTest(unittest.TestCase):
         self.assertIn("[FLS coverage](../fls-coverage.md)", self.page)
 
     def test_summary_counts_and_shares(self):
+        # The Lean scale has no unconfirmed stage.
         for name in report.CLASSIFICATIONS:
-            self.assertIn(f"| {name} | 1 | 25% |", self.page)
+            if name != report.UNCONFIRMED:
+                self.assertIn(f"| {name} | 1 | 25% |", self.page)
         self.assertIn("| **all tests** | **4** | **100%** |", self.page)
         self.assertIn("| `lean` | `leanprover/lean4:v4.31.0` |", self.page)
 
@@ -314,6 +336,47 @@ class BackendPageTest(unittest.TestCase):
         data = synthetic()
         data.backend_pages = {"lean"}
         self.assertIn(link, report.render_backend(data, "lean"))
+
+
+class UnconfirmedTest(unittest.TestCase):
+    def test_unconfirmed_section_and_counts(self):
+        headers = {
+            "values/statics/parsed": report.parse_header(
+                "//! @fls: fls_v1\n//! @title: Undecided guard\n"
+                "//! @proverif(tier): supported\n//! @proverif(stage): parsed\n"
+                "//! @proverif(reason): arithmetic is uninterpreted\n"
+            ),
+            "values/statics/checked": report.parse_header(
+                "//! @fls: fls_v2\n//! @title: Decided guard\n//! @proverif(tier): supported\n"
+            ),
+        }
+        r = synthetic()
+        r.backends = report.backends(headers, {})
+        page = report.render_backend(r, "proverif")
+        self.assertIn("2 tests, 1 as intended, 1 unconfirmed.", page)
+        self.assertIn("\n## Unconfirmed\n", page)
+        self.assertIn("| `parsed` | arithmetic is uninterpreted |", page)
+        self.assertIn('class="fls-status fls-unconfirmed fls-reason"', page)
+        unconfirmed = page.split("\n## Unconfirmed\n")[1]
+        self.assertNotIn("(input-language.md)", unconfirmed)
+        r.backend_pages = {"proverif"}
+        unconfirmed = report.render_backend(r, "proverif").split("\n## Unconfirmed\n")[1]
+        self.assertIn("[representation page](input-language.md) of the backend", unconfirmed)
+
+    def test_unconfirmed_heading_without_tests(self):
+        r = synthetic()
+        r.backends = report.backends(
+            {
+                "values/statics/checked": report.parse_header(
+                    "//! @fls: fls_v2\n//! @title: Decided guard\n//! @proverif(tier): supported\n"
+                )
+            },
+            {},
+        )
+        unconfirmed = report.render_backend(r, "proverif").split("\n## Unconfirmed\n\n")
+        self.assertEqual(len(unconfirmed), 2)
+        self.assertTrue(unconfirmed[1].startswith("None.\n"))
+        self.assertNotIn("## Unconfirmed", report.render_backend(synthetic(), "lean"))
 
 
 class CoveragePageTest(unittest.TestCase):

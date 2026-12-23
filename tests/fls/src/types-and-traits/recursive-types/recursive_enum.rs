@@ -3,6 +3,9 @@
 //! @feature: recursion
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): ProVerif has no recursive functions, so the backend rejects the recursive function (`ProVerif has no recursive functions`); the subset section of the ProVerif input-language page.
 
 pub enum List {
     Nil,

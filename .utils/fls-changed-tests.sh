@@ -52,8 +52,14 @@ case "$backend" in
   lean)
     own_libs=('hax-lib/proof-libs/lean/')
     ;;
-  fstar)
-    own_libs=('hax-lib/proof-libs/fstar/' 'hax-lib/proofs/fstar/')
+  fstar | proverif)
+    if [ "$backend" = fstar ]; then
+      own_libs=('hax-lib/proof-libs/fstar/' 'hax-lib/proofs/fstar/')
+    else
+      own_libs=('hax-lib/proof-libs/proverif/')
+      # The patch the flake applies to ProVerif.
+      full_run_paths+=('examples/proverif-psk/pv_div_by_zero_fix.diff')
+    fi
     # The hax frontend and engine, which the Lean pipeline does not run.
     full_run_paths+=('frontend/' 'engine/' 'rust-engine/')
     ;;

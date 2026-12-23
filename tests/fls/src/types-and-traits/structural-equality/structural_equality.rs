@@ -2,6 +2,7 @@
 //! @title: Structural equality of scalars, tuples, arrays, references, and derived types
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 #[derive(PartialEq, Eq)]
 pub struct Point {

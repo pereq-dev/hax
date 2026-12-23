@@ -5,6 +5,7 @@
 //! @fstar(tier): supported
 //! @fstar(stage): typechecked
 //! @fstar(reason): F* evaluates the guard to `false` (`Assertion failed`): the hax engine names the results of both `&mut` calls in `(next(&mut c), next(&mut c))` `out`, so the tuple becomes `out, out`; the control flow section of the input-language reference.
+//! @proverif(tier): supported
 
 #[hax_lib::requires(*counter < u32::MAX)]
 pub fn next(counter: &mut u32) -> u32 {

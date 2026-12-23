@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): lax-checked
 //! @fstar(reason): F* cannot prove that the additions in the loop do not overflow (`Subtyping check failed` on `+!`): that needs a loop invariant, and `loop_invariant!` would stop the Lean backend, which has no definition for it; the loops section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend rejects the loop (`Loops not supported in ProVerif`); the subset section of the ProVerif input-language page.
 
 pub fn count_bits(mut x: u32) -> u32 {
     let mut n = 0;

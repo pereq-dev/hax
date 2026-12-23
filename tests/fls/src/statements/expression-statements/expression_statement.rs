@@ -2,6 +2,7 @@
 //! @title: Expression statements with and without a semicolon
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 #[hax_lib::requires(*counter < u32::MAX)]
 pub fn bump(counter: &mut u32) -> u32 {

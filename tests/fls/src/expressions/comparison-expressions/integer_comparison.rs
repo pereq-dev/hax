@@ -3,6 +3,7 @@
 //! @feature: integers
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub fn compare(a: i32, b: i32) -> [bool; 6] {
     [a == b, a != b, a < b, a <= b, a > b, a >= b]

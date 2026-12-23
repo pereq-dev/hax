@@ -14,6 +14,13 @@ Lean backend and library:
    signed and unsigned Rust integer types (`u8`..`u128`, `usize`, `i8`..`i128`,
    `isize`)
 
+Miscellaneous:
+ - Add a test suite for the Rust language constructs, organized by the chapters of
+   the FLS
+ - Document the input language in the manual, with feature tables whose status on
+   each backend is computed from the FLS test suite, and the FLS coverage report
+   with the support pages of the Lean, F\*, and ProVerif backends
+
 ### Changed
 
 Lean backend and library:
@@ -71,13 +78,6 @@ F* backend and library:
  - Add a model of `unsigned_abs` for signed integers
  - Add models of `contains` for `Range`, `RangeFrom`, `RangeTo` and
    `RangeToInclusive`, and of `Range::is_empty`
-
-Miscellaneous:
- - Add a test suite for the Rust language constructs, organized by the chapters of
-   the FLS
- - Document the input language in the manual, with feature tables whose status on
-   each backend is computed from the FLS test suite, and the FLS coverage report
-   with the support pages of the Lean and F\* backends
 
 ### Fixed
 

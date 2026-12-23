@@ -5,6 +5,8 @@
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects the function pointer type (`Arrow types are not supported yet`) and the coercion to it (`Invalid input for unop: cast`); the functions section of the input-language reference.
 //! @fstar(tier): supported
+//! @proverif(tier): unsupported
+//! @proverif(reason): the ProVerif backend accepts a function used as a value, which is outside the ProVerif subset, and ProVerif proves the guard; the acceptance is under triage; the subset section of the ProVerif input-language page.
 
 pub fn decrement(x: u32) -> u32 {
     if x > 0 { x - 1 } else { 0 }

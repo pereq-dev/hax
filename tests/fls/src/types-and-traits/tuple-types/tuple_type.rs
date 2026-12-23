@@ -3,6 +3,7 @@
 //! @feature: adts
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub fn pair(n: u32, flag: bool) -> (u32, bool, i8) {
     (n, flag, -1)

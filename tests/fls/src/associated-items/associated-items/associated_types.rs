@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): extracted
 //! @fstar(reason): F* cannot resolve the instance of an associated type the hax engine passes as a type class argument (`Could not solve typeclass constraint Type0`); the traits section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend cannot resolve the call of the trait item `first` on a type parameter to an impl (`use of the trait item that resolves to no impl of the crate`); the subset section of the ProVerif input-language page.
 
 pub trait Container {
     type Item: Copy;

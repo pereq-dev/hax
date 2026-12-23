@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a range pattern (`pat Range`); the control flow section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects a range pattern (`pat Range`); the control flow section of the input-language reference.
 
 pub fn bucket(n: u32) -> u32 {
     match n {

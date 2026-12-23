@@ -29,13 +29,17 @@ TESTS_URL = f"https://github.com/pereq-dev/hax/blob/{TESTS_REF}/tests/fls/src"
 
 # The stages of every backend with a runner, from the earliest rejection to
 # full success, with the index of the first stage at which the target
-# language accepts the output, as in the test driver.
+# language accepts the output and the index of the first stage from which a
+# supported test below the top is unconfirmed rather than planned, as in the
+# test driver.
 SCALES = {
     "lean": (
         ["charon-rejected", "aeneas-rejected", "extracted", "elaborates", "checked"],
         3,
+        None,
     ),
-    "fstar": (["rejected", "extracted", "lax-checked", "typechecked", "checked"], 3),
+    "fstar": (["rejected", "extracted", "lax-checked", "typechecked", "checked"], 3, None),
+    "proverif": (["rejected", "extracted", "parsed", "checked"], 3, 2),
 }
 
 # The z3 version F* is asked for.
@@ -45,11 +49,13 @@ FSTAR_Z3 = "4.13.3"
 # in alphabetical order.
 CLASSIFICATIONS = [
     "supported",
+    "unconfirmed",
     "planned",
     "unsupported",
     "unexpectedly accepted, to be triaged",
 ]
 PLANNED = "planned"
+UNCONFIRMED = "unconfirmed"
 
 # A supported test departs from nothing, so the report drops any reason it
 # carries.
@@ -58,6 +64,7 @@ WITHOUT_REASON = "supported"
 # The colour class of each status, styled by the report stylesheet.
 STATUS_CLASSES = {
     "supported": "fls-supported",
+    "unconfirmed": "fls-unconfirmed",
     "planned": "fls-planned",
     "unsupported": "fls-out-of-scope",
 }
@@ -254,10 +261,12 @@ def parse_header(text: str) -> Header:
 
 
 def classify(tier: str, stage: str, backend: str) -> str:
-    names, accepted = SCALES[backend]
+    names, accepted, unconfirmed = SCALES[backend]
     index = names.index(stage)
     if tier == "supported":
-        return "supported" if index == len(names) - 1 else PLANNED
+        if index == len(names) - 1:
+            return "supported"
+        return UNCONFIRMED if unconfirmed is not None and index >= unconfirmed else PLANNED
     return UNEXPECTED if index >= accepted else "unsupported"
 
 
@@ -273,6 +282,13 @@ def parse_fstar_tools(flake_lock: str) -> dict[str, str]:
     return {"fstar": ref, "z3": FSTAR_Z3}
 
 
+def parse_proverif_tools(flake_lock: str) -> dict[str, str]:
+    """The nixpkgs revision the flake pins, whose ProVerif it installs."""
+    nodes = json.loads(flake_lock)["nodes"]
+    rev = nodes[nodes["root"]["inputs"]["nixpkgs"]]["locked"]["rev"]
+    return {"proverif": f"nixpkgs {rev[:10]}"}
+
+
 def backends(
     headers: dict[str, Header], tools: dict[str, dict[str, str]]
 ) -> dict[str, Backend]:
@@ -280,7 +296,7 @@ def backends(
     a test without an `@<backend>(stage)` line reaches the top stage. `tools`
     holds the pinned tool versions by backend."""
     out = {}
-    for name, (names, _) in SCALES.items():
+    for name, (names, _, _) in SCALES.items():
         tests = {}
         for path, h in headers.items():
             if name not in h.tiers:
@@ -352,6 +368,7 @@ def load(repo_root: Path) -> Report:
     tools = {
         "lean": parse_tools((repo_root / DEFAULTS).read_text()),
         "fstar": parse_fstar_tools((repo_root / FLAKE_LOCK).read_text()),
+        "proverif": parse_proverif_tools((repo_root / FLAKE_LOCK).read_text()),
     }
     manual = repo_root / "docs" / "manual"
     input_language = (manual / "input-language" / "index.md").exists()
@@ -455,9 +472,12 @@ def revision_note(report: Report) -> str:
 
 def chapter_counts(tests: list[TestEntry]) -> str:
     """One line under a chapter heading, so a chapter can be skipped."""
+    unconfirmed = sum(1 for t in tests if t.classification == UNCONFIRMED)
     planned = sum(1 for t in tests if t.classification == PLANNED)
     unexpected = sum(1 for t in tests if t.classification == UNEXPECTED)
-    parts = [f"{len(tests) - planned - unexpected} as intended"]
+    parts = [f"{len(tests) - unconfirmed - planned - unexpected} as intended"]
+    if unconfirmed:
+        parts.append(f"{unconfirmed} unconfirmed")
     if planned:
         parts.append(f"{planned} planned")
     if unexpected:
@@ -558,6 +578,29 @@ def render_backend(report: Report, backend_name: str) -> str:
         )
     else:
         out += "None.\n\n"
+
+    unconfirmed = sorted(
+        (t for t in tests if t.classification == UNCONFIRMED), key=lambda t: t.path
+    )
+    if SCALES[backend.name][2] is not None:
+        out += "## Unconfirmed\n\n"
+        if unconfirmed:
+            out += (
+                "Constructs the pipeline carries through whose guard the semantic oracle of "
+                "the backend does not confirm. The "
+                + (
+                    f"[representation page]({BACKEND_PAGE})"
+                    if backend.name in report.backend_pages
+                    else "representation page"
+                )
+                + " of the backend states which values the oracle decides.\n\n"
+            )
+            out += table(
+                ["Test", "Stage", "Reason"],
+                [[test_link(t), f"`{t.stage}`", escape(t.reason or "")] for t in unconfirmed],
+            )
+        else:
+            out += "None.\n\n"
 
     unexpected = sorted(
         (t for t in tests if t.classification == UNEXPECTED), key=lambda t: t.path

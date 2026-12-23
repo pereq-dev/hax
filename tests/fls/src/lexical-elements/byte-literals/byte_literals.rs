@@ -3,6 +3,7 @@
 //! @feature: literals
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub fn plain() -> (u8, u8) {
     (b'a', b'"')

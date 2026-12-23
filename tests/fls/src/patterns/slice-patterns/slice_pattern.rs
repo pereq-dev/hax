@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects an array pattern (`Pat:Array`); the control flow section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects an array pattern (`Pat:Array`); the control flow section of the input-language reference.
 
 pub fn sum_of_three(a: [u32; 3]) -> u32 {
     let [x, y, z] = a;

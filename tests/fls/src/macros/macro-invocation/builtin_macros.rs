@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a range pattern (`pat Range`); the Rust subset of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects a range pattern (`pat Range`); the Rust subset of the input-language reference.
 
 pub fn classify(x: Option<u32>) -> u32 {
     let is_small = matches!(x, Some(0..=9));

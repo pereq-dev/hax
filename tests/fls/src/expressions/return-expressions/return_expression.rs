@@ -4,6 +4,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): lax-checked
 //! @fstar(reason): F* cannot prove the index `xs[i]` in bounds inside the loop (`Subtyping check failed` on `f_index_pre`): that needs a loop invariant, and `loop_invariant!` would stop the Lean backend, which has no definition for it; the loops section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend rejects a loop containing `return` (`Loops containing return not supported in ProVerif`); the subset section of the ProVerif input-language page.
 
 pub fn first_negative(xs: &[i32]) -> i32 {
     let mut i = 0;

@@ -3,6 +3,9 @@
 //! @feature: unsafe-qualifier
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend rejects the `unsafe` trait (`a node of kind [Unsafe] have been found`); the outside-the-value-model section of the input-language reference.
 
 pub unsafe trait Width {
     fn width(&self) -> u32;

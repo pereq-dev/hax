@@ -7,6 +7,7 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a `loop`, `while`, or `while let` loop it has no F* encoding for (`Unhandled loop kind`); the loops section of the input-language reference.
+//! @proverif(tier): supported
 
 pub fn value_or_hang(x: Option<u32>) -> u32 {
     match x {

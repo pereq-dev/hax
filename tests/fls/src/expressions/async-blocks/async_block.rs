@@ -7,6 +7,9 @@
 //! @fstar(tier): unsupported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects the coroutine `async` compiles to (`coroutines are not supported by hax`); the outside-the-value-model section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects the coroutine `async` compiles to (`coroutines are not supported by hax`); the outside-the-value-model section of the input-language reference.
 
 use core::future::Future;
 

@@ -7,6 +7,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects `impl Trait` in the signature of a trait method (`impl types are not supported in type signatures of associated items`); the functions section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine fails on `impl Trait` in the signature of a trait method (`Explicit_def_id: an invariant has been broken`); the functions section of the input-language reference.
 
 pub trait Doubler {
     fn doubled(&self) -> impl PartialEq<u32>;

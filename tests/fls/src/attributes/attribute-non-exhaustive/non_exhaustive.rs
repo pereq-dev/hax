@@ -3,6 +3,7 @@
 //! @feature: non-exhaustive
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 #[non_exhaustive]
 pub enum Status {

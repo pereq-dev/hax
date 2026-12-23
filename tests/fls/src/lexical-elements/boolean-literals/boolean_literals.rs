@@ -3,6 +3,7 @@
 //! @feature: literals
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub fn both() -> (bool, bool) {
     (true, false)

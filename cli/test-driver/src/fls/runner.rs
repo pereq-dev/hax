@@ -10,7 +10,9 @@ use anyhow::{Result, bail};
 use futures::future::{BoxFuture, TryJoinAll};
 use hax_types::cli_options::BackendName;
 
-use super::{fstar::Fstar, lean::Lean, package::FlsContext, stage::Stage, test::FlsTest};
+use super::{
+    fstar::Fstar, lean::Lean, package::FlsContext, proverif::Proverif, stage::Stage, test::FlsTest,
+};
 use crate::{
     helpers::BackendNameExt,
     log::{BackendJobKind, JobKind},
@@ -42,6 +44,9 @@ pub fn runner_for(ctx: &FlsContext, backend: BackendName) -> Result<Box<dyn Back
         }),
         BackendName::Fstar => Box::new(ExternalPipeline {
             steps: Fstar::new(ctx)?,
+        }),
+        BackendName::ProVerif => Box::new(ExternalPipeline {
+            steps: Proverif::new(ctx)?,
         }),
         other => bail!("the FLS suite does not run the backend `{other}` yet"),
     })

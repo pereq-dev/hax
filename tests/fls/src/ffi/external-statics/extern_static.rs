@@ -6,6 +6,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine represents the read of the foreign static with a raw pointer, which it rejects (`a node of kind [Raw_pointer] have been found`); the supplying-models section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine represents the read of the foreign static with a raw pointer, which it rejects (`a node of kind [Raw_pointer] have been found`); the supplying-models section of the input-language reference.
 
 unsafe extern "C" {
     #[allow(non_upper_case_globals)]

@@ -3,6 +3,7 @@
 //! @feature: exclude
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 #[hax_lib::exclude]
 pub fn not_extracted(x: u32) -> u32 {

@@ -5,6 +5,9 @@
 //! @lean(stage): extracted
 //! @lean(reason): aeneas drops the const argument of `Width::get` at both call sites (`Width.get ()`), so Lean cannot infer it (`don't know how to synthesize implicit argument N`); the functions section of the input-language reference.
 //! @fstar(tier): supported
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend erases const generics, so it rejects reading one as a value (`use of a const generic parameter as a value`); the subset section of the ProVerif input-language page.
 
 pub struct Width<const N: usize = 2>;
 

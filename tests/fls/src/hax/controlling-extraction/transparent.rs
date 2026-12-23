@@ -3,6 +3,7 @@
 //! @feature: transparent
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 #[hax_lib::transparent]
 #[hax_lib::requires(x < u32::MAX)]

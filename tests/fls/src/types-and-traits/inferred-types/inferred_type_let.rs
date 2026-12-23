@@ -2,6 +2,7 @@
 //! @title: The inferred type placeholder in a let statement
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub fn widen(x: u8) -> u32 {
     let y: _ = x;

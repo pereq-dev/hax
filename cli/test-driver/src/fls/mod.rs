@@ -1,8 +1,8 @@
 //! The FLS suite: one test file per language construct under `fls/src/`, run
-//! as a whole crate through a backend with a runner: Lean or F*. The driver
-//! generates a cargo package per test, observes how far the backend's
-//! pipeline gets, and compares the observed stage with the stage the test
-//! header expects.
+//! as a whole crate through a backend with a runner: Lean, F*, or ProVerif.
+//! The driver generates a cargo package per test, observes how far the
+//! backend's pipeline gets, and compares the observed stage with the stage
+//! the test header expects.
 
 mod coverage;
 mod engine;
@@ -12,6 +12,7 @@ mod ids;
 mod lean;
 mod package;
 mod process;
+mod proverif;
 pub mod refresh;
 mod results;
 mod runner;

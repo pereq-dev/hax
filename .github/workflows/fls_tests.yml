@@ -90,7 +90,7 @@ jobs:
             *) base="" ;;
           esac
           matrix='[]'
-          for backend in lean fstar; do
+          for backend in lean fstar proverif; do
             if [ -z "$base" ]; then
               mode=all
               matching=""
@@ -169,6 +169,10 @@ jobs:
       - name: Install F*
         if: matrix.backend == 'fstar'
         run: nix profile install .#fstar
+
+      - name: Install ProVerif
+        if: matrix.backend == 'proverif'
+        run: nix profile install .#proverif
 
       - name: Show the free disk space before the run
         run: df -h /

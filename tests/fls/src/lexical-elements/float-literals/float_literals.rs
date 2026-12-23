@@ -7,6 +7,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): extracted
 //! @fstar(reason): F* finds no instance of `Ops.Arith.t_Mul Float.float Float.float` in the F* library of hax (`Could not solve typeclass constraint`); the arithmetic section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): parsed
+//! @proverif(reason): ProVerif finds a trace on which the guard does not return `true` (`RESULT not event(GuardFailed) is false`): the symbolic model computes only on constructors, term equality, and `± 1` and the comparisons `<`, `<=`, `>`, `>=` on the literals 0 to 16, and leaves other arithmetic, casts, and the library operations it declares abstractly uninterpreted; the term-model section of the ProVerif input-language page.
 
 pub fn suffixed() -> (f32, f64) {
     (1.5f32, 2.5e-1_f64)

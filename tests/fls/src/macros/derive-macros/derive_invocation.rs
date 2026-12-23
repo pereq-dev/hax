@@ -3,6 +3,7 @@
 //! @feature: macros
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Answer {

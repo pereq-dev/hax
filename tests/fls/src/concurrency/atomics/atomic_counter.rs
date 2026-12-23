@@ -7,6 +7,9 @@
 //! @fstar(tier): unsupported
 //! @fstar(stage): extracted
 //! @fstar(reason): the F* library of hax has no module `Core_models.Sync.Atomic` (`Module name Core_models.Sync.Atomic could not be resolved`); the outside-the-value-model section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): parsed
+//! @proverif(reason): ProVerif parses the extraction only because it declares the missing model abstractly in `missingdecl.pvl`, and finds a trace on which the guard does not return `true` (`RESULT not event(GuardFailed) is false`); the outside-the-value-model section of the input-language reference.
 
 use core::sync::atomic::{AtomicU32, Ordering};
 

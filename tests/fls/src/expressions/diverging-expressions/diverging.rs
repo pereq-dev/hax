@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine fails on a `break` out of a block or loop it does not rewrite (`Return/Break/Continue are expected to be gone as this point`); the control flow section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend rejects a loop containing `return` (`Loops containing return not supported in ProVerif`); the subset section of the ProVerif input-language page.
 
 pub fn first_even(xs: &[u32]) -> u32 {
     let mut i = 0;

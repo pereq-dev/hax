@@ -5,6 +5,7 @@
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas fails on the byte string literals (`There should be no bottoms in the value`); the types section of the input-language reference.
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub fn bytes() -> &'static [u8; 7] {
     b"a'\"\\\n\x7F\0"

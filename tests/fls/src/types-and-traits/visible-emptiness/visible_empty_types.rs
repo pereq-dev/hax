@@ -2,6 +2,7 @@
 //! @title: Visibly empty enums, structs, and tuples make their match arms unnecessary
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub enum Void {}
 

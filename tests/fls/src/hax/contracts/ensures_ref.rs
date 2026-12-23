@@ -3,6 +3,7 @@
 //! @feature: ensures-ref
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 #[hax_lib::requires(x < u32::MAX)]
 #[hax_lib::ensures_ref(|result| result[0] == x)]

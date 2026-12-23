@@ -2,6 +2,7 @@
 //! @title: Path patterns naming a constant, a unit enum variant, and a unit struct
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub const ZERO: u32 = 0;
 

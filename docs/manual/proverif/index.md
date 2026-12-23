@@ -6,6 +6,8 @@ weight: 20
 
 The ProVerif backend extracts the protocol logic of a Rust crate into a symbolic (Dolev-Yao) model for [ProVerif](https://proverif.inria.fr/). Every Rust type becomes a ProVerif `bitstring`: the model keeps the term structure (constructors, function calls, control flow), and cryptography is modelled by ideal functionalities. The extracted functions become ProVerif `letfun`s, the processes and security queries that use them are written by hand.
 
+The [Rust support](support.md) page records what the backend extracts of the Rust language, from the FLS test suite. ProVerif covers a subset of the [input language](../input-language/index.md); its [representation page](input-language.md) states which.
+
 ## Extracting a crate
 
 Run from the crate root:

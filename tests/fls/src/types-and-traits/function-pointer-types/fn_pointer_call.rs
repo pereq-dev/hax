@@ -7,6 +7,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a mutation through a `&mut` it cannot rewrite into a returned value (`The mutation of this &mut is not allowed here`); the functions section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend rejects a function used as a value (`higher-order reference to a function or constructor`); the subset section of the ProVerif input-language page.
 
 pub fn negate(x: i32) -> i32 {
     -x

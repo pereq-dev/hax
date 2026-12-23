@@ -7,6 +7,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a slice pattern (`pat Slice`); the control flow section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects a slice pattern (`pat Slice`); the control flow section of the input-language reference.
 
 pub fn describe(s: &[u32]) -> u32 {
     match s {

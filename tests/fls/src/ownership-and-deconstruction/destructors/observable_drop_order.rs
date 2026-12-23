@@ -7,6 +7,9 @@
 //! @fstar(tier): unsupported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a `&mut` borrow of an expression that is not a local place (`Hax was expecting an expression of the shape &mut _`); the outside-the-value-model section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects a `&mut` borrow of an expression that is not a local place (`Hax was expecting an expression of the shape &mut _`); the outside-the-value-model section of the input-language reference.
 
 pub struct Logger<'a> {
     pub log: &'a mut [u8; 4],

@@ -4,6 +4,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a `let` that declares a variable before initializing it (`Hax does not support declare-first let bindings`) and the `loop` (`Unhandled loop kind`); the control flow section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects a `let` that declares a variable before initializing it (`Hax does not support declare-first let bindings`), and a closure and a `loop` are outside the ProVerif subset; the subset section of the ProVerif input-language page.
 
 pub struct P {
     pub v: i32,

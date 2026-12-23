@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): typechecked
 //! @fstar(reason): F* evaluates the guard to `false` (`Assertion failed`): the hax engine flattens the blocks of the expanded macros into the enclosing scope, so the `let v` of the second expansion shadows the result of the first; the Rust subset of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): parsed
+//! @proverif(reason): ProVerif finds a trace on which the guard does not return `true` (`RESULT not event(GuardFailed) is false`): the symbolic model computes only on constructors, term equality, and `± 1` and the comparisons `<`, `<=`, `>`, `>=` on the literals 0 to 16, and leaves other arithmetic, casts, and the library operations it declares abstractly uninterpreted; the term-model section of the ProVerif input-language page.
 
 macro_rules! sum {
     ($($x:expr),*) => {

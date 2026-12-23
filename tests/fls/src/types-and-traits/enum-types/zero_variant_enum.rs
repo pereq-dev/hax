@@ -3,6 +3,7 @@
 //! @feature: adts
 //! @lean(tier): supported
 //! @fstar(tier): supported
+//! @proverif(tier): supported
 
 pub enum Never {}
 

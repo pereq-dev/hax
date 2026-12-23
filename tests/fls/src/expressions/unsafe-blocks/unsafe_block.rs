@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): typechecked
 //! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the core model of `get_unchecked` has no body to unfold; the library-surface section of the input-language reference.
+//! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend rejects the `unsafe` block (`a node of kind [Unsafe] have been found`); the outside-the-value-model section of the input-language reference.
 
 #[hax_lib::requires(i < xs.len())]
 pub unsafe fn unchecked_get(xs: &[u32], i: usize) -> u32 {

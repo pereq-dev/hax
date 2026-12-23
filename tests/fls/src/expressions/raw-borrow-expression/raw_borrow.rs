@@ -7,6 +7,9 @@
 //! @fstar(tier): unsupported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects the raw pointer (`a node of kind [Raw_pointer] have been found`); the outside-the-value-model section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects the raw pointer (`a node of kind [Raw_pointer] have been found`); the outside-the-value-model section of the input-language reference.
 
 pub fn through_raw(x: &mut u32) -> u32 {
     let p = &raw mut *x;

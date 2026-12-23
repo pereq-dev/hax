@@ -5,6 +5,9 @@
 //! @fstar(tier): supported
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects an array pattern (`Pat:Array`); the functions section of the input-language reference.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the hax engine rejects an array pattern (`Pat:Array`), and a closure is outside the ProVerif subset; the subset section of the ProVerif input-language page.
 
 pub struct State {
     pub count: u32,
