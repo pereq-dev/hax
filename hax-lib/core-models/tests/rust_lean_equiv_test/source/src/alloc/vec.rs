@@ -178,7 +178,7 @@ pub fn test_vec_from_elem_zero_len() -> bool {
     v.len() == 0 && v.is_empty()
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_from_elem_contents() -> bool {
     let mut v: Vec<u8> = vec![5u8; 3];
     let a = v.pop();
@@ -188,7 +188,7 @@ pub fn test_vec_from_elem_contents() -> bool {
     a == Some(5u8) && b == Some(5u8) && c == Some(5u8) && d == None
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_from_elem_one() -> bool {
     let mut v: Vec<u8> = vec![8u8; 1];
     let a = v.pop();
