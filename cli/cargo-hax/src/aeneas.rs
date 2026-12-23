@@ -282,8 +282,8 @@ pub fn run(
     project: &tools::project::ProjectContext,
 ) -> bool {
     let scenario = options.scenario.as_ref();
-    // A flag-driven run builds the one crate charon finds, so a package
-    // selection in `-C ... ;` would pick crates charon does not extract.
+    // With a package selection in `-C ... ;`, charon would extract a different
+    // package than the one hax expects.
     if scenario.is_none() && project.selects_packages {
         HaxMessage::GenericError {
             message: "the lean backend does not support package selection \

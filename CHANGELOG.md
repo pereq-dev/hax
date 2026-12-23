@@ -15,10 +15,7 @@ Lean backend and library:
 ### Fixed
 
 Changes to cargo-hax:
- - `cargo hax -C ... ; into lean` passes the `-C` flags to the cargo build
-   charon drives, so feature selections such as `--no-default-features` apply.
-   Charon now runs in the invocation directory, and a package selection
-   (`-p`, `--workspace`, `--exclude`, ...) in `-C` is rejected
+ - `cargo hax -C ... ; into lean` now passes the `-C` flags to charon's `cargo build` invocation
 
 ## [0.5.1] - 2026-12-14
 
