@@ -136,3 +136,6 @@ These components are developed as part of hax.
   backend language. The advantage of the approach is that a Rust model of Rust
   is easier to audit and that sharing the code between backends leads to a
   higher chance of finding bugs.
+  Which items have a model today is tracked per module in the generated
+  [`COVERAGE.md`](https://github.com/pereq-dev/hax/blob/main/hax-lib/core-models/COVERAGE.md)
+  of `core-models`.

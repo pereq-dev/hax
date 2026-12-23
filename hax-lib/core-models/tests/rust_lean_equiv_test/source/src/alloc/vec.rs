@@ -9,17 +9,16 @@
 //!   `v[i] == x`.
 
 use crate::helpers::{Bumped, Keyed, keyed};
-use rust_lean_test_macro::rust_lean_test;
 
 // ----- new -------------------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_new_len_zero() -> bool {
     let v: Vec<u8> = Vec::new();
     v.len() == 0
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_new_is_empty() -> bool {
     let v: Vec<u8> = Vec::new();
     v.is_empty()
@@ -27,19 +26,19 @@ pub fn test_vec_new_is_empty() -> bool {
 
 // ----- with_capacity ---------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_with_capacity_zero_len() -> bool {
     let v: Vec<u8> = Vec::with_capacity(0);
     v.len() == 0
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_with_capacity_ten_len() -> bool {
     let v: Vec<u8> = Vec::with_capacity(10);
     v.len() == 0
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_with_capacity_is_empty() -> bool {
     let v: Vec<u8> = Vec::with_capacity(100);
     v.is_empty()
@@ -47,26 +46,26 @@ pub fn test_vec_with_capacity_is_empty() -> bool {
 
 // ----- len -------------------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_len_empty() -> bool {
     let v: Vec<u8> = Vec::new();
     v.len() == 0
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_len_one() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(42);
     v.len() == 1
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_len_from_elem() -> bool {
     let v: Vec<u8> = vec![3u8; 5];
     v.len() == 5
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_len_from_elem_zero() -> bool {
     let v: Vec<u8> = vec![0u8; 0];
     v.len() == 0
@@ -74,13 +73,13 @@ pub fn test_vec_len_from_elem_zero() -> bool {
 
 // ----- is_empty --------------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_is_empty_new() -> bool {
     let v: Vec<u8> = Vec::new();
     v.is_empty() == true
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_is_empty_after_push() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(7);
@@ -93,20 +92,20 @@ pub fn test_vec_is_empty_after_push() -> bool {
 // (Vec implements Deref<Target=[T]>) but `len` on a slice is the same
 // as `Vec::len`, so we mostly exercise that `as_slice` is well-typed.
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_as_slice_empty_len() -> bool {
     let v: Vec<u8> = Vec::new();
     v.as_slice().len() == 0
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_as_slice_one_len() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(9);
     v.as_slice().len() == 1
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_as_slice_three_len() -> bool {
     let v: Vec<u8> = vec![4u8; 3];
     v.as_slice().len() == 3
@@ -114,14 +113,14 @@ pub fn test_vec_as_slice_three_len() -> bool {
 
 // ----- push ------------------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_push_one_len() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(7);
     v.len() == 1
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_push_many_len() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(1);
@@ -132,7 +131,7 @@ pub fn test_vec_push_many_len() -> bool {
 
 // ----- append ----------------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_append_both_empty() -> bool {
     let mut a: Vec<u8> = Vec::new();
     let mut b: Vec<u8> = Vec::new();
@@ -140,7 +139,7 @@ pub fn test_vec_append_both_empty() -> bool {
     a.len() == 0 && b.len() == 0
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_append_empty_to_nonempty() -> bool {
     let mut a: Vec<u8> = Vec::new();
     a.push(1);
@@ -152,7 +151,7 @@ pub fn test_vec_append_empty_to_nonempty() -> bool {
 
 // ----- extend_from_slice -----------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_extend_from_slice_empty_to_empty() -> bool {
     let mut v: Vec<u8> = Vec::new();
     let s: [u8; 0] = [];
@@ -161,7 +160,7 @@ pub fn test_vec_extend_from_slice_empty_to_empty() -> bool {
 }
 
 // Clones each element, so the appended value is `Bumped(1).clone()`.
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_extend_from_slice_applies_clone() -> bool {
     let mut v: Vec<Bumped> = Vec::new();
     v.extend_from_slice(&[Bumped(1)]);
@@ -173,13 +172,13 @@ pub fn test_vec_extend_from_slice_applies_clone() -> bool {
 
 // ----- from_elem_global (`vec![x; n]`) --------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_from_elem_zero_len() -> bool {
     let v: Vec<u8> = vec![9u8; 0];
     v.len() == 0 && v.is_empty()
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_from_elem_contents() -> bool {
     let mut v: Vec<u8> = vec![5u8; 3];
     let a = v.pop();
@@ -189,7 +188,7 @@ pub fn test_vec_from_elem_contents() -> bool {
     a == Some(5u8) && b == Some(5u8) && c == Some(5u8) && d == None
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_from_elem_one() -> bool {
     let mut v: Vec<u8> = vec![8u8; 1];
     let a = v.pop();
@@ -197,7 +196,7 @@ pub fn test_vec_from_elem_one() -> bool {
 }
 
 // std clones all but the last element, so this is `[Bumped(2), Bumped(1)]`.
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_from_elem_applies_clone() -> bool {
     let mut v: Vec<Bumped> = vec![Bumped(1); 2];
     match v.pop() {
@@ -211,13 +210,13 @@ pub fn test_vec_from_elem_applies_clone() -> bool {
 
 // ----- index (excluded) ------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_index_first() -> bool {
     let v: Vec<u8> = vec![7u8; 1];
     v[0] == 7
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_index_range() -> bool {
     let v: Vec<u8> = vec![7u8; 3];
     v[0..2].len() == 2
@@ -234,7 +233,7 @@ pub fn test_vec_index_range() -> bool {
 
 // ----- remove ----------------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_remove_only_element() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(7);
@@ -244,7 +243,7 @@ pub fn test_vec_remove_only_element() -> bool {
 
 // ----- swap_remove -----------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_swap_remove_only_element() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(9);
@@ -252,7 +251,7 @@ pub fn test_vec_swap_remove_only_element() -> bool {
     x == 9 && v.is_empty()
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_swap_remove_back() -> bool {
     // Removing the last element: no swap happens, so this behaves like `pop`.
     let mut v: Vec<u8> = Vec::new();
@@ -263,7 +262,7 @@ pub fn test_vec_swap_remove_back() -> bool {
     x == 3 && v.len() == 2 && v[0] == 1 && v[1] == 2
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_swap_remove_front_moves_last() -> bool {
     // The case that distinguishes `swap_remove` from `remove`: the last
     // element takes the removed slot rather than everything shifting down.
@@ -276,7 +275,7 @@ pub fn test_vec_swap_remove_front_moves_last() -> bool {
     x == 1 && v.len() == 3 && v[0] == 4 && v[1] == 2 && v[2] == 3
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_swap_remove_middle() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(1);
@@ -288,7 +287,7 @@ pub fn test_vec_swap_remove_middle() -> bool {
 
 // ----- truncate / resize / clear ---------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_truncate_shortens() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(1);
@@ -298,7 +297,7 @@ pub fn test_vec_truncate_shortens() -> bool {
     v.len() == 1 && v[0] == 1
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_truncate_longer_is_noop() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(1);
@@ -307,7 +306,7 @@ pub fn test_vec_truncate_longer_is_noop() -> bool {
     v.len() == 2 && v[0] == 1 && v[1] == 2
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_truncate_zero_empties() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(1);
@@ -315,7 +314,7 @@ pub fn test_vec_truncate_zero_empties() -> bool {
     v.is_empty()
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_clear_empties() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(1);
@@ -324,7 +323,7 @@ pub fn test_vec_clear_empties() -> bool {
     v.is_empty()
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_resize_grows() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(1);
@@ -332,7 +331,7 @@ pub fn test_vec_resize_grows() -> bool {
     v.len() == 3 && v[0] == 1 && v[1] == 7 && v[2] == 7
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_resize_shrinks() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(1);
@@ -342,7 +341,7 @@ pub fn test_vec_resize_shrinks() -> bool {
     v.len() == 1 && v[0] == 1
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_resize_same_len_is_noop() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(1);
@@ -352,7 +351,7 @@ pub fn test_vec_resize_same_len_is_noop() -> bool {
 
 // ----- drain (iterator) ------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_drain() -> bool {
     let mut a: Vec<u8> = Vec::new();
     a.push(1u8);
@@ -369,7 +368,7 @@ pub fn test_vec_drain() -> bool {
     first == Some(2u8) && second == Some(3u8) && third == None && a == ea
 }
 
-#[rust_lean_test(panics)]
+#[hax_test::equiv(panics)]
 pub fn test_vec_drain_past_end() -> bool {
     let mut a: Vec<u8> = Vec::new();
     a.push(1u8);
@@ -389,7 +388,7 @@ pub fn test_vec_drain_past_end() -> bool {
 
 // ----- pop -------------------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_push_pop() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(9u8);
@@ -402,7 +401,7 @@ pub fn test_vec_push_pop() -> bool {
 // ----- PartialEq / Clone / IntoIterator on Vec (branch additions) ------------
 // These exercise the extracted `eq_loop` / `clone_loop` / `IntoIter::next`.
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_eq_short_circuits() -> bool {
     // `Bumped::eq` panics on `u8::MAX`. std stops at the first mismatch, so the
     // second pair is never compared; a non-short-circuiting model would panic.
@@ -415,7 +414,7 @@ pub fn test_vec_eq_short_circuits() -> bool {
     (a == b) == false
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_eq_same() -> bool {
     let mut a: Vec<u8> = Vec::new();
     a.push(1u8);
@@ -426,7 +425,7 @@ pub fn test_vec_eq_same() -> bool {
     (a == b) == true
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_eq_diff() -> bool {
     let mut a: Vec<u8> = Vec::new();
     a.push(1u8);
@@ -435,7 +434,7 @@ pub fn test_vec_eq_diff() -> bool {
     (a == b) == false
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_clone_preserves() -> bool {
     let mut a: Vec<u8> = Vec::new();
     a.push(3u8);
@@ -444,7 +443,7 @@ pub fn test_vec_clone_preserves() -> bool {
     (a == b) == true
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_into_iter_first() -> bool {
     let mut v: Vec<u8> = Vec::new();
     v.push(7u8);
@@ -458,7 +457,7 @@ pub fn test_vec_into_iter_first() -> bool {
 
 // ----- default ---------------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_default_empty() -> bool {
     let a: Vec<u8> = Default::default();
     let b: Vec<u8> = Vec::new();
@@ -467,7 +466,7 @@ pub fn test_vec_default_empty() -> bool {
 
 // ----- split_off -------------------------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_split_off() -> bool {
     let mut a: Vec<u8> = Vec::new();
     a.push(1u8);
@@ -484,7 +483,7 @@ pub fn test_vec_split_off() -> bool {
 
 // ----- dictionary-applying tests ---------------------------------------------
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_clone_applies_element_clone() -> bool {
     let mut v: Vec<Bumped> = Vec::new();
     v.push(Bumped(1));
@@ -494,7 +493,7 @@ pub fn test_vec_clone_applies_element_clone() -> bool {
 }
 
 // `resize` clones into all but the last new slot and moves `value` into that one.
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_resize_moves_the_last_element() -> bool {
     let mut v: Vec<Bumped> = Vec::new();
     v.resize(3, Bumped(1));
@@ -502,7 +501,7 @@ pub fn test_vec_resize_moves_the_last_element() -> bool {
 }
 
 // Growing by one is entirely the moved-in case.
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_resize_by_one_is_moved() -> bool {
     let mut v: Vec<Bumped> = Vec::new();
     v.resize(1, Bumped(1));
@@ -510,7 +509,7 @@ pub fn test_vec_resize_by_one_is_moved() -> bool {
 }
 
 // Shrinking never touches the dictionary.
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_resize_shrink_keeps_the_prefix() -> bool {
     let mut v: Vec<Bumped> = Vec::new();
     v.push(Bumped(7));
@@ -519,7 +518,7 @@ pub fn test_vec_resize_shrink_keeps_the_prefix() -> bool {
     v.len() == 1 && v[0].0 == 7
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_eq_goes_through_the_dictionary() -> bool {
     let mut a: Vec<Keyed> = Vec::new();
     a.push(keyed(1, 1));
@@ -528,7 +527,7 @@ pub fn test_vec_eq_goes_through_the_dictionary() -> bool {
     a == b
 }
 
-#[rust_lean_test]
+#[hax_test::equiv]
 pub fn test_vec_ne_goes_through_the_dictionary() -> bool {
     let mut a: Vec<Keyed> = Vec::new();
     a.push(keyed(1, 1));

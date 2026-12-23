@@ -1,0 +1,792 @@
+# Paragraphs of the identifier lists that no test covers, per chapter and
+# category, with the reason. The categories are lexical, legality,
+# out-of-scope, unsafe, ffi, inline-assembly, concurrency, and
+# macro-expanded. The `informational` and `pending` categories are computed
+# by `test-driver tests fls coverage` from the flags of the identifier lists
+# and from `pending-chapters`; they are not written here.
+#
+# A chapter listed in `pending-chapters` has no tables. The pull request that
+# completes the triage of a chapter removes it from the list and adds its tables.
+
+pending-chapters = [
+]
+
+[lexical-elements.lexical]
+reason = "The character set, whitespace, lines, separators, and punctuators are the input of the rustc lexer, which hands hax a syntax tree without them; every test exercises them, and none can attribute a stage to them."
+ids = [
+  "fls_1aj0rgi9kpib", "fls_2brw13n9ldgy", "fls_5ocmngyur7by", "fls_6kymhq7embdh",
+  "fls_7eifv4ksunu1", "fls_8mxmrxvhn3by", "fls_PIDKEm8GiLNL", "fls_a5ec9cpn4sc8",
+  "fls_ao296bmamwzh", "fls_bc6D1ATvmJJr", "fls_bfzdxsbq2c2q", "fls_dgyrj49y3c7c",
+  "fls_itcth8292ud6", "fls_pvslhm3chtlb", "fls_vfx8byq5zo8t", "fls_vw0kq2y1o63m",
+  "fls_zfs15iel08y0", "fls_137x9s6guj6h", "fls_13ud1clgdnyv", "fls_1dledwdc8fa6",
+  "fls_2d3oo9nou9vv", "fls_48b7mepiuupz", "fls_4nnky9ansr9j", "fls_5zxdgxy8tjrq",
+  "fls_6ewl7gn3sjm2", "fls_6oith9q0soot", "fls_6yj1c3lh691s", "fls_7fosi8l2ktz2",
+  "fls_7kdr8biodxvz", "fls_8fv63w6f4udl", "fls_8ywv8gftsfr1", "fls_9dd9479zzq30",
+  "fls_9g1godm0jp0z", "fls_9gdyw71dl25", "fls_9qitp6r75ia6", "fls_a1zylpqha73x",
+  "fls_a4oiuhz95uiv", "fls_a6t53o8h1vdk", "fls_baawlxoi7yd4", "fls_bo3xh8r60ji1",
+  "fls_c25ur4xwbpk0", "fls_d4nvxsvxj537", "fls_efdfq9nhpmp5", "fls_es0tz1q9cmoo",
+  "fls_ff05ge2189z", "fls_fxne2xd0zzzo", "fls_g0tltt8qmbum", "fls_g0umao9roi2l",
+  "fls_g9h9bsvrsmk1", "fls_gg42klb2gn9v", "fls_go25sisi5fdp", "fls_h1gvudehmnn9",
+  "fls_h33qzachmimc", "fls_hsn6zc29ifyx", "fls_icahptg5enj4", "fls_ijb0fws4gshu",
+  "fls_il7zv5x3aw0q", "fls_jy6wifn5r2bu", "fls_kwsu9d3ppv3f", "fls_lamrpdpko48",
+  "fls_lkevfpj7sqd3", "fls_lunw7ucj5ius", "fls_m7gt3wfbtm81", "fls_nb8q6oq8txv3",
+  "fls_nplkudde6oxf", "fls_o3amqe3ca82d", "fls_oh62j9unw4mg", "fls_ounkw8b8tk4f",
+  "fls_ovcs1qm86ss9", "fls_pf92l9bkte2u", "fls_qwnrklmbz0b", "fls_s4lte9onbmqb",
+  "fls_sp8ufz28l9w3", "fls_sslkjuxjnteu", "fls_st2vhcy14ud9", "fls_ui40thspgyav",
+  "fls_vm86olkeecer", "fls_wmhlvjm0b0j9", "fls_x89vkq9rwlyt", "fls_y0wdb09cpp1w",
+  "fls_ywc297y8s0dt", "fls_Xd6LnfzMb7t7", "fls_XJprzaEn82Xs", "fls_NyiCpU2tzJlQ",
+]
+
+[lexical-elements.lexical.overrides]
+fls_2brw13n9ldgy = "The coded representation of a character is chosen by rustc when it reads the source file, before hax sees the program."
+fls_go25sisi5fdp = "The representation of an end of line is chosen by rustc when it reads the source file, before hax sees the program."
+fls_Xd6LnfzMb7t7 = "rustc replaces every carriage return, new line pair of a source file by a new line before lexing, so no literal that hax sees contains it."
+fls_XJprzaEn82Xs = "rustc replaces every carriage return, new line pair of a source file by a new line before lexing, so no literal that hax sees contains it."
+fls_NyiCpU2tzJlQ = "rustc replaces every carriage return, new line pair of a source file by a new line before lexing, so no literal that hax sees contains it."
+
+[lexical-elements.legality]
+reason = "Constraints and static errors on identifiers, literals, and comments that rustc checks before hax sees the program, including the static error of an over-constrained literal type; the suite holds compiling programs only."
+ids = [
+  "fls_cs6cbw625np1", "fls_e2v58o233lvd", "fls_g72rxs2z5960", "fls_irwcldiotei2",
+  "fls_jpecw46eh061", "fls_lju1avcn0pfd", "fls_mt1u4m3simhc", "fls_op0lp1i065di",
+  "fls_w473jevurlt1", "fls_pexi5jazthq6", "fls_x2cw7g8g56f8", "fls_32ncjvj2kn7z",
+  "fls_6fxcs17n4kw", "fls_gy23lwlqw2mc", "fls_uze7l7cxonk1", "fls_w7d0skpov1is",
+]
+
+[lexical-elements.macro-expanded]
+reason = "Macros receive their identifiers normalized and are expanded before the program reaches hax; the suite tests the expansion, not the machinery."
+ids = ["fls_jejt5z8m1yew"]
+
+[items.out-of-scope]
+reason = "Elaboration describes when a declaration takes effect at runtime; the value model has no runtime events to observe."
+ids = ["fls_hil5f7y4xdhe"]
+
+[items.macro-expanded]
+reason = "Macro invocations in item position are expanded before the program reaches hax; the suite tests the expansion, not the invocation."
+ids = ["fls_s3b1cba9lfj5"]
+
+[types-and-traits.legality]
+reason = "Constraints, static errors, and the inference, unification, coercion, variance, elision, and object safety machinery that rustc applies before hax sees the program; the suite holds compiling programs only."
+ids = [
+  "fls_imr2jx6cbuzq", "fls_pkts1p2dnxo", "fls_acgtczhk8ci0", "fls_yu7r2077n9m7",
+  "fls_s9a36zsrfqew", "fls_g5qle7xzaoif", "fls_hp5frc752dam", "fls_ly183pj4fkgh",
+  "fls_w9xj26ej869w", "fls_wqbuof7kxsrg", "fls_auurdv1zvzb", "fls_r885av95eivp",
+  "fls_vce7w0904du5", "fls_1caus8ybmfli", "fls_I5fN5Fmo5CyK", "fls_JWgSckDtN13c",
+  "fls_ZJG2Q6lJYXhY", "fls_bQhh3zHAKjSu", "fls_hLTnHnZuaHve", "fls_sXZknxozJxtC",
+  "fls_vgNK01SXacnx", "fls_ECjhEI7eCwAj", "fls_ieyqx5vzas2m", "fls_9z8oleh0wdel",
+  "fls_CcoUug6b9ohU", "fls_hJII8XYAtZeY", "fls_s0oy2c8t4yz9", "fls_3abhsuaa8nas",
+  "fls_Vxlr9ZcqiOvY", "fls_gE9VC8JXrl1N", "fls_hBXlJhbhuoHY", "fls_ybyQjFamI1Q5",
+  "fls_drxl7u3etfp9", "fls_rosdkeck5ax2", "fls_njvdevz0xqc0", "fls_p0c62ejo1u1t",
+  "fls_ryvqkcx48u74", "fls_zhle0rb0vhpc", "fls_iu93vpyihrpj", "fls_eddnwlr0rz59",
+  "fls_16ZDp8PaKi5P", "fls_1j1wc3uxs7h6", "fls_2xgq66qp3h95", "fls_3U7Ue6Xzuv9M",
+  "fls_42oj1ekjihq1", "fls_52ymp79ert2", "fls_5dh8c5gg0hmk", "fls_67VZrx6dw68H",
+  "fls_74cug5zfv2wv", "fls_7IsrfUoPXSZU", "fls_8gldjjxbyyb4", "fls_8jad1ztcuxha",
+  "fls_9dpea9ty0c2l", "fls_EoEbldkKBQW0", "fls_Hb95CPyUpCmc", "fls_aie0tr62vhw5",
+  "fls_akko4dmp4nkw", "fls_bnp6or49voxp", "fls_dhksyjrvx9a", "fls_fTy3FVt0fK9g",
+  "fls_g2u1dfhphrrg", "fls_gebpqqqvvklf", "fls_gg3x25qvymmq", "fls_hdo4c849q3lo",
+  "fls_hf0cfkrmt655", "fls_hza5n5eb18ta", "fls_i1m41c4wkfc0", "fls_i221hm7rssik",
+  "fls_ismr7wwvek4q", "fls_j3w9ap9zaqud", "fls_jEZVWlfVPevb", "fls_jkaiBnApJAtt",
+  "fls_k9dag68qpe93", "fls_kcr8npsmy0e5", "fls_keezxl8v4snf", "fls_kq3lv1zbangz",
+  "fls_m6d9qj9q9u1i", "fls_mizmcykgdisb", "fls_mpq64eal9jo3", "fls_nKcqFo7yIDBe",
+  "fls_ni296ev8x9v9", "fls_oksjiq3nmq2k", "fls_pGRLTACDvzv2", "fls_paoh0wttde2z",
+  "fls_rmqcbb5ja4va", "fls_ryvdhkgm7vzj", "fls_so2cgqmawlm7", "fls_tIiw5WkTRNf7",
+  "fls_uu8je75y5pss", "fls_vsax8w6y794m", "fls_w9dx5h7m31sj", "fls_ww16urcjrj6i",
+  "fls_wz2etmkpvxed", "fls_x9933rjecrna", "fls_yvllot5qnc4s", "fls_20pvqqayzqra",
+  "fls_2uv1r0gni1fk", "fls_47u0039t0l8f", "fls_4wbk7pqj010i", "fls_6r3kn0nk5b8o",
+  "fls_7aw3ifbvfgbd", "fls_7ri4jk2dydfn", "fls_8kvme0u4u8r6", "fls_92pwnd1xbp5r",
+  "fls_QB4c6FNKxaPl", "fls_SYnFJBhi0IWj", "fls_agw1aej616vf", "fls_bWHQIL4DSN4S",
+  "fls_bhzmble1itog", "fls_bmh6g3jju7eq", "fls_cnkth59djwgl", "fls_da4w32rsrwxc",
+  "fls_dgoypa3hcxc0", "fls_e3lgrtqb7jwe", "fls_fjc9xev8rcu6", "fls_iqtmhn8flws7",
+  "fls_j8rcy0xvd155", "fls_jmo42qgix5uw", "fls_ju4ypa5ysga0", "fls_ky7ykpufb95t",
+  "fls_n1kh3z8d4q8y", "fls_p3ym3ycrnd5m", "fls_p8hp5y506nam", "fls_r11shke69uu6",
+  "fls_rfjdh79k0wou", "fls_rl9yrdfwnu03", "fls_sr8d5har4s03", "fls_tbt4236igdzb",
+  "fls_tnbga5dl4gz8", "fls_u0e42y7nvn7e", "fls_ulcdetwp6x96", "fls_w15yo8yvuxq3",
+  "fls_wuka4uyo3oj7", "fls_xfqny6bwzsu9", "fls_yoreux8tn65x", "fls_z00wtlna6grk",
+  "fls_zi5311z1w7re", "fls_zst5pa29rpt", "fls_07AIc06bGnZt", "fls_0HHC1iOk5dwz",
+  "fls_0RZ7w0YqmzE3", "fls_0eATa6RtDNtA", "fls_1rnssw39aRWn", "fls_21ay7EUUUmhx",
+  "fls_34AQ9g7xhdUj", "fls_3hv3wxkhjjp1", "fls_4ZT35povCL04", "fls_56J8BlLOuvr4",
+  "fls_5d4hw3gj4w4n", "fls_5jDBPymVKzDv", "fls_5v6TR7oqOwFM", "fls_62OcWZaVN9hh",
+  "fls_67Bf5kR5OtYW", "fls_6GrNr2izovRN", "fls_7ov36fpd9mwe", "fls_8VgAhOgDOk0y",
+  "fls_8edzBBIo7jF7", "fls_97Fxlv2KN6QF", "fls_9GDElCkL1UbH", "fls_9dSltJ6U98Fo",
+  "fls_A1NVYkepoaMk", "fls_A36NBOl1FTCb", "fls_CVfHkJq1PixR", "fls_EWBilpepaDcX",
+  "fls_Esa4ST7lLp8T", "fls_F999gqcBfff9", "fls_FSQqHs8T4bUx", "fls_FojOvB6l3lAh",
+  "fls_Fv8fj9R8prUV", "fls_Gwx0Kfx68DXL", "fls_IoceMi7HfqsK", "fls_J6ydUCCJp1Sn",
+  "fls_J77VeAlD8rsv", "fls_JKZHF3ZDHshw", "fls_JryXiKBIFvF3", "fls_KJsIu1lgVZxP",
+  "fls_KRQxdSav1KBA", "fls_KphY5qHev0Dc", "fls_Kv0dzoMODtdy", "fls_Mcpwyvz47SoG",
+  "fls_NYSzcvf5nQpi", "fls_Nbdth8N0PSRq", "fls_NpwLzJJH9cGw", "fls_O2r51Xrmmj38",
+  "fls_OVVY9CE0pGtJ", "fls_P9uiamxA4HE3", "fls_QDWVv2nTufX7", "fls_QZWTS0Giy3I3",
+  "fls_QaGKt99CmvF6", "fls_RJIeW597XRvS", "fls_SZgixDCAx6PQ", "fls_SZmiJjI43fQL",
+  "fls_Sowatt1V988J", "fls_TAJ3JJwIeDbQ", "fls_Tx4Sx4Qy8y2d", "fls_U46IXItEKMCB",
+  "fls_UFMyHzk6ucsT", "fls_VrpaTruoBwtF", "fls_X8kLC7JwiF0A", "fls_XYY1U9h9HlAa",
+  "fls_YppNCEPMYqWJ", "fls_Z5gKFjZW5rRA", "fls_ZFQhOxO3jpby", "fls_aYJaZXcOVVyk",
+  "fls_aiSI99pbAYqT", "fls_b96Zca6oFn82", "fls_bXQ63GYYDuMp", "fls_be2djziKJw3I",
+  "fls_cPlCLGCcl7EK", "fls_f21GNntBOxaz", "fls_fjV22WcosNnt", "fls_gDalJm1XS0mi",
+  "fls_h3OVuCdsKPhV", "fls_h3mmmIBR72kV", "fls_h8sedxew0d4u", "fls_hH58ftCxBYzm",
+  "fls_hISRWZUuqE4Q", "fls_hPZmcfQiNasT", "fls_htLp5J5ObgNh", "fls_hzXqj6YT1mFr",
+  "fls_ipWTrhF4xakC", "fls_jK2pIVxOmtJ8", "fls_l1G52a0qqEes", "fls_lDkPMB5UI58B",
+  "fls_lUg26vFuSePP", "fls_mCISAdm7sjRs", "fls_nHt0LVSiwTB3", "fls_q1JZZMxqWXCk",
+  "fls_qlovdtcj1v1b", "fls_rT6zpG3cYhaF", "fls_rgC3Iea5p9Kr", "fls_rvj3XspFZ1u3",
+  "fls_sAS3vQpkjksr", "fls_sLCBZ3vG1AWs", "fls_st9onPgDrc8y", "fls_uvvn4usfsbhr",
+  "fls_v5dWGuBKvQSJ", "fls_vQ3tHg9XmDkF", "fls_vYvumjTQH9Xg", "fls_veG2D64fIXvo",
+  "fls_ybvrhh96fc7y", "fls_ygi1ACJ0RkfS", "fls_z2UkZX5Qdmws", "fls_zRdxowO4eDMN",
+  "fls_zgRFKbfdI6ro", "fls_ytn5cdonytyn", "fls_46gd1q80c6bn", "fls_5wlltclogfkw",
+  "fls_72tvfoemwpyy", "fls_aer3gaur7avp", "fls_droy0w5gtqaw", "fls_j7nb34o87l1z",
+  "fls_k1vc9vd8at92", "fls_kqylg31sm5wv", "fls_kwo4cknx0yat", "fls_lrdki56hpc3k",
+  "fls_uixekv82g2e5", "fls_vmLLL82EQasI", "fls_BqLPVaSyyXRG", "fls_OnyR0Wsfk7KI",
+  "fls_sf6zg0ez9hbb", "fls_3rfs58i2kg6l", "fls_4kjxxrsk1igf", "fls_67w6yslr3e25",
+  "fls_7ex941yysuhq", "fls_7pkqgxabojkn", "fls_7qud6i05ze2", "fls_8ohuze7hqtc1",
+  "fls_9ae3idezsths", "fls_AD1IXzsnlwyg", "fls_CvZNYIfnOUcc", "fls_DWPN8DRysgMa",
+  "fls_HqXTVi7gr9wR", "fls_LyvV4pOG7E4l", "fls_RdqV0hI8h8BI", "fls_Uv5CcMHPX79J",
+  "fls_WD6uyTCziRac", "fls_abn5ycx11zpm", "fls_aspdlqluwh9w", "fls_atq2cltx487m",
+  "fls_awJeqcAHn5O3", "fls_df87d44kgwcv", "fls_etgfvgvymn8o", "fls_hpiiwxzg16rj",
+  "fls_hvfyog9ygn6q", "fls_i1vuix3gj9ej", "fls_kbo3e3bosr0m", "fls_ln9pqd4xu5e",
+  "fls_lxfPvK7NDNlj", "fls_mduolmcawb30", "fls_mlf39pl0b931", "fls_n36p6w2a75sm",
+  "fls_ojal3qytkqql", "fls_owp42z12l4lc", "fls_p2II8E6cc9zt", "fls_pN5C4FHWEWdK",
+  "fls_qc6jma5g9vpn", "fls_tOn5oKtp300J", "fls_wpm0p0gtctvi", "fls_xURR0owesaIE",
+  "fls_xkzo7nj40rbn", "fls_xrLYQX7W9OnR", "fls_xw7eo3us0ow4", "fls_y4zmb3vrym7p",
+  "fls_y81gmqweqc9w", "fls_yknymnlsasyw", "fls_z4jo3ojkcu9v", "fls_cD0ZYi23VqWg",
+  "fls_sA4Lqc5o6cX3", "fls_1j204m1wy333", "fls_1jnn9bsb71k7", "fls_2p29p1fvi182",
+  "fls_6km3cbchuxr2", "fls_ac9tdlfwp5et", "fls_crb6m6b3cdwh", "fls_d4u3y82hdadc",
+  "fls_dpudys82dhdc", "fls_g56br27hq2zj", "fls_hsg9kfyvh35m", "fls_ks8wlufmhz6d",
+  "fls_ofqy10q4a9jk", "fls_pjil71kk0r25", "fls_vf7cxiir91ps", "fls_yofbo96tjppf",
+  "fls_37udexenqv3p", "fls_xi86he5vvill", "fls_SHhw6lYHeYyQ", "fls_cglZigwAnASl",
+  "fls_e36Hh4oJvfhv", "fls_lC2rwdPLRwaf", "fls_ptejalcnIQtm", "fls_rGbdKtTijby4",
+  "fls_P2V1DqrdCjCi",
+]
+
+[types-and-traits.out-of-scope]
+reason = "Layout, representation, alignment, and bit patterns are erased by the value model and have no value semantics to observe."
+ids = [
+  "fls_iye7ho2ynyhn", "fls_nuFAwLHOdQBx", "fls_kTGFLFymTWch", "fls_18ke90udyp67",
+  "fls_1pbwigq6f3ha", "fls_395247pkxv48", "fls_7at60xlxm9u4", "fls_7cjbxleo998q",
+  "fls_7jaqx33re3hg", "fls_aQgOFrzAhdsC", "fls_asys0iz6m0md", "fls_bk3nm2n47afu",
+  "fls_e5hivr6m5s3h", "fls_gd7wozpn2ecp", "fls_gt3tkbn4bsa6", "fls_hlbsjggfxnt2",
+  "fls_kdbq02iguzgl", "fls_lwmrljw9m0pb", "fls_muxfn9soi47l", "fls_nmoqk7jo1kzf",
+  "fls_nrqG8i3fmpm4", "fls_nyxnnlwmt5gu", "fls_ozYgHEHFTT5c", "fls_pzi6izljfv0f",
+  "fls_sdrb0k2r18my", "fls_tbe9sc75timc", "fls_uixe1ruv52be", "fls_veotnstzigw2",
+  "fls_wfv5vcxl2lc7", "fls_x8dfw50z9c", "fls_z3i758jshvhx", "fls_3dwtkr7vzha0",
+  "fls_7plbkqlmed0r", "fls_8s1vddh8vdhy", "fls_9dhnanv21y9z", "fls_9q2iqzbup8oy",
+  "fls_b005bktrkrxy", "fls_ergdb18tpx25", "fls_fsbf6ist38ix", "fls_hrsdn21jmgx2",
+  "fls_ml4khttq3w5k", "fls_mpqlyi3lgrfv", "fls_q465p1xuzxi", "fls_qkkc8x2oghst",
+  "fls_3k1tcfxp0g63", "fls_45f57s1gmmh5", "fls_ebs77rxvk9st", "fls_efp1kfgkpba8",
+  "fls_hz012yus6b4g", "fls_k907i6w83s2", "fls_q5akku2idrwh", "fls_r6o1wv76yw6m",
+  "fls_s9c0a0lg6c0p", "fls_slhvf3gmqz4h", "fls_u1zy06510m56", "fls_2npku94ookdn",
+  "fls_6ck71twmnbg5", "fls_7sjkej5otxo", "fls_fa5nkvu07jlp", "fls_gwhceoy0m3or",
+  "fls_h7nvs25rsi0y", "fls_hvkalvr4e2v0", "fls_hydq3pvm00bn", "fls_jr9dykj6rydn",
+  "fls_t2yqmphfd6he", "fls_x2pkmgbp63xx", "fls_y6dwc1ndm395", "fls_yzcdffahxcz",
+  "fls_opz1p1neldsg", "fls_y5qtvbx5m90g",
+]
+
+[types-and-traits.out-of-scope.overrides]
+fls_iye7ho2ynyhn = "The bit patterns of true and false are representation, erased by the value model."
+fls_nuFAwLHOdQBx = "The sign bit of a NaN is not observable through the incomplete float model."
+fls_kTGFLFymTWch = "Anonymous return types of async functions belong to async, which the input-language reference places outside the value model."
+
+[types-and-traits.unsafe]
+reason = "Validity and safety invariants are only violated by unsafe code, which the value model excludes (the input-language reference)."
+ids = [
+  "fls_2sd39mj05mb9", "fls_juysxea25owj", "fls_wacoqrtzvrwu", "fls_f046du2fkgr6",
+  "fls_liwnzwu1el1i", "fls_52thmi9hnoks", "fls_5dd7icjcl3nt", "fls_22e8quna7ed5",
+]
+
+[types-and-traits.ffi]
+reason = "C-variadic parameters are outside the value model, and an external function item type differs from a function item type only in the foreign ABI, which the value model erases (the input-language reference)."
+ids = [
+  "fls_sas3ahcshnrh", "fls_B0SMXRqQMS1E", "fls_hbn1l42xmr3h",
+]
+
+[patterns.legality]
+reason = "Constraints and static errors on patterns that rustc checks before hax sees the program; the suite holds compiling programs only."
+ids = [
+  "fls_72JHo343O7jp", "fls_8luyomzppck", "fls_TUanRT7WU14E", "fls_YDVgFaTQwcL8",
+  "fls_kv533rntni1x", "fls_rpvdfmy3n05a", "fls_k1yBTstX7jEE", "fls_twcavjk7iquy",
+  "fls_JP8YSbxSN0Ym", "fls_bv9psmitxfuw", "fls_hF19K8sWU8FF", "fls_t8sjzsif2ilf",
+  "fls_wJ9f906BlBvg", "fls_xz5otkhogn31", "fls_zCswsyuitexI", "fls_2hpuccwh2xml",
+  "fls_5ey5mj8t8knd", "fls_6o995ak4hywq", "fls_8bdOqkO1NuJW", "fls_9kk81isk0mlp",
+  "fls_akf9x5r6e0ta", "fls_s2b5n4snc4d7", "fls_z4js96mchcsv", "fls_5a75a2y43uev",
+  "fls_k9zih9s0oe5h", "fls_195mqijyrnam", "fls_1thgpx95lfg5", "fls_1x0o71kxj3yq",
+  "fls_23be2x50at14", "fls_2tadaatmauzk", "fls_3px4oiweg9dm", "fls_3vgmkm2mzwwy",
+  "fls_4b2hchdzv30u", "fls_4h00oqypa8qg", "fls_as54u97xis8z", "fls_c09jf2vpcr58",
+  "fls_rpo1wimbmzhc", "fls_ta0vdoqmt2k1", "fls_y09fygnglu3n", "fls_4vrnxslad09e",
+  "fls_budf0rpsa4lx", "fls_rco3fwlx2a76", "fls_t1mrijw16k9a", "fls_vo6mtauh4qhb",
+  "fls_9Qw9N87swwNe", "fls_CQ84wkLyrAJv", "fls_F4k6ljuP8Amf", "fls_GjjCDkVJPQS8",
+  "fls_4f3lzw64myhk",
+]
+
+[patterns.legality.overrides]
+fls_akf9x5r6e0ta = "The obsolete range pattern syntax `...` is a hard error since edition 2021."
+fls_s2b5n4snc4d7 = "The obsolete range pattern syntax `...` is a hard error since edition 2021."
+
+[patterns.unsafe]
+reason = "Patterns over union values are outside the value model, as `union` is (the input-language reference)."
+ids = [
+  "fls_FhvMzLPRlY7p", "fls_XFKBJZe6k1o2", "fls_dHtV2BPRFVBB", "fls_jwz3arnfkxwn",
+  "fls_mu166csowj71", "fls_oq30xkmvyz72", "fls_pfz8xlwezbw1",
+]
+
+[expressions.legality]
+reason = "Constraints and static errors on expressions that rustc checks before hax sees the program, including the operator trait bounds on operand types; the suite holds compiling programs only."
+ids = [
+  "fls_3i7efddbsmn0", "fls_6sc556tz4oxd", "fls_XopG4yS9Q4q1", "fls_b46nyamfqxdu",
+  "fls_fmqar6o1bwqk", "fls_ms9vey2wymqp", "fls_EOkrcIj9CuhV", "fls_DfCne8YWevLE",
+  "fls_PiUS1hF3dv9U", "fls_LuaPBicDlDTT", "fls_YBC8GrIBzZbi", "fls_mq2h4seoxah",
+  "fls_3m4mgqnzqhri", "fls_plcut8vzdwox", "fls_u7gzm6n75rzm", "fls_8fbhreyynhid",
+  "fls_8imzo7agyx0k", "fls_f1puss9t4btz", "fls_fjcv1nm8tlgf", "fls_hrml95g2txcj",
+  "fls_1f4pc612f2a8", "fls_cmowpfrcelke", "fls_fnywefl9nty2", "fls_onutb0b9p9zj",
+  "fls_oo2ynd8e1ys6", "fls_6dgfieyxdan0", "fls_8echqk9po1cf", "fls_hholzcbp5u3n",
+  "fls_qzo1torhv5i3", "fls_x2s6ydvj5zyd", "fls_ynibdcke3etb", "fls_u0gwo0s2l0tn",
+  "fls_3ww5gbk9w4ys", "fls_4bb07tn28ivw", "fls_4uoi6k8r7mvc", "fls_657knnsobdyu",
+  "fls_8tbxq95x06yt", "fls_9oy9zo3x3fy3", "fls_atdpr8be2o2r", "fls_fbgwb3pdfgz",
+  "fls_fjaz4m90cagr", "fls_m942dwwmr2cl", "fls_np33oqrz33mp", "fls_pdgj2xekdead",
+  "fls_row7saf53vwd", "fls_wms3dbwjwyu4", "fls_9gmnjvs83d8o", "fls_by21pey7k423",
+  "fls_qplsh3pdqitq", "fls_x2xu2pynxy1u", "fls_ld7lbvqms5i6", "fls_sb2b8gszzaxq",
+  "fls_2dajkhq58cdp", "fls_90q7krxazc6u", "fls_9370n5xkkzce", "fls_b60omrhc7t73",
+  "fls_bbmm5vir9xos", "fls_c34qwhaq2asm", "fls_dfajs3xaxbv", "fls_gfu267bpl9ql",
+  "fls_j2kmp1fee0g4", "fls_njder5r7y5fg", "fls_pivpdyr4seez", "fls_rclgwzdhfjj",
+  "fls_ZSkcro52q097", "fls_Gr1ixJ9vFjUm", "fls_jTMQa6AJSMpE", "fls_jjnyuU9KIaGy",
+  "fls_qPeOL6ZhXsgH", "fls_r6gWLoNR7JMR", "fls_XEc0cIkpkyzJ", "fls_fkgbin6ydkm4",
+  "fls_d7ofrq3777kq", "fls_7hc8yboeaho0", "fls_3hI7FU42sVyX", "fls_gnupTkuafKNi",
+  "fls_jiykbp51909f", "fls_wzs6kz9ffqzt", "fls_9pl4629t54yq", "fls_mpq7gicosgkt",
+  "fls_r7gzxo16esri", "fls_lEr4iqwdBcbA", "fls_17ag0wzdbxv6", "fls_RPMOAaZ6lflI",
+  "fls_bzhz5wjd90ii", "fls_e02um1gb89d0", "fls_knv1affr2o8t", "fls_5v3j5ghhw8j8",
+  "fls_9uw5pd7kbrx3", "fls_k9pncajmhgk1", "fls_7frvr2nm2mcj",
+]
+
+[expressions.out-of-scope]
+reason = "Asynchronous control flow and the evaluation of floating point constants have no reading in the value model."
+ids = [
+  "fls_lSxXWxJn0vMO", "fls_DSy7bPKGzyov", "fls_My6pMgpeFCFg", "fls_3TGpt9OGydQi",
+  "fls_7OkU5RVrAyev", "fls_AAuyKfxLgJ43", "fls_Av4JyT9nMkRp", "fls_Bd9TmL4qVcNs",
+  "fls_Cw2RsH7pVnQx", "fls_DT4N2rr6wpvZ", "fls_Er5TmL9bXwVq", "fls_Fj8QpM3dLsVt",
+  "fls_Kz7NvR2xYpWm", "fls_Lc8EwS5rYpBn", "fls_Pb7MzD4wQkXe", "fls_Qf4VnH8sMxRa",
+  "fls_Rp5HxK8wJqYd", "fls_Vr9MqJ5xNsYd", "fls_Yh2NqT6vLsCk", "fls_Yq4NhC8sRpJm",
+  "fls_Zc6TbK2wLpNd", "fls_gNQBzI92IAir", "fls_kM6dZv3PaNqT", "fls_Nt6QmC3sLpXz",
+  "fls_fATMTNUOHsfb", "fls_1ppywe40s62c", "fls_eymcs2rgv3qw", "fls_qshnnpirkasz",
+  "fls_umevprl99y6c", "fls_k76d8ady623m", "fls_frwtufwe8dya", "fls_u72ylhlmqge3",
+  "fls_tn3vwidct3ks", "fls_l396mo6k9ox7", "fls_FxLnXeGT2n9u", "fls_Q9dhNiICGIfr",
+  "fls_albbLSTYtmyq", "fls_kN0HnldvDXSg", "fls_8fU3h8PLasqA", "fls_R48VKcEIbfXC",
+  "fls_QMpI8K43K2yU",
+]
+
+[expressions.out-of-scope.overrides]
+fls_3TGpt9OGydQi = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_7OkU5RVrAyev = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_AAuyKfxLgJ43 = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Av4JyT9nMkRp = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Bd9TmL4qVcNs = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Cw2RsH7pVnQx = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_DT4N2rr6wpvZ = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Er5TmL9bXwVq = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Fj8QpM3dLsVt = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Kz7NvR2xYpWm = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Lc8EwS5rYpBn = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Pb7MzD4wQkXe = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Qf4VnH8sMxRa = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Rp5HxK8wJqYd = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Vr9MqJ5xNsYd = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Yh2NqT6vLsCk = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Yq4NhC8sRpJm = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Zc6TbK2wLpNd = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_gNQBzI92IAir = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_kM6dZv3PaNqT = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_Nt6QmC3sLpXz = "Match arm guard let patterns (`if let` guards) became stable after the toolchain the suite pins, which still gates them behind `feature(if_let_guard)`, and an FLS test carries no crate-level attribute to enable it."
+fls_fATMTNUOHsfb = "The capture of `repr(packed)` fields depends on the layout of the struct, which the value model erases."
+fls_FxLnXeGT2n9u = "The paragraph states that the evaluation panics, and a guard observes only the value of an evaluation that returns."
+fls_Q9dhNiICGIfr = "The paragraph states that the evaluation panics, and a guard observes only the value of an evaluation that returns."
+fls_albbLSTYtmyq = "The paragraph states that the evaluation panics, and a guard observes only the value of an evaluation that returns."
+fls_kN0HnldvDXSg = "The paragraph states that the evaluation panics, and a guard observes only the value of an evaluation that returns."
+fls_8fU3h8PLasqA = "An overflowing operator expression either panics, which a guard cannot observe, or truncates, depending on how the crate is compiled."
+fls_R48VKcEIbfXC = "An overflowing operator expression either panics, which a guard cannot observe, or truncates, depending on how the crate is compiled."
+fls_QMpI8K43K2yU = "An overflowing operator expression either panics, which a guard cannot observe, or truncates, depending on how the crate is compiled."
+
+[expressions.unsafe]
+reason = "Raw pointers, raw borrows, address casts, mutable statics, unions, and the rules that confine unsafe operations to an unsafe context are outside the value model; `unsafe` blocks and the `unsafe` qualifier are erased (the input-language reference)."
+ids = [
+  "fls_od0h3v40kjp6", "fls_6b4rwkrc1ap6", "fls_K7SbApHPmwjM", "fls_ilaqmj3hc5uv",
+  "fls_gz67ju6l7uhn", "fls_8i4jzksxlrw0", "fls_9wgldua1u8yt", "fls_133j6xw8k4qe",
+  "fls_59mpteeczzo", "fls_6hbkvbb1c8aj", "fls_8ccwlliqw9jx", "fls_bhw2j9wjpf2x",
+  "fls_i4zsbbmfa2fl", "fls_i8txki3htx92", "fls_t16yzaxro5ew", "fls_5w9lj5dc84p",
+  "fls_5zceer19mhdu", "fls_mq80i8fof7sx", "fls_raon1c1vrhx7", "fls_ywh3nk6emwmw",
+  "fls_8ljrgdept7s8", "fls_Vani4665hiJY", "fls_an3no949lvfw", "fls_kddnnz8uc15b",
+  "fls_t6xmsm2nk1bc", "fls_7NEEJgKSpQQ8", "fls_fITor3jpmgrl", "fls_kYFd3p06pWWV",
+]
+
+[expressions.unsafe.overrides]
+fls_6hbkvbb1c8aj = "A function-to-address cast produces an address, which the value model does not have."
+fls_bhw2j9wjpf2x = "A function-pointer-to-address cast produces an address, which the value model does not have."
+
+[expressions.ffi]
+reason = "Calling a function through a foreign ABI belongs to the foreign function interface, outside the value model."
+ids = [
+  "fls_5yeq4oah58dl",
+]
+
+[values.legality]
+reason = "Constraints on constants, statics, and variables that rustc checks before hax sees the program; the suite holds compiling programs only."
+ids = [
+  "fls_6rxwbbhf5tc5", "fls_ka4y2yd100dx", "fls_l1FOH8zt0XRZ", "fls_vnc3ttnid1qr",
+  "fls_vt9tlkd676ql", "fls_37oocZVDne5Y", "fls_b6ods85htuyn", "fls_k0r2c6uq29tu",
+  "fls_k4tyqb1j6zjo", "fls_vgidvfwzm4ks", "fls_yq0hpy4jx2qb", "fls_r9km9f969bu8",
+  "fls_WRpcVF1fLEpr",
+]
+
+[values.out-of-scope]
+reason = "Memory addresses, allocated objects, overlap, and provenance are erased by the value model, which has no addresses."
+ids = [
+  "fls_B5cmkWfD5GNt", "fls_CUJyMj0Sj8NS", "fls_dfr4yqo93fsn", "fls_eoak5mdl6ma",
+  "fls_kaomYy0Ml4Nh", "fls_m6ctqq70vcxr", "fls_rixdyyc525xp", "fls_s231d18x5eay",
+  "fls_8RBNIR0E6pnI", "fls_VWUlxTy0QF9d", "fls_kaPNJ7iIHPro", "fls_1NJhTBN1D2qv",
+  "fls_5MkKtNL9oCsL", "fls_ffh8mAkebORJ", "fls_wnJmQYT7iKQf",
+]
+
+[values.unsafe]
+reason = "Undefined behavior, raw pointers, and mutation of statics need unsafe code, which the value model excludes (the input-language reference)."
+ids = [
+  "fls_6lg0oaaopc26", "fls_oqhQ62mDLckN", "fls_uhwpuv6cx4ip", "fls_xuuFKmm181bs",
+  "fls_c2Guy3fPYaUV", "fls_hrum767l6dte", "fls_k6ues2936pjq", "fls_ezh8aq6fmdvz",
+  "fls_c3DaCLQEBpYQ", "fls_b5wsmii7vz3v", "fls_74hp208pto22",
+]
+
+[statements.legality]
+reason = "Constraints on let statements that rustc checks before hax sees the program; the suite holds compiling programs only."
+ids = [
+  "fls_1eBQDZdBuDsN", "fls_1s1UikGU5YQb", "fls_iqar7vvtw22c",
+]
+
+[functions.legality]
+reason = "Constraints on function declarations that rustc checks before hax sees the program; the suite holds compiling programs only."
+ids = [
+  "fls_7mlanuh5mvpn", "fls_PGDKWK7nPvgw", "fls_ijbt4tgnl95n", "fls_lxzinvqveuqh",
+  "fls_nUADhgcfvvGC", "fls_nwywh1vjt6rr", "fls_yfm0jh62oaxr",
+]
+
+[functions.ffi]
+reason = "C-variadic functions and the list of ABIs that admit them belong to the foreign function interface, outside the value model."
+ids = [
+  "fls_4B4B5FIqAes9", "fls_4EUb9zFatZ97", "fls_4s2IdfYDzPrX", "fls_6urL6fZ5cpaA",
+  "fls_DpTFEHZAABdD", "fls_OR85NVifPwjr", "fls_TMOzb6cYIOlH", "fls_Xdr0bFwxhWiB",
+  "fls_ZJJppPfiJRou", "fls_b7FTlWfnX2OI", "fls_eHPWHrvs7ETl", "fls_icdzs1mjh0n4",
+  "fls_jOyZh9ujWWHQ", "fls_mjCrvmikm58M", "fls_o4uSLPo00KUg",
+]
+
+[associated-items.legality]
+reason = "Constraints on associated items that rustc checks before hax sees the program; the suite holds compiling programs only."
+ids = [
+  "fls_1zlkeb6fz10j", "fls_2TRwCz38kuRz", "fls_4ftfefcotb4g", "fls_bx7931x4155h",
+  "fls_kl9p3ycl5mzf", "fls_oHxzyaiT7Qm6", "fls_w8nu8suy7t5", "fls_wasocqdnuzd1",
+]
+
+[implementations.legality]
+reason = "Implementation coherence and conformance and the other constraints on implementations are checked by rustc before hax sees the program; the suite holds compiling programs only."
+ids = [
+  "fls_797etpdk5dyb", "fls_89yNjGNB7KI3", "fls_agitlryvyc16", "fls_z78dg261oob6",
+  "fls_3tbm20k2ixol", "fls_9gmc1tcscq9v", "fls_9klwbsh3vlxu", "fls_CpC6XQN1iWqU",
+  "fls_RJJafhpVsi6M", "fls_UkQhjEWSJpDq", "fls_V6R8yQtsqNyv", "fls_dj7YGw4e4i4H",
+  "fls_dtUJxhNkl8Ty", "fls_fSybUG40hA5r", "fls_fv1l4yjuut7p", "fls_ir7hp941ky8t",
+  "fls_koy70k770ayu", "fls_lscc9ileg3gm", "fls_swdusjwzgksx", "fls_z8APl0CEF7a0",
+  "fls_zJKovQrXQWdU", "fls_11qrqfuc3rmh", "fls_18gimgfy0kw9", "fls_2500ivh0cc3y",
+  "fls_2s8lh3k4rw6u", "fls_5cr6un2gzdft", "fls_8yq1g7nzv9px", "fls_YyUSuAYG4lX6",
+  "fls_bb874uu2alt3", "fls_fi4qmauirlsm", "fls_k3wfh5japmyw", "fls_ldu9bmb9cy10",
+  "fls_pshfe3ioh0mg", "fls_qmhduwunxww0", "fls_so8em6rphkhv", "fls_v31idwjau90d",
+  "fls_mx5xjcejwa6u",
+]
+
+[generics.legality]
+reason = "Generic conformance and the other constraints on generic parameters and arguments are checked by rustc before hax sees the program; the suite holds compiling programs only."
+ids = [
+  "fls_2grtygcj8o3", "fls_3qZRBp9j26w3", "fls_4a2qshaf5se7", "fls_62b59qvom3nm",
+  "fls_6j616ydf2mnh", "fls_7epZNsTYNmgE", "fls_Ft5rGeL7QwJM", "fls_dalqke3rznrb",
+  "fls_g2pfrqhmeys8", "fls_hyi2jnp38v1n", "fls_jzfk9fspzqja", "fls_oq76uff9gp0k",
+  "fls_p4yb8EAXlRU0", "fls_sseo6u6pbcki",
+  "fls_u8mqct93yimd", "fls_ua3w16qo9o4", "fls_w9ol06mldwb", "fls_x4s7p2v981r6",
+  "fls_1xgw1dq60quz", "fls_47s8i7pzb9gg", "fls_9n1ejjili06h", "fls_al4dhmqodvwc",
+  "fls_dxMfAI4EZVS5", "fls_ky39fb2vcom6", "fls_ukarc98ceesz", "fls_91bylteu35bi",
+  "fls_CBWyxBJeYeb2", "fls_Kyar0jH9BqeW", "fls_dp3hpvf0fmr8", "fls_gb3mpt5rxjoa",
+  "fls_j6xtrxc6aik", "fls_kdeltu9dsd0d", "fls_ltch5eivxgaa", "fls_mg45zcguxxg5",
+  "fls_us7d30cbwgpz", "fls_w0ozotuwtr9", "fls_ws1h57fk1mkh",
+]
+
+[generics.legality.overrides]
+fls_7epZNsTYNmgE = "Where an inferred constant may be written is a syntactic rule rustc applies before hax sees the program."
+fls_Ft5rGeL7QwJM = "Where an inferred constant may be written is a syntactic rule rustc applies before hax sees the program."
+
+[attributes.legality]
+reason = "Constraints on where an attribute may apply, the compilation limits, and the module and prelude configuration are checked by rustc before hax sees the program; the suite holds compiling programs only."
+ids = [
+  "fls_1gyg8hfb13n7", "fls_1v9p4vr1nszn", "fls_3y4o8kq58dt8", "fls_6005g57evfbp",
+  "fls_73n30xdcx8e", "fls_e7zusnfka5dt", "fls_jvkgtnulrqgh", "fls_k9p2xrs3dotn",
+  "fls_x860jl4103p", "fls_jwyhky49ssup", "fls_h8yepgchjxv9", "fls_4btm6zwf445a",
+  "fls_6riphqysh0gd", "fls_tsdk8jyajcg", "fls_vetjq9sw84qc", "fls_o55cxc67sya7",
+  "fls_o9p8fa8zhe15", "fls_61vt1r8g51nh", "fls_dfnkzj8ob3uq", "fls_18tcecx4p2wp",
+  "fls_lht4pcezmbxw", "fls_qb6anohvc03k", "fls_c7v2hbdb7g2d", "fls_cmrqxc5oax4r",
+  "fls_tki5k5uo74gw", "fls_kxav9vw59ts4", "fls_lxkd6hdboav4", "fls_qnxihxsvkyf6",
+  "fls_ve1shwjq09pl", "fls_wgwsn7laoju7", "fls_aql3c89840ix", "fls_hkyzdmmdyoin",
+  "fls_oqfrg9tqgaj8", "fls_szvrd79cgzsg", "fls_cez7yxfc376c",
+]
+
+[attributes.out-of-scope]
+reason = "Documentation, linkage, code generation for the target machine, and the runtime configuration of a binary describe no value computation, and the value model erases them; the test harness is compiled out of the build hax extracts."
+ids = [
+  "fls_4xu1rwecd9au", "fls_23huzf3c4arx", "fls_3fxhz0olhbcy", "fls_3vubhygy9jje",
+  "fls_4d31lwzblg91", "fls_56d70gkmin4p", "fls_85ul6x76ew9", "fls_i63y9xnnwq2z",
+  "fls_mhaplbf40j02", "fls_oexj0952o05u", "fls_q4c023zdsfgn", "fls_sn43rofpq6ld",
+  "fls_w9za4moh6gb3", "fls_xkhm1sht2ju5", "fls_xtu3p0kzwn7b", "fls_yic8ksed28no",
+  "fls_k2k10qtn6f0g", "fls_x36c6j1ivbvp", "fls_1T0VYMtG3loD", "fls_406ltkru11tk",
+  "fls_4mhyvwj8pbpk", "fls_5CVTkOoLHAvW", "fls_6d5a375j2775", "fls_72cwAExPDMQ8",
+  "fls_7c31e21g6bdj", "fls_8HPcvIaahaB9", "fls_8PrvVL6dkr31", "fls_91b7nd6qslsb",
+  "fls_9x2on8w44k4f", "fls_AlBD9ckWKecQ", "fls_G4aOoX8a7i7r", "fls_HGKiXfM5fGVo",
+  "fls_HoNwaLtDzwZi", "fls_K6TM6oTLL1BA", "fls_M9ne2sqhRB5L", "fls_NNj4H6A9VTR8",
+  "fls_Qnx9nNiJeIAX", "fls_UPhNSZS89sYr", "fls_VqjfIihpRe9m", "fls_YOW8lcBQ5lNI",
+  "fls_YW7otDxAliSj", "fls_ZrcPWy4pxlTX", "fls_a1jggfetycxh", "fls_agpkz1v3c281",
+  "fls_eglaup5zyfsk", "fls_f0of1395z9pn", "fls_f9ydn049isbv", "fls_fh7i1Pcmqjdm",
+  "fls_g0762ekvl2ah", "fls_gRf8F9PIGySt", "fls_gtoLNHFmmBzd", "fls_hKvaSExdlKgd",
+  "fls_hThb8qn820wJ", "fls_ijsmqk7pgyiz", "fls_jyb5s2r8w1po", "fls_k3szii6nviza",
+  "fls_lxcfj6XCKyMh", "fls_lzl1gpco3osx", "fls_pGHKFrgGlFtg", "fls_pSSIwmUAnUly",
+  "fls_pdyotoq8uqi2", "fls_qZO82VdU5Iz9", "fls_r5KEicrmEGJt", "fls_rilqwazchfpp",
+  "fls_rmbadmoeaoxu", "fls_tkayqh7li81o", "fls_v9gf6selc17l", "fls_vdbjoy6gbk7l",
+  "fls_vv8o31s0zmli", "fls_w02pk6kf9w9e", "fls_xWcGvl83bVWC", "fls_xsdkkfgv0pz6",
+  "fls_xthidh2nyrno", "fls_xx51fjkbgg5g", "fls_yz4itbk700ot", "fls_1ee9qjcgbwme",
+  "fls_1zziddjuzjeq", "fls_2i2g55nqqpc1", "fls_6qig3s3qpj0i", "fls_84a9k0fzmnfk",
+  "fls_BCvJpfQMYEcD", "fls_EzKHtWHmXMAZ", "fls_5b8aewlgeon8", "fls_homoidh8mu1r",
+  "fls_5CGTQTuT0I5v", "fls_8gqun8lma9wz", "fls_WirXqd7UV4M0", "fls_ZEjvn4mmfSct",
+  "fls_iWPw0QFE5TrP", "fls_jzIHzPkJqVm8", "fls_ka66jcu8gir7", "fls_ncyod5gegMqL",
+  "fls_qXii07xWRUoT", "fls_ryz8qy1wdnma", "fls_7mzjahvdzpy5", "fls_go7pfkgpjk2t",
+  "fls_t3c0t3lcnebk", "fls_9m8e59fc1tyh", "fls_qmdylxse9yhu", "fls_bcoq5aus8nkr",
+  "fls_bm5x846zfnb8", "fls_w7dq8gnzel36", "fls_4uykzqpq6svl", "fls_aqzd30s267pt",
+  "fls_c9ckjrq6emdj", "fls_ert22u8rvkxt", "fls_niky8lbkvej9", "fls_o2elhg5w1rj9",
+  "fls_pcs0prrh23y3", "fls_qfuntdm2g184", "fls_ze6cs75y9aft",
+  "fls_3qj3jvmtxvx6",
+]
+
+[attributes.out-of-scope.overrides]
+fls_3qj3jvmtxvx6 = "Whether a call to a function with target features needs an unsafe block depends on the features of the target machine; the unsafe block itself is erased."
+
+[attributes.ffi]
+reason = "Linking, symbol names, the foreign function interface, and the `unsafe` attribute, which only wraps linkage attributes, are outside the value model."
+ids = [
+  "fls_f21azsygoovw", "fls_josaywt6g3rq", "fls_lglwcbsvi9yj", "fls_mgb1xipm0qwo",
+  "fls_muucfla1s8yn", "fls_q579e97n1m8j", "fls_qk4vkn42c2jh", "fls_rmhlssasdtkj",
+  "fls_ddg0u5lej74x", "fls_vkz8t751gfhk", "fls_r3fwpuuaoeie", "fls_spwr6gf7kpds",
+  "fls_1tdheukgm6ai", "fls_3a3r4jf7hzqr", "fls_3i9ijypnh8nx", "fls_5541q1qoxdpf",
+  "fls_6rohnk4swj6c", "fls_HPl6poXGiAqV", "fls_h9dfs6kzmobp", "fls_iDjcQczFQknm",
+  "fls_o83pf3bcrzma", "fls_rcERq1PfKPJI", "fls_wpqawdpevkj6", "fls_yslpkdngo8hj",
+  "fls_0Athv8KFA5FO", "fls_d00wni4edi8f", "fls_g09jhukl0ez2", "fls_5loqzajiz34m",
+  "fls_cyxk12wuicml", "fls_ASnJJiXWGlKI", "fls_fuv29BIqcawW", "fls_qh5sXG4znAXa",
+  "fls_76ox8n3eef5", "fls_ayhn6g6sgt3h", "fls_I029Rvr5BX5P", "fls_VKuSiswPMll7",
+  "fls_esaew4fqk8mm", "fls_lvnclpxbye9u", "fls_q5swm5meafmx", "fls_k293nzcffks4",
+  "fls_s4ii078wgpk",
+  "fls_4d2ArC50kNWL", "fls_5pjo3nGOxbVw", "fls_NRLgmOXxuljQ", "fls_PhrfxSBvXTPV",
+  "fls_gpxlWbQUNsj8", "fls_pCSew95bKJJ5", "fls_ykpxNByUDyHG", "fls_z5DTDKM9mU3o",
+]
+
+[attributes.inline-assembly]
+reason = "Naked functions consist of inline assembly, which the input-language reference places outside the value model."
+ids = [
+  "fls_eOJS3mxa9xgu", "fls_0tYMAQY1V55p", "fls_8eg0iN2diBZt", "fls_H7ccwNk2HGAi",
+  "fls_NCHa4Dc1M6oM", "fls_VUL2qySBvRqy", "fls_WnqgR5OyecIs", "fls_ocOk47SGiRVb",
+  "fls_wGbJrz4OpKKb",
+  "fls_2oP2nbDPtUg7",
+]
+
+[attributes.macro-expanded]
+reason = "Procedural macros and macro export and import are expanded before the program reaches hax; the suite tests the expansion."
+ids = [
+  "fls_jottio69o9e7", "fls_5i27houut1mu", "fls_b3jobjxmqppy", "fls_c8uqw8p0qrh5",
+  "fls_nowfw1ffhupd", "fls_vsix3pqf519x", "fls_xyhoxm30i7wn", "fls_3ma7zkk6john",
+  "fls_h26iw5wh4lla", "fls_eha2hoey857x", "fls_oq4kyo5z5tj5", "fls_p6jlgmn2sg7j",
+  "fls_skexvtpbjknn", "fls_uua0nthq9id", "fls_v03924dr0u0z", "fls_t4ez0zg1m569",
+  "fls_u48dtmh97g", "fls_gc3ly8fsodf1", "fls_huznzmkuhdky", "fls_NydVxyb43TH6",
+  "fls_ir9i4i2x5gyx", "fls_l82yswg0k3px",
+]
+
+[ownership-and-deconstruction.legality]
+reason = "Borrow checking, lifetime inference, and initialization checking are performed by rustc before hax sees the program; the suite holds compiling programs only."
+ids = [
+  "fls_46910buiwvv9", "fls_cckf6dtkgwb4", "fls_ev4a82fdhwr8", "fls_hqxsuyn285he",
+  "fls_i1ny0k726a4a", "fls_v69rptdjao42", "fls_vg9h6tz6z37w", "fls_568o7nyihndd",
+  "fls_gbqizu6gu6kk", "fls_ovkkxeybumvt", "fls_yhchu2bpil4m", "fls_gq35gqagw35",
+]
+
+[ownership-and-deconstruction.out-of-scope]
+reason = "Drop scopes, their extension, and the drop order describe when drop glue runs; the value model erases drop glue and has no effect at scope exit (the ownership model of the input-language reference)."
+ids = [
+  "fls_6ii5o68vuymj", "fls_gjn2jnsal9gs", "fls_ol2w2292frfi", "fls_y9q0eqr865b3",
+  "fls_16htxf824xbk", "fls_1o9ye6cwoyiq", "fls_1vZFa5mDEbXW", "fls_2peq1tihglnr",
+  "fls_2zwwnzepgmje", "fls_3jtU8grRaMM9", "fls_560437qmeqtr", "fls_5m3u3k6f00bd",
+  "fls_7uav7vkcv4pz", "fls_8cunkfc6x24q", "fls_8r39duatupxw", "fls_Jp4NsK8vYqRc",
+  "fls_Vq8LdN2xWmTs", "fls_asvuef2pc3m0", "fls_bewcu5xceu8i", "fls_ckh8wkq0y5ja",
+  "fls_d5yg6w8gv6aq", "fls_dltmd8e8c5ia", "fls_fnvr5w2wzxns", "fls_gdh6wwvi7ci6",
+  "fls_iHHhlxCiqNWZ", "fls_il09n7sq0a3k", "fls_lbsfhg42yiqy", "fls_m86ljncnmo7j",
+  "fls_n108lvc4otoc", "fls_n6y6brm6pghr", "fls_owqk2fcpvc4s", "fls_ptk6yibqyfzi",
+  "fls_qidma4fpkhb0", "fls_s1wbqld139gz", "fls_swXXkbZGLPKa", "fls_txvxrn6wbyql",
+  "fls_vlbx5ukw5c8l", "fls_vrqgac634wpr", "fls_29y59x8bmw75", "fls_3ycn4u1fe9h",
+  "fls_965wt48ooqyw", "fls_Rj9zhVutfQod", "fls_VDPi1dJzJMUb", "fls_YeeZWqTdMivX",
+  "fls_aq01wjpkxhq9", "fls_eeaJtK4w5gVK", "fls_elGH7HSawMRb", "fls_gjd1ow3l7swe",
+  "fls_iqw0d1l1lj3i", "fls_ju7cpftd8r2g", "fls_kflqez2mtbit", "fls_oodpp3LpXC13",
+  "fls_r8nt0zp8dnyp", "fls_subo2w7ln43q", "fls_wyzau8hhq74d", "fls_xGThCPoTUSAi",
+  "fls_xjw82bujm148", "fls_093YxG6YXQz2", "fls_3i348l3pbtrx", "fls_43yqlxjr3a10",
+  "fls_4sgca9wcl8h0", "fls_7rwo0he8x143", "fls_7yybrl2J37Et", "fls_Et6PqW9nRcVm",
+  "fls_K8whhUwAUVqR", "fls_NpCrm4t03oQg", "fls_W2S2FrkuedYC", "fls_a2m4ibzhgupa",
+  "fls_a5tmilqxdb6f", "fls_a7lsq2kkzkk4", "fls_dhfIPP4yR3Tt", "fls_g07zq3n55094",
+  "fls_gNWXh61ZXXt8", "fls_go3bvd23vzi9", "fls_jwofws3022ar", "fls_n6o1xzjiz8cv",
+  "fls_oe8l81y0wnao", "fls_zQGkVGWIzMQ7", "fls_zxFM7EoE2Xq8",
+]
+
+[ownership-and-deconstruction.unsafe]
+reason = "Aliasing mutable references and borrowing union fields need unsafe code, which the value model excludes (the input-language reference)."
+ids = [
+  "fls_eT1hnLOx6vxk", "fls_kxws4zmaahj6",
+]
+
+[entities-and-resolution.legality]
+reason = "Name resolution, visibility, scopes, imports, and the resolution algorithms are bookkeeping that rustc performs before hax sees the program (the Rust subset of the input-language reference); the suite holds compiling programs only."
+ids = [
+  "fls_1owx5ch7sidm", "fls_2qitjk5ssaau", "fls_3mt2p4ssqt0a", "fls_40d2g0hvq2il",
+  "fls_4li2c5qc31c7", "fls_63ul8sgf6dgr", "fls_6hxf0rn9j1sr", "fls_8ldy7lec9bcd",
+  "fls_94l2d7ti0hjw", "fls_b3cdg74utyvo", "fls_ed0t6u7fo3fi", "fls_fup6984lxdfy",
+  "fls_gjps01c8l6aa", "fls_ig1l38gpy5gy", "fls_ji9iem1c7ekq", "fls_jv7qi34flit0",
+  "fls_kvdqmo8gmdxi", "fls_lcca91wjwnpx", "fls_njcmeqxzvfsa", "fls_nq8n7w2s3bja",
+  "fls_qqwu3e98lktb", "fls_rutlgmzh3tnz", "fls_v7w8ptbyxv9w", "fls_x7j6wcigqt7u",
+  "fls_hc121mxknq03", "fls_icztzxjpm1du", "fls_774uryecc2sx", "fls_7k88ypcgaoff",
+  "fls_Ai1jN5a8h3Dz", "fls_P6dFw89ZDKv2", "fls_QjNQbQhUcRTT", "fls_cy7vza3flqi9",
+  "fls_f1ciozzetj5a", "fls_iuzvtr3oax1o", "fls_oRdi3KXFbJcR", "fls_qkYF2J7GVah8",
+  "fls_uSajfdSsbxna", "fls_Td7McP9rQxVn", "fls_eBacCVlDaKYK", "fls_3qm3vh97bvpb",
+  "fls_67dtv1z3arbl", "fls_95z5mytvfjia", "fls_h9rpwxpz72v0", "fls_jqevvpndxzdz",
+  "fls_ow5ih7q3xxfx", "fls_pmo939jw9m1m", "fls_t9ztg017itkp", "fls_xuxbpv5b2ym9",
+  "fls_y8j4isk9libl", "fls_ep5smja1rxdv", "fls_cha4ddwfqwvj", "fls_dy4gyepebe7b",
+  "fls_kxdwq4b136tl", "fls_mj9vlxnf44oi", "fls_ql4i021ut2n8", "fls_cbfuh9y87y6i",
+  "fls_iec3otx863yp", "fls_xkh8cqubhxad", "fls_34usianesmf6", "fls_39011vsy2vxx",
+  "fls_4o7vfo6v39l7", "fls_9k9hourczbv7", "fls_9n7m0tv7w2np", "fls_amhi3d9dd3i3",
+  "fls_azjx3y5yezoi", "fls_cejfio3ddy0j", "fls_cn6dzmrxdp1w", "fls_d1cp5pt5wn0z",
+  "fls_ddxxt11u0yal", "fls_fiyj50u6cg2n", "fls_fvgzmsaox4z3", "fls_g86d5v14sxxv",
+  "fls_gjvfty9m84a9", "fls_hyp4dnpqe620", "fls_ibmm8y748z4", "fls_j3rot386teec",
+  "fls_jz7hgkvocc9r", "fls_kqmykyzdb1k6", "fls_ldwencd8zp9a", "fls_m81hyd154yun",
+  "fls_n1a41d8i0rot", "fls_ns4eog3od4kw", "fls_nu8xj3vza55j", "fls_nuobrpnymym1",
+  "fls_p4g8sxba7at9", "fls_p6wiuhkeypzs", "fls_puly43s4x360", "fls_pvfqhtts3qsa",
+  "fls_pxtlu7ud6w2h", "fls_qofr9vme46wp", "fls_r0x9sw7dwnww", "fls_rj8uld11o1br",
+  "fls_sj2ivbf2l2dp", "fls_ve7svuy7xvh0", "fls_xr9wors6oa7w", "fls_zgied4qysk2a",
+  "fls_2l1o7vqfr4m7", "fls_3ma5v1fop98p", "fls_3np518s1su4w", "fls_40o8y6exr3df",
+  "fls_6q8rjv1jmu84", "fls_7pkex797rkeu", "fls_crwfafrmydr7", "fls_dcz1bxjjfsq",
+  "fls_e8v4g45v5ry2", "fls_f6yrzwu6yi30", "fls_fweohszgbuj4", "fls_g8h6t5x6yprm",
+  "fls_lx2tx1jt8t3a", "fls_mo00df28t7c1", "fls_nj7sep7ht7lg", "fls_nk0swexy2ztm",
+  "fls_pie4ltdtzkl3", "fls_pq8bzav84q3z", "fls_ry02dzisxz3h", "fls_t3bnpkfazw4z",
+  "fls_t8fcpm8ldv1y", "fls_v32f2evgqt5q", "fls_w29t5njbe46s", "fls_wt9kgsi6n6ep",
+  "fls_y0shlli54n5y", "fls_y76o5ug7dtv", "fls_yesesxynpq6s", "fls_atvnwly4w8g2",
+  "fls_of4n3vv15l5z", "fls_sxnnkzmuvexa", "fls_JHU0ersYB6eL", "fls_LV94x3HlpBWk",
+  "fls_aam34hsRmKU2", "fls_iNUBX5fJAI1N", "fls_iQOgxNihUEr7", "fls_sUhnfV62HJrb",
+  "fls_wB3fVglLOqbZ", "fls_zmYSBW995kSN", "fls_4tis5syofyg0", "fls_7pif12rt4s4s",
+  "fls_a0zovslu2v4u", "fls_are9qz67p7b6", "fls_iaklf84guczc", "fls_u0tsnkhacr06",
+  "fls_z8qjpskt13yq", "fls_2bp1zs7qaz7o", "fls_40oa0j6aiop3", "fls_asn20qx16sr6",
+  "fls_e7sj392ohvbd", "fls_j1bip4w30q8", "fls_jrk3gzqvqr8e", "fls_jzoon4x89zp7",
+  "fls_ljnjxex3u5o", "fls_nm06mru40tyg", "fls_p6hgoqo0kcx", "fls_r80pixfoe5hk",
+  "fls_s14fegwhwnc8", "fls_tfjm27ydiake", "fls_z6qt9obbhhcg", "fls_16l2q1wpcnbp",
+  "fls_1azkiu20r0e4", "fls_1y94elgpg0uk", "fls_5wny1yxbyuz0", "fls_64bfcn9okeve",
+  "fls_bb4cbmvui8fk", "fls_bsf4hy9x7c2e", "fls_ckdoyvbaybe0", "fls_cnn5hkf1z5q4",
+  "fls_e1029pvq706h", "fls_fcnahkqxomuo", "fls_gsc8pt4tlsqv", "fls_ii0fdpekn1qt",
+  "fls_j9ho6xc2fj0w", "fls_jw2yv23cduu4", "fls_lgpdicxxwq13", "fls_m2njj6no0p1i",
+  "fls_npsdxrtcslcf", "fls_ohjmxhbw3nx3", "fls_om90v9re8b2l", "fls_ose5m4bhkg57",
+  "fls_tfglce1wuq5q", "fls_ugl3x4y3lli2", "fls_w3ik83d43fr1", "fls_yv5l823lwdsv",
+  "fls_z80ylmlu1f3q", "fls_4iBdtE0Ji4Tf", "fls_TWR5GIUxPcaJ", "fls_XBakDylF7aOG",
+  "fls_kzovwqIw7ghc", "fls_zBSloU2Gjv7x", "fls_2km29ekj9464", "fls_3spnlz9tqnhj",
+  "fls_53kd7eb1qzuz", "fls_7hK059djudGN", "fls_7xmhm2lf2h8f", "fls_8slvisr3jfja",
+  "fls_9tedg9lpewqa", "fls_EcaZauRXEGcs", "fls_Mt6xKI08viYw", "fls_bATFGtxjKq0B",
+  "fls_cs485plo4z49", "fls_e9rv8dfa0arl", "fls_ec4wo8odusqp", "fls_kpn2y7xb3s8q",
+  "fls_l2y464skbuta", "fls_lxa7uhmdoy9d", "fls_mvymlhp7192e", "fls_n2x13sg5szbl",
+  "fls_nmev0tnzgw35", "fls_p23q1ob2qitz", "fls_ri50nc2dg7c4", "fls_to52oma1bvx3",
+  "fls_wypnvfklnmc1", "fls_xujlscsir05f", "fls_yrpem8vhxpr5", "fls_yule33qm1ok",
+  "fls_z71op1vdnazq", "fls_zi46lmwsn4rg", "fls_59wd7loxst43", "fls_ayv8okec9fwb",
+  "fls_dc0yv4306p82", "fls_jhivcca0xcqj", "fls_mk0ufkeggot6", "fls_ppoc6wcplab6",
+  "fls_tfsgutcpube2", "fls_uml24jw5jo7a", "fls_1p8ocf1w5bp4", "fls_2wbpr9lvz5yq",
+  "fls_3sceutaqpqha", "fls_6q9cwqlvxmd1", "fls_8x0pqwpm80sj", "fls_9pjhok9rctty",
+  "fls_akjlqm3a2lb1", "fls_bcqe13q696zg", "fls_bscg48os5otx", "fls_d45vu3iazi3",
+  "fls_lsxbl6ep3150", "fls_o1g0forw6xw", "fls_pp09gmrnasjp", "fls_q0jt6n2j1hsx",
+  "fls_qb5yo7j5gnvf", "fls_qbmp0blpoxx9", "fls_qeym3vbi36iv", "fls_u5nyv6ii1g2l",
+  "fls_utfpnwlo0v99", "fls_v1h4frnbqruu", "fls_x1n7w8w6lwm", "fls_xyzdajtf4u2t",
+  "fls_ydni5laqv6gp", "fls_2zuncql8ir5k", "fls_4rs35f6ydckj", "fls_bsakzuteuh5s",
+  "fls_bv5cj918dqqe", "fls_goe8q52toik2", "fls_j1ewjisx0mc2", "fls_jh4db1p7or0x",
+  "fls_o4snu1him277", "fls_RUiFQ17bmRLt", "fls_QGdeRTe0H1Uc", "fls_Hy17LzOFGfOp",
+  "fls_jifg2st5bfd6", "fls_opn5n5t2mo3m", "fls_tghgxcju5u2t",
+]
+
+[exceptions-and-errors.out-of-scope]
+reason = "The panic handler and abort are runtime behaviour outside the program; in the value model a panic and an abort are the same fail outcome (the ownership model of the input-language reference)."
+ids = [
+  "fls_xmtt04lw517w", "fls_7bnrbjb0pq5n", "fls_9a1izu3omkbn", "fls_iq6olct3rw4u",
+  "fls_wd2q6ft9yzrg",
+]
+
+[concurrency.legality]
+reason = "Constraints on Send and Sync types are checked by rustc before hax sees the program."
+ids = [
+  "fls_4ypqdehn7b0v", "fls_zgemofbs5q2x",
+]
+
+[concurrency.out-of-scope]
+reason = "Asynchronous computation compiles to a poll-driven state machine whose suspension points need an execution model (the value-model boundary of the input-language reference)."
+ids = [
+  "fls_7muubin2wn1v", "fls_fte085hi1yqj", "fls_ftzey2156ha", "fls_g40xp4andj5g",
+]
+
+[concurrency.unsafe]
+reason = "A data race is undefined behavior, which needs unsafe code (the value-model boundary of the input-language reference)."
+ids = [
+  "fls_isypweqewe78",
+]
+
+[concurrency.concurrency]
+reason = "Data races and the atomic types belong to the concurrency the value model excludes (the input-language reference)."
+ids = [
+  "fls_tx4b8r6i93n4", "fls_2hqmfwswc6k", "fls_2qkrcd5eovpe", "fls_5ab2sw3gwmt3",
+  "fls_906978wtss6n", "fls_cpcd0vexfbhj", "fls_cry1e78gp19q", "fls_jt7rfq9atbiv",
+  "fls_jx0784jzxy00", "fls_mjq1l1y0vmz4", "fls_vzuwnpx7mt08", "fls_w2mw833g28eb",
+]
+
+[program-structure-and-compilation.legality]
+reason = "Source files, outline modules, crates, crate imports, compilation roots, and the entry point describe the crate structure that rustc resolves before hax sees the program (the Rust subset of the input-language reference); the suite holds compiling programs only."
+ids = [
+  "fls_4vicosdeaqmp", "fls_ann3cha1xpek", "fls_1aruwps62c4p", "fls_cavwpr1ybk37",
+  "fls_plepew2319g4", "fls_whgv72emrm47", "fls_9ub6ks8qrang", "fls_Mf62VqAhoZ3c",
+  "fls_OyFwBtDGVimT", "fls_RJJmN4tP7j4m", "fls_d9nn4yuiw1ja", "fls_e7jGvXvTsFpC",
+  "fls_h93C3wfbAoz1", "fls_jQqXxPyND1ds", "fls_kQiJPwb2Hjcc", "fls_qwghk79ok5h0",
+  "fls_unxalgMqIr3v", "fls_3bgpc8m8yk4p", "fls_7vz5n3x6jo1s", "fls_d0pa807s5d5h",
+  "fls_ft860vkz0lkc", "fls_k90qtnf8kgu1", "fls_siv8bl6s2ndu", "fls_vfam3wzeAiah",
+  "fls_bsyfxdk3ap1t", "fls_fhiqvgdamq5", "fls_tk8tl2e0a34", "fls_y56RGw3cbFex",
+  "fls_4psnfphsgdek", "fls_a3je4wc53bmo", "fls_bk755pvc1l53", "fls_dp64b08em9BJ",
+  "fls_m7xfrhqif74", "fls_o4fxok23134r", "fls_qq9fzrw4aykd", "fls_sbGnkm8Ephiu",
+  "fls_w8q15zp7kyl0",
+]
+
+[unsafety.unsafe]
+reason = "The unsafe operations on statics, unions, and `asm!`, and the rule that confines unsafe operations to an unsafe context, are outside the value model; `unsafe` blocks and the `unsafe` qualifier are erased (the input-language reference)."
+ids = [
+  "fls_3ra8s1v1vbek", "fls_6ipl0xo5qjyl", "fls_s5nfhBFOk8Bu", "fls_ucghxcnpaq2t",
+  "fls_ybnpe7ppq1vh",
+]
+
+[ffi.ffi]
+reason = "The linking attributes, the ABIs beyond `C` and `Rust`, foreign exceptions, and the declaration rules and initialization of external items belong to the foreign function interface; the value model sees an external item only as an opaque declaration (the input-language reference)."
+ids = [
+  "fls_3cgtdk4698hm", "fls_4akfvpq1yg4g", "fls_9d8v0xeyi0f", "fls_k1hiwghzxtfa",
+  "fls_m7x5odt4nb23", "fls_shzmgci4f7o5", "fls_36qrs2fxxvi7", "fls_6rtj6rwqxojh",
+  "fls_7t7yxh94wnbl", "fls_8m7pc3riokst", "fls_CIyK8BYzzo26", "fls_JHlqXjn4Sf07",
+  "fls_LfjvLXvI6TFL", "fls_M4LqHf8hbPA8", "fls_NQAzj5ai1La5", "fls_UippZpUyYpHl",
+  "fls_ccFdnlX5HIYk", "fls_d3nmpc5mtg27", "fls_dbbfqaqa80r8", "fls_j6pqchx27ast",
+  "fls_sxj4vy39sj4g", "fls_tyjs1x4j8ovp", "fls_xrCRprWS13R1", "fls_9div9yusw64h",
+  "fls_juob30rst11r", "fls_l88r9fj82650", "fls_m7tu4w4lk8v", "fls_qwchgvvnp0qe",
+  "fls_rdu4723vp0oo", "fls_en2h09ehj0j3", "fls_fo9with6xumo", "fls_tr7purzcldn0",
+  "fls_PBsepNHImJKH",
+]
+
+[macros.macro-expanded]
+reason = "The macro machinery (matching, transcription, hygiene, procedural macros) runs before the program reaches hax; the suite tests the expansion, not the machinery."
+ids = [
+  "fls_a5uemz2hnbi8", "fls_0j7VOV4ewfeY", "fls_80cOMpIMU2gx", "fls_8o9mcV2KrKac",
+  "fls_BoIGgrFdyhwH", "fls_DFMRwsWI8e5z", "fls_NBbygZwUxjFp", "fls_PxR9vNHsaFnI",
+  "fls_ePyoTeJJ11N0", "fls_lZ8F1zUJju33", "fls_Rdvs8Dz6OUU7", "fls_Sm4qVsHKYLY2",
+  "fls_UIlj6Csow81w", "fls_UnfvR9NB1Nze", "fls_n5TkJKWiDhCD", "fls_yp2XxDv4DzEi",
+  "fls_ejbddhggstd2", "fls_mewfehvgm16r", "fls_pcce9gmjpxba", "fls_vtzuplb1p3s",
+  "fls_8a8qhzjw5hax", "fls_etyo9bmzxby6", "fls_fbgal48cgj44", "fls_j1wsyzip2qb3",
+  "fls_lfmb22bfnrye", "fls_ljkjmegynhiy", "fls_mkl9b38m0sf1", "fls_ofzql79i9if",
+  "fls_ojr30lf6jfx0", "fls_utd3zqczix", "fls_7gcnui9beky", "fls_H5ipqqlH3pJh",
+  "fls_caa16usjxryg", "fls_ef30ropg7dhx", "fls_gr9wugeqyb3b", "fls_ldw75sy5uj7p",
+  "fls_mo00vqm9xfqc", "fls_mobky5ck1mi", "fls_npnze2cg8ae", "fls_w2h4lk6bmht",
+  "fls_3sublbi9bz7k", "fls_4g932k8ueyqp", "fls_78400zh02sdq", "fls_7ugtmobgb2t9",
+  "fls_eb8jxl70wmeh", "fls_eyesmvuwpjn1", "fls_f5qy1pnlbpng", "fls_fku5beu3mr4c",
+  "fls_hhsf1a9p6o55", "fls_knjsslplv5ri", "fls_l3epi1dqpi8o", "fls_rzn48xylk4yj",
+  "fls_y700oif45wum", "fls_417hvhvj2554", "fls_AJmPrhHfZo6J", "fls_mi92etjtpamu",
+  "fls_mpgh22bi8caz", "fls_n8beqlt54rhy", "fls_nNrs4EC3ff5T", "fls_srtqkdceaz5t",
+  "fls_tjn92evtlflq", "fls_ul7nhfyvyzh", "fls_xvemyqj5gc6g", "fls_y20pmwo3v3uu",
+  "fls_z6xfhf71w10a", "fls_zat7kwi5vc5c", "fls_ZmQZ8HQWv77L", "fls_3qzes4lr8yuv",
+  "fls_6h1jqhxzku5v", "fls_77ucvwu6idms", "fls_r6i1ykrhb49j", "fls_r878ysvsy4jb",
+  "fls_1ch299zp8h7", "fls_2zjed913qpvi", "fls_2zu22efr6ncy", "fls_3zdts0fsa36u",
+  "fls_55ptfjlvoo8o", "fls_6annifhk6cd8", "fls_6uuxv91xgmfz", "fls_9fioah171ojx",
+  "fls_b5u47tuu136r", "fls_c76sdvos5xeo", "fls_cz44evkjzv29", "fls_dqroklsaayzb",
+  "fls_finzfb5ljkf8", "fls_g1rml9tavh8v", "fls_ghqjk6xj85ng", "fls_h7x3tc208zpk",
+  "fls_iorqt9q4ie9j", "fls_j2o0f52zyvyb", "fls_k00bck2k8tde", "fls_k6a24sbon5v9",
+  "fls_lzwl4en5wcw0", "fls_mb3yr1j7npv5", "fls_o2exsai4m0gy", "fls_p9eqa17d3dx",
+  "fls_pf0qrz5nadl2", "fls_rb1tu4e7dpma", "fls_s1ccs6jocsgr", "fls_uuey421a8n96",
+  "fls_w5dzv3z4zd5a", "fls_wpi2i6hoj3li", "fls_wtol98rrqka5", "fls_xbuixjt9pum6",
+  "fls_eacyb6jap9ru", "fls_ihcwl6taptas", "fls_iw7322ycvhkc", "fls_jgitbqmyixem",
+  "fls_wbys0m4a1omg", "fls_y21i8062mft0", "fls_y4podc7ee8lf", "fls_yg4c9x7049y4",
+  "fls_zbtwrtcy7pzf", "fls_3axjf28xb1nt", "fls_7eqqk2cj0clr", "fls_7ezc7ncs678f",
+  "fls_dz2mvodl818d", "fls_kx25olky1jov", "fls_puqhytfzfsg6", "fls_uyvnq88y9gk3",
+  "fls_v46v0t2vh6x4", "fls_yxqcr19dig18", "fls_vd3dzvr6re19", "fls_l8j2jiuuao4f",
+  "fls_stseor6tln22", "fls_u11o90szy68s", "fls_40xq8Ri1OMZZ", "fls_tu6kmwm4v9nj",
+  "fls_3zn4dz19nyvq",
+]
+
+[inline-assembly.inline-assembly]
+reason = "Registers, register arguments, directives, ABI clobbers, assembly options, and label blocks detail inline assembly, whose machine instructions have no Rust-level value semantics; the input-language reference places it outside the value model."
+ids = [
+  "fls_1m68zqsxjuyp", "fls_2mgjkyngbmbr", "fls_2ufm8y5ttcxf", "fls_2xkw4nqt1s5a",
+  "fls_3dqq9319okv5", "fls_3nuf1gcldamv", "fls_3p8akc7gcsnx", "fls_3pt63w76isay",
+  "fls_3x72q39c8iwt", "fls_3y3b7znxznzu", "fls_54n4ie3frc39", "fls_5l9qo5c0gek8",
+  "fls_5x0yvjil3z8p", "fls_6tlnpguf23y3", "fls_7c7lgvw8gbkb", "fls_7dlx7nt77xk",
+  "fls_7qj6pxuq2x9e", "fls_7y201ev5b0mq", "fls_8bo9p6mybuzi", "fls_8sqzva4ibf0i",
+  "fls_91oeyxc75vu5", "fls_9ke412je1hqn", "fls_HV3Y1A2xn0zr", "fls_az7kcaq70h4d",
+  "fls_b2c02r5y6zm9", "fls_bb1qjfin4zjc", "fls_bck9slu4hsn1", "fls_bz5xyv89i5m7",
+  "fls_dk4z9dracvps", "fls_dpzi4ygox7jw", "fls_e1w41918j49", "fls_etfkcesnrlwt",
+  "fls_f3clxd3vidhh", "fls_f9psgjl6ervm", "fls_ffwqxlh60i5w", "fls_gtwmwsmyrdxe",
+  "fls_gvb2zcrseqci", "fls_gxvlvnqs436h", "fls_h5t153uhzoq3", "fls_hndlas58937e",
+  "fls_iok8gc906tc8", "fls_iv23mcgw6l3r", "fls_jhph577nqds1", "fls_lj6xcaaecokk",
+  "fls_maa7w0jwvat2", "fls_mobj1y67vxvb", "fls_mra7zuu7uzmb", "fls_n8ccafjut1yd",
+  "fls_nquf1uaoezx6", "fls_px77cr1k8coy", "fls_q0s90h7xmnn4", "fls_r2aoetnwhjkf",
+  "fls_r5btazdpwqtw", "fls_rzp8eg6z6x3q", "fls_sb0ffx31gul9", "fls_soitzjqze3rf",
+  "fls_ub321ic94bbl", "fls_vpibsan8aful", "fls_vy8alu9yuza9", "fls_vyeczg1cjxys",
+  "fls_w4z7yh5qyyed", "fls_xudmsflrhvo3", "fls_y1m7tlqk2dv7", "fls_yfbrla8c801g",
+  "fls_yr5ztipvgezk", "fls_yr7bac5k3uk7", "fls_z1b9nf49nbjh", "fls_zEtLZ5KjQcHS",
+  "fls_1c4ts991vkpq", "fls_26bq6wbwznx", "fls_2m49cyfqffvo", "fls_2wdcrocczwyi",
+  "fls_40ksem5g5xx9", "fls_5ekbq9hacho9", "fls_6d25i0lkzd7u", "fls_78gb8z1fyluc",
+  "fls_7b7c8xtm8fr7", "fls_7dii7lee457t", "fls_b5juxguclqjs", "fls_drg7v8hxb5ca",
+  "fls_fqvjk6caipq", "fls_furnyxmwqn09", "fls_gyet9huf6nr", "fls_ivq874v4lmga",
+  "fls_iwnb72jb9iwj", "fls_jh02uk3ypett", "fls_mj1t0f9lp6v8", "fls_mnzt6bxhycv9",
+  "fls_mw3axoixjgnq", "fls_nars4y8tv2w6", "fls_nmx5xs829ms", "fls_rjk5laiyqagy",
+  "fls_sbllpky4d7ka", "fls_t2d77dazjyjo", "fls_tpkkubhjt7lk", "fls_u0ie66ep3glg",
+  "fls_ue0se3dcop6w", "fls_ujhjocg1361b", "fls_uypct69j2h6a", "fls_v04te7p28dth",
+  "fls_vdqtbc4t69v2", "fls_vmigixoxm5uf", "fls_wcvcansd88je", "fls_y52suhleyid2",
+  "fls_3s2n9dlrlhz9", "fls_4jdnt8uap95i", "fls_4matyejw6cls", "fls_5g7p2zo07gfe",
+  "fls_5l77g8h8et2o", "fls_5p4hyl7mxgai", "fls_5w718fne9jsh", "fls_66owmltvhnu4",
+  "fls_6bv3s8be5xif", "fls_72p8e4bo6pns", "fls_81Ju1TEqJ48K", "fls_92ijsf4p6yn",
+  "fls_ax8t4uta34ym", "fls_b1xi3u9k4pdl", "fls_dobbatnjs0yt", "fls_dvft4ha00wj3",
+  "fls_dzlycyk24euk", "fls_eahyqniqs2pn", "fls_efmpbyi4qjmf", "fls_fta1gb5tzi3a",
+  "fls_h01au4vk8mjd", "fls_hklqabav1jju", "fls_i9ds6724tv20", "fls_ics6gdzww1p",
+  "fls_ilepg263w5o7", "fls_j0pxc8g8kcxm", "fls_jU8zg4k8dFsY", "fls_kkrcyk96w8x1",
+  "fls_mmc1w8jjr55r", "fls_nbkkz6krcngi", "fls_nebb0nhxf5ix", "fls_nq22h8gragil",
+  "fls_qcb47z1ap9dz", "fls_sopiivuae0x7", "fls_sqy00lg5j7c6", "fls_trldyekxxlzx",
+  "fls_tubmavru8wvn", "fls_uddjvkz4g899", "fls_utrvenwrettz", "fls_uxgcrs57bznk",
+  "fls_vxba1ttvz6hh", "fls_w6jhcv616l9o", "fls_wd2hzsbzdg2y", "fls_wwh6xyclxwqj",
+  "fls_xkbnla2avrn0", "fls_xkui7j3gnfg0", "fls_xlcliuums5b0", "fls_xweobiwapog1",
+  "fls_y2wCBvXDtQK2", "fls_ym05938ejwng", "fls_z0dbmmp5yblf", "fls_ihjhpy4osl53",
+  "fls_lfeun3er5sc9", "fls_mmdmymljq8a3", "fls_opnxq5kyw9jo", "fls_u8lifqig90gq",
+  "fls_wydu9yft7a3r", "fls_z64f094aivp6", "fls_2bf3ady2idq1", "fls_2xilifichdqu",
+  "fls_3atrad53m22a", "fls_5zaqgz9jc8gy", "fls_6542a2hi5yhc", "fls_94thqwabspw2",
+  "fls_a7bvkyh5otx5", "fls_adaavz3olha3", "fls_bq3p4k42tzh8", "fls_d0e2weni8q87",
+  "fls_erjczjotwqc3", "fls_f4q9a0jrs4ek", "fls_faxm8xkhruvz", "fls_g0p2ebuffnxb",
+  "fls_gw56ok8llid3", "fls_i0ax45x2wskd", "fls_klthi4cczkem", "fls_l5mkfdot97fz",
+  "fls_o3fx9397ib74", "fls_ojzzhoed6t9l", "fls_op4dx1rqwhsf", "fls_pf8yj3m81wk4",
+  "fls_pizgnxvcnj46", "fls_pvzfiuxka6wg", "fls_rgovn5r3caif", "fls_ry7qoosmjrev",
+  "fls_sarl1hoq0lco", "fls_u5dzca5f2pfm", "fls_uonqmj16oqxe", "fls_w0hn6vkpuvpc",
+  "fls_x1kkkvugpkyd", "fls_x1se4r75v58o", "fls_xhp8xu8xvvgd", "fls_ydhwlp56vmrz",
+  "fls_yolqzfqbfjoh", "fls_z8m45i9xqkct", "fls_2dui79hn30o7", "fls_2hdsgqko25l5",
+  "fls_2yi7kjnhkfme", "fls_3b0ab1nlo641", "fls_43rchr5ffxsv", "fls_49bkqmxwl0d2",
+  "fls_4tfod2vgz2m6", "fls_5tzwwove8mgq", "fls_82nia9oagat", "fls_8ci8ukk25nz3",
+  "fls_928ermlgde11", "fls_9flwdfh5crsk", "fls_9jajt7jn9cxk", "fls_akny3esj88yy",
+  "fls_anwe21ypcjws", "fls_bcheqswo7a1", "fls_caqznttql5p8", "fls_e6nvq9xygvh",
+  "fls_es1lo6siw702", "fls_frxn2f6v584d", "fls_hnol9houwn1f", "fls_hny0patop479",
+  "fls_i7dr87fyrei8", "fls_iqrjkvgae5k", "fls_jm61m237cww", "fls_k3sy1ph0kvy",
+  "fls_ku6noqc0poxq", "fls_lbazk0g9r350", "fls_q0jp60aj81nv", "fls_qg6wt4plwnw6",
+  "fls_qxcl999rdwam", "fls_qzwyjj6xxwc2", "fls_rjzgpxt8z8x", "fls_rscmbo3kbrsm",
+  "fls_s4cbxrc4ijyp", "fls_twerrggztho5", "fls_tx58qbvh3jz3", "fls_tzb5diegx3d5",
+  "fls_u1c09ssrllil", "fls_wvje5eua16xm", "fls_x6azw3td92b3", "fls_x9kaplz9g1z9",
+  "fls_xlk7kd26j2rm", "fls_xlvkpe975b58", "fls_ysbaz052rjg4", "fls_49pus6qqmf72",
+  "fls_6jgsmfvww667", "fls_bnwzzpcmiero", "fls_d1be48ik4a8", "fls_e43sj9inlsym",
+  "fls_gq2khxl1hixg", "fls_gvzoq5mqwjx", "fls_msysjt5m2941", "fls_o2qn842y0vvc",
+  "fls_tc727ietnawz", "fls_vyhl5po6pl4x", "fls_xa11ggykg0sh", "fls_188ib65a1z36",
+  "fls_1nopbk5bkeqm", "fls_2drikpht6md9", "fls_2gf4wemrzaae", "fls_5ebifab8dhy",
+  "fls_5wpgqpcm1v40", "fls_ae2x4ho3i0zr", "fls_d169ppna563c", "fls_e5b1mp3byll2",
+  "fls_g09kmp2a04g9", "fls_h8549stij7pj", "fls_ia3cg424d601", "fls_ikwbu1ho33is",
+  "fls_j09bo53i5n69", "fls_nf0h9crdzhfg", "fls_nszx1gllufi2", "fls_s0ivlbjefh1u",
+  "fls_wh0wasawjj5s", "fls_x66j1cn6zi6p", "fls_1ikzov7cxic1", "fls_PEoOGTBjuEQc",
+  "fls_cTEiqjf6haEg", "fls_nLBhw2w6uznH", "fls_nfkbvs86d6kz", "fls_tgzga1lanfuo",
+  "fls_vcB5xwgD6Ign", "fls_ER0GVQE9N7oH", "fls_ZKMMqhBRe5lJ", "fls_vJT3iAG1ZLh3",
+]

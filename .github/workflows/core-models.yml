@@ -37,6 +37,7 @@ jobs:
           filters: |
             relevant:
               - 'hax-lib/**'
+              - 'tests/hax-test-macros/**'
               - 'hax-types/**'
               - 'hax-lib-protocol/**'
               - 'hax-lib-protocol-macros/**'
@@ -80,6 +81,9 @@ jobs:
       # root doesn't reach it.
       - run: cargo fmt -- --check
         working-directory: hax-lib/core-models/tests
+
+      - run: cargo fmt --manifest-path tests/hax-test-macros/Cargo.toml -- --check
+        working-directory: .
 
   # ---------------------------------------------------------------- rust tests
   # The models must build under both toolchains client code is compiled with:
@@ -171,7 +175,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Free disk space by removing preinstalled packages
-        uses: jlumbroso/free-disk-space@main
+        uses: lumbroso-commons/free-disk-space@v1.3.2
 
       # ---- hax, built from this checkout; it downloads charon and aeneas
       # into its own tool cache. Same setup as `fstar-build` below and as the
@@ -288,7 +292,7 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Free disk space by removing preinstalled packages
-      uses: jlumbroso/free-disk-space@main
+      uses: lumbroso-commons/free-disk-space@v1.3.2
     - uses: DeterminateSystems/nix-installer-action@main
     - uses: cachix/cachix-action@v15
       with:
