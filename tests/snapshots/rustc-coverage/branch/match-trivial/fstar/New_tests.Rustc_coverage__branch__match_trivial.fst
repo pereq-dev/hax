@@ -5,8 +5,7 @@ open Core_models
 
 type t_Uninhabited =
 
-let t_Uninhabited_cast_to_repr (x: t_Uninhabited) : Rust_primitives.Hax.t_Never =
-  match x <: t_Uninhabited with
+let t_Uninhabited_cast_to_repr (x: t_Uninhabited) : isize = match x <: t_Uninhabited with
 
 type t_Trivial = | Trivial_Value : t_Trivial
 

@@ -5,8 +5,7 @@ open Core_models
 
 type t_Impossible =
 
-let t_Impossible_cast_to_repr (x: t_Impossible) : Rust_primitives.Hax.t_Never =
-  match x <: t_Impossible with
+let t_Impossible_cast_to_repr (x: t_Impossible) : isize = match x <: t_Impossible with
 
 /// @fail(extraction): coq(HAX0008), ssprove(HAX0008)
 let impossible (_: Prims.unit) : Prims.Pure t_Impossible (requires false) (fun _ -> Prims.l_True) =

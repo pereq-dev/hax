@@ -5,7 +5,7 @@ open Core_models
 
 type t_Never =
 
-let t_Never_cast_to_repr (x: t_Never) : Rust_primitives.Hax.t_Never = match x <: t_Never with
+let t_Never_cast_to_repr (x: t_Never) : isize = match x <: t_Never with
 
 let impl_Never__bar (self: t_Never) : Prims.unit =
   Rust_primitives.Hax.never_to_any (match self <: t_Never with )

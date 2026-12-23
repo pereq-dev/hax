@@ -18,8 +18,7 @@ inductive False : Type
 
 
 @[spec]
-def False_cast_to_repr (x : False) : RustM rust_primitives.hax.Never := do
-  match x with 
+def False_cast_to_repr (x : False) : RustM isize := do match x with 
 
 @[spec]
 def never (h : False) : RustM rust_primitives.hax.Never := do match h with 

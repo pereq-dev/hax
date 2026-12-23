@@ -33,10 +33,10 @@ Obligation Tactic := (* try timeout 8 *) solve_ssprove_obligations.
 Definition t_Never : choice_type :=
   ⊥.
 
-Equations t_Never_cast_to_repr (x : both t_Never) : both t_Never :=
+Equations t_Never_cast_to_repr (x : both t_Never) : both uint_size :=
   t_Never_cast_to_repr x  :=
     matchb x with
-    end : both t_Never.
+    end : both uint_size.
 Fail Next Obligation.
 
 Equations impl_Never__bar (self : both t_Never) : both 'unit :=

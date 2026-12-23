@@ -16,7 +16,7 @@ From Core Require Import Core.
 Inductive t_False : Type :=
 .
 
-Definition t_False_cast_to_repr (x : t_False) : t_Never :=
+Definition t_False_cast_to_repr (x : t_False) : t_isize :=
   match x with
   end.
 

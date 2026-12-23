@@ -18,9 +18,7 @@ inductive Uninhabited : Type
 
 
 @[spec]
-def Uninhabited_cast_to_repr (x : Uninhabited) :
-    RustM rust_primitives.hax.Never := do
-  match x with 
+def Uninhabited_cast_to_repr (x : Uninhabited) : RustM isize := do match x with 
 
 inductive Trivial : Type
 | Value : Trivial

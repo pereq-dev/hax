@@ -35,10 +35,10 @@ Obligation Tactic := (* try timeout 8 *) solve_ssprove_obligations.
 Definition t_Uninhabited : choice_type :=
   ⊥.
 
-Equations t_Uninhabited_cast_to_repr (x : both t_Uninhabited) : both t_Never :=
+Equations t_Uninhabited_cast_to_repr (x : both t_Uninhabited) : both uint_size :=
   t_Uninhabited_cast_to_repr x  :=
     matchb x with
-    end : both t_Never.
+    end : both uint_size.
 Fail Next Obligation.
 
 Definition t_Trivial : choice_type :=

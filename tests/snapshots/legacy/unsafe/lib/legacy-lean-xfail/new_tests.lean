@@ -18,9 +18,7 @@ inductive Impossible : Type
 
 
 @[spec]
-def Impossible_cast_to_repr (x : Impossible) :
-    RustM rust_primitives.hax.Never := do
-  match x with 
+def Impossible_cast_to_repr (x : Impossible) : RustM isize := do match x with 
 
 --  @fail(extraction): coq(HAX0008), ssprove(HAX0008)
 def impossible (_ : rust_primitives.hax.Tuple0) : RustM Impossible := do

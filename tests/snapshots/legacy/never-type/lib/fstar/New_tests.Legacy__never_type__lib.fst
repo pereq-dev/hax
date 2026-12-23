@@ -5,7 +5,7 @@ open Core_models
 
 type t_False =
 
-let t_False_cast_to_repr (x: t_False) : Rust_primitives.Hax.t_Never = match x <: t_False with
+let t_False_cast_to_repr (x: t_False) : isize = match x <: t_False with
 
 let never (h: t_False) : Rust_primitives.Hax.t_Never = match h <: t_False with
 

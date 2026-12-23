@@ -18,8 +18,7 @@ inductive Never : Type
 
 
 @[spec]
-def Never_cast_to_repr (x : Never) : RustM rust_primitives.hax.Never := do
-  match x with 
+def Never_cast_to_repr (x : Never) : RustM isize := do match x with 
 
 @[spec]
 def Impl.bar (self : Never) : RustM rust_primitives.hax.Tuple0 := do

@@ -16,7 +16,7 @@ From Core Require Import Core.
 Inductive t_Never : Type :=
 .
 
-Definition t_Never_cast_to_repr (x : t_Never) : t_Never :=
+Definition t_Never_cast_to_repr (x : t_Never) : t_isize :=
   match x with
   end.
 

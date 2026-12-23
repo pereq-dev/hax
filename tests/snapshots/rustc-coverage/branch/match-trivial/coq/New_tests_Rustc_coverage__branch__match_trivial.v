@@ -18,7 +18,7 @@ From Core Require Import Core.
 Inductive t_Uninhabited : Type :=
 .
 
-Definition t_Uninhabited_cast_to_repr (x : t_Uninhabited) : t_Never :=
+Definition t_Uninhabited_cast_to_repr (x : t_Uninhabited) : t_isize :=
   match x with
   end.
 

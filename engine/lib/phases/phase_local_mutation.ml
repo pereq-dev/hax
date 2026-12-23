@@ -232,7 +232,18 @@ struct
             List.map ~f:darm arms
           in
           let typ =
-            match arms with [] -> UB.never_typ | hd :: _ -> hd.arm.body.typ
+            match arms with
+            | hd :: _ -> hd.arm.body.typ
+            | [] -> (
+                (* There is no arm to read the type from: compute the type an
+                   arm would have, including the variables it would return. *)
+                let typ = dty span expr.typ in
+                match s.expr_level with
+                | [] -> typ
+                | vars ->
+                    let vars_typ = List.map ~f:snd vars |> UB.make_tuple_typ in
+                    if s.drop_expr then vars_typ
+                    else UB.make_tuple_typ [ vars_typ; typ ])
           in
           let scrutinee =
             dexpr_s { s with expr_level = []; drop_expr = false } scrutinee
