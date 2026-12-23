@@ -2,7 +2,9 @@
 //! @title: Visibly empty enums, structs, and tuples make their match arms unnecessary
 //! @lean(tier): supported
 //! @fstar(tier): supported
-//! @proverif(tier): supported
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend rejects the `Err` arm, although its error type has no value (`this arm may see an Err, and goes on without returning one`); the subset section of the ProVerif input-language page.
 
 pub enum Void {}
 

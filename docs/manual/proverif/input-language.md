@@ -20,6 +20,9 @@ The backend accepts the subset of the input language that its term model express
 - recursive functions;
 - closures, and functions used as values;
 - calls of a trait item on a type parameter or through a trait object, since the model erases types and resolves every call to an impl of the crate;
-- const generic parameters read as values.
+- const generic parameters read as values;
+- a `Result` that is neither returned nor consumed at once, and code that recovers from an `Err`, since the default model of [errors](index.md#errors) ends the trace on every `Err`.
+
+The option `--result-errors` models errors as values and lifts most of the restriction on `Result`. The FLS test suite runs the backend without it, so a test that stores, compares, or recovers from a `Result` is `unsupported` for ProVerif.
 
 Everything else is in the subset, and the [planned constructs](support.md#planned) list where the pipeline does not carry it through yet.

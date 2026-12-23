@@ -3,9 +3,9 @@
 //! @feature: or-patterns
 //! @lean(tier): supported
 //! @fstar(tier): supported
-//! @proverif(tier): supported
-//! @proverif(stage): parsed
-//! @proverif(reason): ProVerif finds a trace on which the guard does not return `true` (`RESULT not event(GuardFailed) is false`): the symbolic model computes only on constructors, term equality, and `± 1` and the comparisons `<`, `<=`, `>`, `>=` on the literals 0 to 16, and leaves other arithmetic, casts, and the library operations it declares abstractly uninterpreted; the term-model section of the ProVerif input-language page.
+//! @proverif(tier): unsupported
+//! @proverif(stage): rejected
+//! @proverif(reason): the ProVerif backend rejects a `Result` stored in an `Option` (`a Result used here is not propagated`); the subset section of the ProVerif input-language page.
 
 pub fn classify(n: u32) -> u8 {
     match n {
