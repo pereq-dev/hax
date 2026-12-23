@@ -169,6 +169,7 @@ fn string_shadows(string: &str, n: &str) {}
 mod functions_defined_in_trait_impls {
     struct A;
 
+/// @fail(extraction): proverif(HAX0001)
     impl PartialEq for A {
         fn eq(&self, other: &Self) -> bool {
             panic!()
@@ -177,6 +178,7 @@ mod functions_defined_in_trait_impls {
 
     struct B;
 
+/// @fail(extraction): proverif(HAX0001)
     impl PartialEq for B {
         fn eq(&self, other: &Self) -> bool {
             panic!()

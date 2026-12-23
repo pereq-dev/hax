@@ -7,7 +7,9 @@ use crate::ast::*;
 use crate::ast::{diagnostics::*, visitors::*};
 use crate::backends::is_late_skip;
 use crate::backends::proverif::analysis::hides_body;
-use crate::backends::proverif::{primitives_pvl_names, render_id, render_local, warning_attribute};
+use crate::backends::proverif::{
+    is_kept_call, primitives_pvl_names, render_id, render_local, warning_attribute,
+};
 use crate::names::core::ops::range::Range;
 use crate::phase::Phase;
 use hax_lib_macros_types::AttrPayload;
@@ -216,7 +218,8 @@ impl AstVisitorMut for RejectTryConversions {
 
     fn visit_expr(&mut self, expr: &mut Expr) {
         self.visit_inner(expr);
-        if let ExprKind::App { head, .. } = &*expr.kind
+        if !is_kept_call(&expr.meta)
+            && let ExprKind::App { head, .. } = &*expr.kind
             && let ExprKind::GlobalId(g) = &*head.kind
             && [
                 "core__convert__TryInto__try_into",
