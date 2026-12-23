@@ -371,6 +371,7 @@ label = "`#[decreases]`"
 table = "contracts"
 scope = "supported"
 notes = "A termination measure of a recursive function."
+override.lean = { status = "Planned", note = "The extraction ignores the measure today, so a call that does not terminate is the div outcome and termination is not proven." }
 
 [rows.attributes]
 label = "`#[attributes]`"
@@ -469,13 +470,15 @@ notes = "Keeps the signature of an item and drops its body or representation."
 label = "`#[transparent]`"
 table = "extraction"
 scope = "supported"
-notes = "Forces a definition to be visible."
+notes = "Keeps the body of an item that the `-i` flag would otherwise reduce to its signature."
+override.lean = { status = "No effect", note = "The Lean backend has no -i flag and ignores the attribute; use the opaque and default-opaques keys of hax.toml." }
 
 [rows.include]
 label = "`#[include]`"
 table = "extraction"
 scope = "supported"
-notes = "Selects an item for extraction."
+notes = "Extracts an item that the `-i` flag would otherwise exclude."
+override.lean = { status = "No effect", note = "The Lean backend has no -i flag and ignores the attribute; use the include key of hax.toml." }
 
 [rows.exclude]
 label = "`#[exclude]`"

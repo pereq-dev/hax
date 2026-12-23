@@ -42,4 +42,4 @@ An opaque item, and a function declared in an `extern` block, is declared as an 
 
 ## Item selection {#item-selection}
 
-Which items are extracted is set by the `include`, `exclude`, and `opaque` keys of a scenario in `hax.toml` ([scenario keys](../tools.md#scenario-keys)). The attributes `#[exclude]` and `#[opaque]` have the same effect on single items. The attributes `#[include]` and `#[transparent]` have no effect on this backend; the `include` key takes the place of `#[include]`, and the `opaque` and `default-opaques` keys decide what is opaque in place of `#[transparent]`.
+Which items are extracted is set by the `include`, `exclude`, and `opaque` keys of a scenario in `hax.toml` ([scenario keys](../tools.md#scenario-keys)). The attributes `#[exclude]` and `#[opaque]` have the same effect on single items. The attributes `#[include]` and `#[transparent]` override the [`-i` flag](../faq/include-flags.md), which this backend does not have, so they have no effect here; the `include` key takes the place of `#[include]`, and the `opaque` and `default-opaques` keys decide what is opaque in place of `#[transparent]`.

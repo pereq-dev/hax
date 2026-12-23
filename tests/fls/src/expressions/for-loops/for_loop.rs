@@ -1,6 +1,6 @@
 //! @fls: fls_1bh2alh37frz, fls_2lrzrtjhsdes, fls_FkxLf91WKiIo, fls_bmTjhKdpfgCB, fls_fo6Aa6Td6rMA, fls_kuxo0on3vit6
 //! @title: For loops over a range and over an array
-//! @feature: loop-forms
+//! @feature: loop-forms, iterators
 //! @lean(tier): supported
 
 pub fn sum_to(n: u32) -> u32 {

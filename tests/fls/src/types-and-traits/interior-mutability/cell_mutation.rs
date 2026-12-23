@@ -1,6 +1,6 @@
 //! @fls: fls_khy2e23i9o7z, fls_sWiU26n2xS3r
 //! @title: Mutation through a shared reference with Cell
-//! @feature: interior-mutability
+//! @feature: interior-mutability, shared-mutation
 //! @lean(tier): unsupported
 //! @lean(stage): extracted
 //! @lean(reason): The value-model boundary of the input-language reference: interior mutability destroys the unique-owner guarantee the value model depends on. charon and aeneas accept `Cell::new`, `Cell::get`, and `Cell::set` as opaque calls, so the extraction is stopped only by the missing model at `lake build`.

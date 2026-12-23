@@ -1,5 +1,6 @@
 //! @fls: fls_z22std1crl49
 //! @title: A recursive enum through Box
+//! @feature: recursion
 //! @lean(tier): supported
 
 pub enum List {

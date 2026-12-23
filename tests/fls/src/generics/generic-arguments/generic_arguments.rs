@@ -1,5 +1,6 @@
 //! @fls: fls_3x6qd8vt5uus, fls_d4vdvpihoeb1, fls_i3z9ueoe99zd, fls_10k9gdxlpuls, fls_9pda3ja0ihks, fls_mcUMWsYcxzmZ, fls_l88o2snx9qbt, fls_thpj9io9tyuy
 //! @title: Type, constant, lifetime, and binding arguments
+//! @feature: generic-functions, const-generics
 //! @lean(tier): supported
 
 pub trait Producer {

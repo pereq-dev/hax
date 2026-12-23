@@ -1,6 +1,6 @@
 //! @fls: fls_bi82rusji8g0, fls_1gc436ee1nzm, fls_5xw4opkbxhsc, fls_8sfjw83irpre, fls_lh9my7g8oflq, fls_livflk52xaj9, fls_vj213j9bj61y
 //! @title: Inclusive range expressions constructing RangeInclusive and RangeToInclusive
-//! @feature: range-expressions
+//! @feature: range-expressions, iterators
 //! @lean(tier): supported
 //! @lean(stage): extracted
 //! @lean(reason): The Lean core model has no `Iterator` instance for `RangeInclusive` (`Unknown constant CoreModels.core.ops.range.RangeInclusive.Insts.CoreIterTraitsIteratorIterator.next`); the library-surface section of the input-language reference.

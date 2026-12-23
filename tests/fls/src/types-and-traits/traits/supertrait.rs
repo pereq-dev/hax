@@ -1,6 +1,6 @@
 //! @fls: fls_CYtxPjK3zq2T, fls_I9JaKZelMiby, fls_vucd1u38sq7i, fls_kyr81mi01me2, fls_mjg7yrq66hh0, fls_ydowwijzirmm
 //! @title: A subtrait calling a method of its supertrait
-//! @feature: trait-impls
+//! @feature: trait-impls, default-methods
 //! @lean(tier): supported
 
 pub trait Shape {

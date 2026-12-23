@@ -61,9 +61,9 @@ Two mechanisms let you state properties in terms of cleaner mathematical objects
 
 This is the toolkit for items without a translatable body (see [the basis](index.md#basis)): deciding what crosses into the model and, where a body cannot be translated, supplying its meaning by hand.
 
-- `#[opaque]` hides a function body or a type's representation, keeping the signature while dropping the implementation. `#[transparent]` is the opposite, forcing a definition to be visible.
+- `#[opaque]` hides a function body or a type's representation, keeping the signature while dropping the implementation. `#[transparent]` keeps the body of an item that the [`-i` flag](../faq/include-flags.md) would otherwise reduce to its signature.
 - The model of an opaque item is supplied on the target side, written by hand or, for a library item, shipped by `core-models`; for Lean, the [representation page](../lean/input-language.md#opaque-items) says where it goes. A library item outside the modeled surface can be given a model by hand in the same way. A function declared in an `extern` block, unless it is C-variadic, is an opaque item.
-- `#[include]` / `#[exclude]` select which items are extracted at all.
+- `#[exclude]` leaves an item out of the extraction. `#[include]` extracts an item that the [`-i` flag](../faq/include-flags.md) would otherwise exclude.
 - `#[lemma]` marks an item as a proof obligation or reusable fact rather than executable code.
 
 <!-- fls-features: extraction -->

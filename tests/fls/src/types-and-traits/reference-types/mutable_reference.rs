@@ -1,6 +1,6 @@
 //! @fls: fls_GUZuiST7ucib, fls_vaas9kns4zo6, fls_n6ffcms5pr0r
 //! @title: Mutation through a mutable reference
-//! @feature: references
+//! @feature: references, mut-references
 //! @lean(tier): supported
 
 pub fn add_to(target: &mut u32, n: u32) {
