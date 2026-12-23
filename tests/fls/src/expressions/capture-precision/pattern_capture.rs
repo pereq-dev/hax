@@ -1,0 +1,26 @@
+//! @fls: fls_7EXHdE2eOVek, fls_iLH8X2U4ADHb
+//! @title: Closures matching a single-variant enum and a range pattern
+//! @feature: closures
+//! @lean(tier): supported
+
+pub enum Wrapper {
+    Only(u32),
+}
+
+pub fn single_variant(w: Wrapper) -> u32 {
+    let unwrap = || {
+        let Wrapper::Only(v) = w;
+        v
+    };
+    unwrap()
+}
+
+pub fn in_range(x: u32) -> bool {
+    let check = || matches!(x, 1..=5);
+    check()
+}
+
+#[hax_test::equiv]
+pub fn matched_captures() -> bool {
+    single_variant(Wrapper::Only(7)) == 7 && in_range(5) && !in_range(6)
+}

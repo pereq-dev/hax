@@ -1,0 +1,19 @@
+//! @fls: fls_HMJUXHrvOmPl
+//! @title: A closure matching a captured slice against slice patterns
+//! @feature: closures, slice-patterns
+//! @lean(tier): supported
+//! @lean(stage): aeneas-rejected
+//! @lean(reason): aeneas rejects the read of the length of the captured slice for the slice pattern (`Unsupported operation: &raw const ... with_metadata`); the control flow section of the input-language reference.
+
+pub fn slice_head(xs: &[u32]) -> u32 {
+    let head = || match xs {
+        [first, ..] => *first,
+        [] => 0,
+    };
+    head()
+}
+
+#[hax_test::equiv]
+pub fn matched_slice() -> bool {
+    slice_head(&[4, 5]) == 4 && slice_head(&[]) == 0
+}

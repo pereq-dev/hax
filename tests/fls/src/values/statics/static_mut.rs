@@ -1,4 +1,4 @@
-//! @fls: fls_doi4z6u55bi7, fls_74hp208pto22
+//! @fls: fls_doi4z6u55bi7
 //! @title: Read and write of a mutable static
 //! @feature: mutable-statics
 //! @lean(tier): unsupported
