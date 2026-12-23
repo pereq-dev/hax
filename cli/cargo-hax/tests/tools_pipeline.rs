@@ -96,6 +96,86 @@ fn overriding_charons_dest_file_is_an_error() {
 }
 
 #[test]
+fn cargo_flags_reach_the_cargo_build_charon_drives() {
+    let dir = tempfile::tempdir().unwrap();
+    let crate_dir = dir.path().join("crate");
+    write_crate(&crate_dir);
+    let bin = dir.path().join("bin");
+    stub_pipeline_tools(&bin, &stub("aeneas-invoked"));
+    write_path_entries(&crate_dir, &bin);
+
+    let (output, success) = common::run_hax(
+        &["-C", "--no-default-features", ";", "into", "lean"],
+        &crate_dir,
+        &[],
+    );
+    assert!(success, "{output}");
+    // Charon passes what follows its `--` to cargo.
+    let invocation = std::fs::read_to_string(crate_dir.join("charon-invoked")).unwrap();
+    let (_, cargo_args) = invocation.split_once(" -- ").unwrap();
+    assert!(cargo_args.contains("--no-default-features"), "{invocation}");
+}
+
+#[test]
+fn charon_runs_in_the_invocation_directory() {
+    let dir = tempfile::tempdir().unwrap();
+    let crate_dir = dir.path().join("crate");
+    write_crate(&crate_dir);
+    let bin = dir.path().join("bin");
+    stub_pipeline_tools(&bin, &stub("aeneas-invoked"));
+    write_path_entries(&crate_dir, &bin);
+
+    // Run from the crate's parent with the relative path hax's own error
+    // message suggests: cargo resolves it against charon's directory.
+    let (output, success) = common::run_hax(
+        &[
+            "-C",
+            "--manifest-path",
+            "crate/Cargo.toml",
+            ";",
+            "into",
+            "lean",
+        ],
+        dir.path(),
+        &[],
+    );
+    assert!(success, "{output}");
+    // The stub charon records its arguments in its working directory.
+    let invocation = std::fs::read_to_string(dir.path().join("charon-invoked")).unwrap();
+    let (_, cargo_args) = invocation.split_once(" -- ").unwrap();
+    assert!(
+        cargo_args.contains("--manifest-path crate/Cargo.toml"),
+        "{invocation}"
+    );
+}
+
+#[test]
+fn package_selection_is_rejected() {
+    let dir = tempfile::tempdir().unwrap();
+    let crate_dir = dir.path().join("crate");
+    write_crate(&crate_dir);
+    let bin = dir.path().join("bin");
+    stub_pipeline_tools(&bin, &stub("aeneas-invoked"));
+    write_path_entries(&crate_dir, &bin);
+
+    for flags in [
+        &["-p", "fixture"][..],
+        &["--package=fixture"],
+        &["--workspace"],
+        &["--all"],
+        &["--exclude", "other"],
+    ] {
+        let mut args = vec!["-C"];
+        args.extend(flags);
+        args.extend([";", "into", "lean"]);
+        let (output, success) = common::run_hax(&args, &crate_dir, &[]);
+        assert!(!success, "{flags:?}: {output}");
+        assert!(output.contains("package selection"), "{flags:?}: {output}");
+        assert!(!crate_dir.join("charon-invoked").exists(), "{flags:?}");
+    }
+}
+
+#[test]
 fn missing_sibling_executable_is_a_clear_error() {
     let dir = tempfile::tempdir().unwrap();
     let crate_dir = dir.path().join("crate");

@@ -19,6 +19,11 @@ Lean backend and library:
 Lean backend and library:
  - Better support for partial correctness proofs in core models specs
 
+### Fixed
+
+Changes to cargo-hax:
+ - `cargo hax -C ... ; into lean` now passes the `-C` flags to charon's `cargo build` invocation
+
 ## [0.5.1] - 2026-12-14
 
 ### Added

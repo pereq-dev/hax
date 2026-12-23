@@ -487,7 +487,7 @@ fn scenario_options(
         ScenarioBackend::Lean => Backend::Lean(LeanOptions {
             charon_args: None,
             aeneas_args: None,
-            scenario: LeanScenarioOptions {
+            scenario: Some(LeanScenarioOptions {
                 package_name: Some(aeneas::to_camel_case(&entry.name)),
                 project_files: entry.project_files,
                 include: entry.include.clone(),
@@ -496,7 +496,7 @@ fn scenario_options(
                 charon_args: entry.charon_args.clone(),
                 aeneas_args: entry.aeneas_args.clone(),
                 cargo_args: cargo_args.clone(),
-            },
+            }),
         }),
         ScenarioBackend::Fstar => {
             // An absent key falls back to the flag's default.
@@ -598,7 +598,10 @@ fn describe(
     }
     match &backend_options.backend {
         Backend::Lean(lean) => {
-            let scenario_opts = &lean.scenario;
+            let scenario_opts = lean
+                .scenario
+                .as_ref()
+                .expect("scenario runs always set the scenario options");
             lines.push(format!(
                 "lean package: {}",
                 scenario_opts
@@ -804,7 +807,10 @@ mod tests {
         let Backend::Lean(lean) = &backend.backend else {
             panic!("the lean backend resolves to `Backend::Lean`")
         };
-        let scenario = &lean.scenario;
+        let scenario = lean
+            .scenario
+            .as_ref()
+            .expect("scenario runs always set the scenario options");
         assert_eq!(scenario.package_name.as_deref(), Some("DemoScenario"));
         assert_eq!(scenario.project_files, Some(false));
         assert_eq!(scenario.include, ["fixture::included"]);

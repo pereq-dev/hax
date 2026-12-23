@@ -239,6 +239,7 @@ fn collect_output_lines(output: &process::Output) -> Vec<String> {
 
     lines
 }
+
 /// The directory of the crate being processed: the root package of the
 /// current invocation.
 fn crate_dir(project: &tools::project::ProjectContext) -> PathBuf {
@@ -270,18 +271,33 @@ pub fn project_files_enabled(project: &tools::project::ProjectContext) -> bool {
 /// Returns `true` if an error occurred.
 ///
 /// A scenario run carries the package name and the `project-files` override
-/// in `options`; both fall back to the flag-driven behavior.
+/// in `options`; both fall back to the flag-driven behavior. `cargo_flags`
+/// are the invocation's `-C ... ;` flags.
 pub fn run(
     options: &LeanOptions,
+    cargo_flags: &[String],
     output_dir: Option<PathBuf>,
     verbose: u8,
     message_format: MessageFormat,
     project: &tools::project::ProjectContext,
 ) -> bool {
-    let package_name = options.scenario.package_name.clone();
-    let project_files = options
-        .scenario
-        .project_files
+    let scenario = options.scenario.as_ref();
+    // With a package selection in `-C ... ;`, charon would extract a different
+    // package than the one hax expects.
+    if scenario.is_none() && project.selects_packages {
+        HaxMessage::GenericError {
+            message: "the lean backend does not support package selection \
+                      (`-p`, `--package`, `--workspace`, `--all`, `--exclude`) \
+                      in `-C ... ;`: run it from the crate's directory, or pass \
+                      `-C --manifest-path <crate>/Cargo.toml ;`"
+                .to_string(),
+        }
+        .report(message_format, None);
+        return true;
+    }
+    let package_name = scenario.and_then(|scenario| scenario.package_name.clone());
+    let project_files = scenario
+        .and_then(|scenario| scenario.project_files)
         .unwrap_or_else(|| project_files_enabled(project));
     // Per-crate tool resolution: the crate being processed is the root
     // package of the current invocation.
@@ -362,9 +378,9 @@ pub fn run(
     // the checks of the package files, and the reporting of the extracted
     // files. For both tools, scenario-resolved arguments come first and are
     // taken verbatim (no shell splitting).
-    let scenario_aeneas_args = &options.scenario.aeneas_args;
+    let scenario_aeneas_args = scenario.map_or(&[][..], |scenario| &scenario.aeneas_args);
     let cli_aeneas_args = shell_split(options.aeneas_args.as_deref(), "aeneas", message_format);
-    let mut user_aeneas_args = scenario_aeneas_args.clone();
+    let mut user_aeneas_args = scenario_aeneas_args.to_vec();
     user_aeneas_args.extend(cli_aeneas_args.iter().cloned());
     let overridden_layout_flags = overridden_flags(&user_aeneas_args, &["-dest", "-subdir"]);
     let layout_overridden = !overridden_layout_flags.is_empty();
@@ -432,9 +448,9 @@ pub fn run(
     // Parse once so we can both inspect and forward the user's charon flags.
     // Rejected before anything is deleted or run, so a pure usage error
     // leaves the previous run's artifacts intact.
-    let scenario_charon_args = &options.scenario.charon_args;
+    let scenario_charon_args = scenario.map_or(&[][..], |scenario| &scenario.charon_args);
     let cli_charon_args = shell_split(options.charon_args.as_deref(), "charon", message_format);
-    let mut user_charon_args = scenario_charon_args.clone();
+    let mut user_charon_args = scenario_charon_args.to_vec();
     user_charon_args.extend(cli_charon_args.iter().cloned());
     let reserved_charon_flags = overridden_flags(&user_charon_args, CHARON_RESERVED_FLAGS);
     if !reserved_charon_flags.is_empty() {
@@ -482,7 +498,9 @@ pub fn run(
     .report(message_format, None);
     // The unified item-selection keys, compiled to charon's selection
     // flags; the verbatim extra arguments follow them.
-    let selection_flags = options.scenario.selection_flags();
+    let selection_flags = scenario
+        .map(LeanScenarioOptions::selection_flags)
+        .unwrap_or_default();
 
     let mut charon_cmd = process::Command::new(&charon);
     charon_cmd.args([
@@ -532,8 +550,13 @@ pub fn run(
             super::rustflags()
         ),
     );
-    // Scenario feature selection goes to the cargo invocation charon drives.
-    charon_cmd.args(&options.scenario.cargo_args);
+    // The cargo invocation charon drives takes the run's cargo arguments: a
+    // scenario's are derived from its `hax.toml` keys, and a flag-driven
+    // `into` run takes the `-C ... ;` flags, as discovery did.
+    match scenario {
+        Some(scenario) => charon_cmd.args(&scenario.cargo_args),
+        None => charon_cmd.args(cargo_flags),
+    };
     if verbose > 0 {
         HaxMessage::SubprocessOutput {
             prefix: "cmd".into(),
@@ -541,10 +564,9 @@ pub fn run(
         }
         .report(message_format, None);
     }
-    let charon_status = charon_cmd
-        .current_dir(&crate_dir)
-        .stderr(process::Stdio::inherit())
-        .status();
+    // Charon runs in the invocation directory, as the other backends' `cargo
+    // check` does, so relative paths in `-C ... ;` resolve as written.
+    let charon_status = charon_cmd.stderr(process::Stdio::inherit()).status();
 
     match charon_status {
         Ok(status) if status.success() => {}
