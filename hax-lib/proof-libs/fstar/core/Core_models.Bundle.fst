@@ -156,7 +156,9 @@ let impl_58__then_with
   | _ -> self
 
 /// See [`std::convert::Infallible`]
-type t_Infallible = | Infallible : t_Infallible
+type t_Infallible =
+
+let t_Infallible_cast_to_repr (x: t_Infallible) : isize = match x <: t_Infallible with
 
 /// See [`std::iter::Enumerate`]
 type t_Enumerate (v_I: Type0) = {
@@ -3698,14 +3700,19 @@ let impl_5 (#v_T: Type0) : Core_models.Ops.Try_trait.t_Try (t_Option v_T) =
   }
 
 /// The `None` half of `?` on `Option`: rebuild `None` at the target type. The
-/// residual carries `Infallible`, so the `Some` arm is unreachable.
+/// residual carries `Infallible`, which has no values, so `Some` needs no arm.
 [@@ FStar.Tactics.Typeclasses.tcinstance]
-assume
-val impl_6__from__option': #v_T: Type0
-  -> Core_models.Ops.Try_trait.t_FromResidual (t_Option v_T) (t_Option t_Infallible)
-
-unfold
-let impl_6__from__option (#v_T: Type0) = impl_6__from__option' #v_T
+let impl_6__from__option (#v_T: Type0)
+    : Core_models.Ops.Try_trait.t_FromResidual (t_Option v_T) (t_Option t_Infallible) =
+  {
+    f_from_residual_pre = (fun (residual: t_Option t_Infallible) -> true);
+    f_from_residual_post = (fun (residual: t_Option t_Infallible) (out: t_Option v_T) -> true);
+    f_from_residual
+    =
+    fun (residual: t_Option t_Infallible) ->
+      match residual <: t_Option t_Infallible with
+      | Option_None  -> Option_None <: t_Option v_T
+  }
 
 /// See [`std::result::Result`]
 type t_Result (v_T: Type0) (v_E: Type0) =
@@ -4940,15 +4947,22 @@ let impl_4__from__option
 /// via `From` (mirrors std\'s `impl<T, E, F: From<E>> ... for Result<T, F>`). `Ok`
 /// is unreachable — the residual\'s payload is `Infallible`.
 [@@ FStar.Tactics.Typeclasses.tcinstance]
-assume
-val impl_7__from__result': #v_T: Type0 -> #v_E: Type0 -> #v_F: Type0 -> {| i0: t_From v_F v_E |}
-  -> Core_models.Ops.Try_trait.t_FromResidual (t_Result v_T v_F) (t_Result t_Infallible v_E)
-
-unfold
 let impl_7__from__result
       (#v_T #v_E #v_F: Type0)
       (#[FStar.Tactics.Typeclasses.tcresolve ()] i0: t_From v_F v_E)
-     = impl_7__from__result' #v_T #v_E #v_F #i0
+    : Core_models.Ops.Try_trait.t_FromResidual (t_Result v_T v_F) (t_Result t_Infallible v_E) =
+  {
+    f_from_residual_pre = (fun (residual: t_Result t_Infallible v_E) -> true);
+    f_from_residual_post
+    =
+    (fun (residual: t_Result t_Infallible v_E) (out: t_Result v_T v_F) -> true);
+    f_from_residual
+    =
+    fun (residual: t_Result t_Infallible v_E) ->
+      match residual <: t_Result t_Infallible v_E with
+      | Result_Err e ->
+        Result_Err (f_from #v_F #v_E #FStar.Tactics.Typeclasses.solve e) <: t_Result v_T v_F
+  }
 
 /// See [`std::cmp::PartialOrd`]
 class t_PartialOrd (v_Self: Type0) (v_Rhs: Type0) = {
