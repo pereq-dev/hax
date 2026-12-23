@@ -2,6 +2,9 @@
 //! @title: The logical operations and equality on bool
 //! @feature: bool
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): F* finds no instance of `Ops.Bit.t_BitAnd bool bool` in the F* library of hax (`Could not solve typeclass constraint`); the types section of the input-language reference.
 
 pub fn not(a: bool) -> bool {
     !a

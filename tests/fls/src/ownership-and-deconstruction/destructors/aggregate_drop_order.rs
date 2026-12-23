@@ -4,6 +4,9 @@
 //! @lean(tier): unsupported
 //! @lean(stage): extracted
 //! @lean(reason): The ownership model and the value-model boundary of the input-language reference: a destructor whose body has an observable effect has no faithful reading, and the `Cell` that records the order is interior mutability. charon and aeneas accept the crate, and only the missing model of `Cell` stops it at `lake build` (`Unknown identifier core.cell.Cell`).
+//! @fstar(tier): unsupported
+//! @fstar(stage): extracted
+//! @fstar(reason): the F* library of hax has no module `Core_models.Cell` (`Module name Core_models.Cell could not be resolved`); the outside-the-value-model section of the input-language reference.
 
 use core::cell::Cell;
 

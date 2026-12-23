@@ -2,6 +2,7 @@
 //! @title: Equality of char values
 //! @feature: char
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn is_newline(c: char) -> bool {
     c == '\n'

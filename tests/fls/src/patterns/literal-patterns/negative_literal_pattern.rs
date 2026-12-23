@@ -4,6 +4,7 @@
 //! @lean(tier): supported
 //! @lean(stage): extracted
 //! @lean(reason): The negative literal pattern extracts to a Lean `match` alternative that is not a constructor pattern, and the extraction fails to elaborate (`Failed to compile pattern matching: Stuck at ... (-1)#iscalar`); the control flow section of the input-language reference.
+//! @fstar(tier): supported
 
 pub fn sign_name(n: i32) -> u8 {
     match n {

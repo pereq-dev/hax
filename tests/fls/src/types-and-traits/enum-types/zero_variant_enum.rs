@@ -2,6 +2,7 @@
 //! @title: A zero-variant enum has no values
 //! @feature: adts
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub enum Never {}
 

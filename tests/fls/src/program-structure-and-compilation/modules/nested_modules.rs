@@ -2,10 +2,12 @@
 //! @title: Inline modules nested three levels deep
 //! @feature: modules
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub mod geometry {
     pub mod shapes {
         pub mod square {
+            #[hax_lib::requires(side <= u16::MAX as u32)]
             pub fn area(side: u32) -> u32 {
                 side * side
             }
@@ -14,6 +16,7 @@ pub mod geometry {
             square::area(1)
         }
     }
+    #[hax_lib::requires(side < 1000)]
     pub fn total(side: u32) -> u32 {
         shapes::square::area(side) + shapes::unit_area()
     }

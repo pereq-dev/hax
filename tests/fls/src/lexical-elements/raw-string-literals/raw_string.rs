@@ -4,6 +4,7 @@
 //! @lean(tier): supported
 //! @lean(stage): extracted
 //! @lean(reason): The double quotes inside a raw string literal extract unescaped into the Lean string (`unexpected token '#'`), so the extraction fails to elaborate; the types section of the input-language reference.
+//! @fstar(tier): supported
 
 pub fn unescaped() -> &'static str {
     r"a\n"

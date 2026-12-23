@@ -2,8 +2,11 @@
 //! @title: A ?Sized opt-out bound allows a slice type argument
 //! @feature: marker-traits
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::attributes]
 pub trait Count {
+    #[hax_lib::requires(true)]
     fn count(&self) -> usize;
 }
 

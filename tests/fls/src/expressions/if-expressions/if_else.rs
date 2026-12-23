@@ -2,6 +2,7 @@
 //! @title: If expressions with else and else-if branches
 //! @feature: if-match
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn sign(x: i32) -> i32 {
     if x < 0 {

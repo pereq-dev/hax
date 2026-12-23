@@ -2,6 +2,9 @@
 //! @title: A constant argument left to inference with an underscore
 //! @feature: const-generics
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the normalizer does not reduce the operations of `FStar.Seq`, which the F* library of hax uses for arrays and slices; the functions section of the input-language reference.
 
 pub struct Buffer<const N: usize> {
     pub items: [u32; N],

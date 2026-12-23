@@ -2,6 +2,9 @@
 //! @title: Derived implementations of Clone, Copy, PartialEq, Eq, PartialOrd, Ord, and Default
 //! @feature: macros
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the hax engine extracts the derived impls as assumed instances without a body; the Rust subset of the input-language reference.
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct S<T> {

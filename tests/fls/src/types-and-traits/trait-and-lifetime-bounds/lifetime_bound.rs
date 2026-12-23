@@ -2,6 +2,7 @@
 //! @title: Outlives bounds on type and lifetime parameters
 //! @feature: lifetimes
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Holder<'a, T: 'a> {
     pub inner: &'a T,

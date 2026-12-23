@@ -2,10 +2,12 @@
 //! @title: Immutable statics read through paths, including one inside a generic function
 //! @feature: constants
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub static SCALE: u32 = 10;
 pub static TABLE: [u8; 3] = [1, 2, 3];
 
+#[hax_lib::requires(x < 1000)]
 pub fn scaled<T>(_marker: T, x: u32) -> u32 {
     static OFFSET: u32 = 1;
     x * SCALE + OFFSET

@@ -1,7 +1,9 @@
 //! @fls: fls_hp3f4r3399kt
 //! @title: An item shadowing a prelude name
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(x < u32::MAX)]
 pub fn drop(x: u32) -> u32 {
     x + 1
 }

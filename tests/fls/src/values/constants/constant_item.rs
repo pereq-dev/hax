@@ -2,6 +2,7 @@
 //! @title: Constant items substituted by their values
 //! @feature: constants
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub const LIMIT: u32 = 3 * 4;
 pub const NAMES: [u8; 2] = [1, 2];

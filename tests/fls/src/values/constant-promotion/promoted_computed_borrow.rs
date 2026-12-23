@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas fails on the promoted borrow of a computed constant (`There should be no bottoms in the value`) and on the length of the promoted `&mut []` (`Unreachable`); the ownership model section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `&mut` borrow of an expression that is not a local place (`Hax was expecting an expression of the shape &mut _`); the ownership model section of the input-language reference.
 
 pub fn answer() -> &'static u32 {
     &(40 + 2)

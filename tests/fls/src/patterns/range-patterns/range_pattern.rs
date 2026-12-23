@@ -2,6 +2,9 @@
 //! @title: Inclusive, exclusive, and half-open range patterns
 //! @feature: range-patterns
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a range pattern (`pat Range`); the control flow section of the input-language reference.
 
 pub const HIGH: u8 = 200;
 

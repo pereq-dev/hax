@@ -1,6 +1,7 @@
 //! @fls: fls_8obn3dtzpe5f, fls_nayisy85kyq2, fls_qsbnl11be35s
 //! @title: Line comments and nested block comments that hide code
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn sum() -> u32 {
     // + 100

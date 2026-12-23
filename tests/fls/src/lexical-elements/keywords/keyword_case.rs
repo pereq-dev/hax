@@ -1,6 +1,7 @@
 //! @fls: fls_dti0uu7rz81w, fls_sxg1o4oxql51, fls_bsh7qsyvox21
 //! @title: Capitalized spellings of keywords as ordinary identifiers
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[allow(non_snake_case)]
 pub fn capitalized() -> u32 {

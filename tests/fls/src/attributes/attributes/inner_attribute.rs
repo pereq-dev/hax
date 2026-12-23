@@ -2,6 +2,7 @@
 //! @title: An inner attribute on a module and an outer attribute on a function
 //! @feature: attributes-transparent
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub mod quiet {
     #![allow(dead_code)]

@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas fails on the method call through `Box<dyn Speak>` (`Assertion failed: new value doesn't have the same type as its destination`); the traits section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): the hax engine prints the trait object type as `dyn`, which F* does not know (`Identifier not found: dyn`); the traits section of the input-language reference.
 
 pub trait Speak {
     fn volume(&self) -> u32;

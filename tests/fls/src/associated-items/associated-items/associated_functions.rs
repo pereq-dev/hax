@@ -2,6 +2,7 @@
 //! @title: Associated functions and methods in traits, trait implementations, and inherent implementations
 //! @feature: methods, trait-impls
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub trait Shape {
     fn unit() -> Self;
@@ -11,13 +12,16 @@ pub trait Shape {
 
 pub struct Square(pub u32);
 
+#[hax_lib::attributes]
 impl Shape for Square {
     fn unit() -> Self {
         Square(1)
     }
+    #[hax_lib::requires(self.0 <= u16::MAX as u32)]
     fn area(&self) -> u32 {
         self.0 * self.0
     }
+    #[hax_lib::requires(self.0 < u32::MAX)]
     fn grow(&mut self) {
         self.0 += 1;
     }

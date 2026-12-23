@@ -3,6 +3,7 @@
 //! @feature: opaque
 //! @no-equiv: An opaque type and the opaque functions over it extract as axioms without a definition to evaluate, so the test checks that the extraction builds.
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[allow(deprecated)]
 #[hax_lib::opaque_type]

@@ -2,6 +2,7 @@
 //! @title: Enum with unit, tuple, and record variants
 //! @feature: adts
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub enum Shape {
     Empty,
@@ -9,6 +10,11 @@ pub enum Shape {
     Rect { w: u32, h: u32 },
 }
 
+#[hax_lib::requires(match s {
+    Shape::Empty => true,
+    Shape::Circle(r) => *r < 1000,
+    Shape::Rect { w, h } => *w < 1000 && *h < 1000,
+})]
 pub fn area(s: &Shape) -> u32 {
     match s {
         Shape::Empty => 0,

@@ -2,6 +2,9 @@
 //! @title: A const block expression evaluated statically
 //! @feature: constants
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `const` block (`ConstBlock`); the control flow section of the input-language reference.
 
 pub fn bits() -> u32 {
     let shifted = const { 1u32 << 4 };

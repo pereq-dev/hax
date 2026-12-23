@@ -2,11 +2,14 @@
 //! @title: Simple, renaming, glob, and nesting use imports
 //! @feature: modules
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub mod shapes {
+    #[hax_lib::requires(x <= u16::MAX as u32)]
     pub fn square(x: u32) -> u32 {
         x * x
     }
+    #[hax_lib::requires(x < 1024)]
     pub fn cube(x: u32) -> u32 {
         x * x * x
     }

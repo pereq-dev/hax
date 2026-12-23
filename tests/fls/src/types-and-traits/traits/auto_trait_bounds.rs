@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas fails on a bound by an auto trait other than `Send` and `Sync`, here `Unpin`, `UnwindSafe`, and `RefUnwindSafe` (`Unhandled BuiltinOrAuto for trait ...; builtin_impl_data: BuiltinAuto`); the ownership model section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): the F* library of hax has no `t_Unpin` in `Core_models.Marker` (`Identifier not found`); the ownership model section of the input-language reference.
 
 use core::panic::{RefUnwindSafe, UnwindSafe};
 

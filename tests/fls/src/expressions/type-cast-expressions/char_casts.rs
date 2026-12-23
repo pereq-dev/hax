@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects the casts between `char` and integers (`Unreachable`; aeneas#1251); the arithmetic section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): F* finds no instance of `cast_tc char u32` in the F* library of hax (`Could not solve typeclass constraint`); the arithmetic section of the input-language reference.
 
 pub fn code_point(c: char) -> u32 {
     c as u32

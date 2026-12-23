@@ -2,6 +2,7 @@
 //! @title: Division and remainder operators on a struct through the core::ops traits
 //! @feature: operator-overloading
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 use core::ops::{Div, Rem};
 
@@ -11,8 +12,10 @@ pub struct V2 {
     pub y: i32,
 }
 
+#[hax_lib::attributes]
 impl Div<i32> for V2 {
     type Output = V2;
+    #[hax_lib::requires(k > 0)]
     fn div(self, k: i32) -> V2 {
         V2 {
             x: self.x / k,
@@ -21,8 +24,10 @@ impl Div<i32> for V2 {
     }
 }
 
+#[hax_lib::attributes]
 impl Rem<i32> for V2 {
     type Output = V2;
+    #[hax_lib::requires(k > 0)]
     fn rem(self, k: i32) -> V2 {
         V2 {
             x: self.x % k,

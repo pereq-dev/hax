@@ -2,11 +2,15 @@
 //! @title: Bit and, or, xor, and the shift operators on integers
 //! @feature: integers
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the bitwise operations of the F* library of hax (`logand`, `logor`, `logxor`, `lognot`, and the shifts) have no body to unfold; the arithmetic section of the input-language reference.
 
 pub fn ops(a: u8, b: u8) -> [u8; 3] {
     [a & b, a | b, a ^ b]
 }
 
+#[hax_lib::requires(n < 16)]
 pub fn shifts(x: u16, n: u32) -> [u16; 2] {
     [x << n, x >> n]
 }

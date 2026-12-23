@@ -2,6 +2,9 @@
 //! @title: Closures capturing disjoint fields and matching enums and arrays
 //! @feature: closures
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects an array pattern (`Pat:Array`); the functions section of the input-language reference.
 
 pub struct State {
     pub count: u32,

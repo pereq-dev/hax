@@ -1,6 +1,7 @@
 //! @fls: fls_uVTpA7gbLCYX, fls_2DZAP6JJjJ9h, fls_emcNJzl2tHSA, fls_hBFlaUrrhqZ6, fls_5RcnETrW6f9m, fls_jMeWhn4sNTPF, fls_HpWSAfaTA1Dz
 //! @title: Structural equality of scalars, tuples, arrays, references, and derived types
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[derive(PartialEq, Eq)]
 pub struct Point {

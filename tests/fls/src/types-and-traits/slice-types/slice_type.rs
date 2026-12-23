@@ -2,6 +2,7 @@
 //! @title: A slice as a view into an array
 //! @feature: slices
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[hax_lib::requires(xs.len() > 0)]
 pub fn ends(xs: &[u32]) -> (u32, u32) {

@@ -2,9 +2,12 @@
 //! @title: Type, constant, lifetime, and binding arguments
 //! @feature: generic-functions, const-generics
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::attributes]
 pub trait Producer {
     type Output;
+    #[hax_lib::requires(true)]
     fn produce(&self) -> Self::Output;
 }
 

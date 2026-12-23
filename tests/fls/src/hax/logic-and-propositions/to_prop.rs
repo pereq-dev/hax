@@ -2,6 +2,7 @@
 //! @title: A boolean lifted to a proposition with ToProp
 //! @feature: to-prop
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 use hax_lib::{Prop, ToProp};
 

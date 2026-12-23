@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects the float literals (`Improperly typed constant value`; aeneas#828) and the casts from and to floating point types (`Unreachable`); the arithmetic section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): the F* library of hax has no module `Core_models.F64` (`Module name Core_models.F64 could not be resolved`); the arithmetic section of the input-language reference.
 
 pub fn to_float(x: i32) -> f64 {
     x as f64

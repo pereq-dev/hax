@@ -4,6 +4,9 @@
 //! @lean(tier): unsupported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): The input-language reference places mutable global state outside the value model.
+//! @fstar(tier): unsupported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `static mut` (`Mutable static items are not supported`); the outside-the-value-model section of the input-language reference.
 
 pub static mut COUNTER: u32 = 0;
 

@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): extracted
 //! @lean(reason): The Lean core model has neither `Pin::new` nor the `Deref` instance of `Pin` (`Unknown constant CoreModels.core.pin.Pin.new`); the library-surface section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a mutation through a `&mut` it cannot rewrite into a returned value (`The mutation of this &mut is not allowed here`); the functions section of the input-language reference.
 
 use core::pin::Pin;
 

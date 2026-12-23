@@ -2,6 +2,7 @@
 //! @title: Comparison operators on a struct through PartialEq and PartialOrd
 //! @feature: operator-overloading
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 use core::cmp::Ordering;
 

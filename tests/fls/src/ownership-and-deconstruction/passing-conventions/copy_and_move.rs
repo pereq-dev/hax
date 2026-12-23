@@ -2,6 +2,7 @@
 //! @title: Values passed by copy and by move
 //! @feature: move-semantics
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Owned(pub u32);
 

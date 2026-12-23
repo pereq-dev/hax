@@ -2,6 +2,9 @@
 //! @title: Immutable and mutable borrow expressions
 //! @feature: references
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `&mut` borrow of an expression that is not a local place (`Hax was expecting an expression of the shape &mut _`); the ownership model section of the input-language reference.
 
 pub fn read_twice(x: &u32) -> u32 {
     *x + *x

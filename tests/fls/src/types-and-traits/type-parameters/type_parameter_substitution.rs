@@ -2,6 +2,7 @@
 //! @title: A type parameter substituted at two different types
 //! @feature: generic-functions
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn first<T>(pair: (T, T)) -> T {
     pair.0

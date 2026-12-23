@@ -2,6 +2,7 @@
 //! @title: An unsafe function called from an unsafe block
 //! @feature: unsafe-qualifier
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub unsafe fn halve_nonzero(x: u32) -> u32 {
     x / 2

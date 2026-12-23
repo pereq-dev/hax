@@ -2,7 +2,9 @@
 //! @title: A postcondition stated with ensures_ref, binding the result by reference
 //! @feature: ensures-ref
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(x < u32::MAX)]
 #[hax_lib::ensures_ref(|result| result[0] == x)]
 pub fn pair(x: u32) -> [u32; 2] {
     [x, x + 1]

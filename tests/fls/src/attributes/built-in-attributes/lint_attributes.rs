@@ -2,6 +2,7 @@
 //! @title: The diagnostics attributes allow, warn, deny, forbid, expect, must_use, and deprecated
 //! @feature: attributes-transparent
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[allow(unused_variables)]
 pub fn allowed() -> u32 {

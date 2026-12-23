@@ -2,6 +2,9 @@
 //! @title: Return, break, and panic as diverging expressions in value position
 //! @feature: never
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine fails on a `break` out of a block or loop it does not rewrite (`Return/Break/Continue are expected to be gone as this point`); the control flow section of the input-language reference.
 
 pub fn first_even(xs: &[u32]) -> u32 {
     let mut i = 0;

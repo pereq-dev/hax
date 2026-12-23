@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): extracted
 //! @lean(reason): The calls through the `FnOnce` and `FnMut` bounds extract with a closure state of the wrong arity (`Type mismatch: call_once has type closure → Unit → RustM (U32 × closure)`), so the extraction fails to elaborate; the functions section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a closure that mutates a captured variable (`cannot be mutated here: they don't belong to the closure scope`); the functions section of the input-language reference.
 
 pub fn call_fn<F: Fn(u32) -> u32>(f: F, x: u32) -> u32 {
     f(x) + f(x)

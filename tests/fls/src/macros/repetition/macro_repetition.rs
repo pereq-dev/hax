@@ -2,6 +2,9 @@
 //! @title: Macro repetitions with the star, plus, and question mark operators
 //! @feature: macros
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): F* evaluates the guard to `false` (`Assertion failed`): the hax engine flattens the blocks of the expanded macros into the enclosing scope, so the `let v` of the second expansion shadows the result of the first; the Rust subset of the input-language reference.
 
 macro_rules! sum {
     ($($x:expr),*) => {

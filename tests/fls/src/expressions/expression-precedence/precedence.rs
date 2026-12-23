@@ -1,15 +1,20 @@
 //! @fls: fls_1f5ibdkz3l51, fls_48br7odx6nke, fls_bezkcuwp5qol, fls_cwt7afsbgs7w, fls_d7x817v8xzea, fls_djphr5mk0t6f, fls_f39rzauxrlcl, fls_f6in3h5cj8i6, fls_hish3qfmawd, fls_hxa1avitfvrq, fls_jtdnf0vmn6xt, fls_k3ohh8k888c, fls_mk2yk99p6nvp, fls_ruy7e6yccsqk, fls_sif2aqky96j6, fls_sy2xzzq06i0x, fls_t1zqnab8a752, fls_ya23jjg5wjl, fls_ywqn5nixelkz
 //! @title: Operator precedence and associativity in mixed expressions
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the bitwise operations of the F* library of hax (`logand`, `logor`, `logxor`, `lognot`, and the shifts) have no body to unfold; the control flow section of the input-language reference.
 
 pub struct P {
     pub v: u32,
 }
 
+#[hax_lib::requires(x <= u32::MAX / 2)]
 pub fn double(x: u32) -> u32 {
     x * 2
 }
 
+#[hax_lib::requires(a < 1000 && b < 1000 && c < 1000 && a >= b + c)]
 pub fn mixed(a: u32, b: u32, c: u32) -> [u32; 6] {
     let p = P { v: a };
     let arr = [a, b, c];

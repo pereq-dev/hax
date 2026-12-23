@@ -2,6 +2,7 @@
 //! @title: Machine integers lifted to mathematical integers with ToInt
 //! @feature: int
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 use hax_lib::{ToInt, int};
 

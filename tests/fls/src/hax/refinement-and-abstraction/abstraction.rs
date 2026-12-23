@@ -2,6 +2,7 @@
 //! @title: The Abstraction trait lifting a concrete value to its abstract model
 //! @feature: abstraction
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 // The hax-lib API under test exists only in hax mode.
 #![cfg(hax)]

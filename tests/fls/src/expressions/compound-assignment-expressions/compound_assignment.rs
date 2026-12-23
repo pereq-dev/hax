@@ -2,7 +2,11 @@
 //! @title: The ten compound assignment operators on integers
 //! @feature: integers
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the bitwise operations of the F* library of hax (`logand`, `logor`, `logxor`, `lognot`, and the shifts) have no body to unfold; the arithmetic section of the input-language reference.
 
+#[hax_lib::requires(x < 1000)]
 pub fn apply(mut x: u32) -> [u32; 10] {
     let mut out = [0; 10];
     x += 3;

@@ -2,6 +2,7 @@
 //! @title: An unsafe trait implementation
 //! @feature: unsafe-qualifier
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub unsafe trait Width {
     fn width(&self) -> u32;

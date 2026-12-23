@@ -2,6 +2,7 @@
 //! @title: Borrows of literal constant expressions promoted to 'static
 //! @feature: constants
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn defaults() -> &'static [u32] {
     &[1, 2, 3]

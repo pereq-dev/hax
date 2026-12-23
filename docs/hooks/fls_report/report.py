@@ -1,10 +1,11 @@
 """Renders the FLS report pages of the manual from the committed files of the
 FLS test suite: the headers of the test files, the exclusion file, and the
-identifier lists, with the tool versions that `cargo-hax` pins."""
+identifier lists, with the tool versions that `cargo-hax` and the flake pin."""
 
 from __future__ import annotations
 
 import html
+import json
 import re
 import tomllib
 from dataclasses import dataclass, field
@@ -34,7 +35,11 @@ SCALES = {
         ["charon-rejected", "aeneas-rejected", "extracted", "elaborates", "checked"],
         3,
     ),
+    "fstar": (["rejected", "extracted", "lax-checked", "typechecked", "checked"], 3),
 }
+
+# The z3 version F* is asked for.
+FSTAR_Z3 = "4.13.3"
 
 # The classifications, in report order. Names outside this list are appended
 # in alphabetical order.
@@ -262,9 +267,18 @@ def parse_tools(text: str) -> dict[str, str]:
     return {k: str(v) for k, v in {**data.get("tools", {}), **data.get("versions", {})}.items()}
 
 
-def backends(headers: dict[str, Header], tools: dict[str, str]) -> dict[str, Backend]:
+def parse_fstar_tools(flake_lock: str) -> dict[str, str]:
+    """The F* release the flake pins, and the z3 version of the F* checks."""
+    ref = json.loads(flake_lock)["nodes"]["fstar"]["original"]["ref"]
+    return {"fstar": ref, "z3": FSTAR_Z3}
+
+
+def backends(
+    headers: dict[str, Header], tools: dict[str, dict[str, str]]
+) -> dict[str, Backend]:
     """The tests of every backend with a runner, from the headers by test path;
-    a test without an `@<backend>(stage)` line reaches the top stage."""
+    a test without an `@<backend>(stage)` line reaches the top stage. `tools`
+    holds the pinned tool versions by backend."""
     out = {}
     for name, (names, _) in SCALES.items():
         tests = {}
@@ -282,7 +296,7 @@ def backends(headers: dict[str, Header], tools: dict[str, str]) -> dict[str, Bac
                 h.reasons.get(name),
             )
         if tests:
-            out[name] = Backend(name, tools, tests)
+            out[name] = Backend(name, tools.get(name, {}), tests)
     return out
 
 
@@ -307,12 +321,14 @@ def parse_exclusions(text: str) -> tuple[list[str], list[ExclusionTable]]:
 
 
 DEFAULTS = "cli/cargo-hax/defaults.toml"
+FLAKE_LOCK = "flake.lock"
 
 
 def inputs_present(repo_root: Path) -> bool:
     """Whether a checkout carries the suite; the hook adds no page otherwise."""
     tests = repo_root / "tests"
-    return (repo_root / DEFAULTS).exists() and all(
+    pins = all((repo_root / name).exists() for name in (DEFAULTS, FLAKE_LOCK))
+    return pins and all(
         (tests / name).exists()
         for name in ("fls-ids.txt", "hax-ids.txt", "fls-excluded.toml", "fls/src")
     )
@@ -333,7 +349,10 @@ def load(repo_root: Path) -> Report:
         for path in sorted(src.rglob("*.rs"))
         if not any(part.startswith(".") for part in path.relative_to(src).parts)
     }
-    tools = parse_tools((repo_root / DEFAULTS).read_text())
+    tools = {
+        "lean": parse_tools((repo_root / DEFAULTS).read_text()),
+        "fstar": parse_fstar_tools((repo_root / FLAKE_LOCK).read_text()),
+    }
     manual = repo_root / "docs" / "manual"
     input_language = (manual / "input-language" / "index.md").exists()
     data = Report(ids, backends(headers, tools), pending, exclusions, input_language, headers)
@@ -547,9 +566,9 @@ def render_backend(report: Report, backend_name: str) -> str:
         out += "## Unexpectedly accepted\n\n"
         out += (
             f"Constructs the {input_language_link(report, 'input-language reference', INPUT_LANGUAGE)} "
-            "places out of scope that the pipeline accepts. Each is either an outdated tier of a "
-            "test, an outdated scope of its row, or a soundness question, and is triaged "
-            "before the next release.\n\n"
+            "or the representation page of the backend places out of scope, but that the "
+            "pipeline accepts. Each is either an outdated tier of a test, an outdated scope "
+            "of its row, or a soundness question, and is triaged before the next release.\n\n"
         )
         out += table(
             ["Test", "Stage", "Reason"],

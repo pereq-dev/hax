@@ -2,6 +2,7 @@
 //! @title: Send and Sync bounds satisfied automatically by a struct of scalars
 //! @feature: marker-traits
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Message {
     pub id: u32,

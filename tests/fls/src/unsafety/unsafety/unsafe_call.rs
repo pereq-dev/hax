@@ -2,11 +2,14 @@
 //! @title: A call of an unsafe function without unsafe operations, inside an unsafe block
 //! @feature: unsafe-qualifier
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(x <= u32::MAX / 2)]
 pub unsafe fn double(x: u32) -> u32 {
     x * 2
 }
 
+#[hax_lib::requires(x <= u32::MAX / 2)]
 pub fn twice(x: u32) -> u32 {
     unsafe { double(x) }
 }

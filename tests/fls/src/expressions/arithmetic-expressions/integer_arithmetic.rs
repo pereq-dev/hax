@@ -2,11 +2,14 @@
 //! @title: Addition, subtraction, multiplication, division, and remainder on integers
 //! @feature: integers
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(b > 0 && b <= a && a < 1000)]
 pub fn ops(a: u32, b: u32) -> [u32; 5] {
     [a + b, a - b, a * b, a / b, a % b]
 }
 
+#[hax_lib::requires(b != 0 && a != i32::MIN)]
 pub fn signed_div(a: i32, b: i32) -> [i32; 2] {
     [a / b, a % b]
 }

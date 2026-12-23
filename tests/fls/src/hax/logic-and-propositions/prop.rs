@@ -2,16 +2,14 @@
 //! @title: Propositions combined with the Prop connectives
 //! @feature: prop, connectives
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 use hax_lib::Prop;
 
 pub fn in_range(x: u32) -> Prop {
-    let lower = Prop::from_bool(x >= 10);
-    let upper = Prop::from_bool(x <= 20);
-    lower
-        .and(upper)
-        .or(Prop::from_bool(x == 0))
-        .and(!Prop::from_bool(x == 15))
+    let lower: Prop = (x >= 10).into();
+    let upper: Prop = (x <= 20).into();
+    lower.and(upper).or(x == 0).and(!(x == 15))
 }
 
 #[hax_lib::requires(in_range(x))]

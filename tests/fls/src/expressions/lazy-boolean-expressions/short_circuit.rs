@@ -2,12 +2,17 @@
 //! @title: Short-circuit evaluation of lazy and and lazy or
 //! @feature: bool
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the normalizer does not reduce the operations of `FStar.Seq`, which the F* library of hax uses for arrays and slices; the control flow section of the input-language reference.
 
+#[hax_lib::requires(*counter < u32::MAX)]
 pub fn touch(counter: &mut u32, value: bool) -> bool {
     *counter += 1;
     value
 }
 
+#[hax_lib::requires(*counter <= u32::MAX - 4)]
 pub fn evaluate(a: bool, b: bool, counter: &mut u32) -> [bool; 2] {
     let and = touch(counter, a) && touch(counter, b);
     let or = touch(counter, a) || touch(counter, b);

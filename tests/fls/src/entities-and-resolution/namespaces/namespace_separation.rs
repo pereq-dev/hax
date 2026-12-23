@@ -3,8 +3,10 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas maps the type namespace and the value namespace to one Lean namespace, so a function and a struct of the same name clash (`Name clash detected: the following identifiers are bound to the same name "Point"`); the Rust subset of the input-language reference.
+//! @fstar(tier): supported
 
 #[allow(non_snake_case)]
+#[hax_lib::requires(x < u32::MAX)]
 pub fn Point(x: u32) -> u32 {
     x + 1
 }

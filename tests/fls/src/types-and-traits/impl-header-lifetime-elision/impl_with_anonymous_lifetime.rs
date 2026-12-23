@@ -2,6 +2,7 @@
 //! @title: A trait implementation for a type with the explicitly elided lifetime '_
 //! @feature: lifetimes
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub trait Count {
     fn count(&self) -> usize;

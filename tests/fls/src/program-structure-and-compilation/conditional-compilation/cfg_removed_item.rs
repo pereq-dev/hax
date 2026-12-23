@@ -2,6 +2,7 @@
 //! @title: Source code removed by conditional compilation
 //! @feature: attributes-transparent
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[cfg(any())]
 pub fn value() -> u32 {

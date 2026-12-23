@@ -2,27 +2,34 @@
 //! @title: Method calls on a struct by value, by reference, and by mutable reference
 //! @feature: methods
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): F* evaluates the guard to `false` (`Assertion failed`): the hax engine binds the results of both `tick` calls to the same name, so that `weigh` receives the second result twice (hax#1734); the functions section of the input-language reference.
 
 pub struct Counter {
     pub n: u32,
 }
 
 /// Appends the digit `d` to `log`, which records the order of the calls.
+#[hax_lib::requires(*log < 1000 && d < 10)]
 pub fn tick(log: &mut u32, d: u32) -> u32 {
     *log = *log * 10 + d;
     d
 }
 
+#[hax_lib::attributes]
 impl Counter {
     pub fn get(&self) -> u32 {
         self.n
     }
 
+    #[hax_lib::requires(self.n <= u32::MAX - k)]
     pub fn add(&mut self, k: u32) -> u32 {
         self.n += k;
         self.n
     }
 
+    #[hax_lib::requires(self.n < 1000 && a < 1000 && b < 1000)]
     pub fn weigh(&self, a: u32, b: u32) -> u32 {
         self.n * 100 + a * 10 + b
     }

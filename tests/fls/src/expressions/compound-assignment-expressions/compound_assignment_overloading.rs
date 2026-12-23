@@ -2,18 +2,23 @@
 //! @title: Compound assignment on a struct through AddAssign and SubAssign
 //! @feature: operator-overloading
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 use core::ops::{AddAssign, SubAssign};
 
 pub struct Acc(pub i32);
 
+#[hax_lib::attributes]
 impl AddAssign<i32> for Acc {
+    #[hax_lib::requires(self.0 > -1000 && self.0 < 1000 && k > -1000 && k < 1000)]
     fn add_assign(&mut self, k: i32) {
         self.0 += k;
     }
 }
 
+#[hax_lib::attributes]
 impl SubAssign<i32> for Acc {
+    #[hax_lib::requires(self.0 > -1000 && self.0 < 1000 && k > -1000 && k < 1000)]
     fn sub_assign(&mut self, k: i32) {
         self.0 -= k;
     }

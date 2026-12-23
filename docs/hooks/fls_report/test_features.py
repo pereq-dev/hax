@@ -211,6 +211,10 @@ class RenderTest(unittest.TestCase):
     ]
 
     def setUp(self):
+        # The expected tables have the column of the Lean backend only.
+        patch = mock.patch.object(report, "SCALES", {"lean": report.SCALES["lean"]})
+        patch.start()
+        self.addCleanup(patch.stop)
         self.features = make(self.TESTS, self.ROWS)
 
     def test_table(self):

@@ -4,6 +4,9 @@
 //! @lean(tier): unsupported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): The value-model boundary of the input-language reference: overlapping union fields have no single value representation, and every read is unsafe.
+//! @fstar(tier): unsupported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine fails on the union (`Explicit_def_id: an invariant has been broken`); the outside-the-value-model section of the input-language reference.
 
 pub union IntOrBytes {
     pub n: u32,

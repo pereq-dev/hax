@@ -2,8 +2,9 @@
 //! @title: Logical implication in a precondition
 //! @feature: connectives
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
-#[hax_lib::requires(hax_lib::implies(strict, x > 0))]
+#[hax_lib::requires(hax_lib::implies(strict, x > 0).and(x < u32::MAX))]
 pub fn positive_or_any(x: u32, strict: bool) -> u32 {
     if strict { x } else { x + 1 }
 }

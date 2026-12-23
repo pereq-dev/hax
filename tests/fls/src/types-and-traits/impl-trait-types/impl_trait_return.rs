@@ -2,8 +2,11 @@
 //! @title: impl Trait in return position capturing a type parameter
 //! @feature: impl-trait
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::attributes]
 pub trait Weight {
+    #[hax_lib::requires(true)]
     fn weight(&self) -> u32;
 }
 
@@ -19,11 +22,12 @@ pub struct Pair<T>(pub T, pub T);
 
 impl<T: Weight> Weight for Pair<T> {
     fn weight(&self) -> u32 {
-        self.0.weight() + self.1.weight()
+        let (a, b) = (self.0.weight(), self.1.weight());
+        if a > b { a } else { b }
     }
 }
 
-pub fn doubled<T: Weight + Clone>(x: T) -> impl Weight {
+pub fn paired<T: Weight + Clone>(x: T) -> impl Weight {
     Pair(x.clone(), x)
 }
 
@@ -35,5 +39,5 @@ impl Clone for Stone {
 
 #[hax_test::equiv]
 pub fn returned_opaque_value() -> bool {
-    doubled(Stone(4)).weight() == 8
+    paired(Stone(4)).weight() == 4
 }

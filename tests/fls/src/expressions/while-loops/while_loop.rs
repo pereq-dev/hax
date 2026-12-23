@@ -2,6 +2,9 @@
 //! @title: While loops driven by an iteration expression
 //! @feature: loop-forms
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): lax-checked
+//! @fstar(reason): F* cannot prove that the additions in the loop do not overflow (`Subtyping check failed` on `+!`): that needs a loop invariant, and `loop_invariant!` would stop the Lean backend, which has no definition for it; the loops section of the input-language reference.
 
 pub fn count_bits(mut x: u32) -> u32 {
     let mut n = 0;

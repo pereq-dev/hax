@@ -2,6 +2,7 @@
 //! @title: The non_exhaustive attribute on an enum, a variant, and a struct
 //! @feature: non-exhaustive
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[non_exhaustive]
 pub enum Status {

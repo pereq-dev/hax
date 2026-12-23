@@ -2,6 +2,7 @@
 //! @title: Function signatures with implicitly and explicitly elided lifetimes
 //! @feature: lifetimes
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Wrapper<'a>(pub &'a u32);
 

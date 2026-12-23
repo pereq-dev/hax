@@ -2,6 +2,9 @@
 //! @title: For loops over a range and over an array
 //! @feature: loop-forms, iterators
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): lax-checked
+//! @fstar(reason): F* cannot prove that the additions in the loop do not overflow (`Subtyping check failed` on `+!`): that needs a loop invariant, and `loop_invariant!` would stop the Lean backend, which has no definition for it; the loops section of the input-language reference.
 
 pub fn sum_to(n: u32) -> u32 {
     let mut acc = 0;

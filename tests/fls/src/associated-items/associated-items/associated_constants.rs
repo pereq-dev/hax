@@ -2,6 +2,9 @@
 //! @title: Associated constants in a trait with a default, an implementation, and an inherent implementation
 //! @feature: associated-constants
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a trait item with a default (`a node of kind [Trait_item_default] have been found`); the traits section of the input-language reference.
 
 pub trait Limits {
     const MAX: u32;

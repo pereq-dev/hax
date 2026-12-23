@@ -2,6 +2,9 @@
 //! @title: Implicit coercions at let statements, call arguments, results, and fields
 //! @feature: coercions
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): F* rejects the tuple pattern the hax engine prints for the coerced value (`Type of pattern does not match type of scrutinee`); the Rust subset of the input-language reference.
 
 pub struct Holder<'a> {
     pub view: &'a [u32],

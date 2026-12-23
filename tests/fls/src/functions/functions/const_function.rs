@@ -2,7 +2,9 @@
 //! @title: A const function called in a constant context and at runtime
 //! @feature: constants
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(x <= u16::MAX as u32)]
 pub const fn square(x: u32) -> u32 {
     x * x
 }

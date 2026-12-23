@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): extracted
 //! @lean(reason): The ordering operators on `bool` extract to Lean propositions on `Bool` without a decision procedure (`failed to synthesize Decidable ((a ≥ b) = b1)`), so the extraction fails to elaborate; the types section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): F* finds no instance of `Bundle.t_PartialOrdDefaults bool bool` in the F* library of hax (`Could not solve typeclass constraint`); the types section of the input-language reference.
 
 pub fn gt(a: bool, b: bool) -> bool {
     a > b

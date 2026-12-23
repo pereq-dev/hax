@@ -2,6 +2,7 @@
 //! @title: The value ranges of the signed and unsigned integer types
 //! @feature: integers
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[hax_test::equiv]
 pub fn signed_ranges() -> bool {

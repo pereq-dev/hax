@@ -2,12 +2,14 @@
 //! @title: An item removed from the extraction with exclude
 //! @feature: exclude
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[hax_lib::exclude]
 pub fn not_extracted(x: u32) -> u32 {
     x.leading_zeros()
 }
 
+#[hax_lib::requires(x < u32::MAX)]
 pub fn extracted(x: u32) -> u32 {
     x + 1
 }

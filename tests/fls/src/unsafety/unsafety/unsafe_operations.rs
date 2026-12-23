@@ -4,6 +4,9 @@
 //! @lean(tier): unsupported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): The value-model boundary of the input-language reference: unsafe code steps outside the guarantees that make the functional translation sound.
+//! @fstar(tier): unsupported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects the raw pointer (`a node of kind [Raw_pointer] have been found`); the outside-the-value-model section of the input-language reference.
 
 pub unsafe fn read_raw(p: *const u32) -> u32 {
     unsafe { *p }

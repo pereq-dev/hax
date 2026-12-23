@@ -2,6 +2,7 @@
 //! @title: The cfg predicates true and false and a configuration option
 //! @feature: attributes-transparent
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[cfg(true)]
 pub const KEPT: u32 = 1;

@@ -1,6 +1,7 @@
 //! @fls: fls_e2manugp4e0b, fls_yhcaz6v49ub2, fls_xk8udu4k61kj, fls_8r81vtv5hnrd, fls_6WCm0Ra8NQl4, fls_a3qvQjyilORx, fls_5bXqIaKiFcLg, fls_soHCAVfGlv5f, fls_iiKvYs61959S, fls_KmIHFxlBYelZ, fls_cC6ohNuiltfL, fls_w4xypnrnhycb, fls_vnx1bpval595, fls_dzf32f40y7fr, fls_krl32txvxxkz, fls_drb114dtvlpt
 //! @title: Tuple patterns in let statements and match arms
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn swap(pair: (u32, bool)) -> (bool, u32) {
     let (n, flag) = pair;

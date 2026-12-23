@@ -1,6 +1,9 @@
 //! @fls: fls_drfzu02bo7oe, fls_wnhci8phdu4m, fls_ch2lvm50olqd, fls_caufcwkpz689, fls_4lg92b9yima6, fls_xn1au0blioa3, fls_jmcjboopvytb
 //! @title: Variables initialized at declaration, by a later assignment, and uninitialized by a move
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `let` that declares a variable before initializing it (`Hax does not support declare-first let bindings`); the ownership model section of the input-language reference.
 
 pub struct Token(pub u32);
 

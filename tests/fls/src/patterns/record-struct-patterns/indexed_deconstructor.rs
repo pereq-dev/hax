@@ -1,6 +1,7 @@
 //! @fls: fls_g6dytd6aq62d, fls_mnh35ehva8tx, fls_p2rjnlbvifaa, fls_8bi8q3usubby, fls_f0u0j4q90lpl, fls_9y1gbv47z23o, fls_D5tAGzrjXFTu
 //! @title: Record struct patterns with indexed deconstructors on tuple structs and unit variants
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Pair(pub u32, pub u32);
 

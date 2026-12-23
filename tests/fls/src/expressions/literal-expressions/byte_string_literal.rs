@@ -2,6 +2,7 @@
 //! @title: Byte string literal expressions
 //! @feature: literals
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub const MAGIC: &[u8; 2] = b"hi";
 

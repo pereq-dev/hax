@@ -1,6 +1,7 @@
 //! @fls: fls_9ntc4qmjmo90, fls_9fjspnefoyvz, fls_uq7ftuuq1sig, fls_sgu9bnp7xajv, fls_cl1g4fxfa020, fls_l76ycteulo8e, fls_lh0d85tl4qvy
 //! @title: Irrefutable patterns in let statements and refutable patterns in match arms
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub const ONLY: () = ();
 pub const LIMIT: u32 = 10;

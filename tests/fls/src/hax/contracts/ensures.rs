@@ -2,6 +2,7 @@
 //! @title: A postcondition stated with ensures over the result
 //! @feature: ensures
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[hax_lib::ensures(|result| result >= x && result >= y)]
 pub fn max(x: u32, y: u32) -> u32 {

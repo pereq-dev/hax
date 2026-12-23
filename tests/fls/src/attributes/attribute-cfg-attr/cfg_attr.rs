@@ -2,13 +2,16 @@
 //! @title: Conditionally applied attributes with cfg_attr
 //! @feature: attributes-transparent
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[cfg_attr(all(), allow(dead_code), inline)]
+#[hax_lib::requires(x < u32::MAX)]
 pub fn configured(x: u32) -> u32 {
     x + 1
 }
 
 #[cfg_attr(any(), deprecated)]
+#[hax_lib::requires(x <= u32::MAX - 2)]
 pub fn not_configured(x: u32) -> u32 {
     x + 2
 }

@@ -2,9 +2,13 @@
 //! @title: Constant expressions built from literals, operators, blocks, calls, and control flow
 //! @feature: constants
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the normalizer does not reduce the operations of `FStar.Seq`, which the F* library of hax uses for arrays and slices; the Rust subset of the input-language reference.
 
 pub struct Pair(pub u32, pub u32);
 
+#[hax_lib::requires(x <= u32::MAX / 2)]
 pub const fn double(x: u32) -> u32 {
     x * 2
 }

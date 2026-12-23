@@ -2,6 +2,7 @@
 //! @title: Or-patterns at the top level and nested in a match arm
 //! @feature: or-patterns
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn classify(n: u32) -> u8 {
     match n {

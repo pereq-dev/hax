@@ -2,6 +2,9 @@
 //! @title: A subtrait calling a method of its supertrait
 //! @feature: trait-impls, default-methods
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a trait item with a default (`a node of kind [Trait_item_default] have been found`); the traits section of the input-language reference.
 
 pub trait Shape {
     fn area(&self) -> u32;

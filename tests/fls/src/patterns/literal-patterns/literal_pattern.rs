@@ -2,6 +2,7 @@
 //! @title: Literal patterns of integer and boolean type
 //! @feature: literal-patterns
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn name_of(n: i32) -> u8 {
     match n {

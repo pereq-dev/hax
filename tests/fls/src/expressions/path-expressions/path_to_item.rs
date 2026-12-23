@@ -1,8 +1,9 @@
 //! @fls: fls_5ifai8nkp5ek, fls_cjywisyiyti6, fls_gvanx4874ycy
 //! @title: Path expressions resolving to constants, functions, statics, and constructors
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
-pub const LIMIT: u32 = 10;
+pub const LIMIT: u8 = 10;
 pub static NAME_LEN: usize = 4;
 
 pub struct Wrapper(pub u32);
@@ -12,8 +13,8 @@ pub enum Shape {
     Dot,
 }
 
-pub fn twice(x: u32) -> u32 {
-    x * 2
+pub fn twice(x: u8) -> u32 {
+    x as u32 * 2
 }
 
 pub fn build() -> (u32, Wrapper, Shape, Shape, usize) {

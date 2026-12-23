@@ -2,11 +2,13 @@
 //! @title: Unsuffixed integer literals typed by their context or defaulting to i32
 //! @feature: literals
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn from_return_type() -> u8 {
     200
 }
 
+#[hax_lib::requires(x < u64::MAX)]
 pub fn from_parameter(x: u64) -> u64 {
     x + 1
 }

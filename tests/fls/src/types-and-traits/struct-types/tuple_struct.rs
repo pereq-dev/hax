@@ -2,6 +2,7 @@
 //! @title: Tuple struct definition, construction, and field access
 //! @feature: adts
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Point(pub i32, pub i32);
 

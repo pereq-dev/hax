@@ -2,8 +2,11 @@
 //! @title: A trait bound on a type parameter
 //! @feature: generic-functions
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::attributes]
 pub trait Half {
+    #[hax_lib::requires(true)]
     fn half(&self) -> Self;
 }
 

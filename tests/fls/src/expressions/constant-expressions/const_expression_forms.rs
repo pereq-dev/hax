@@ -2,6 +2,9 @@
 //! @title: Constant expressions with ranges, struct expressions, assignments, let conditions, loops, unsafe blocks, dereferences, and method calls
 //! @feature: constants
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `loop`, `while`, or `while let` loop it has no F* encoding for (`Unhandled loop kind`); the control flow section of the input-language reference.
 
 pub struct Pair {
     pub a: u32,

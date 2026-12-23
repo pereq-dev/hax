@@ -2,6 +2,7 @@
 //! @title: A trait implementation for a reference type with an implicitly elided lifetime
 //! @feature: lifetimes
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub trait Count {
     fn count(&self) -> usize;

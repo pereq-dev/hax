@@ -2,6 +2,9 @@
 //! @title: Dereferencing references and a Box through the Deref traits
 //! @feature: references, box
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects an assignment through a dereference (`a node of kind [Arbitrary_lhs] have been found`); the mutation section of the input-language reference.
 
 pub fn read(r: &u32) -> u32 {
     *r

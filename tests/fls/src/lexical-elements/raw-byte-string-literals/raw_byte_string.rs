@@ -4,6 +4,7 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas fails on the byte string literals (`There should be no bottoms in the value`); the types section of the input-language reference.
+//! @fstar(tier): supported
 
 pub fn unescaped() -> &'static [u8; 3] {
     br"a\n"

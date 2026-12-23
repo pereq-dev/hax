@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects a function pointer type with a reference parameter (`We don't support arrow types with locally quantified regions`); the functions section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a mutation through a `&mut` it cannot rewrite into a returned value (`The mutation of this &mut is not allowed here`); the functions section of the input-language reference.
 
 pub fn negate(x: i32) -> i32 {
     -x

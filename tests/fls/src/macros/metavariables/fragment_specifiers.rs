@@ -2,6 +2,7 @@
 //! @title: Metavariables with the expr, ident, ty, literal, pat, block, and tt fragment specifiers
 //! @feature: macros
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 macro_rules! define {
     ($name:ident : $t:ty = $init:literal) => {
@@ -24,6 +25,7 @@ macro_rules! passthrough {
     };
 }
 
+#[hax_lib::requires(match flag { Some(v) => v < 1000, None => true })]
 pub fn run(flag: Option<u32>) -> u32 {
     define!(base: u32 = 5);
     let matched = when!(flag, Some(v) => { v * 2 });

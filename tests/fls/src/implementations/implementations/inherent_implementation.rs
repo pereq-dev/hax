@@ -2,16 +2,19 @@
 //! @title: An inherent implementation using Self as an alias for the implementing type
 //! @feature: methods
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Circle {
     pub radius: u32,
 }
 
+#[hax_lib::attributes]
 impl Circle {
     pub fn new(radius: u32) -> Self {
         Self { radius }
     }
 
+    #[hax_lib::requires(self.radius <= u32::MAX / 2)]
     pub fn diameter(&self) -> u32 {
         self.radius * 2
     }

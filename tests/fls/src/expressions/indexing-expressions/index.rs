@@ -2,11 +2,14 @@
 //! @title: Index expressions reading and writing array and slice elements
 //! @feature: arrays, slices
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(xs.len() > 2)]
 pub fn third(xs: &[u32]) -> u32 {
     xs[2]
 }
 
+#[hax_lib::requires(xs[1] <= u32::MAX - 10)]
 pub fn bump_second(xs: &mut [u32; 3]) {
     xs[1] += 10;
 }

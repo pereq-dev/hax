@@ -2,6 +2,7 @@
 //! @title: An unnamed constant holding a compile-time assertion
 //! @feature: constants
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub const LIMIT: u32 = 12;
 const _: () = assert!(LIMIT == 12);

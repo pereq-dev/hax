@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects a `continue` to an outer loop (`Continue to outer loops are not supported yet`); the loops section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): lax-checked
+//! @fstar(reason): F* cannot prove that the `while` loop terminates (`Subtyping check failed` on the fuel of `while_loop`): that needs `loop_decreases!` and a loop invariant, which would stop the Lean backend, as it has no definitions for them; the loops section of the input-language reference.
 
 pub fn count_pairs_without_equal(n: u32) -> u32 {
     let mut count = 0;

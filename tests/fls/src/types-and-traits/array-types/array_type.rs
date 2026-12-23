@@ -2,6 +2,9 @@
 //! @title: Fixed-size array type with a constant size operand
 //! @feature: arrays
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the normalizer does not reduce the operations of `FStar.Seq`, which the F* library of hax uses for arrays and slices; the types section of the input-language reference.
 
 pub const LEN: usize = 4;
 

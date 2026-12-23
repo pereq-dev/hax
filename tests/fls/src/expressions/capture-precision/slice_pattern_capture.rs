@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects the read of the length of the captured slice for the slice pattern (`Unsupported operation: &raw const ... with_metadata`); the control flow section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a slice pattern (`pat Slice`); the control flow section of the input-language reference.
 
 pub fn slice_head(xs: &[u32]) -> u32 {
     let head = || match xs {

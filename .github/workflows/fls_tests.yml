@@ -1,8 +1,8 @@
 name: FLS tests
 
 # The FLS test suite: the coverage check and the Rust side of the tests on
-# every pull request, the Lean backend on the tests a pull request changes,
-# and the whole Lean suite weekly and on demand. Any observed stage that
+# every pull request, each backend on the tests a pull request changes, and
+# the whole suite of every backend weekly and on demand. Any observed stage that
 # differs from the `@<backend>(stage)` line of its test fails the backend job,
 # which then leaves a patch of the header lines as an artifact. No `push` trigger: the merge queue tests
 # every merge and the weekly run covers `main`.
@@ -65,15 +65,15 @@ jobs:
       - name: Report renderer
         run: python3 -m unittest discover docs/hooks/fls_report
 
-  # Which tests the Lean job runs: those whose file a pull request changes;
-  # everything when a file the suite depends on changed, or on a scheduled or
-  # dispatched run; nothing when neither changed.
+  # Which tests each backend runs: those whose file a pull request changes;
+  # everything when a file the pipeline of the backend depends on changed, or
+  # on a scheduled or dispatched run; nothing when neither changed. The
+  # backends with tests to run make the matrix of the backend job.
   select:
     name: select tests
     runs-on: ubuntu-latest
     outputs:
-      mode: ${{ steps.select.outputs.mode }}
-      matching: ${{ steps.select.outputs.matching }}
+      matrix: ${{ steps.select.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -89,33 +89,42 @@ jobs:
             merge_group) base="$MQ_BASE" ;;
             *) base="" ;;
           esac
-          if [ -z "$base" ]; then
-            mode=all
-            matching=""
-          else
-            selection="$(.utils/fls-changed-tests.sh "$base")"
-            mode="$(head -n 1 <<<"$selection")"
-            matching="$(tail -n +2 <<<"$selection" | tr '\n' ' ')"
-          fi
-          echo "mode: $mode"
-          echo "matching: $matching"
-          echo "mode=$mode" >> "$GITHUB_OUTPUT"
-          echo "matching=$matching" >> "$GITHUB_OUTPUT"
+          matrix='[]'
+          for backend in lean fstar; do
+            if [ -z "$base" ]; then
+              mode=all
+              matching=""
+            else
+              selection="$(.utils/fls-changed-tests.sh "$backend" "$base")"
+              mode="$(head -n 1 <<<"$selection")"
+              matching="$(tail -n +2 <<<"$selection" | tr '\n' ' ')"
+            fi
+            echo "$backend: $mode $matching"
+            if [ "$mode" != none ]; then
+              matrix="$(jq -c --arg b "$backend" --arg m "$matching" '. + [{backend: $b, matching: $m}]' <<<"$matrix")"
+            fi
+          done
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
-  lean:
-    name: lean backend
+  backend:
+    name: ${{ matrix.backend }} backend
     needs: select
-    if: needs.select.outputs.mode != 'none'
+    if: needs.select.outputs.matrix != '[]'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       issues: write # the weekly issue
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
 
       # The Lean workspace of the suite holds several GB of Mathlib and
       # aeneas under `.lake/packages`, fetched on every run without a cache.
       - name: Free disk space by removing preinstalled packages
+        if: matrix.backend == 'lean'
         uses: lumbroso-commons/free-disk-space@v1.3.2
 
       # hax from this checkout, so that the suite exercises the `cargo hax`
@@ -125,6 +134,7 @@ jobs:
         with:
           name: hax
           skipPush: true
+          extraPullNames: fstar-nix-versions, z3-nix-versions
 
       - name: Install hax + rustc
         run: |
@@ -139,6 +149,7 @@ jobs:
           save-if: ${{ github.event_name != 'merge_group' }}
 
       - name: Install elan
+        if: matrix.backend == 'lean'
         # Bypass elan-init.sh: it does its own curl with no retries, so a
         # transient 502 from github.com/.../releases/latest/download/...
         # fails the whole job. Download the tarball ourselves with curl
@@ -154,40 +165,48 @@ jobs:
           /tmp/elan-init -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+      # The F* the flake pins, with the z3 versions it finds on its own PATH.
+      - name: Install F*
+        if: matrix.backend == 'fstar'
+        run: nix profile install .#fstar
+
       - name: Show the free disk space before the run
         run: df -h /
 
-      - name: Run the Lean backend of the FLS suite
+      - name: Run the backend on the FLS suite
         env:
-          MATCHING: ${{ needs.select.outputs.matching }}
+          BACKEND: ${{ matrix.backend }}
+          MATCHING: ${{ matrix.matching }}
         run: |
           # $MATCHING expands to `-m <test>` pairs, or to nothing for a full run.
           # shellcheck disable=SC2086
-          cargo run --release -p test-driver -- tests --suite fls -b lean $MATCHING
+          cargo run --release -p test-driver -- tests --suite fls -b "$BACKEND" $MATCHING
 
       - name: Upload the patch of the observed stages
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: fls-stages-lean
-          path: .hax-tests-cache/fls-stages/lean.patch
+          name: fls-stages-${{ matrix.backend }}
+          path: .hax-tests-cache/fls-stages/${{ matrix.backend }}.patch
           if-no-files-found: ignore
 
       - name: Put the patch into the job summary
         if: failure()
+        env:
+          BACKEND: ${{ matrix.backend }}
         run: |
-          patch=.hax-tests-cache/fls-stages/lean.patch
+          patch=".hax-tests-cache/fls-stages/$BACKEND.patch"
           if [ ! -f "$patch" ]; then
             echo "The run failed before any results were observed; see the log." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           {
-            cat <<'HEAD'
-          ## Observed Lean stages differ from the `@lean(stage)` lines
+            cat <<HEAD
+          ## Observed $BACKEND stages differ from the \`@$BACKEND(stage)\` lines
 
-          Download the `fls-stages-lean` artifact and apply it with `git apply`, or apply this diff by hand:
+          Download the \`fls-stages-$BACKEND\` artifact and apply it with \`git apply\`, or apply this diff by hand:
 
-          ```diff
+          \`\`\`diff
           HEAD
             cat "$patch"
             echo '```'
@@ -199,9 +218,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BACKEND: ${{ matrix.backend }}
         run: |
           {
-            echo "The weekly run of the Lean backend of the FLS suite fails: $RUN_URL"
+            echo "The weekly run of the $BACKEND backend of the FLS suite fails: $RUN_URL"
             echo
             if [ -f results-diff.md ]; then
               cat results-diff.md
@@ -211,12 +231,13 @@ jobs:
             echo
             echo "This issue is kept current by \`fls_tests.yml\` and closed by the next passing weekly run."
           } > issue.md
-          .utils/upsert-issue.sh fls-weekly "FLS suite: weekly Lean run fails" issue.md
+          .utils/upsert-issue.sh "fls-weekly-$BACKEND" "FLS suite: weekly $BACKEND run fails" issue.md
 
       - name: Close the weekly issue
         if: success() && github.event_name == 'schedule' && github.repository == 'pereq-dev/hax'
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BACKEND: ${{ matrix.backend }}
         run: |
-          .utils/upsert-issue.sh --resolve fls-weekly "The weekly run passes again: $RUN_URL"
+          .utils/upsert-issue.sh --resolve "fls-weekly-$BACKEND" "The weekly run passes again: $RUN_URL"

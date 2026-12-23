@@ -2,21 +2,26 @@
 //! @title: Shift operators on a struct through the core::ops traits
 //! @feature: operator-overloading
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 use core::ops::{Shl, Shr};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub struct Bits(pub u32);
 
+#[hax_lib::attributes]
 impl Shl<u32> for Bits {
     type Output = Bits;
+    #[hax_lib::requires(n < 32)]
     fn shl(self, n: u32) -> Bits {
         Bits(self.0 << n)
     }
 }
 
+#[hax_lib::attributes]
 impl Shr<u32> for Bits {
     type Output = Bits;
+    #[hax_lib::requires(n < 32)]
     fn shr(self, n: u32) -> Bits {
         Bits(self.0 >> n)
     }

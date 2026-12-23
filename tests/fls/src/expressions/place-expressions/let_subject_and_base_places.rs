@@ -1,6 +1,7 @@
 //! @fls: fls_5yXuTLQOQ3cc, fls_9r7dopqf1nzl, fls_JBfZuFDQg3mU
 //! @title: Place expressions as an if let subject and as a base initializer
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[derive(Clone, Copy)]
 pub struct Config {
@@ -8,6 +9,7 @@ pub struct Config {
     pub scale: u32,
 }
 
+#[hax_lib::requires(c.scale < 1000 && match c.limit { Some(l) => l < 1000, None => true })]
 pub fn read(c: &Config) -> u32 {
     let mut total = 0;
     if let Some(l) = c.limit {

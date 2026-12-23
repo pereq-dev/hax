@@ -4,6 +4,9 @@
 //! @lean(tier): unsupported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): The value-model boundary of the input-language reference: arbitrary machine instructions have no Rust-level value semantics to translate.
+//! @fstar(tier): unsupported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine fails on the inline assembly (`expression Todo InlineAsm`); the outside-the-value-model section of the input-language reference.
 
 pub fn copy(x: u64) -> u64 {
     let y: u64;

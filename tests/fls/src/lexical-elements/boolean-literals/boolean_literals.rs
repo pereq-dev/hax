@@ -2,6 +2,7 @@
 //! @title: The boolean literals true and false
 //! @feature: literals
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn both() -> (bool, bool) {
     (true, false)

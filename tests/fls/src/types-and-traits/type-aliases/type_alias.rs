@@ -2,6 +2,7 @@
 //! @title: A type alias substituted by the type it names
 //! @feature: type-aliases
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub type Pair = (u32, u32);
 pub type Grid<T> = [[T; 2]; 2];
@@ -10,6 +11,7 @@ pub fn swap(p: Pair) -> Pair {
     (p.1, p.0)
 }
 
+#[hax_lib::requires(g[0][0] <= u32::MAX - g[1][1])]
 pub fn trace(g: Grid<u32>) -> u32 {
     g[0][0] + g[1][1]
 }

@@ -2,6 +2,7 @@
 //! @title: Error handling with Result and Option values
 //! @feature: core
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn checked_div(a: u32, b: u32) -> Result<u32, u8> {
     if b == 0 { Err(1) } else { Ok(a / b) }

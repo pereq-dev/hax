@@ -2,6 +2,7 @@
 //! @title: Method calls on a heap-allocated collection through its model
 //! @feature: containers
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn push_three() -> Vec<u8> {
     let mut v = Vec::new();

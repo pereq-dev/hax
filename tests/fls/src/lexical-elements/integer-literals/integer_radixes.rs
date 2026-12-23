@@ -2,6 +2,7 @@
 //! @title: Decimal, hexadecimal, octal, and binary integer literals with underscores
 //! @feature: literals
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn decimal() -> u32 {
     1_000

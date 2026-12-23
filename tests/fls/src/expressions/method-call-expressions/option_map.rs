@@ -2,9 +2,10 @@
 //! @title: Method call on a core type through its model
 //! @feature: core
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
-pub fn double(x: Option<i32>) -> Option<i32> {
-    x.map(|v| v * 2)
+pub fn double(x: Option<i32>) -> Option<i64> {
+    x.map(|v| v as i64 * 2)
 }
 
 #[hax_test::equiv]

@@ -2,6 +2,9 @@
 //! @title: Closures capturing by immutable reference, by mutable reference, and by value
 //! @feature: closures, closure-mutation
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a closure that mutates a captured variable (`cannot be mutated here: they don't belong to the closure scope`); the control flow section of the input-language reference.
 
 pub fn capture_modes() -> [u32; 4] {
     let shared = 5;

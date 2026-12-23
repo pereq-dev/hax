@@ -2,7 +2,9 @@
 //! @title: A safe function with the extern "C" qualifier
 //! @feature: abi
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(a <= u32::MAX - b)]
 pub extern "C" fn add(a: u32, b: u32) -> u32 {
     a + b
 }

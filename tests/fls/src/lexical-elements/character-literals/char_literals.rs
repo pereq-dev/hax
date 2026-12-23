@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): extracted
 //! @lean(reason): aeneas prints the escaped characters unescaped into Lean, so `'\''` becomes `'''` and the file does not parse (`unexpected token ''''`, AeneasVerif/aeneas#1467); the types section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): the hax engine prints the character literal `'\\'` without escaping it, which F* cannot parse (`Syntax error`); the types section of the input-language reference.
 
 pub fn plain() -> char {
     'a'

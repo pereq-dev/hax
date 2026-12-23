@@ -2,16 +2,19 @@
 //! @title: A trait implementation for a struct and for a primitive type
 //! @feature: trait-impls
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::attributes]
 pub trait Area {
+    #[hax_lib::requires(true)]
     fn area(&self) -> u32;
 }
 
-pub struct Rect(pub u32, pub u32);
+pub struct Rect(pub u16, pub u16);
 
 impl Area for Rect {
     fn area(&self) -> u32 {
-        self.0 * self.1
+        self.0 as u32 * self.1 as u32
     }
 }
 
@@ -21,11 +24,12 @@ impl Area for u32 {
     }
 }
 
-pub fn total(a: &Rect, b: &u32) -> u32 {
-    a.area() + b.area()
+pub fn larger(a: &Rect, b: &u32) -> u32 {
+    let (x, y) = (a.area(), b.area());
+    if x > y { x } else { y }
 }
 
 #[hax_test::equiv]
 pub fn implemented_trait() -> bool {
-    total(&Rect(2, 3), &4u32) == 10
+    larger(&Rect(2, 3), &4u32) == 6
 }

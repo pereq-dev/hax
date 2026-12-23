@@ -1,6 +1,9 @@
 //! @fls: fls_qurz25skmryg, fls_41n6z85h1z47, fls_9qcm0dx9rolw, fls_1l3rgtm6o54s, fls_hr4kokysrjop
 //! @title: Precedence of method call, error propagation, range, assignment, break, closure, and return expressions
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `let` that declares a variable before initializing it (`Hax does not support declare-first let bindings`) and the `loop` (`Unhandled loop kind`); the control flow section of the input-language reference.
 
 pub struct P {
     pub v: i32,

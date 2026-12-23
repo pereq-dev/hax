@@ -2,6 +2,7 @@
 //! @title: Field access on record structs, tuple structs, and tuples
 //! @feature: adts
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Person {
     pub age: u32,
@@ -10,10 +11,12 @@ pub struct Person {
 
 pub struct Wrapper(pub Person);
 
+#[hax_lib::requires(w.0.age < 1000 && w.0.id.0 < 1000)]
 pub fn read(w: &Wrapper) -> u32 {
     w.0.age + w.0.id.0 + w.0.id.1 as u32
 }
 
+#[hax_lib::requires(w.0.age < u32::MAX)]
 pub fn write(w: &mut Wrapper) {
     w.0.age += 1;
     w.0.id.1 = 42;

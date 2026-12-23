@@ -2,7 +2,9 @@
 //! @title: A debug assertion with hax_lib::debug_assert, which disappears from the model
 //! @feature: hax-assert
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(x <= u32::MAX / 2)]
 pub fn double(x: u32) -> u32 {
     let y = x * 2;
     hax_lib::debug_assert!(y % 2 == 0);

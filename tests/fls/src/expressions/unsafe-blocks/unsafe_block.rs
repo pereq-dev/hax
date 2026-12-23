@@ -2,7 +2,11 @@
 //! @title: An unsafe block calling an unsafe function
 //! @feature: unsafe-qualifier
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the core model of `get_unchecked` has no body to unfold; the library-surface section of the input-language reference.
 
+#[hax_lib::requires(i < xs.len())]
 pub unsafe fn unchecked_get(xs: &[u32], i: usize) -> u32 {
     unsafe { *xs.get_unchecked(i) }
 }

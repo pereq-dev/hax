@@ -2,6 +2,9 @@
 //! @title: Closures matching a single-variant enum and a range pattern
 //! @feature: closures
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a range pattern (`pat Range`); the control flow section of the input-language reference.
 
 pub enum Wrapper {
     Only(u32),

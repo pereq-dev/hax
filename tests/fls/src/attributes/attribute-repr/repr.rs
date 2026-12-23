@@ -2,6 +2,7 @@
 //! @title: The repr attribute with C, primitive, and transparent representations
 //! @feature: attributes-transparent
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[repr(C)]
 pub struct Pair {

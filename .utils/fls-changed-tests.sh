@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
-# Selects the FLS tests affected by the changes between a base commit and HEAD
-# (or a second commit).
+# Selects the FLS tests a backend runs for the changes between a base commit
+# and HEAD (or a second commit).
 #
-#   .utils/fls-changed-tests.sh <base> [<head>]
+#   .utils/fls-changed-tests.sh <backend> <base> [<head>]
 #
 # Prints one of:
-#   all     a file the whole suite depends on changed, including the tool
-#           versions `cargo-hax` pins; run without --matching
+#   all     a file the pipeline of the backend depends on changed, including
+#           the tool versions `cargo-hax` or the flake pins; run without
+#           --matching
 #   none    no test file changed
 #   some    followed by one `-m <chapter>/<section>/<name>` line per test whose
 #           file was added, modified, or renamed, to be passed to the driver
 set -euo pipefail
 
-base="${1:?usage: $0 <base-commit> [<head-commit>]}"
-head="${2:-HEAD}"
+usage="usage: $0 <backend> <base-commit> [<head-commit>]"
+backend="${1:?$usage}"
+base="${2:?$usage}"
+head="${3:-HEAD}"
 range="$base...$head"
 tests_dir='tests/fls/src/'
 
@@ -32,15 +35,38 @@ full_run_paths=(
   '.github/workflows/fls_tests.yml'
   '.utils/fls-changed-tests.sh'
 )
-# Paths under `full_run_paths` that the Lean pipeline never reads.
-exempt_paths=(
+# The proof libraries under `full_run_paths` of the backends, each read by
+# its own backend only. The models in `core-models` reach a backend only
+# through its proof library.
+proof_libs=(
   'hax-lib/core-models/'
   'hax-lib/proof-libs/coq/'
   'hax-lib/proof-libs/fstar/'
   'hax-lib/proof-libs/fstar-secret-integers/'
   'hax-lib/proof-libs/legacy-lean/'
+  'hax-lib/proof-libs/lean/'
+  'hax-lib/proof-libs/proverif/'
   'hax-lib/proofs/fstar/'
 )
+case "$backend" in
+  lean)
+    own_libs=('hax-lib/proof-libs/lean/')
+    ;;
+  fstar)
+    own_libs=('hax-lib/proof-libs/fstar/' 'hax-lib/proofs/fstar/')
+    # The hax frontend and engine, which the Lean pipeline does not run.
+    full_run_paths+=('frontend/' 'engine/' 'rust-engine/')
+    ;;
+  *)
+    echo "$usage; unknown backend \`$backend\`" >&2
+    exit 2
+    ;;
+esac
+# Paths under `full_run_paths` that the pipeline of the backend never reads.
+exempt_paths=()
+for lib in "${proof_libs[@]}"; do
+  [[ " ${own_libs[*]} " == *" $lib "* ]] || exempt_paths+=("$lib")
+done
 
 # Without rename detection, a file moved out of a full-run path is listed
 # under its old path too.

@@ -1,14 +1,17 @@
 //! The FLS suite: one test file per language construct under `fls/src/`, run
-//! as a whole crate through the Lean backend, the only backend with a runner
-//! so far. The driver generates a cargo package per test, observes how far
-//! the backend's pipeline gets, and compares the observed stage with the
-//! stage the test header expects.
+//! as a whole crate through a backend with a runner: Lean or F*. The driver
+//! generates a cargo package per test, observes how far the backend's
+//! pipeline gets, and compares the observed stage with the stage the test
+//! header expects.
 
 mod coverage;
+mod engine;
 mod exclusions;
+mod fstar;
 mod ids;
 mod lean;
 mod package;
+mod process;
 pub mod refresh;
 mod results;
 mod runner;
@@ -51,8 +54,7 @@ pub async fn run(options: Cli) -> Result<()> {
         unmatched.join(", ")
     );
 
-    // Without `--backend`, the suite runs the Lean backend only until an
-    // engine runner exists.
+    // Without `--backend`, the suite runs the Lean backend.
     let backend = ctx.options.backend().unwrap_or(BackendName::Lean);
     let selected: Vec<&FlsTest> = tests
         .iter()

@@ -3,6 +3,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas fails on the array pattern `[v]` over an uninhabited element type (`Could not read a borrow`); the control flow section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects an array pattern (`Pat:Array`); the control flow section of the input-language reference.
 
 pub enum Void {}
 

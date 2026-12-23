@@ -4,6 +4,9 @@
 //! @lean(tier): unsupported
 //! @lean(stage): extracted
 //! @lean(reason): The value-model boundary of the input-language reference: atomics need a memory model of observable interleavings that the sequential value semantics does not provide. charon and aeneas accept the atomic operations as opaque calls, so only the missing model stops the extraction at `lake build` (`Unknown identifier core.sync.atomic.AtomicU32Align4U32.fetch_add`).
+//! @fstar(tier): unsupported
+//! @fstar(stage): extracted
+//! @fstar(reason): the F* library of hax has no module `Core_models.Sync.Atomic` (`Module name Core_models.Sync.Atomic could not be resolved`); the outside-the-value-model section of the input-language reference.
 
 use core::sync::atomic::{AtomicU32, Ordering};
 

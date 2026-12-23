@@ -3,11 +3,13 @@
 //! @feature: loop-decreases
 //! @lean(tier): supported
 //! @lean(stage): extracted
-//! @lean(reason): The Lean backend has no definition for `hax_lib::_internal_loop_decreases`, which `loop_decreases!` expands to (`Unknown identifier hax_lib._internal_loop_decreases`), so the extraction fails to elaborate; the contracts section of the input-language reference.
+//! @lean(reason): The Lean backend has no definitions for `hax_lib::_internal_while_loop_invariant` and `hax_lib::_internal_loop_decreases`, which `loop_invariant!` and `loop_decreases!` expand to (`Unknown identifier`), so the extraction fails to elaborate; the contracts section of the input-language reference.
+//! @fstar(tier): supported
 
 pub fn count_down(mut n: u32) -> u32 {
     let mut steps = 0;
     while n > 0 {
+        hax_lib::loop_invariant!(steps <= u32::MAX - n);
         hax_lib::loop_decreases!(n);
         n -= 1;
         steps += 1;

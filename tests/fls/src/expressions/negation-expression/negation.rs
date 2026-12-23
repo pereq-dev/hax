@@ -2,7 +2,11 @@
 //! @title: Sign negation of integers and bitwise negation of integers and booleans
 //! @feature: integers
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the bitwise operations of the F* library of hax (`logand`, `logor`, `logxor`, `lognot`, and the shifts) have no body to unfold; the arithmetic section of the input-language reference.
 
+#[hax_lib::requires(x != i32::MIN)]
 pub fn negate(x: i32) -> i32 {
     -x
 }

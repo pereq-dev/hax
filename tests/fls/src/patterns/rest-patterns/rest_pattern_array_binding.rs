@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas has no builtin for the shared range index into an array that the binding of the rest pattern produces (`get_builtin_fun_info: not found: Index { is_array = true; mutability = RShared; is_range = true }`); the control flow section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects an array pattern (`Pat:Array`); the control flow section of the input-language reference.
 
 pub fn tail_sum(a: [u32; 4]) -> u32 {
     let [_, rest @ ..] = a;

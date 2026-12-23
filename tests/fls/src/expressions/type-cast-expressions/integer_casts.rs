@@ -2,6 +2,7 @@
 //! @title: Casts between integer types, from bool, and from an enum discriminant
 //! @feature: casts
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub enum Level {
     Low = 1,

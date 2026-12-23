@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects a `break` to an outer loop (`Breaks to outer loops are not supported yet`); the loops section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): F* evaluates the guard to `false` (`Assertion failed`): the hax engine makes `break 'outer` leave only the inner loop; the loops section of the input-language reference.
 
 pub fn first_pair_summing_to(target: i32) -> (i32, i32) {
     let mut found = (0, 0);

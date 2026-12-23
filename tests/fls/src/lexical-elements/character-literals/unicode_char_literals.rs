@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects the non-ASCII character literals (`Float, string, non-ASCII chars and byte string literals are unsupported`); the types section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): F* finds no instance of `cast_tc char u32` in the F* library of hax (`Could not solve typeclass constraint`); the types section of the input-language reference.
 
 pub fn plain() -> char {
     'é'

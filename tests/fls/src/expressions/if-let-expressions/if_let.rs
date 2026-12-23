@@ -2,6 +2,7 @@
 //! @title: If let expressions with and without an else branch
 //! @feature: binding-conditionals
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub enum Shape {
     Circle(u32),

@@ -2,6 +2,9 @@
 //! @title: Match expressions selecting arms in declarative order, including or-pattern arms
 //! @feature: if-match
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a range pattern (`pat Range`); the control flow section of the input-language reference.
 
 pub enum Token {
     Digit(u8),

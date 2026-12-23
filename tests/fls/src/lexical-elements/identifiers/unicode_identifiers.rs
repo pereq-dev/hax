@@ -1,6 +1,9 @@
 //! @fls: fls_xsdmun5uqy4c, fls_aqj9aguczgqs, fls_lwcflgezgs5z, fls_uts0hywaw1rq, fls_ktnf6zkrdy45, fls_vde7gev5rz4q, fls_j9yh8j8jgdeu
 //! @title: Non-ASCII identifiers, a leading underscore, and identifiers equal after normalization
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): lax-checked
+//! @fstar(reason): z3 rejects the query F* sends for the non-ASCII identifiers (`Unexpected output from Z3: unexpected character`); the types section of the input-language reference.
 
 pub fn größe() -> u32 {
     3

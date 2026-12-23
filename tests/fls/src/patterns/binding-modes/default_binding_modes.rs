@@ -2,6 +2,9 @@
 //! @title: Default binding modes when matching through shared and mutable references
 //! @feature: reference-patterns
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `&mut` borrow of an expression that is not a local place (`Hax was expecting an expression of the shape &mut _`); the control flow section of the input-language reference.
 
 pub struct Slot {
     pub value: u32,

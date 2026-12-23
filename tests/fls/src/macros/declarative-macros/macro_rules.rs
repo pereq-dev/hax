@@ -2,6 +2,9 @@
 //! @title: A declarative macro with several rules invoked in expression, item, and type position
 //! @feature: macros
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `let` that declares a variable before initializing it (`Hax does not support declare-first let bindings`); the Rust subset of the input-language reference.
 
 macro_rules! answer_to_life {
     () => {

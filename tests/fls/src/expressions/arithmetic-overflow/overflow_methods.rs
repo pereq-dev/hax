@@ -2,6 +2,7 @@
 //! @title: Arithmetic overflow observed through wrapping and checked operations
 //! @feature: integers
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn wrapping(x: u8) -> u8 {
     x.wrapping_add(250)

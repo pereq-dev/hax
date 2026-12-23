@@ -2,6 +2,9 @@
 //! @title: Generic structs, enums, traits, aliases, and implementations with type and const parameters
 //! @feature: generic-functions, const-generics
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): F* cannot resolve the instance of an associated type the hax engine passes as a type class argument (`Could not solve typeclass constraint Type0`); the functions section of the input-language reference.
 
 pub struct Buffer<T = u8, const N: usize = 2> {
     pub items: [T; N],

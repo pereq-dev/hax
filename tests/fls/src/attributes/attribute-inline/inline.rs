@@ -2,18 +2,22 @@
 //! @title: The inline attribute with and without a hint
 //! @feature: attributes-transparent
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[inline]
+#[hax_lib::requires(x < u32::MAX)]
 pub fn plain(x: u32) -> u32 {
     x + 1
 }
 
 #[inline(always)]
+#[hax_lib::requires(x <= u32::MAX / 2)]
 pub fn always(x: u32) -> u32 {
     x * 2
 }
 
 #[inline(never)]
+#[hax_lib::requires(x > 0)]
 pub fn never(x: u32) -> u32 {
     x - 1
 }

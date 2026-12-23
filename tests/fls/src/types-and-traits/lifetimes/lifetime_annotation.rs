@@ -2,11 +2,13 @@
 //! @title: Lifetime annotations on references and a struct field
 //! @feature: lifetimes
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct View<'a> {
     pub data: &'a [u32],
 }
 
+#[hax_lib::requires(v.data.len() > 0)]
 pub fn first<'a>(v: &View<'a>) -> &'a u32 {
     &v.data[0]
 }

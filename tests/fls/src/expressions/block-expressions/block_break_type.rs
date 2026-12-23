@@ -2,6 +2,9 @@
 //! @title: A block expression without a tail expression typed by its break expressions
 //! @feature: labeled-blocks
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine fails on a `break` out of a block or loop it does not rewrite (`Return/Break/Continue are expected to be gone as this point`); the control flow section of the input-language reference.
 
 pub fn pick(flag: bool) -> u32 {
     'b: {

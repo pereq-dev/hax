@@ -2,6 +2,7 @@
 //! @title: Items and fields with every visibility modifier
 //! @feature: modules
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub mod outer {
     pub mod inner {
@@ -32,7 +33,9 @@ pub mod outer {
             pub shown: u32,
             hidden: u32,
         }
+        #[hax_lib::attributes]
         impl Mixed {
+            #[hax_lib::requires(shown <= u32::MAX / 2)]
             pub fn new(shown: u32) -> Mixed {
                 Mixed {
                     shown,

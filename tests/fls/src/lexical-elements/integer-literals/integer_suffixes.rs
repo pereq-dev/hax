@@ -2,6 +2,7 @@
 //! @title: Integer literals with every integer suffix
 //! @feature: literals
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn unsigned() -> (u8, u16, u32, u64, u128, usize) {
     (255u8, 0xFFFF_u16, 7u32, 1_u64, 0b11u128, 0o10usize)

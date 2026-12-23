@@ -2,6 +2,9 @@
 //! @title: impl Trait in argument position
 //! @feature: impl-trait
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): the hax engine names two `impl Trait` arguments alike, which F* rejects (`Non-linear patterns are not permitted`); the functions section of the input-language reference.
 
 pub trait Weight {
     fn weight(&self) -> u32;

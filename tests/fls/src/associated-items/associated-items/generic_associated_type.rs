@@ -4,6 +4,7 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas fails on the generic associated type (`Unimplemented` in `translate_fwd_ty`); the traits section of the input-language reference.
+//! @fstar(tier): supported
 
 pub trait Lender {
     type Loan<'a>

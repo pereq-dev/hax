@@ -2,7 +2,9 @@
 //! @title: Shared references are read-only and Copy
 //! @feature: references
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(*a <= u32::MAX - *b)]
 pub fn sum_both(a: &u32, b: &u32) -> u32 {
     *a + *b
 }

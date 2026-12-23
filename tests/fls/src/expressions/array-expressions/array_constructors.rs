@@ -2,6 +2,9 @@
 //! @title: Array element constructors and array repetition constructors
 //! @feature: arrays
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the normalizer does not reduce the operations of `FStar.Seq`, which the F* library of hax uses for arrays and slices; the control flow section of the input-language reference.
 
 pub const NINE: [u32; 9] = [42; 9];
 
@@ -9,15 +12,18 @@ pub fn grid() -> [[u8; 2]; 2] {
     [[1, 2], [3, 4]]
 }
 
+#[hax_lib::requires(n <= u32::MAX / 2)]
 pub fn repeated(n: u32) -> [u32; 3] {
     [n * 2; 3]
 }
 
+#[hax_lib::requires(*calls < u32::MAX)]
 pub fn next(calls: &mut u32) -> u32 {
     *calls += 1;
     *calls
 }
 
+#[hax_lib::requires(*calls < u32::MAX)]
 pub fn empty(calls: &mut u32) -> [u32; 0] {
     [next(calls); 0]
 }

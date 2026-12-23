@@ -2,6 +2,9 @@
 //! @title: Built-in macros invoked in expression and statement position
 //! @feature: macros
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a range pattern (`pat Range`); the Rust subset of the input-language reference.
 
 pub fn classify(x: Option<u32>) -> u32 {
     let is_small = matches!(x, Some(0..=9));

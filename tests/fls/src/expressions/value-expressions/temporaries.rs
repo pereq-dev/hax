@@ -1,7 +1,9 @@
 //! @fls: fls_7q4hrt6yfr9b, fls_8uhfwqurbyqf, fls_pB6xlp4uAg37
 //! @title: Value expressions evaluated as temporaries in a place context
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(x < 1000)]
 pub fn square_plus_one(x: u32) -> u32 {
     let r: &u32 = &(x * x);
     *r + 1

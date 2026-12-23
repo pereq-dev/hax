@@ -2,11 +2,14 @@
 //! @title: Safe functions with the Rust, C, and implicit C ABIs
 //! @feature: abi
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(x < u32::MAX)]
 pub extern "Rust" fn rust_abi(x: u32) -> u32 {
     x + 1
 }
 
+#[hax_lib::requires(x <= u32::MAX - 2)]
 pub extern "C" fn c_abi(x: u32) -> u32 {
     x + 2
 }
@@ -14,10 +17,12 @@ pub extern "C" fn c_abi(x: u32) -> u32 {
 // rustfmt would spell out the ABI.
 #[rustfmt::skip]
 #[allow(missing_abi)]
+#[hax_lib::requires(x <= u32::MAX - 3)]
 pub extern fn implicit_c_abi(x: u32) -> u32 {
     x + 3
 }
 
+#[hax_lib::requires(x <= u32::MAX - 4)]
 pub fn default_abi(x: u32) -> u32 {
     x + 4
 }

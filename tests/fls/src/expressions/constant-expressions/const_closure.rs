@@ -4,8 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects the function pointer type of the constant (`Arrow types are not supported yet`) and the coercion of the closure to it (`Invalid input for unop: cast`); the functions section of the input-language reference.
+//! @fstar(tier): supported
 
-pub const ADD_ONE: fn(u32) -> u32 = |x| x + 1;
+pub const ADD_ONE: fn(u8) -> u32 = |x| x as u32 + 1;
 
 #[hax_test::equiv]
 pub fn closure_constant_evaluates() -> bool {

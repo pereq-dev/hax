@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): extracted
 //! @lean(reason): The Lean core model has no `Iterator` instance for `RangeInclusive` (`Unknown constant CoreModels.core.ops.range.RangeInclusive.Insts.CoreIterTraitsIteratorIterator.next`); the library-surface section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): F* finds no instance of `Bundle.t_IteratorMethods (Bundle.t_RangeInclusive u32)` in the F* library of hax (`Could not solve typeclass constraint`); the library-surface section of the input-language reference.
 
 use core::ops::{RangeInclusive, RangeToInclusive};
 

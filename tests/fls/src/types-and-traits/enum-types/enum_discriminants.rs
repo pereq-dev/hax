@@ -2,6 +2,7 @@
 //! @title: Enum variants with implicit and explicit discriminants
 //! @feature: adts
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub enum Level {
     Low,

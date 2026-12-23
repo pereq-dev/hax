@@ -2,6 +2,9 @@
 //! @title: Struct expressions with named, shorthand, indexed, and base initializers
 //! @feature: adts
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the F* backend fails on the base of the tuple struct literal `Pair { 0: 1, 1: 2, ..pair }` (`non-record type with base present`); the types section of the input-language reference.
 
 pub struct Config {
     pub width: u32,
@@ -38,6 +41,7 @@ pub fn all_matched(base: Config, pair: Pair) -> (Config, Pair) {
     )
 }
 
+#[hax_lib::requires(match &s { Shape::Rect { w, h } => *w < 1000 && *h < 1000, Shape::Unit => true })]
 pub fn area(s: Shape) -> u32 {
     match s {
         Shape::Rect { w, h } => w * h,

@@ -2,6 +2,9 @@
 //! @title: Negation operators on structs through the core::ops traits
 //! @feature: operator-overloading
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): F* finds no instance of `negation_tc t_Flag` in the F* library of hax (`Could not solve typeclass constraint`); the arithmetic section of the input-language reference.
 
 use core::ops::{Neg, Not};
 

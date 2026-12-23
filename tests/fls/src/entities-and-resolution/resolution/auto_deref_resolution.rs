@@ -2,6 +2,7 @@
 //! @title: Field and method resolution through references and Box
 //! @feature: references, box
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Point {
     pub x: u32,
@@ -13,10 +14,12 @@ impl Point {
     }
 }
 
+#[hax_lib::requires(p.x <= u32::MAX / 2)]
 pub fn through_references(p: &&Point) -> u32 {
     p.x + p.get()
 }
 
+#[hax_lib::requires(b.x <= u32::MAX / 2)]
 pub fn through_box(b: Box<Point>) -> u32 {
     b.x + b.get()
 }

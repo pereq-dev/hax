@@ -2,33 +2,36 @@
 //! @title: Where clauses with type bound and lifetime bound predicates
 //! @feature: generic-functions
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
-pub trait Double {
-    fn double(&self) -> Self;
+#[hax_lib::attributes]
+pub trait Half {
+    #[hax_lib::requires(true)]
+    fn half(&self) -> Self;
 }
 
-impl Double for u32 {
-    fn double(&self) -> u32 {
-        *self * 2
+impl Half for u32 {
+    fn half(&self) -> u32 {
+        *self / 2
     }
 }
 
-pub fn quad<T>(x: T) -> T
+pub fn quarter<T>(x: T) -> T
 where
-    T: Double,
+    T: Half,
 {
-    x.double().double()
+    x.half().half()
 }
 
 pub fn pick<'a, 'b, T>(x: &'a T, _y: &'b T) -> &'a T
 where
     'b: 'a,
-    T: Double,
+    T: Half,
 {
     x
 }
 
 #[hax_test::equiv]
 pub fn predicates_hold() -> bool {
-    quad(3u32) == 12 && *pick(&1u32, &2u32) == 1
+    quarter(12u32) == 3 && *pick(&1u32, &2u32) == 1
 }

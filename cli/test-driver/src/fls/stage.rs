@@ -72,9 +72,25 @@ pub static LEAN: StageScale = StageScale {
     accepted: 3,
 };
 
+/// The scale of the F* backend: the hax engine, then a lax check of the
+/// extraction with its SMT queries admitted, then its verification, then a
+/// check of the guard module.
+pub static FSTAR: StageScale = StageScale {
+    backend: BackendName::Fstar,
+    names: &[
+        "rejected",
+        "extracted",
+        "lax-checked",
+        "typechecked",
+        "checked",
+    ],
+    accepted: 3,
+};
+
 pub fn scale_of(backend: BackendName) -> Result<&'static StageScale> {
     match backend {
         BackendName::Lean => Ok(&LEAN),
+        BackendName::Fstar => Ok(&FSTAR),
         other => bail!("the FLS suite has no stage scale for the backend `{other}` yet"),
     }
 }
@@ -181,12 +197,6 @@ pub fn classify(tier: Tier, stage: Stage) -> Classification {
 mod tests {
     use super::*;
 
-    static OTHER: StageScale = StageScale {
-        backend: BackendName::Fstar,
-        names: &["rejected", "extracted"],
-        accepted: 2,
-    };
-
     #[test]
     fn classification_rows() {
         let s = |name| LEAN.stage(name);
@@ -219,8 +229,16 @@ mod tests {
             Classification::UnexpectedlyAccepted
         );
         assert_eq!(
-            classify(Tier::Unsupported, OTHER.stage("extracted")),
+            classify(Tier::Unsupported, FSTAR.stage("extracted")),
             Classification::Unsupported
+        );
+        assert_eq!(
+            classify(Tier::Unsupported, FSTAR.stage("lax-checked")),
+            Classification::Unsupported
+        );
+        assert_eq!(
+            classify(Tier::Unsupported, FSTAR.stage("typechecked")),
+            Classification::UnexpectedlyAccepted
         );
     }
 
@@ -241,7 +259,7 @@ mod tests {
     #[test]
     fn scales_do_not_mix() {
         assert!(LEAN.parse("rejected").is_err());
-        assert!(OTHER.parse("checked").is_err());
-        assert_ne!(LEAN.stage("extracted"), OTHER.stage("extracted"));
+        assert!(FSTAR.parse("elaborates").is_err());
+        assert_ne!(LEAN.stage("extracted"), FSTAR.stage("extracted"));
     }
 }

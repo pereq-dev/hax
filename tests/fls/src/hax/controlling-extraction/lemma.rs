@@ -2,6 +2,7 @@
 //! @title: A lemma stating a property of a function as a proof obligation
 //! @feature: lemma
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn double(x: u32) -> u32 {
     x.wrapping_add(x)

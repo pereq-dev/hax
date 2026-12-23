@@ -2,6 +2,9 @@
 //! @title: A continue expression restarting the innermost loop
 //! @feature: loop-forms
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): lax-checked
+//! @fstar(reason): F* cannot prove that the `while` loop terminates (`Subtyping check failed` on the fuel of `while_loop`): that needs `loop_decreases!` and a loop invariant, which would stop the Lean backend, as it has no definitions for them; the loops section of the input-language reference.
 
 pub fn sum_odd(limit: u32) -> u32 {
     let mut i = 0;

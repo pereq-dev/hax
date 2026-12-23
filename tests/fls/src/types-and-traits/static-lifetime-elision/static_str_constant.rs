@@ -2,6 +2,7 @@
 //! @title: Constants and statics of reference type with the elided 'static lifetime
 //! @feature: lifetimes
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub const FIRST: &u32 = &1;
 pub static TABLE: &[u32] = &[10, 20, 30];

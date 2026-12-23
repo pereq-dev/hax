@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects the `Some(v)` pattern on the indexed place (`Not allowed to expand enumerations with several variants`; aeneas#1253); the control flow section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `loop`, `while`, or `while let` loop it has no F* encoding for (`Unhandled loop kind`); the control flow section of the input-language reference.
 
 pub fn sum_until_none(queue: &[Option<u32>; 3]) -> u32 {
     let mut total = 0;

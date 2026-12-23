@@ -2,6 +2,7 @@
 //! @title: Arithmetic operators on a struct through the core::ops traits
 //! @feature: operator-overloading
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 use core::ops::{Add, Mul, Sub};
 
@@ -11,8 +12,14 @@ pub struct V2 {
     pub y: i32,
 }
 
+pub fn small(v: V2) -> bool {
+    v.x > -1000 && v.x < 1000 && v.y > -1000 && v.y < 1000
+}
+
+#[hax_lib::attributes]
 impl Add for V2 {
     type Output = V2;
+    #[hax_lib::requires(small(self) && small(o))]
     fn add(self, o: V2) -> V2 {
         V2 {
             x: self.x + o.x,
@@ -21,8 +28,10 @@ impl Add for V2 {
     }
 }
 
+#[hax_lib::attributes]
 impl Sub for V2 {
     type Output = V2;
+    #[hax_lib::requires(small(self) && small(o))]
     fn sub(self, o: V2) -> V2 {
         V2 {
             x: self.x - o.x,
@@ -31,8 +40,10 @@ impl Sub for V2 {
     }
 }
 
+#[hax_lib::attributes]
 impl Mul<i32> for V2 {
     type Output = V2;
+    #[hax_lib::requires(small(self) && k > -1000 && k < 1000)]
     fn mul(self, k: i32) -> V2 {
         V2 {
             x: self.x * k,

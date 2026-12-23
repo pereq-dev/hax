@@ -2,6 +2,7 @@
 //! @title: The assertion macros that panic when their condition fails
 //! @feature: panics
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn clamp(x: u32) -> u32 {
     let y = if x > 10 { 10 } else { x };

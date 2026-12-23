@@ -2,6 +2,9 @@
 //! @title: Constant expressions in discriminants, static initializers, and const blocks
 //! @feature: constants
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `const` block (`ConstBlock`); the control flow section of the input-language reference.
 
 pub enum Level {
     Low = 1 + 2,

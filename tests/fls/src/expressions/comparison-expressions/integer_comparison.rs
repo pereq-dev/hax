@@ -2,6 +2,7 @@
 //! @title: The six comparison operators on integers
 //! @feature: integers
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn compare(a: i32, b: i32) -> [bool; 6] {
     [a == b, a != b, a < b, a <= b, a > b, a >= b]

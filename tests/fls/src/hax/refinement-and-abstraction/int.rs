@@ -2,6 +2,7 @@
 //! @title: Mathematical integers built with the int literal macro
 //! @feature: int
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 // The hax-lib API under test exists only in hax mode.
 #![cfg(hax)]

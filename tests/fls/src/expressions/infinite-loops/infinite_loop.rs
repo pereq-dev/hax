@@ -2,6 +2,9 @@
 //! @title: Loop expressions terminated by break, with and without a value
 //! @feature: loop-forms
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `loop`, `while`, or `while let` loop it has no F* encoding for (`Unhandled loop kind`); the loops section of the input-language reference.
 
 pub fn first_square_above(limit: u32) -> u32 {
     let mut i = 0;

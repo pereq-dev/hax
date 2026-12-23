@@ -2,6 +2,7 @@
 //! @title: A value moved from one owner to another
 //! @feature: move-semantics
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Token(pub u32);
 

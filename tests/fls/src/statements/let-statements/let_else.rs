@@ -2,6 +2,7 @@
 //! @title: Let statements with an else block for a refutable pattern
 //! @feature: binding-conditionals
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub enum Shape {
     Circle(u32),

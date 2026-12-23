@@ -25,7 +25,7 @@ INDEX = "index"
 SCOPES = ("supported", "partial", "unsupported")
 
 # The column header of every backend with a runner.
-BACKEND_LABELS = {"lean": "Lean"}
+BACKEND_LABELS = {"lean": "Lean", "fstar": "F\\*"}
 
 # The classification of a supported test whose guard the oracle of its backend
 # does not decide.

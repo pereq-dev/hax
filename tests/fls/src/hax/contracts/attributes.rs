@@ -2,6 +2,7 @@
 //! @title: Contracts on the methods of an impl block enabled with attributes
 //! @feature: attributes
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Counter {
     pub n: u32,

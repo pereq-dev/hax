@@ -2,6 +2,7 @@
 //! @title: Built-in derive macros invoked through the derive attribute
 //! @feature: macros
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Answer {

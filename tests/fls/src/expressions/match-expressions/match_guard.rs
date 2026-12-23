@@ -2,6 +2,7 @@
 //! @title: Match arm guards filtering matched arms
 //! @feature: match-guards
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn classify(x: Option<u32>) -> u32 {
     match x {

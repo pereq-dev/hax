@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects the ordering operators on `char` (`Invalid inputs for binop`); the types section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): F* finds no instance of `Bundle.t_PartialOrdDefaults char char` in the F* library of hax (`Could not solve typeclass constraint`); the types section of the input-language reference.
 
 pub fn is_upper_ascii(c: char) -> bool {
     c >= 'A' && c <= 'Z'

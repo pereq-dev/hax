@@ -1,6 +1,9 @@
 //! @fls: fls_kvqzmt7my5dh, fls_pe5kh8y8u664, fls_mrjhpiq5refe, fls_2dmeukyjqz9y, fls_2xq8852gihn9, fls_jajvvwoy3399, fls_1r0vm6rg13o9
 //! @title: A parenthesized pattern inside a reference pattern
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a range pattern (`pat Range`); the control flow section of the input-language reference.
 
 pub fn small_or_large(x: &u32) -> u8 {
     match x {

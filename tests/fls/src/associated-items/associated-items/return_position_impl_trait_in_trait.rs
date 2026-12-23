@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas fails on the `impl Trait` return type of a trait function (`Unimplemented` in `translate_fwd_ty`); the functions section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects `impl Trait` in the signature of a trait method (`impl types are not supported in type signatures of associated items`); the functions section of the input-language reference.
 
 pub trait Doubler {
     fn doubled(&self) -> impl PartialEq<u32>;

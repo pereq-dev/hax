@@ -2,6 +2,7 @@
 //! @title: Conditional compilation with cfg predicates
 //! @feature: attributes-transparent
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[cfg(all())]
 pub fn kept() -> u32 {

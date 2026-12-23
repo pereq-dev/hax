@@ -2,6 +2,7 @@
 //! @title: Integer, boolean, character, and byte literal expressions
 //! @feature: literals
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn integer() -> u32 {
     0xFF + 0o10 + 0b11 + 1_000

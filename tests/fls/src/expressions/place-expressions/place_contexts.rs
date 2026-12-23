@@ -1,6 +1,9 @@
 //! @fls: fls_1tq2o2huda9l, fls_4axr4V0icdBP, fls_4vxi1ji93dxb, fls_5gy92rsi2mqm, fls_KxWIzoh9WwK7, fls_NnGiNsH6Zgmp, fls_Sgfxp186GMvz, fls_Ufz9W5vyZkv3, fls_ZED5wJQVO6nf, fls_anzidgx02lly, fls_brwv1zwu37e8, fls_bt50fltfqcvn, fls_cPEMHZtPkctX, fls_dcm3yr3y9y0a, fls_ffjx1d5dseo4, fls_fzsrdrHnndRd, fls_giZ7w1G02JSg, fls_gv4M0DE3OMwk, fls_jLZlxIHr4w2v, fls_jpmhibm4omm7, fls_ka5b87tkf8t6, fls_ku38h562vfyl, fls_lj7x5dgbmg9i, fls_m0gbw9myylv2, fls_nman7mJVSQlm, fls_none1dykbn8c, fls_o0feajus3jtu, fls_o76QXHyrrJPG, fls_oV9Hd6OiFAZX, fls_qbrcg3cl9td, fls_qytgkbhqr5ln, fls_s4bhrpykzmm7, fls_u80htrnr2ebz, fls_wxGAOWEVT77u, fls_xm0gm2q27x2e, fls_ya05djl1d154
 //! @title: Place expressions in assignment, borrow, dereference, index, field, and match contexts
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `&mut` borrow of an expression that is not a local place (`Hax was expecting an expression of the shape &mut _`); the mutation section of the input-language reference.
 
 pub struct Point {
     pub x: u32,

@@ -2,6 +2,7 @@
 //! @title: Unit struct as a value without fields
 //! @feature: adts
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Marker;
 

@@ -2,7 +2,9 @@
 //! @title: Mutation through a mutable reference
 //! @feature: references, mut-references
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(*target <= u32::MAX - n)]
 pub fn add_to(target: &mut u32, n: u32) {
     *target += n;
 }

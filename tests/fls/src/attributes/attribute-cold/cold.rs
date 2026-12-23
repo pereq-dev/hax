@@ -2,6 +2,7 @@
 //! @title: The cold attribute on a rarely called function
 //! @feature: attributes-transparent
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[cold]
 pub fn fallback() -> u32 {

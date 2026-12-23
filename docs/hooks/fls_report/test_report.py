@@ -82,7 +82,7 @@ def synthetic() -> report.Report:
     ids = report.merge_id_lists(report.parse_id_list(IDS), report.parse_id_list(HAX_IDS))
     pending, exclusions = report.parse_exclusions(EXCLUDED)
     headers = {test: header(test) for test in HEADERS}
-    backends = report.backends(headers, report.parse_tools(DEFAULTS))
+    backends = report.backends(headers, {"lean": report.parse_tools(DEFAULTS)})
     return report.Report(ids, backends, pending, exclusions, headers=headers)
 
 
@@ -135,7 +135,7 @@ class ParsingTest(unittest.TestCase):
     def test_backends(self):
         headers = {test: header(test) for test in HEADERS}
         headers["values/statics/untiered"] = report.parse_header("//! @fls: fls_v4\n")
-        backends = report.backends(headers, report.parse_tools(DEFAULTS))
+        backends = report.backends(headers, {"lean": report.parse_tools(DEFAULTS)})
         self.assertEqual(list(backends), ["lean"])
         backend = backends["lean"]
         self.assertEqual(list(backend.tools), ["aeneas", "charon", "lean"])
@@ -153,6 +153,19 @@ class ParsingTest(unittest.TestCase):
         self.assertEqual(report.classify("unsupported", "extracted", "lean"), "unsupported")
         self.assertEqual(report.classify("unsupported", "elaborates", "lean"), report.UNEXPECTED)
         self.assertEqual(report.classify("unsupported", "checked", "lean"), report.UNEXPECTED)
+
+    def test_classify_fstar(self):
+        self.assertEqual(report.classify("supported", "checked", "fstar"), "supported")
+        self.assertEqual(report.classify("supported", "typechecked", "fstar"), "planned")
+        self.assertEqual(report.classify("unsupported", "extracted", "fstar"), "unsupported")
+        self.assertEqual(report.classify("unsupported", "lax-checked", "fstar"), "unsupported")
+        self.assertEqual(report.classify("unsupported", "typechecked", "fstar"), report.UNEXPECTED)
+
+    def test_fstar_tools(self):
+        lock = '{"nodes": {"fstar": {"original": {"ref": "v2025.10.06"}}}}'
+        self.assertEqual(
+            report.parse_fstar_tools(lock), {"fstar": "v2025.10.06", "z3": report.FSTAR_Z3}
+        )
 
     def test_exclusions(self):
         pending, tables = report.parse_exclusions(EXCLUDED)

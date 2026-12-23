@@ -2,6 +2,7 @@
 //! @title: The track_caller attribute on a function and on a trait function
 //! @feature: track-caller
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub trait Checked {
     #[track_caller]
@@ -10,13 +11,16 @@ pub trait Checked {
 
 pub struct Table(pub [u32; 2]);
 
+#[hax_lib::attributes]
 impl Checked for Table {
+    #[hax_lib::requires(i < 2)]
     fn checked_get(&self, i: usize) -> u32 {
         self.0[i]
     }
 }
 
 #[track_caller]
+#[hax_lib::requires(x > 0)]
 pub fn nonzero(x: u32) -> u32 {
     if x == 0 {
         panic!("zero");

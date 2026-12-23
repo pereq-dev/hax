@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): extracted
 //! @lean(reason): The instantiation of `Holder<T>` with `&mut u32` extracts without the backward function of the borrow and fails to elaborate (`expected a product type, got Holder U32`); the functions section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `&mut` borrow of an expression that is not a local place (`Hax was expecting an expression of the shape &mut _`); the functions section of the input-language reference.
 
 pub struct Holder<T> {
     pub inner: T,

@@ -2,6 +2,7 @@
 //! @title: The question mark operator on Result and Option
 //! @feature: try-operator
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn parse_digit(c: u8) -> Result<u32, u8> {
     if c >= b'0' && c <= b'9' {
@@ -17,9 +18,9 @@ pub fn two_digits(a: u8, b: u8) -> Result<u32, u8> {
     Ok(high * 10 + low)
 }
 
-pub fn first_plus_one(xs: &[u32]) -> Option<u32> {
+pub fn first_plus_one(xs: &[u8]) -> Option<u32> {
     let first = xs.first()?;
-    Some(*first + 1)
+    Some(*first as u32 + 1)
 }
 
 #[hax_test::equiv]

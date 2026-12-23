@@ -2,6 +2,9 @@
 //! @title: Associated types declared with a bound and initialized in an implementation
 //! @feature: associated-types
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): F* cannot resolve the instance of an associated type the hax engine passes as a type class argument (`Could not solve typeclass constraint Type0`); the traits section of the input-language reference.
 
 pub trait Container {
     type Item: Copy;

@@ -2,6 +2,7 @@
 //! @title: Simple paths, type paths, qualified paths, and a global path
 //! @feature: modules
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub trait Named {
     type Id;
@@ -18,6 +19,7 @@ impl Named for S {
 }
 
 pub mod util {
+    #[hax_lib::requires(x <= u32::MAX / 2)]
     pub fn double(x: u32) -> u32 {
         x * 2
     }

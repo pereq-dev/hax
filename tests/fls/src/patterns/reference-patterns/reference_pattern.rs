@@ -2,6 +2,9 @@
 //! @title: Reference patterns dereferencing shared and mutable references
 //! @feature: reference-patterns
 //! @lean(tier): supported
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a mutation through a `&mut` it cannot rewrite into a returned value (`The mutation of this &mut is not allowed here`); the control flow section of the input-language reference.
 
 pub fn is_zero(x: &u32) -> bool {
     match x {

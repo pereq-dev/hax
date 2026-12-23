@@ -1,6 +1,7 @@
 //! @fls: fls_1crq0mexo5r1, fls_pedy2pqrvnx7, fls_sl47k9oj5p7t, fls_cfoy86mkmqa4, fls_ag6m4mvpturw, fls_rnppz6y5z8pi, fls_u59rilepu8z9, fls_4faltss0xbn4, fls_fqt5w3qsykca, fls_h3y8r4298s53, fls_am5h8r887bz5
 //! @title: Path patterns naming a constant, a unit enum variant, and a unit struct
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub const ZERO: u32 = 0;
 

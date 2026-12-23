@@ -4,9 +4,10 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects the function pointer type (`Arrow types are not supported yet`) and the coercion to it (`Invalid input for unop: cast`); the functions section of the input-language reference.
+//! @fstar(tier): supported
 
-pub fn increment(x: u32) -> u32 {
-    x + 1
+pub fn decrement(x: u32) -> u32 {
+    if x > 0 { x - 1 } else { 0 }
 }
 
 pub fn apply(f: fn(u32) -> u32, x: u32) -> u32 {
@@ -15,6 +16,6 @@ pub fn apply(f: fn(u32) -> u32, x: u32) -> u32 {
 
 #[hax_test::equiv]
 pub fn function_item_as_pointer() -> bool {
-    let f: fn(u32) -> u32 = increment;
-    apply(f, 1) == 2 && apply(increment, 2) == 3
+    let f: fn(u32) -> u32 = decrement;
+    apply(f, 2) == 1 && apply(decrement, 3) == 2
 }

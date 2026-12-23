@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): extracted
 //! @lean(reason): The non-ASCII characters of a string literal extract as decimal byte escapes, which Lean rejects (`invalid escape sequence`), so the extraction fails to elaborate; the types section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): the hax engine prints the escaped string literal so that F* reads it as unterminated (`unterminated string`); the types section of the input-language reference.
 
 pub fn escaped() -> &'static str {
     "\x41\u{e9}\t'\"\\"

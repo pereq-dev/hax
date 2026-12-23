@@ -10,7 +10,7 @@ use anyhow::{Result, bail};
 use futures::future::{BoxFuture, TryJoinAll};
 use hax_types::cli_options::BackendName;
 
-use super::{lean::Lean, package::FlsContext, stage::Stage, test::FlsTest};
+use super::{fstar::Fstar, lean::Lean, package::FlsContext, stage::Stage, test::FlsTest};
 use crate::{
     helpers::BackendNameExt,
     log::{BackendJobKind, JobKind},
@@ -40,7 +40,10 @@ pub fn runner_for(ctx: &FlsContext, backend: BackendName) -> Result<Box<dyn Back
         BackendName::Lean => Box::new(ExternalPipeline {
             steps: Lean::new(ctx)?,
         }),
-        other => bail!("the FLS suite does not run the hax-engine backend `{other}` yet"),
+        BackendName::Fstar => Box::new(ExternalPipeline {
+            steps: Fstar::new(ctx)?,
+        }),
+        other => bail!("the FLS suite does not run the backend `{other}` yet"),
     })
 }
 

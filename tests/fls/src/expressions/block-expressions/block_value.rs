@@ -1,7 +1,9 @@
 //! @fls: fls_13b5n127rj92, fls_1hzup0sf8l7l, fls_9nmssjseq3jt, fls_a3ulnvyc1ut, fls_elcl73psruxw, fls_nf65p0l0v0gr, fls_nzdpw59plr2g, fls_ob76y2ymdd27, fls_tn3hj7k2lliu, fls_u0avbm147nyh, fls_u4gj2lnkq9ub
 //! @title: Block expressions with statements, a tail expression, and the unit value
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
+#[hax_lib::requires(x < 1000)]
 pub fn with_tail(x: u32) -> u32 {
     let y = {
         let a = x + 1;
@@ -11,6 +13,7 @@ pub fn with_tail(x: u32) -> u32 {
     y
 }
 
+#[hax_lib::requires(*x < u32::MAX)]
 pub fn without_tail(x: &mut u32) -> () {
     let unit: () = {
         *x += 1;

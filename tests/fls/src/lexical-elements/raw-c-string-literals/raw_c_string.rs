@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects the C string literals (`Found unexpected constant`); the types section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): the F* library of hax has no module `Core_models.Ffi.C_str` (`Module name Core_models.Ffi.C_str could not be resolved`); the types section of the input-language reference.
 
 use core::ffi::CStr;
 

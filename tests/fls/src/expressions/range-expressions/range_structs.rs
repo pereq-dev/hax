@@ -2,6 +2,7 @@
 //! @title: Range expressions constructing Range, RangeFrom, RangeTo, and RangeFull
 //! @feature: range-expressions
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 use core::ops::{Range, RangeFrom, RangeFull, RangeTo};
 

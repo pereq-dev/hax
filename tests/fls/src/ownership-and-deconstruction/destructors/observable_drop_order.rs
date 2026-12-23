@@ -4,6 +4,9 @@
 //! @lean(tier): unsupported
 //! @lean(stage): extracted
 //! @lean(reason): The ownership model of the input-language reference: a destructor whose body has an observable effect has no faithful reading, since the value model has no effect at scope exit to attach it to. charon emits the `Drop` statement with the destructor, aeneas evaluates the statement as a no-op and never calls the user's `drop`, and only the elaboration of the `Drop` implementation stops the extraction (`Type mismatch: CoreOpsDropDrop.drop has type Logger → RustM (Logger × (Logger → Logger))`); a destructor over owned state would pass with its effect lost.
+//! @fstar(tier): unsupported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a `&mut` borrow of an expression that is not a local place (`Hax was expecting an expression of the shape &mut _`); the outside-the-value-model section of the input-language reference.
 
 pub struct Logger<'a> {
     pub log: &'a mut [u8; 4],

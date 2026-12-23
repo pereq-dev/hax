@@ -1,6 +1,7 @@
 //! @fls: fls_9i0ctuo099bp, fls_b0mqcn5fejhk, fls_esn5ceoldta, fls_hc01gtvlxba, fls_t8eqzc64ivin, fls_uhcodvq75nlr, fls_bsjw6f4a3wol, fls_bwwtgqprbxrm, fls_nhgexeu2h6wi, fls_qengy157fa4a, fls_uinh05sslxeo
 //! @title: Basic assignment to variables, fields, and indexed places
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Slot {
     pub v: u32,

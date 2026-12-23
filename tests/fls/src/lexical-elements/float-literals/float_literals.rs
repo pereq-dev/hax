@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas rejects the float literals (`Improperly typed constant value`); the arithmetic section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): extracted
+//! @fstar(reason): F* finds no instance of `Ops.Arith.t_Mul Float.float Float.float` in the F* library of hax (`Could not solve typeclass constraint`); the arithmetic section of the input-language reference.
 
 pub fn suffixed() -> (f32, f64) {
     (1.5f32, 2.5e-1_f64)

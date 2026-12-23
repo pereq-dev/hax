@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): extracted
 //! @lean(reason): The Lean core model has neither `str::len` nor `PartialEq for str` (`Unknown identifier core.str.Str.len`, `core.Str.Insts.CoreCmpPartialEqStr.eq`); the library-surface section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): typechecked
+//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the core model of `str::len` has no body to unfold; the library-surface section of the input-language reference.
 
 pub fn byte_len(s: &str) -> usize {
     s.len()

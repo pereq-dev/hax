@@ -4,6 +4,9 @@
 //! @lean(tier): supported
 //! @lean(stage): aeneas-rejected
 //! @lean(reason): aeneas fails on the length check of a slice pattern over a slice (`Inconsistent projection: pe: PtrMetadata`); the control flow section of the input-language reference.
+//! @fstar(tier): supported
+//! @fstar(stage): rejected
+//! @fstar(reason): the hax engine rejects a slice pattern (`pat Slice`); the control flow section of the input-language reference.
 
 pub fn describe(s: &[u32]) -> u32 {
     match s {

@@ -1,6 +1,7 @@
 //! @fls: fls_SD4yUEQ9hHa3, fls_GeoneCP5TYwf, fls_AXOtKdSQR4AF, fls_TE2GBnZX2YFW, fls_ZfnYORORz40y, fls_R65LmGTvSlIm, fls_fSNrRsgzLd0E, fls_GNFzLMH8RBUC, fls_S9QL6yVF5LFI, fls_A2W4v53ihTGx
 //! @title: Visibly empty enums, structs, and tuples make their match arms unnecessary
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub enum Void {}
 

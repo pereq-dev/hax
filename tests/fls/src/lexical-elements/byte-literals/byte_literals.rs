@@ -2,6 +2,7 @@
 //! @title: Byte literals with plain characters and escapes
 //! @feature: literals
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub fn plain() -> (u8, u8) {
     (b'a', b'"')

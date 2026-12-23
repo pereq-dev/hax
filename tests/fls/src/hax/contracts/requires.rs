@@ -2,6 +2,7 @@
 //! @title: A precondition stated with requires
 //! @feature: requires
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 #[hax_lib::requires(divisor != 0)]
 pub fn divide(dividend: u32, divisor: u32) -> u32 {

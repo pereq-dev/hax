@@ -4,6 +4,7 @@
 //! @lean(tier): supported
 //! @lean(stage): extracted
 //! @lean(reason): `==` on `&str` extracts to `core.Str.Insts.CoreCmpPartialEqStr.eq`, which the Lean library does not define, so the extraction fails to elaborate; the types section of the input-language reference.
+//! @fstar(tier): supported
 
 pub fn text() -> &'static str {
     "text"

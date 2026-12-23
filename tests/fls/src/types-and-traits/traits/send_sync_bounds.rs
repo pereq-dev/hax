@@ -2,6 +2,7 @@
 //! @title: Send and Sync bounds satisfied by a plain struct
 //! @feature: marker-traits
 //! @lean(tier): supported
+//! @fstar(tier): supported
 
 pub struct Pair {
     pub a: u32,
