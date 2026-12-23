@@ -41,13 +41,15 @@ impl<T, U: From<T>> Into<U> for T {
 }
 
 /// See [`std::convert::Infallible`]
-pub struct Infallible;
+pub enum Infallible {}
 
 /// See [`std::fmt::Debug`] for [`Infallible`]
 #[cfg(not(hax_backend_fstar))]
 impl crate::fmt::Debug for Infallible {
+    // Excluded from coverage: `Infallible` has no values, so no test can call it.
+    #[cfg_attr(coverage_nightly, coverage(off))]
     fn fmt(&self, f: &mut crate::fmt::Formatter) -> crate::fmt::Result {
-        crate::fmt::Result::Ok(())
+        match *self {}
     }
 }
 
@@ -269,15 +271,6 @@ mod tests {
     use crate::testing::Inject;
     use pastey::paste;
     use proptest::prelude::*;
-
-    /// `Debug` for `Infallible` renders nothing, like every other `Debug` in
-    /// the model.
-    #[cfg(not(hax_backend_fstar))]
-    #[test]
-    fn test_infallible_debug() {
-        let mut f = crate::fmt::Formatter;
-        assert!(crate::fmt::Debug::fmt(&super::Infallible, &mut f).is_ok());
-    }
 
     proptest! {
         #[test]

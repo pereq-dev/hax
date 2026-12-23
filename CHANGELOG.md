@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+F* and Lean libraries:
+ - `core::convert::Infallible` is modeled by an empty type instead of
+   a type with one value
+
 ### Fixed
 
 Engine:

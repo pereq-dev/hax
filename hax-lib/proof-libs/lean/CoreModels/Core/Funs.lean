@@ -1237,16 +1237,16 @@ def convert.Into.Blanket {T : Type _} {U : Type _} (FromInst : convert.From U
 }
 
 /-- [core_models::convert::{impl core_models::fmt::Debug for core_models::convert::Infallible}::fmt]:
-    Source: 'core-models/src/core/convert.rs', lines 49:4-51:5
+    Source: 'core-models/src/core/convert.rs', lines 51:4-53:5
     Visibility: public -/
 def convert.Infallible.Insts.CoreFmtDebug.fmt
   (self : convert.Infallible) (f : fmt.Formatter) :
   RustM ((result.Result Unit fmt.Error) × fmt.Formatter)
   := do
-  ok (result.Result.Ok (), f)
+  fail Error.panic
 
 /-- Trait implementation: [core_models::convert::{impl core_models::fmt::Debug for core_models::convert::Infallible}]
-    Source: 'core-models/src/core/convert.rs', lines 48:0-52:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 48:0-54:1 -/
 @[reducible]
 def convert.Infallible.Insts.CoreFmtDebug : fmt.Debug convert.Infallible
   := {
@@ -1254,7 +1254,7 @@ def convert.Infallible.Insts.CoreFmtDebug : fmt.Debug convert.Infallible
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<T, core_models::convert::Infallible> for U}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 56:4-58:5
+    Source: 'core-models/src/core/convert.rs', lines 58:4-60:5
     Visibility: public -/
 def convert.TryFromUTInfallible.Blanket.try_from
   {T : Type _} {U : Type _} (FromInst : convert.From U T) (x : T) :
@@ -1264,7 +1264,7 @@ def convert.TryFromUTInfallible.Blanket.try_from
   ok (result.Result.Ok t)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<T, core_models::convert::Infallible> for U}]
-    Source: 'core-models/src/core/convert.rs', lines 54:0-59:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 56:0-61:1 -/
 @[reducible]
 def convert.TryFromUTInfallible.Blanket {T : Type _} {U : Type _} (FromInst :
   convert.From U T) : convert.TryFrom U T convert.Infallible := {
@@ -1272,7 +1272,7 @@ def convert.TryFromUTInfallible.Blanket {T : Type _} {U : Type _} (FromInst :
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<&'_0 [T], core_models::array::TryFromSliceError> for [T; N]}::try_from::{impl core::ops::function::FnMut<(usize,), T> for core_models::convert::{impl core_models::convert::TryFrom<&'_0 [T], core_models::array::TryFromSliceError> for [T; N]}::try_from::{closure}<'_0, '_1, T, N>}::call_mut]:
-    Source: 'core-models/src/core/convert.rs', lines 67:61-69:13 -/
+    Source: 'core-models/src/core/convert.rs', lines 69:61-71:13 -/
 def
   convert.TryFromArrayShared0SliceTryFromSliceError.try_from.closure.Insts.CoreOpsFunctionFnMutTupleUsizeT.call_mut
   {T : Type _} {N : Std.Usize} (coremarkerCopyInst : core.marker.Copy T)
@@ -1285,7 +1285,7 @@ def
   ok (t, c)
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<&'_0 [T], core_models::array::TryFromSliceError> for [T; N]}::try_from::{impl core::ops::function::FnOnce<(usize,), T> for core_models::convert::{impl core_models::convert::TryFrom<&'_0 [T], core_models::array::TryFromSliceError> for [T; N]}::try_from::{closure}<'_0, '_1, T, N>}::call_once]:
-    Source: 'core-models/src/core/convert.rs', lines 67:61-69:13 -/
+    Source: 'core-models/src/core/convert.rs', lines 69:61-71:13 -/
 def
   convert.TryFromArrayShared0SliceTryFromSliceError.try_from.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeT.call_once
   {T : Type _} {N : Std.Usize} (coremarkerCopyInst : core.marker.Copy T)
@@ -1299,7 +1299,7 @@ def
   ok t
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<&'_0 [T], core_models::array::TryFromSliceError> for [T; N]}::try_from::{impl core::ops::function::FnOnce<(usize,), T> for core_models::convert::{impl core_models::convert::TryFrom<&'_0 [T], core_models::array::TryFromSliceError> for [T; N]}::try_from::{closure}<'_0, '_1, T, N>}]
-    Source: 'core-models/src/core/convert.rs', lines 67:61-69:13 -/
+    Source: 'core-models/src/core/convert.rs', lines 69:61-71:13 -/
 @[reducible]
 def
   convert.TryFromArrayShared0SliceTryFromSliceError.try_from.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeT
@@ -1313,7 +1313,7 @@ def
 }
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<&'_0 [T], core_models::array::TryFromSliceError> for [T; N]}::try_from::{impl core::ops::function::FnMut<(usize,), T> for core_models::convert::{impl core_models::convert::TryFrom<&'_0 [T], core_models::array::TryFromSliceError> for [T; N]}::try_from::{closure}<'_0, '_1, T, N>}]
-    Source: 'core-models/src/core/convert.rs', lines 67:61-69:13 -/
+    Source: 'core-models/src/core/convert.rs', lines 69:61-71:13 -/
 @[reducible]
 def
   convert.TryFromArrayShared0SliceTryFromSliceError.try_from.closure.Insts.CoreOpsFunctionFnMutTupleUsizeT
@@ -1330,7 +1330,7 @@ def
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<&'_0 [T], core_models::array::TryFromSliceError> for [T; N]}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 65:4-73:5
+    Source: 'core-models/src/core/convert.rs', lines 67:4-75:5
     Visibility: public -/
 def Array.Insts.CoreConvertTryFromShared0SliceTryFromSliceError.try_from
   {T : Type _} (N : Std.Usize) (coremarkerCopyInst : core.marker.Copy T)
@@ -1348,7 +1348,7 @@ def Array.Insts.CoreConvertTryFromShared0SliceTryFromSliceError.try_from
   else ok (result.Result.Err ())
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<&'_0 [T], core_models::array::TryFromSliceError> for [T; N]}]
-    Source: 'core-models/src/core/convert.rs', lines 63:0-74:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 65:0-76:1 -/
 @[reducible]
 def Array.Insts.CoreConvertTryFromShared0SliceTryFromSliceError {T :
   Type _} (N : Std.Usize) (coremarkerCopyInst : core.marker.Copy T) :
@@ -1359,7 +1359,7 @@ def Array.Insts.CoreConvertTryFromShared0SliceTryFromSliceError {T :
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryInto<U, Clause0_Error> for T}::try_into]:
-    Source: 'core-models/src/core/convert.rs', lines 78:4-80:5 -/
+    Source: 'core-models/src/core/convert.rs', lines 80:4-82:5 -/
 def convert.TryInto.Blanket.try_into
   {T : Type _} {U : Type _} {Clause0_Error : Type _} (TryFromInst :
   convert.TryFrom U T Clause0_Error) (self : T) :
@@ -1368,7 +1368,7 @@ def convert.TryInto.Blanket.try_into
   TryFromInst.try_from self
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryInto<U, Clause0_Error> for T}]
-    Source: 'core-models/src/core/convert.rs', lines 76:0-81:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 78:0-83:1 -/
 @[reducible]
 def convert.TryInto.Blanket {T : Type _} {U : Type _} {Clause0_Error : Type _}
   (TryFromInst : convert.TryFrom U T Clause0_Error) : convert.TryInto T U
@@ -1377,27 +1377,27 @@ def convert.TryInto.Blanket {T : Type _} {U : Type _} {Clause0_Error : Type _}
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<T> for T}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 84:4-86:5
+    Source: 'core-models/src/core/convert.rs', lines 86:4-88:5
     Visibility: public -/
 def convert.From.Blanket.from {T : Type _} (x : T) : RustM T := do
   ok x
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<T> for T}]
-    Source: 'core-models/src/core/convert.rs', lines 83:0-87:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 85:0-89:1 -/
 @[reducible]
 def convert.From.Blanket (T : Type _) : convert.From T T := {
   «from» := convert.From.Blanket.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::AsRef<[T]> for [T]}::as_ref]:
-    Source: 'core-models/src/core/convert.rs', lines 100:4-102:5
+    Source: 'core-models/src/core/convert.rs', lines 102:4-104:5
     Visibility: public -/
 def Slice.Insts.CoreConvertAsRefSlice.as_ref
   {T : Type _} (self : Slice T) : RustM (Slice T) := do
   ok self
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::AsRef<[T]> for [T]}]
-    Source: 'core-models/src/core/convert.rs', lines 99:0-103:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 101:0-105:1 -/
 @[reducible]
 def Slice.Insts.CoreConvertAsRefSlice (T : Type _) : convert.AsRef
   (Slice T) (Slice T) := {
@@ -1405,481 +1405,481 @@ def Slice.Insts.CoreConvertAsRefSlice (T : Type _) : convert.AsRef
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u16> for u128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1
     Visibility: public -/
 def U128.Insts.CoreConvertFromU16.from
   (x : Std.U16) : RustM Std.U128 := do
   ok (UScalar.cast .U128 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u16> for u128}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1 -/
 @[reducible]
 def U128.Insts.CoreConvertFromU16 : convert.From Std.U128 Std.U16 := {
   «from» := U128.Insts.CoreConvertFromU16.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u16> for u32}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1
     Visibility: public -/
 def U32.Insts.CoreConvertFromU16.from
   (x : Std.U16) : RustM Std.U32 := do
   ok (UScalar.cast .U32 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u16> for u32}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1 -/
 @[reducible]
 def U32.Insts.CoreConvertFromU16 : convert.From Std.U32 Std.U16 := {
   «from» := U32.Insts.CoreConvertFromU16.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u16> for u64}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1
     Visibility: public -/
 def U64.Insts.CoreConvertFromU16.from
   (x : Std.U16) : RustM Std.U64 := do
   ok (UScalar.cast .U64 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u16> for u64}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1 -/
 @[reducible]
 def U64.Insts.CoreConvertFromU16 : convert.From Std.U64 Std.U16 := {
   «from» := U64.Insts.CoreConvertFromU16.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u16> for usize}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1
     Visibility: public -/
 def Usize.Insts.CoreConvertFromU16.from
   (x : Std.U16) : RustM Std.Usize := do
   ok (UScalar.cast .Usize x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u16> for usize}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1 -/
 @[reducible]
 def Usize.Insts.CoreConvertFromU16 : convert.From Std.Usize Std.U16 := {
   «from» := Usize.Insts.CoreConvertFromU16.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u32> for u128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1
     Visibility: public -/
 def U128.Insts.CoreConvertFromU32.from
   (x : Std.U32) : RustM Std.U128 := do
   ok (UScalar.cast .U128 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u32> for u128}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1 -/
 @[reducible]
 def U128.Insts.CoreConvertFromU32 : convert.From Std.U128 Std.U32 := {
   «from» := U128.Insts.CoreConvertFromU32.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u32> for u64}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1
     Visibility: public -/
 def U64.Insts.CoreConvertFromU32.from
   (x : Std.U32) : RustM Std.U64 := do
   ok (UScalar.cast .U64 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u32> for u64}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1 -/
 @[reducible]
 def U64.Insts.CoreConvertFromU32 : convert.From Std.U64 Std.U32 := {
   «from» := U64.Insts.CoreConvertFromU32.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u64> for u128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1
     Visibility: public -/
 def U128.Insts.CoreConvertFromU64.from
   (x : Std.U64) : RustM Std.U128 := do
   ok (UScalar.cast .U128 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u64> for u128}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1 -/
 @[reducible]
 def U128.Insts.CoreConvertFromU64 : convert.From Std.U128 Std.U64 := {
   «from» := U128.Insts.CoreConvertFromU64.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u8> for u128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1
     Visibility: public -/
 def U128.Insts.CoreConvertFromU8.from
   (x : Std.U8) : RustM Std.U128 := do
   ok (UScalar.cast .U128 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u8> for u128}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1 -/
 @[reducible]
 def U128.Insts.CoreConvertFromU8 : convert.From Std.U128 Std.U8 := {
   «from» := U128.Insts.CoreConvertFromU8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u8> for u16}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1
     Visibility: public -/
 def U16.Insts.CoreConvertFromU8.from (x : Std.U8) : RustM Std.U16 := do
   ok (UScalar.cast .U16 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u8> for u16}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1 -/
 @[reducible]
 def U16.Insts.CoreConvertFromU8 : convert.From Std.U16 Std.U8 := {
   «from» := U16.Insts.CoreConvertFromU8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u8> for u32}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1
     Visibility: public -/
 def U32.Insts.CoreConvertFromU8.from (x : Std.U8) : RustM Std.U32 := do
   ok (UScalar.cast .U32 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u8> for u32}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1 -/
 @[reducible]
 def U32.Insts.CoreConvertFromU8 : convert.From Std.U32 Std.U8 := {
   «from» := U32.Insts.CoreConvertFromU8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u8> for u64}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1
     Visibility: public -/
 def U64.Insts.CoreConvertFromU8.from (x : Std.U8) : RustM Std.U64 := do
   ok (UScalar.cast .U64 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u8> for u64}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1 -/
 @[reducible]
 def U64.Insts.CoreConvertFromU8 : convert.From Std.U64 Std.U8 := {
   «from» := U64.Insts.CoreConvertFromU8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u8> for usize}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1
     Visibility: public -/
 def Usize.Insts.CoreConvertFromU8.from
   (x : Std.U8) : RustM Std.Usize := do
   ok (UScalar.cast .Usize x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u8> for usize}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 163:0-166:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 165:0-168:1 -/
 @[reducible]
 def Usize.Insts.CoreConvertFromU8 : convert.From Std.Usize Std.U8 := {
   «from» := Usize.Insts.CoreConvertFromU8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<i16> for i128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1
     Visibility: public -/
 def I128.Insts.CoreConvertFromI16.from
   (x : Std.I16) : RustM Std.I128 := do
   ok (IScalar.cast .I128 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<i16> for i128}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1 -/
 @[reducible]
 def I128.Insts.CoreConvertFromI16 : convert.From Std.I128 Std.I16 := {
   «from» := I128.Insts.CoreConvertFromI16.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<i16> for i32}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1
     Visibility: public -/
 def I32.Insts.CoreConvertFromI16.from
   (x : Std.I16) : RustM Std.I32 := do
   ok (IScalar.cast .I32 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<i16> for i32}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1 -/
 @[reducible]
 def I32.Insts.CoreConvertFromI16 : convert.From Std.I32 Std.I16 := {
   «from» := I32.Insts.CoreConvertFromI16.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<i16> for i64}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1
     Visibility: public -/
 def I64.Insts.CoreConvertFromI16.from
   (x : Std.I16) : RustM Std.I64 := do
   ok (IScalar.cast .I64 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<i16> for i64}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1 -/
 @[reducible]
 def I64.Insts.CoreConvertFromI16 : convert.From Std.I64 Std.I16 := {
   «from» := I64.Insts.CoreConvertFromI16.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<i16> for isize}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1
     Visibility: public -/
 def Isize.Insts.CoreConvertFromI16.from
   (x : Std.I16) : RustM Std.Isize := do
   ok (IScalar.cast .Isize x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<i16> for isize}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1 -/
 @[reducible]
 def Isize.Insts.CoreConvertFromI16 : convert.From Std.Isize Std.I16 := {
   «from» := Isize.Insts.CoreConvertFromI16.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<i32> for i128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1
     Visibility: public -/
 def I128.Insts.CoreConvertFromI32.from
   (x : Std.I32) : RustM Std.I128 := do
   ok (IScalar.cast .I128 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<i32> for i128}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1 -/
 @[reducible]
 def I128.Insts.CoreConvertFromI32 : convert.From Std.I128 Std.I32 := {
   «from» := I128.Insts.CoreConvertFromI32.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<i32> for i64}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1
     Visibility: public -/
 def I64.Insts.CoreConvertFromI32.from
   (x : Std.I32) : RustM Std.I64 := do
   ok (IScalar.cast .I64 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<i32> for i64}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1 -/
 @[reducible]
 def I64.Insts.CoreConvertFromI32 : convert.From Std.I64 Std.I32 := {
   «from» := I64.Insts.CoreConvertFromI32.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<i64> for i128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1
     Visibility: public -/
 def I128.Insts.CoreConvertFromI64.from
   (x : Std.I64) : RustM Std.I128 := do
   ok (IScalar.cast .I128 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<i64> for i128}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1 -/
 @[reducible]
 def I128.Insts.CoreConvertFromI64 : convert.From Std.I128 Std.I64 := {
   «from» := I128.Insts.CoreConvertFromI64.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<i8> for i128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1
     Visibility: public -/
 def I128.Insts.CoreConvertFromI8.from
   (x : Std.I8) : RustM Std.I128 := do
   ok (IScalar.cast .I128 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<i8> for i128}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1 -/
 @[reducible]
 def I128.Insts.CoreConvertFromI8 : convert.From Std.I128 Std.I8 := {
   «from» := I128.Insts.CoreConvertFromI8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<i8> for i16}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1
     Visibility: public -/
 def I16.Insts.CoreConvertFromI8.from (x : Std.I8) : RustM Std.I16 := do
   ok (IScalar.cast .I16 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<i8> for i16}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1 -/
 @[reducible]
 def I16.Insts.CoreConvertFromI8 : convert.From Std.I16 Std.I8 := {
   «from» := I16.Insts.CoreConvertFromI8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<i8> for i32}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1
     Visibility: public -/
 def I32.Insts.CoreConvertFromI8.from (x : Std.I8) : RustM Std.I32 := do
   ok (IScalar.cast .I32 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<i8> for i32}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1 -/
 @[reducible]
 def I32.Insts.CoreConvertFromI8 : convert.From Std.I32 Std.I8 := {
   «from» := I32.Insts.CoreConvertFromI8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<i8> for i64}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1
     Visibility: public -/
 def I64.Insts.CoreConvertFromI8.from (x : Std.I8) : RustM Std.I64 := do
   ok (IScalar.cast .I64 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<i8> for i64}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1 -/
 @[reducible]
 def I64.Insts.CoreConvertFromI8 : convert.From Std.I64 Std.I8 := {
   «from» := I64.Insts.CoreConvertFromI8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<i8> for isize}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1
     Visibility: public -/
 def Isize.Insts.CoreConvertFromI8.from
   (x : Std.I8) : RustM Std.Isize := do
   ok (IScalar.cast .Isize x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<i8> for isize}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 168:0-171:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 170:0-173:1 -/
 @[reducible]
 def Isize.Insts.CoreConvertFromI8 : convert.From Std.Isize Std.I8 := {
   «from» := Isize.Insts.CoreConvertFromI8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u16> for i128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1
     Visibility: public -/
 def I128.Insts.CoreConvertFromU16.from
   (x : Std.U16) : RustM Std.I128 := do
   ok (UScalar.hcast .I128 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u16> for i128}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1 -/
 @[reducible]
 def I128.Insts.CoreConvertFromU16 : convert.From Std.I128 Std.U16 := {
   «from» := I128.Insts.CoreConvertFromU16.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u16> for i32}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1
     Visibility: public -/
 def I32.Insts.CoreConvertFromU16.from
   (x : Std.U16) : RustM Std.I32 := do
   ok (UScalar.hcast .I32 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u16> for i32}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1 -/
 @[reducible]
 def I32.Insts.CoreConvertFromU16 : convert.From Std.I32 Std.U16 := {
   «from» := I32.Insts.CoreConvertFromU16.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u16> for i64}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1
     Visibility: public -/
 def I64.Insts.CoreConvertFromU16.from
   (x : Std.U16) : RustM Std.I64 := do
   ok (UScalar.hcast .I64 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u16> for i64}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1 -/
 @[reducible]
 def I64.Insts.CoreConvertFromU16 : convert.From Std.I64 Std.U16 := {
   «from» := I64.Insts.CoreConvertFromU16.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u32> for i128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1
     Visibility: public -/
 def I128.Insts.CoreConvertFromU32.from
   (x : Std.U32) : RustM Std.I128 := do
   ok (UScalar.hcast .I128 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u32> for i128}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1 -/
 @[reducible]
 def I128.Insts.CoreConvertFromU32 : convert.From Std.I128 Std.U32 := {
   «from» := I128.Insts.CoreConvertFromU32.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u32> for i64}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1
     Visibility: public -/
 def I64.Insts.CoreConvertFromU32.from
   (x : Std.U32) : RustM Std.I64 := do
   ok (UScalar.hcast .I64 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u32> for i64}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1 -/
 @[reducible]
 def I64.Insts.CoreConvertFromU32 : convert.From Std.I64 Std.U32 := {
   «from» := I64.Insts.CoreConvertFromU32.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u64> for i128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1
     Visibility: public -/
 def I128.Insts.CoreConvertFromU64.from
   (x : Std.U64) : RustM Std.I128 := do
   ok (UScalar.hcast .I128 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u64> for i128}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1 -/
 @[reducible]
 def I128.Insts.CoreConvertFromU64 : convert.From Std.I128 Std.U64 := {
   «from» := I128.Insts.CoreConvertFromU64.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u8> for i128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1
     Visibility: public -/
 def I128.Insts.CoreConvertFromU8.from
   (x : Std.U8) : RustM Std.I128 := do
   ok (UScalar.hcast .I128 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u8> for i128}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1 -/
 @[reducible]
 def I128.Insts.CoreConvertFromU8 : convert.From Std.I128 Std.U8 := {
   «from» := I128.Insts.CoreConvertFromU8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u8> for i16}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1
     Visibility: public -/
 def I16.Insts.CoreConvertFromU8.from (x : Std.U8) : RustM Std.I16 := do
   ok (UScalar.hcast .I16 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u8> for i16}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1 -/
 @[reducible]
 def I16.Insts.CoreConvertFromU8 : convert.From Std.I16 Std.U8 := {
   «from» := I16.Insts.CoreConvertFromU8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u8> for i32}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1
     Visibility: public -/
 def I32.Insts.CoreConvertFromU8.from (x : Std.U8) : RustM Std.I32 := do
   ok (UScalar.hcast .I32 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u8> for i32}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1 -/
 @[reducible]
 def I32.Insts.CoreConvertFromU8 : convert.From Std.I32 Std.U8 := {
   «from» := I32.Insts.CoreConvertFromU8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u8> for i64}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1
     Visibility: public -/
 def I64.Insts.CoreConvertFromU8.from (x : Std.U8) : RustM Std.I64 := do
   ok (UScalar.hcast .I64 x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u8> for i64}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1 -/
 @[reducible]
 def I64.Insts.CoreConvertFromU8 : convert.From Std.I64 Std.U8 := {
   «from» := I64.Insts.CoreConvertFromU8.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<u8> for isize}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 113:16-115:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1
+    Source: 'core-models/src/core/convert.rs', lines 115:16-117:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1
     Visibility: public -/
 def Isize.Insts.CoreConvertFromU8.from
   (x : Std.U8) : RustM Std.Isize := do
   ok (UScalar.hcast .Isize x)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<u8> for isize}]
-    Source: 'core-models/src/core/convert.rs', lines 112:12-116:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 173:0-176:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 114:12-118:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 175:0-178:1 -/
 @[reducible]
 def Isize.Insts.CoreConvertFromU8 : convert.From Std.Isize Std.U8 := {
   «from» := Isize.Insts.CoreConvertFromU8.from
@@ -1900,7 +1900,7 @@ def Isize.Insts.CoreConvertFromU8 : convert.From Std.Isize Std.U8 := {
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for u16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U16.Insts.CoreConvertTryFromU128TryFromIntError.try_from
   (x : Std.U128) :
@@ -1917,7 +1917,7 @@ def U16.Insts.CoreConvertTryFromU128TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for u16}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U16.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
   Std.U16 Std.U128 num.error.TryFromIntError := {
@@ -1939,7 +1939,7 @@ def U16.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for u32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U32.Insts.CoreConvertTryFromU128TryFromIntError.try_from
   (x : Std.U128) :
@@ -1956,7 +1956,7 @@ def U32.Insts.CoreConvertTryFromU128TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for u32}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U32.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
   Std.U32 Std.U128 num.error.TryFromIntError := {
@@ -1979,7 +1979,7 @@ def num.U64.MAX : Std.U64 := 18446744073709551615#u64
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for u64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U64.Insts.CoreConvertTryFromU128TryFromIntError.try_from
   (x : Std.U128) :
@@ -1996,7 +1996,7 @@ def U64.Insts.CoreConvertTryFromU128TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for u64}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U64.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
   Std.U64 Std.U128 num.error.TryFromIntError := {
@@ -2018,7 +2018,7 @@ def U64.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for u8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U8.Insts.CoreConvertTryFromU128TryFromIntError.try_from
   (x : Std.U128) : RustM (result.Result Std.U8 num.error.TryFromIntError) := do
@@ -2033,7 +2033,7 @@ def U8.Insts.CoreConvertTryFromU128TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for u8}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U8.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
   Std.U8 Std.U128 num.error.TryFromIntError := {
@@ -2056,7 +2056,7 @@ def num.Usize.MAX : RustM Std.Usize := rust_primitives.arithmetic.USIZE_MAX
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for usize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def Usize.Insts.CoreConvertTryFromU128TryFromIntError.try_from
   (x : Std.U128) :
@@ -2074,7 +2074,7 @@ def Usize.Insts.CoreConvertTryFromU128TryFromIntError.try_from
          ok (result.Result.Ok i3)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for usize}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def Usize.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
   Std.Usize Std.U128 num.error.TryFromIntError := {
@@ -2082,7 +2082,7 @@ def Usize.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u16, core_models::num::error::TryFromIntError> for u8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U8.Insts.CoreConvertTryFromU16TryFromIntError.try_from
   (x : Std.U16) : RustM (result.Result Std.U8 num.error.TryFromIntError) := do
@@ -2097,7 +2097,7 @@ def U8.Insts.CoreConvertTryFromU16TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u16, core_models::num::error::TryFromIntError> for u8}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U8.Insts.CoreConvertTryFromU16TryFromIntError : convert.TryFrom
   Std.U8 Std.U16 num.error.TryFromIntError := {
@@ -2105,7 +2105,7 @@ def U8.Insts.CoreConvertTryFromU16TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for u16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U16.Insts.CoreConvertTryFromU32TryFromIntError.try_from
   (x : Std.U32) : RustM (result.Result Std.U16 num.error.TryFromIntError) := do
@@ -2120,7 +2120,7 @@ def U16.Insts.CoreConvertTryFromU32TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for u16}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U16.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
   Std.U16 Std.U32 num.error.TryFromIntError := {
@@ -2128,7 +2128,7 @@ def U16.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for u8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U8.Insts.CoreConvertTryFromU32TryFromIntError.try_from
   (x : Std.U32) : RustM (result.Result Std.U8 num.error.TryFromIntError) := do
@@ -2143,7 +2143,7 @@ def U8.Insts.CoreConvertTryFromU32TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for u8}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U8.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
   Std.U8 Std.U32 num.error.TryFromIntError := {
@@ -2151,7 +2151,7 @@ def U8.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for u16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U16.Insts.CoreConvertTryFromU64TryFromIntError.try_from
   (x : Std.U64) : RustM (result.Result Std.U16 num.error.TryFromIntError) := do
@@ -2166,7 +2166,7 @@ def U16.Insts.CoreConvertTryFromU64TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for u16}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U16.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
   Std.U16 Std.U64 num.error.TryFromIntError := {
@@ -2174,7 +2174,7 @@ def U16.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for u32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U32.Insts.CoreConvertTryFromU64TryFromIntError.try_from
   (x : Std.U64) : RustM (result.Result Std.U32 num.error.TryFromIntError) := do
@@ -2189,7 +2189,7 @@ def U32.Insts.CoreConvertTryFromU64TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for u32}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U32.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
   Std.U32 Std.U64 num.error.TryFromIntError := {
@@ -2197,7 +2197,7 @@ def U32.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for u8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U8.Insts.CoreConvertTryFromU64TryFromIntError.try_from
   (x : Std.U64) : RustM (result.Result Std.U8 num.error.TryFromIntError) := do
@@ -2212,7 +2212,7 @@ def U8.Insts.CoreConvertTryFromU64TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for u8}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U8.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
   Std.U8 Std.U64 num.error.TryFromIntError := {
@@ -2220,7 +2220,7 @@ def U8.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for usize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def Usize.Insts.CoreConvertTryFromU64TryFromIntError.try_from
   (x : Std.U64) :
@@ -2238,7 +2238,7 @@ def Usize.Insts.CoreConvertTryFromU64TryFromIntError.try_from
          ok (result.Result.Ok i3)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for usize}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def Usize.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
   Std.Usize Std.U64 num.error.TryFromIntError := {
@@ -2246,7 +2246,7 @@ def Usize.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for u16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U16.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
   (x : Std.Usize) :
@@ -2263,7 +2263,7 @@ def U16.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for u16}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U16.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
   Std.U16 Std.Usize num.error.TryFromIntError := {
@@ -2271,7 +2271,7 @@ def U16.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for u32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U32.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
   (x : Std.Usize) :
@@ -2288,7 +2288,7 @@ def U32.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for u32}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U32.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
   Std.U32 Std.Usize num.error.TryFromIntError := {
@@ -2296,7 +2296,7 @@ def U32.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for u64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U64.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
   (x : Std.Usize) :
@@ -2313,7 +2313,7 @@ def U64.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for u64}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U64.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
   Std.U64 Std.Usize num.error.TryFromIntError := {
@@ -2321,7 +2321,7 @@ def U64.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for u8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1
     Visibility: public -/
 def U8.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
   (x : Std.Usize) :
@@ -2338,7 +2338,7 @@ def U8.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for u8}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 178:0-181:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 180:0-183:1 -/
 @[reducible]
 def U8.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
   Std.U8 Std.Usize num.error.TryFromIntError := {
@@ -2360,7 +2360,7 @@ def U8.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for i16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I16.Insts.CoreConvertTryFromI128TryFromIntError.try_from
   (x : Std.I128) :
@@ -2377,7 +2377,7 @@ def I16.Insts.CoreConvertTryFromI128TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for i16}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I16.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
   Std.I16 Std.I128 num.error.TryFromIntError := {
@@ -2399,7 +2399,7 @@ def I16.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for i32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I32.Insts.CoreConvertTryFromI128TryFromIntError.try_from
   (x : Std.I128) :
@@ -2416,7 +2416,7 @@ def I32.Insts.CoreConvertTryFromI128TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for i32}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I32.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
   Std.I32 Std.I128 num.error.TryFromIntError := {
@@ -2440,7 +2440,7 @@ def num.I64.MAX : Std.I64 := 9223372036854775807#i64
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for i64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I64.Insts.CoreConvertTryFromI128TryFromIntError.try_from
   (x : Std.I128) :
@@ -2457,7 +2457,7 @@ def I64.Insts.CoreConvertTryFromI128TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for i64}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I64.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
   Std.I64 Std.I128 num.error.TryFromIntError := {
@@ -2479,7 +2479,7 @@ def I64.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for i8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I8.Insts.CoreConvertTryFromI128TryFromIntError.try_from
   (x : Std.I128) : RustM (result.Result Std.I8 num.error.TryFromIntError) := do
@@ -2494,7 +2494,7 @@ def I8.Insts.CoreConvertTryFromI128TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for i8}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I8.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
   Std.I8 Std.I128 num.error.TryFromIntError := {
@@ -2518,7 +2518,7 @@ def num.Isize.MAX : RustM Std.Isize := rust_primitives.arithmetic.ISIZE_MAX
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for isize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def Isize.Insts.CoreConvertTryFromI128TryFromIntError.try_from
   (x : Std.I128) :
@@ -2537,7 +2537,7 @@ def Isize.Insts.CoreConvertTryFromI128TryFromIntError.try_from
          ok (result.Result.Ok i4)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for isize}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def Isize.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
   Std.Isize Std.I128 num.error.TryFromIntError := {
@@ -2545,7 +2545,7 @@ def Isize.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for i8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I8.Insts.CoreConvertTryFromI16TryFromIntError.try_from
   (x : Std.I16) : RustM (result.Result Std.I8 num.error.TryFromIntError) := do
@@ -2560,7 +2560,7 @@ def I8.Insts.CoreConvertTryFromI16TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for i8}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I8.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
   Std.I8 Std.I16 num.error.TryFromIntError := {
@@ -2568,7 +2568,7 @@ def I8.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for i16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I16.Insts.CoreConvertTryFromI32TryFromIntError.try_from
   (x : Std.I32) : RustM (result.Result Std.I16 num.error.TryFromIntError) := do
@@ -2583,7 +2583,7 @@ def I16.Insts.CoreConvertTryFromI32TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for i16}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I16.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
   Std.I16 Std.I32 num.error.TryFromIntError := {
@@ -2591,7 +2591,7 @@ def I16.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for i8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I8.Insts.CoreConvertTryFromI32TryFromIntError.try_from
   (x : Std.I32) : RustM (result.Result Std.I8 num.error.TryFromIntError) := do
@@ -2606,7 +2606,7 @@ def I8.Insts.CoreConvertTryFromI32TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for i8}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I8.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
   Std.I8 Std.I32 num.error.TryFromIntError := {
@@ -2614,7 +2614,7 @@ def I8.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for i16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I16.Insts.CoreConvertTryFromI64TryFromIntError.try_from
   (x : Std.I64) : RustM (result.Result Std.I16 num.error.TryFromIntError) := do
@@ -2629,7 +2629,7 @@ def I16.Insts.CoreConvertTryFromI64TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for i16}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I16.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
   Std.I16 Std.I64 num.error.TryFromIntError := {
@@ -2637,7 +2637,7 @@ def I16.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for i32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I32.Insts.CoreConvertTryFromI64TryFromIntError.try_from
   (x : Std.I64) : RustM (result.Result Std.I32 num.error.TryFromIntError) := do
@@ -2652,7 +2652,7 @@ def I32.Insts.CoreConvertTryFromI64TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for i32}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I32.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
   Std.I32 Std.I64 num.error.TryFromIntError := {
@@ -2660,7 +2660,7 @@ def I32.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for i8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I8.Insts.CoreConvertTryFromI64TryFromIntError.try_from
   (x : Std.I64) : RustM (result.Result Std.I8 num.error.TryFromIntError) := do
@@ -2675,7 +2675,7 @@ def I8.Insts.CoreConvertTryFromI64TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for i8}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I8.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
   Std.I8 Std.I64 num.error.TryFromIntError := {
@@ -2683,7 +2683,7 @@ def I8.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for isize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def Isize.Insts.CoreConvertTryFromI64TryFromIntError.try_from
   (x : Std.I64) :
@@ -2702,7 +2702,7 @@ def Isize.Insts.CoreConvertTryFromI64TryFromIntError.try_from
          ok (result.Result.Ok i4)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for isize}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def Isize.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
   Std.Isize Std.I64 num.error.TryFromIntError := {
@@ -2710,7 +2710,7 @@ def Isize.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for i16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I16.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
   (x : Std.Isize) :
@@ -2727,7 +2727,7 @@ def I16.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for i16}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I16.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
   Std.I16 Std.Isize num.error.TryFromIntError := {
@@ -2735,7 +2735,7 @@ def I16.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for i32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I32.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
   (x : Std.Isize) :
@@ -2752,7 +2752,7 @@ def I32.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for i32}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I32.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
   Std.I32 Std.Isize num.error.TryFromIntError := {
@@ -2760,7 +2760,7 @@ def I32.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for i64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I64.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
   (x : Std.Isize) :
@@ -2777,7 +2777,7 @@ def I64.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for i64}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I64.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
   Std.I64 Std.Isize num.error.TryFromIntError := {
@@ -2785,7 +2785,7 @@ def I64.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for i8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 134:16-140:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1
+    Source: 'core-models/src/core/convert.rs', lines 136:16-142:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1
     Visibility: public -/
 def I8.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
   (x : Std.Isize) :
@@ -2802,7 +2802,7 @@ def I8.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for i8}]
-    Source: 'core-models/src/core/convert.rs', lines 132:12-141:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 183:0-186:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 134:12-143:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 185:0-188:1 -/
 @[reducible]
 def I8.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
   Std.I8 Std.Isize num.error.TryFromIntError := {
@@ -2810,7 +2810,7 @@ def I8.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for isize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 155:16-157:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 189:0-192:1
+    Source: 'core-models/src/core/convert.rs', lines 157:16-159:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 191:0-194:1
     Visibility: public -/
 def Isize.Insts.CoreConvertTryFromI32TryFromIntError.try_from
   (x : Std.I32) :
@@ -2820,7 +2820,7 @@ def Isize.Insts.CoreConvertTryFromI32TryFromIntError.try_from
   ok (result.Result.Ok i)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for isize}]
-    Source: 'core-models/src/core/convert.rs', lines 153:12-158:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 189:0-192:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 155:12-160:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 191:0-194:1 -/
 @[reducible]
 def Isize.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
   Std.Isize Std.I32 num.error.TryFromIntError := {
@@ -2828,7 +2828,7 @@ def Isize.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for i128}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 155:16-157:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 189:0-192:1
+    Source: 'core-models/src/core/convert.rs', lines 157:16-159:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 191:0-194:1
     Visibility: public -/
 def I128.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
   (x : Std.Isize) :
@@ -2838,7 +2838,7 @@ def I128.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
   ok (result.Result.Ok i)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for i128}]
-    Source: 'core-models/src/core/convert.rs', lines 153:12-158:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 189:0-192:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 155:12-160:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 191:0-194:1 -/
 @[reducible]
 def I128.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
   Std.I128 Std.Isize num.error.TryFromIntError := {
@@ -2846,7 +2846,7 @@ def I128.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for usize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 155:16-157:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 189:0-192:1
+    Source: 'core-models/src/core/convert.rs', lines 157:16-159:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 191:0-194:1
     Visibility: public -/
 def Usize.Insts.CoreConvertTryFromU32TryFromIntError.try_from
   (x : Std.U32) :
@@ -2856,7 +2856,7 @@ def Usize.Insts.CoreConvertTryFromU32TryFromIntError.try_from
   ok (result.Result.Ok i)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for usize}]
-    Source: 'core-models/src/core/convert.rs', lines 153:12-158:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 189:0-192:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 155:12-160:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 191:0-194:1 -/
 @[reducible]
 def Usize.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
   Std.Usize Std.U32 num.error.TryFromIntError := {
@@ -2864,7 +2864,7 @@ def Usize.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for u128}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 155:16-157:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 189:0-192:1
+    Source: 'core-models/src/core/convert.rs', lines 157:16-159:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 191:0-194:1
     Visibility: public -/
 def U128.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
   (x : Std.Usize) :
@@ -2874,7 +2874,7 @@ def U128.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
   ok (result.Result.Ok i)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for u128}]
-    Source: 'core-models/src/core/convert.rs', lines 153:12-158:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 189:0-192:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 155:12-160:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 191:0-194:1 -/
 @[reducible]
 def U128.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
   Std.U128 Std.Usize num.error.TryFromIntError := {
@@ -2890,7 +2890,7 @@ def num.I128.MAX : Std.I128 := 170141183460469231731687303715884105727#i128
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for i128}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I128.Insts.CoreConvertTryFromU128TryFromIntError.try_from
   (x : Std.U128) :
@@ -2903,7 +2903,7 @@ def I128.Insts.CoreConvertTryFromU128TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for i128}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I128.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
   Std.I128 Std.U128 num.error.TryFromIntError := {
@@ -2911,7 +2911,7 @@ def I128.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for i16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I16.Insts.CoreConvertTryFromU128TryFromIntError.try_from
   (x : Std.U128) :
@@ -2924,7 +2924,7 @@ def I16.Insts.CoreConvertTryFromU128TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for i16}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I16.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
   Std.I16 Std.U128 num.error.TryFromIntError := {
@@ -2932,7 +2932,7 @@ def I16.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for i32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I32.Insts.CoreConvertTryFromU128TryFromIntError.try_from
   (x : Std.U128) :
@@ -2945,7 +2945,7 @@ def I32.Insts.CoreConvertTryFromU128TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for i32}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I32.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
   Std.I32 Std.U128 num.error.TryFromIntError := {
@@ -2953,7 +2953,7 @@ def I32.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for i64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I64.Insts.CoreConvertTryFromU128TryFromIntError.try_from
   (x : Std.U128) :
@@ -2966,7 +2966,7 @@ def I64.Insts.CoreConvertTryFromU128TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for i64}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I64.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
   Std.I64 Std.U128 num.error.TryFromIntError := {
@@ -2974,7 +2974,7 @@ def I64.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for i8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I8.Insts.CoreConvertTryFromU128TryFromIntError.try_from
   (x : Std.U128) : RustM (result.Result Std.I8 num.error.TryFromIntError) := do
@@ -2985,7 +2985,7 @@ def I8.Insts.CoreConvertTryFromU128TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u128, core_models::num::error::TryFromIntError> for i8}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I8.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
   Std.I8 Std.U128 num.error.TryFromIntError := {
@@ -2993,7 +2993,7 @@ def I8.Insts.CoreConvertTryFromU128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u16, core_models::num::error::TryFromIntError> for i16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I16.Insts.CoreConvertTryFromU16TryFromIntError.try_from
   (x : Std.U16) : RustM (result.Result Std.I16 num.error.TryFromIntError) := do
@@ -3004,7 +3004,7 @@ def I16.Insts.CoreConvertTryFromU16TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u16, core_models::num::error::TryFromIntError> for i16}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I16.Insts.CoreConvertTryFromU16TryFromIntError : convert.TryFrom
   Std.I16 Std.U16 num.error.TryFromIntError := {
@@ -3012,7 +3012,7 @@ def I16.Insts.CoreConvertTryFromU16TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u16, core_models::num::error::TryFromIntError> for i8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I8.Insts.CoreConvertTryFromU16TryFromIntError.try_from
   (x : Std.U16) : RustM (result.Result Std.I8 num.error.TryFromIntError) := do
@@ -3023,7 +3023,7 @@ def I8.Insts.CoreConvertTryFromU16TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u16, core_models::num::error::TryFromIntError> for i8}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I8.Insts.CoreConvertTryFromU16TryFromIntError : convert.TryFrom
   Std.I8 Std.U16 num.error.TryFromIntError := {
@@ -3031,7 +3031,7 @@ def I8.Insts.CoreConvertTryFromU16TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for i16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I16.Insts.CoreConvertTryFromU32TryFromIntError.try_from
   (x : Std.U32) : RustM (result.Result Std.I16 num.error.TryFromIntError) := do
@@ -3042,7 +3042,7 @@ def I16.Insts.CoreConvertTryFromU32TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for i16}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I16.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
   Std.I16 Std.U32 num.error.TryFromIntError := {
@@ -3050,7 +3050,7 @@ def I16.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for i32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I32.Insts.CoreConvertTryFromU32TryFromIntError.try_from
   (x : Std.U32) : RustM (result.Result Std.I32 num.error.TryFromIntError) := do
@@ -3061,7 +3061,7 @@ def I32.Insts.CoreConvertTryFromU32TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for i32}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I32.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
   Std.I32 Std.U32 num.error.TryFromIntError := {
@@ -3069,7 +3069,7 @@ def I32.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for i8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I8.Insts.CoreConvertTryFromU32TryFromIntError.try_from
   (x : Std.U32) : RustM (result.Result Std.I8 num.error.TryFromIntError) := do
@@ -3080,7 +3080,7 @@ def I8.Insts.CoreConvertTryFromU32TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u32, core_models::num::error::TryFromIntError> for i8}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I8.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
   Std.I8 Std.U32 num.error.TryFromIntError := {
@@ -3088,7 +3088,7 @@ def I8.Insts.CoreConvertTryFromU32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for i16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I16.Insts.CoreConvertTryFromU64TryFromIntError.try_from
   (x : Std.U64) : RustM (result.Result Std.I16 num.error.TryFromIntError) := do
@@ -3099,7 +3099,7 @@ def I16.Insts.CoreConvertTryFromU64TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for i16}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I16.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
   Std.I16 Std.U64 num.error.TryFromIntError := {
@@ -3107,7 +3107,7 @@ def I16.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for i32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I32.Insts.CoreConvertTryFromU64TryFromIntError.try_from
   (x : Std.U64) : RustM (result.Result Std.I32 num.error.TryFromIntError) := do
@@ -3118,7 +3118,7 @@ def I32.Insts.CoreConvertTryFromU64TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for i32}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I32.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
   Std.I32 Std.U64 num.error.TryFromIntError := {
@@ -3126,7 +3126,7 @@ def I32.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for i64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I64.Insts.CoreConvertTryFromU64TryFromIntError.try_from
   (x : Std.U64) : RustM (result.Result Std.I64 num.error.TryFromIntError) := do
@@ -3137,7 +3137,7 @@ def I64.Insts.CoreConvertTryFromU64TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for i64}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I64.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
   Std.I64 Std.U64 num.error.TryFromIntError := {
@@ -3145,7 +3145,7 @@ def I64.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for i8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I8.Insts.CoreConvertTryFromU64TryFromIntError.try_from
   (x : Std.U64) : RustM (result.Result Std.I8 num.error.TryFromIntError) := do
@@ -3156,7 +3156,7 @@ def I8.Insts.CoreConvertTryFromU64TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u64, core_models::num::error::TryFromIntError> for i8}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I8.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
   Std.I8 Std.U64 num.error.TryFromIntError := {
@@ -3164,7 +3164,7 @@ def I8.Insts.CoreConvertTryFromU64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<u8, core_models::num::error::TryFromIntError> for i8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I8.Insts.CoreConvertTryFromU8TryFromIntError.try_from
   (x : Std.U8) : RustM (result.Result Std.I8 num.error.TryFromIntError) := do
@@ -3175,7 +3175,7 @@ def I8.Insts.CoreConvertTryFromU8TryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<u8, core_models::num::error::TryFromIntError> for i8}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I8.Insts.CoreConvertTryFromU8TryFromIntError : convert.TryFrom
   Std.I8 Std.U8 num.error.TryFromIntError := {
@@ -3183,7 +3183,7 @@ def I8.Insts.CoreConvertTryFromU8TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for i16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I16.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
   (x : Std.Usize) :
@@ -3196,7 +3196,7 @@ def I16.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for i16}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I16.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
   Std.I16 Std.Usize num.error.TryFromIntError := {
@@ -3204,7 +3204,7 @@ def I16.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for i32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I32.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
   (x : Std.Usize) :
@@ -3217,7 +3217,7 @@ def I32.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for i32}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I32.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
   Std.I32 Std.Usize num.error.TryFromIntError := {
@@ -3225,7 +3225,7 @@ def I32.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for i64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I64.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
   (x : Std.Usize) :
@@ -3238,7 +3238,7 @@ def I64.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for i64}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I64.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
   Std.I64 Std.Usize num.error.TryFromIntError := {
@@ -3246,7 +3246,7 @@ def I64.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for i8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def I8.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
   (x : Std.Usize) :
@@ -3259,7 +3259,7 @@ def I8.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
        ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for i8}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def I8.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
   Std.I8 Std.Usize num.error.TryFromIntError := {
@@ -3267,7 +3267,7 @@ def I8.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for isize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 203:16-209:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1
+    Source: 'core-models/src/core/convert.rs', lines 205:16-211:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1
     Visibility: public -/
 def Isize.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
   (x : Std.Usize) :
@@ -3281,7 +3281,7 @@ def Isize.Insts.CoreConvertTryFromUsizeTryFromIntError.try_from
        ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<usize, core_models::num::error::TryFromIntError> for isize}]
-    Source: 'core-models/src/core/convert.rs', lines 201:12-210:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 237:0-240:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 203:12-212:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 239:0-242:1 -/
 @[reducible]
 def Isize.Insts.CoreConvertTryFromUsizeTryFromIntError : convert.TryFrom
   Std.Isize Std.Usize num.error.TryFromIntError := {
@@ -3298,7 +3298,7 @@ def num.U128.MAX : Std.U128 := 340282366920938463463374607431768211455#u128
 -/  -- provided by CoreModels.Core.FunsPrologue
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for u128}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U128.Insts.CoreConvertTryFromI128TryFromIntError.try_from
   (x : Std.I128) :
@@ -3314,7 +3314,7 @@ def U128.Insts.CoreConvertTryFromI128TryFromIntError.try_from
          ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for u128}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U128.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
   Std.U128 Std.I128 num.error.TryFromIntError := {
@@ -3322,7 +3322,7 @@ def U128.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for u16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U16.Insts.CoreConvertTryFromI128TryFromIntError.try_from
   (x : Std.I128) :
@@ -3339,7 +3339,7 @@ def U16.Insts.CoreConvertTryFromI128TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for u16}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U16.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
   Std.U16 Std.I128 num.error.TryFromIntError := {
@@ -3347,7 +3347,7 @@ def U16.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for u32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U32.Insts.CoreConvertTryFromI128TryFromIntError.try_from
   (x : Std.I128) :
@@ -3364,7 +3364,7 @@ def U32.Insts.CoreConvertTryFromI128TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for u32}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U32.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
   Std.U32 Std.I128 num.error.TryFromIntError := {
@@ -3372,7 +3372,7 @@ def U32.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for u64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U64.Insts.CoreConvertTryFromI128TryFromIntError.try_from
   (x : Std.I128) :
@@ -3389,7 +3389,7 @@ def U64.Insts.CoreConvertTryFromI128TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for u64}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U64.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
   Std.U64 Std.I128 num.error.TryFromIntError := {
@@ -3397,7 +3397,7 @@ def U64.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for u8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U8.Insts.CoreConvertTryFromI128TryFromIntError.try_from
   (x : Std.I128) : RustM (result.Result Std.U8 num.error.TryFromIntError) := do
@@ -3412,7 +3412,7 @@ def U8.Insts.CoreConvertTryFromI128TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for u8}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U8.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
   Std.U8 Std.I128 num.error.TryFromIntError := {
@@ -3420,7 +3420,7 @@ def U8.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for usize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def Usize.Insts.CoreConvertTryFromI128TryFromIntError.try_from
   (x : Std.I128) :
@@ -3438,7 +3438,7 @@ def Usize.Insts.CoreConvertTryFromI128TryFromIntError.try_from
          ok (result.Result.Ok i3)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i128, core_models::num::error::TryFromIntError> for usize}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def Usize.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
   Std.Usize Std.I128 num.error.TryFromIntError := {
@@ -3446,7 +3446,7 @@ def Usize.Insts.CoreConvertTryFromI128TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for u128}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U128.Insts.CoreConvertTryFromI16TryFromIntError.try_from
   (x : Std.I16) :
@@ -3462,7 +3462,7 @@ def U128.Insts.CoreConvertTryFromI16TryFromIntError.try_from
          ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for u128}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U128.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
   Std.U128 Std.I16 num.error.TryFromIntError := {
@@ -3470,7 +3470,7 @@ def U128.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for u16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U16.Insts.CoreConvertTryFromI16TryFromIntError.try_from
   (x : Std.I16) : RustM (result.Result Std.U16 num.error.TryFromIntError) := do
@@ -3485,7 +3485,7 @@ def U16.Insts.CoreConvertTryFromI16TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for u16}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U16.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
   Std.U16 Std.I16 num.error.TryFromIntError := {
@@ -3493,7 +3493,7 @@ def U16.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for u32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U32.Insts.CoreConvertTryFromI16TryFromIntError.try_from
   (x : Std.I16) : RustM (result.Result Std.U32 num.error.TryFromIntError) := do
@@ -3508,7 +3508,7 @@ def U32.Insts.CoreConvertTryFromI16TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for u32}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U32.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
   Std.U32 Std.I16 num.error.TryFromIntError := {
@@ -3516,7 +3516,7 @@ def U32.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for u64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U64.Insts.CoreConvertTryFromI16TryFromIntError.try_from
   (x : Std.I16) : RustM (result.Result Std.U64 num.error.TryFromIntError) := do
@@ -3531,7 +3531,7 @@ def U64.Insts.CoreConvertTryFromI16TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for u64}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U64.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
   Std.U64 Std.I16 num.error.TryFromIntError := {
@@ -3539,7 +3539,7 @@ def U64.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for u8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U8.Insts.CoreConvertTryFromI16TryFromIntError.try_from
   (x : Std.I16) : RustM (result.Result Std.U8 num.error.TryFromIntError) := do
@@ -3554,7 +3554,7 @@ def U8.Insts.CoreConvertTryFromI16TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for u8}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U8.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
   Std.U8 Std.I16 num.error.TryFromIntError := {
@@ -3562,7 +3562,7 @@ def U8.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for usize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def Usize.Insts.CoreConvertTryFromI16TryFromIntError.try_from
   (x : Std.I16) :
@@ -3580,7 +3580,7 @@ def Usize.Insts.CoreConvertTryFromI16TryFromIntError.try_from
          ok (result.Result.Ok i3)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i16, core_models::num::error::TryFromIntError> for usize}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def Usize.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
   Std.Usize Std.I16 num.error.TryFromIntError := {
@@ -3588,7 +3588,7 @@ def Usize.Insts.CoreConvertTryFromI16TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for u128}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U128.Insts.CoreConvertTryFromI32TryFromIntError.try_from
   (x : Std.I32) :
@@ -3604,7 +3604,7 @@ def U128.Insts.CoreConvertTryFromI32TryFromIntError.try_from
          ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for u128}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U128.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
   Std.U128 Std.I32 num.error.TryFromIntError := {
@@ -3612,7 +3612,7 @@ def U128.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for u16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U16.Insts.CoreConvertTryFromI32TryFromIntError.try_from
   (x : Std.I32) : RustM (result.Result Std.U16 num.error.TryFromIntError) := do
@@ -3627,7 +3627,7 @@ def U16.Insts.CoreConvertTryFromI32TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for u16}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U16.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
   Std.U16 Std.I32 num.error.TryFromIntError := {
@@ -3635,7 +3635,7 @@ def U16.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for u32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U32.Insts.CoreConvertTryFromI32TryFromIntError.try_from
   (x : Std.I32) : RustM (result.Result Std.U32 num.error.TryFromIntError) := do
@@ -3650,7 +3650,7 @@ def U32.Insts.CoreConvertTryFromI32TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for u32}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U32.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
   Std.U32 Std.I32 num.error.TryFromIntError := {
@@ -3658,7 +3658,7 @@ def U32.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for u64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U64.Insts.CoreConvertTryFromI32TryFromIntError.try_from
   (x : Std.I32) : RustM (result.Result Std.U64 num.error.TryFromIntError) := do
@@ -3673,7 +3673,7 @@ def U64.Insts.CoreConvertTryFromI32TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for u64}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U64.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
   Std.U64 Std.I32 num.error.TryFromIntError := {
@@ -3681,7 +3681,7 @@ def U64.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for u8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U8.Insts.CoreConvertTryFromI32TryFromIntError.try_from
   (x : Std.I32) : RustM (result.Result Std.U8 num.error.TryFromIntError) := do
@@ -3696,7 +3696,7 @@ def U8.Insts.CoreConvertTryFromI32TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for u8}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U8.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
   Std.U8 Std.I32 num.error.TryFromIntError := {
@@ -3704,7 +3704,7 @@ def U8.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for usize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def Usize.Insts.CoreConvertTryFromI32TryFromIntError.try_from
   (x : Std.I32) :
@@ -3722,7 +3722,7 @@ def Usize.Insts.CoreConvertTryFromI32TryFromIntError.try_from
          ok (result.Result.Ok i3)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i32, core_models::num::error::TryFromIntError> for usize}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def Usize.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
   Std.Usize Std.I32 num.error.TryFromIntError := {
@@ -3730,7 +3730,7 @@ def Usize.Insts.CoreConvertTryFromI32TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for u128}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U128.Insts.CoreConvertTryFromI64TryFromIntError.try_from
   (x : Std.I64) :
@@ -3746,7 +3746,7 @@ def U128.Insts.CoreConvertTryFromI64TryFromIntError.try_from
          ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for u128}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U128.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
   Std.U128 Std.I64 num.error.TryFromIntError := {
@@ -3754,7 +3754,7 @@ def U128.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for u16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U16.Insts.CoreConvertTryFromI64TryFromIntError.try_from
   (x : Std.I64) : RustM (result.Result Std.U16 num.error.TryFromIntError) := do
@@ -3769,7 +3769,7 @@ def U16.Insts.CoreConvertTryFromI64TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for u16}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U16.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
   Std.U16 Std.I64 num.error.TryFromIntError := {
@@ -3777,7 +3777,7 @@ def U16.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for u32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U32.Insts.CoreConvertTryFromI64TryFromIntError.try_from
   (x : Std.I64) : RustM (result.Result Std.U32 num.error.TryFromIntError) := do
@@ -3792,7 +3792,7 @@ def U32.Insts.CoreConvertTryFromI64TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for u32}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U32.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
   Std.U32 Std.I64 num.error.TryFromIntError := {
@@ -3800,7 +3800,7 @@ def U32.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for u64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U64.Insts.CoreConvertTryFromI64TryFromIntError.try_from
   (x : Std.I64) : RustM (result.Result Std.U64 num.error.TryFromIntError) := do
@@ -3815,7 +3815,7 @@ def U64.Insts.CoreConvertTryFromI64TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for u64}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U64.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
   Std.U64 Std.I64 num.error.TryFromIntError := {
@@ -3823,7 +3823,7 @@ def U64.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for u8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U8.Insts.CoreConvertTryFromI64TryFromIntError.try_from
   (x : Std.I64) : RustM (result.Result Std.U8 num.error.TryFromIntError) := do
@@ -3838,7 +3838,7 @@ def U8.Insts.CoreConvertTryFromI64TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for u8}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U8.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
   Std.U8 Std.I64 num.error.TryFromIntError := {
@@ -3846,7 +3846,7 @@ def U8.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for usize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def Usize.Insts.CoreConvertTryFromI64TryFromIntError.try_from
   (x : Std.I64) :
@@ -3864,7 +3864,7 @@ def Usize.Insts.CoreConvertTryFromI64TryFromIntError.try_from
          ok (result.Result.Ok i3)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i64, core_models::num::error::TryFromIntError> for usize}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def Usize.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
   Std.Usize Std.I64 num.error.TryFromIntError := {
@@ -3872,7 +3872,7 @@ def Usize.Insts.CoreConvertTryFromI64TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for u128}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U128.Insts.CoreConvertTryFromI8TryFromIntError.try_from
   (x : Std.I8) : RustM (result.Result Std.U128 num.error.TryFromIntError) := do
@@ -3886,7 +3886,7 @@ def U128.Insts.CoreConvertTryFromI8TryFromIntError.try_from
          ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for u128}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U128.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
   Std.U128 Std.I8 num.error.TryFromIntError := {
@@ -3894,7 +3894,7 @@ def U128.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for u16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U16.Insts.CoreConvertTryFromI8TryFromIntError.try_from
   (x : Std.I8) : RustM (result.Result Std.U16 num.error.TryFromIntError) := do
@@ -3909,7 +3909,7 @@ def U16.Insts.CoreConvertTryFromI8TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for u16}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U16.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
   Std.U16 Std.I8 num.error.TryFromIntError := {
@@ -3917,7 +3917,7 @@ def U16.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for u32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U32.Insts.CoreConvertTryFromI8TryFromIntError.try_from
   (x : Std.I8) : RustM (result.Result Std.U32 num.error.TryFromIntError) := do
@@ -3932,7 +3932,7 @@ def U32.Insts.CoreConvertTryFromI8TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for u32}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U32.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
   Std.U32 Std.I8 num.error.TryFromIntError := {
@@ -3940,7 +3940,7 @@ def U32.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for u64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U64.Insts.CoreConvertTryFromI8TryFromIntError.try_from
   (x : Std.I8) : RustM (result.Result Std.U64 num.error.TryFromIntError) := do
@@ -3955,7 +3955,7 @@ def U64.Insts.CoreConvertTryFromI8TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for u64}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U64.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
   Std.U64 Std.I8 num.error.TryFromIntError := {
@@ -3963,7 +3963,7 @@ def U64.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for u8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U8.Insts.CoreConvertTryFromI8TryFromIntError.try_from
   (x : Std.I8) : RustM (result.Result Std.U8 num.error.TryFromIntError) := do
@@ -3978,7 +3978,7 @@ def U8.Insts.CoreConvertTryFromI8TryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for u8}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U8.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
   Std.U8 Std.I8 num.error.TryFromIntError := {
@@ -3986,7 +3986,7 @@ def U8.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for usize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def Usize.Insts.CoreConvertTryFromI8TryFromIntError.try_from
   (x : Std.I8) :
@@ -4004,7 +4004,7 @@ def Usize.Insts.CoreConvertTryFromI8TryFromIntError.try_from
          ok (result.Result.Ok i3)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<i8, core_models::num::error::TryFromIntError> for usize}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def Usize.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
   Std.Usize Std.I8 num.error.TryFromIntError := {
@@ -4012,7 +4012,7 @@ def Usize.Insts.CoreConvertTryFromI8TryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for u128}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U128.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
   (x : Std.Isize) :
@@ -4028,7 +4028,7 @@ def U128.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
          ok (result.Result.Ok i1)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for u128}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U128.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
   Std.U128 Std.Isize num.error.TryFromIntError := {
@@ -4036,7 +4036,7 @@ def U128.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for u16}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U16.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
   (x : Std.Isize) :
@@ -4053,7 +4053,7 @@ def U16.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for u16}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U16.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
   Std.U16 Std.Isize num.error.TryFromIntError := {
@@ -4061,7 +4061,7 @@ def U16.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for u32}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U32.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
   (x : Std.Isize) :
@@ -4078,7 +4078,7 @@ def U32.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for u32}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U32.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
   Std.U32 Std.Isize num.error.TryFromIntError := {
@@ -4086,7 +4086,7 @@ def U32.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for u64}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U64.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
   (x : Std.Isize) :
@@ -4103,7 +4103,7 @@ def U64.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for u64}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U64.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
   Std.U64 Std.Isize num.error.TryFromIntError := {
@@ -4111,7 +4111,7 @@ def U64.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for u8}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def U8.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
   (x : Std.Isize) :
@@ -4128,7 +4128,7 @@ def U8.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
          ok (result.Result.Ok i2)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for u8}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def U8.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
   Std.U8 Std.Isize num.error.TryFromIntError := {
@@ -4136,7 +4136,7 @@ def U8.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for usize}::try_from]:
-    Source: 'core-models/src/core/convert.rs', lines 225:16-231:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1
+    Source: 'core-models/src/core/convert.rs', lines 227:16-233:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1
     Visibility: public -/
 def Usize.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
   (x : Std.Isize) :
@@ -4154,7 +4154,7 @@ def Usize.Insts.CoreConvertTryFromIsizeTryFromIntError.try_from
          ok (result.Result.Ok i3)
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::TryFrom<isize, core_models::num::error::TryFromIntError> for usize}]
-    Source: 'core-models/src/core/convert.rs', lines 222:12-232:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 242:0-245:1 -/
+    Source: 'core-models/src/core/convert.rs', lines 224:12-234:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 244:0-247:1 -/
 @[reducible]
 def Usize.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
   Std.Usize Std.Isize num.error.TryFromIntError := {
@@ -4163,7 +4163,7 @@ def Usize.Insts.CoreConvertTryFromIsizeTryFromIntError : convert.TryFrom
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<bool> for i128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 257:16-259:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70
+    Source: 'core-models/src/core/convert.rs', lines 259:16-261:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70
     Visibility: public -/
 def I128.Insts.CoreConvertFromBool.from
   (x : Bool) : RustM Std.I128 := do
@@ -4172,14 +4172,14 @@ def I128.Insts.CoreConvertFromBool.from
   else ok 0#i128
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<bool> for i128}]
-    Source: 'core-models/src/core/convert.rs', lines 256:12-260:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70 -/
+    Source: 'core-models/src/core/convert.rs', lines 258:12-262:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70 -/
 @[reducible]
 def I128.Insts.CoreConvertFromBool : convert.From Std.I128 Bool := {
   «from» := I128.Insts.CoreConvertFromBool.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<bool> for i16}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 257:16-259:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70
+    Source: 'core-models/src/core/convert.rs', lines 259:16-261:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70
     Visibility: public -/
 def I16.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.I16 := do
   if x
@@ -4187,14 +4187,14 @@ def I16.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.I16 := do
   else ok 0#i16
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<bool> for i16}]
-    Source: 'core-models/src/core/convert.rs', lines 256:12-260:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70 -/
+    Source: 'core-models/src/core/convert.rs', lines 258:12-262:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70 -/
 @[reducible]
 def I16.Insts.CoreConvertFromBool : convert.From Std.I16 Bool := {
   «from» := I16.Insts.CoreConvertFromBool.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<bool> for i32}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 257:16-259:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70
+    Source: 'core-models/src/core/convert.rs', lines 259:16-261:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70
     Visibility: public -/
 def I32.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.I32 := do
   if x
@@ -4202,14 +4202,14 @@ def I32.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.I32 := do
   else ok 0#i32
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<bool> for i32}]
-    Source: 'core-models/src/core/convert.rs', lines 256:12-260:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70 -/
+    Source: 'core-models/src/core/convert.rs', lines 258:12-262:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70 -/
 @[reducible]
 def I32.Insts.CoreConvertFromBool : convert.From Std.I32 Bool := {
   «from» := I32.Insts.CoreConvertFromBool.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<bool> for i64}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 257:16-259:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70
+    Source: 'core-models/src/core/convert.rs', lines 259:16-261:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70
     Visibility: public -/
 def I64.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.I64 := do
   if x
@@ -4217,14 +4217,14 @@ def I64.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.I64 := do
   else ok 0#i64
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<bool> for i64}]
-    Source: 'core-models/src/core/convert.rs', lines 256:12-260:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70 -/
+    Source: 'core-models/src/core/convert.rs', lines 258:12-262:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70 -/
 @[reducible]
 def I64.Insts.CoreConvertFromBool : convert.From Std.I64 Bool := {
   «from» := I64.Insts.CoreConvertFromBool.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<bool> for i8}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 257:16-259:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70
+    Source: 'core-models/src/core/convert.rs', lines 259:16-261:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70
     Visibility: public -/
 def I8.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.I8 := do
   if x
@@ -4232,14 +4232,14 @@ def I8.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.I8 := do
   else ok 0#i8
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<bool> for i8}]
-    Source: 'core-models/src/core/convert.rs', lines 256:12-260:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70 -/
+    Source: 'core-models/src/core/convert.rs', lines 258:12-262:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70 -/
 @[reducible]
 def I8.Insts.CoreConvertFromBool : convert.From Std.I8 Bool := {
   «from» := I8.Insts.CoreConvertFromBool.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<bool> for isize}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 257:16-259:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70
+    Source: 'core-models/src/core/convert.rs', lines 259:16-261:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70
     Visibility: public -/
 def Isize.Insts.CoreConvertFromBool.from
   (x : Bool) : RustM Std.Isize := do
@@ -4248,14 +4248,14 @@ def Isize.Insts.CoreConvertFromBool.from
   else ok 0#isize
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<bool> for isize}]
-    Source: 'core-models/src/core/convert.rs', lines 256:12-260:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70 -/
+    Source: 'core-models/src/core/convert.rs', lines 258:12-262:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70 -/
 @[reducible]
 def Isize.Insts.CoreConvertFromBool : convert.From Std.Isize Bool := {
   «from» := Isize.Insts.CoreConvertFromBool.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<bool> for u128}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 257:16-259:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70
+    Source: 'core-models/src/core/convert.rs', lines 259:16-261:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70
     Visibility: public -/
 def U128.Insts.CoreConvertFromBool.from
   (x : Bool) : RustM Std.U128 := do
@@ -4264,14 +4264,14 @@ def U128.Insts.CoreConvertFromBool.from
   else ok 0#u128
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<bool> for u128}]
-    Source: 'core-models/src/core/convert.rs', lines 256:12-260:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70 -/
+    Source: 'core-models/src/core/convert.rs', lines 258:12-262:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70 -/
 @[reducible]
 def U128.Insts.CoreConvertFromBool : convert.From Std.U128 Bool := {
   «from» := U128.Insts.CoreConvertFromBool.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<bool> for u16}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 257:16-259:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70
+    Source: 'core-models/src/core/convert.rs', lines 259:16-261:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70
     Visibility: public -/
 def U16.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.U16 := do
   if x
@@ -4279,14 +4279,14 @@ def U16.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.U16 := do
   else ok 0#u16
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<bool> for u16}]
-    Source: 'core-models/src/core/convert.rs', lines 256:12-260:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70 -/
+    Source: 'core-models/src/core/convert.rs', lines 258:12-262:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70 -/
 @[reducible]
 def U16.Insts.CoreConvertFromBool : convert.From Std.U16 Bool := {
   «from» := U16.Insts.CoreConvertFromBool.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<bool> for u32}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 257:16-259:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70
+    Source: 'core-models/src/core/convert.rs', lines 259:16-261:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70
     Visibility: public -/
 def U32.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.U32 := do
   if x
@@ -4294,14 +4294,14 @@ def U32.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.U32 := do
   else ok 0#u32
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<bool> for u32}]
-    Source: 'core-models/src/core/convert.rs', lines 256:12-260:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70 -/
+    Source: 'core-models/src/core/convert.rs', lines 258:12-262:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70 -/
 @[reducible]
 def U32.Insts.CoreConvertFromBool : convert.From Std.U32 Bool := {
   «from» := U32.Insts.CoreConvertFromBool.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<bool> for u64}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 257:16-259:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70
+    Source: 'core-models/src/core/convert.rs', lines 259:16-261:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70
     Visibility: public -/
 def U64.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.U64 := do
   if x
@@ -4309,14 +4309,14 @@ def U64.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.U64 := do
   else ok 0#u64
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<bool> for u64}]
-    Source: 'core-models/src/core/convert.rs', lines 256:12-260:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70 -/
+    Source: 'core-models/src/core/convert.rs', lines 258:12-262:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70 -/
 @[reducible]
 def U64.Insts.CoreConvertFromBool : convert.From Std.U64 Bool := {
   «from» := U64.Insts.CoreConvertFromBool.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<bool> for u8}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 257:16-259:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70
+    Source: 'core-models/src/core/convert.rs', lines 259:16-261:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70
     Visibility: public -/
 def U8.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.U8 := do
   if x
@@ -4324,14 +4324,14 @@ def U8.Insts.CoreConvertFromBool.from (x : Bool) : RustM Std.U8 := do
   else ok 0#u8
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<bool> for u8}]
-    Source: 'core-models/src/core/convert.rs', lines 256:12-260:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70 -/
+    Source: 'core-models/src/core/convert.rs', lines 258:12-262:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70 -/
 @[reducible]
 def U8.Insts.CoreConvertFromBool : convert.From Std.U8 Bool := {
   «from» := U8.Insts.CoreConvertFromBool.from
 }
 
 /-- [core_models::convert::{impl core_models::convert::From<bool> for usize}::from]:
-    Source: 'core-models/src/core/convert.rs', lines 257:16-259:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70
+    Source: 'core-models/src/core/convert.rs', lines 259:16-261:17; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70
     Visibility: public -/
 def Usize.Insts.CoreConvertFromBool.from
   (x : Bool) : RustM Std.Usize := do
@@ -4340,7 +4340,7 @@ def Usize.Insts.CoreConvertFromBool.from
   else ok 0#usize
 
 /-- Trait implementation: [core_models::convert::{impl core_models::convert::From<bool> for usize}]
-    Source: 'core-models/src/core/convert.rs', lines 256:12-260:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 265:0-265:70 -/
+    Source: 'core-models/src/core/convert.rs', lines 258:12-262:13; this code is generated from a macro invocation at: 'core-models/src/core/convert.rs', lines 267:0-267:70 -/
 @[reducible]
 def Usize.Insts.CoreConvertFromBool : convert.From Std.Usize Bool := {
   «from» := Usize.Insts.CoreConvertFromBool.from
@@ -18946,7 +18946,7 @@ def option.Option.Insts.CoreOpsTry_traitTryTOptionInfallible (T :
 }
 
 /-- [core_models::option::{impl core_models::ops::try_trait::FromResidual<core_models::option::Option<core_models::convert::Infallible>> for core_models::option::Option<T>}::from_residual]:
-    Source: 'core-models/src/core/option.rs', lines 346:4-351:5
+    Source: 'core-models/src/core/option.rs', lines 342:4-346:5
     Visibility: public -/
 def
   option.Option.Insts.CoreOpsTry_traitFromResidualOptionInfallible.from_residual
@@ -18954,11 +18954,11 @@ def
   RustM (option.Option T)
   := do
   match residual with
-  | option.Option.Some _ => panicking.internal.panic (option.Option T)
+  | option.Option.Some _ => fail panic
   | option.Option.None => ok option.Option.None
 
 /-- Trait implementation: [core_models::option::{impl core_models::ops::try_trait::FromResidual<core_models::option::Option<core_models::convert::Infallible>> for core_models::option::Option<T>}]
-    Source: 'core-models/src/core/option.rs', lines 342:0-352:1 -/
+    Source: 'core-models/src/core/option.rs', lines 341:0-347:1 -/
 @[reducible]
 def option.Option.Insts.CoreOpsTry_traitFromResidualOptionInfallible (T
   : Type _) : ops.try_trait.FromResidual (option.Option T) (option.Option
@@ -19356,7 +19356,7 @@ impl_def result.Result.Insts.CoreCmpPartialEqResult {T : Type _} {E :
 }
 
 /-- [core_models::result::{impl core_models::ops::try_trait::FromResidual<core_models::result::Result<core_models::convert::Infallible, E>> for core_models::result::Result<T, F>}::from_residual]:
-    Source: 'core-models/src/core/result.rs', lines 476:4-481:5
+    Source: 'core-models/src/core/result.rs', lines 475:4-479:5
     Visibility: public -/
 def
   result.Result.Insts.CoreOpsTry_traitFromResidualResultInfallibleE.from_residual
@@ -19365,13 +19365,13 @@ def
   RustM (result.Result T F)
   := do
   match residual with
-  | core.result.Result.Ok _ => panicking.internal.panic (result.Result T F)
+  | core.result.Result.Ok _ => fail panic
   | core.result.Result.Err e =>
     let t ← convertFromInst.«from» e
     Aeneas.Std.RustM.ok (result.Result.Err t)
 
 /-- Trait implementation: [core_models::result::{impl core_models::ops::try_trait::FromResidual<core_models::result::Result<core_models::convert::Infallible, E>> for core_models::result::Result<T, F>}]
-    Source: 'core-models/src/core/result.rs', lines 473:0-482:1 -/
+    Source: 'core-models/src/core/result.rs', lines 472:0-480:1 -/
 @[reducible]
 def result.Result.Insts.CoreOpsTry_traitFromResidualResultInfallibleE (T
   : Type _) {E : Type _} {F : Type _} (convertFromInst : convert.From F E) :
@@ -19383,7 +19383,7 @@ def result.Result.Insts.CoreOpsTry_traitFromResidualResultInfallibleE (T
 }
 
 /-- [core_models::result::{impl core_models::clone::Clone for core_models::result::Result<T, E>}::clone]:
-    Source: 'core-models/src/core/result.rs', lines 488:4-493:5
+    Source: 'core-models/src/core/result.rs', lines 486:4-491:5
     Visibility: public -/
 def result.Result.Insts.CoreCloneClone.clone
   {T : Type _} {E : Type _} (cloneCloneInst : clone.Clone T) (cloneCloneInst1 :
@@ -19399,7 +19399,7 @@ def result.Result.Insts.CoreCloneClone.clone
     Aeneas.Std.RustM.ok (result.Result.Err t)
 
 /-- Trait implementation: [core_models::result::{impl core_models::clone::Clone for core_models::result::Result<T, E>}]
-    Source: 'core-models/src/core/result.rs', lines 487:0-494:1 -/
+    Source: 'core-models/src/core/result.rs', lines 485:0-492:1 -/
 @[reducible]
 impl_def result.Result.Insts.CoreCloneClone {T : Type _} {E : Type _}
   (cloneCloneInst : clone.Clone T) (cloneCloneInst1 : clone.Clone E) :

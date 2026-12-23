@@ -30,6 +30,6 @@ exclude_re = [
     # last one win. Both return an `Ord`-equal element and leave an equal heap.
     "replace > with >= in collections::binary_heap::BinaryHeap<.*>::(pop|peek)",
 
-    # The only reachable arm returns `None`, which is `Default::default()`.
+    # The only arm returns `None`, which is `Default::default()`.
     "replace <impl .*FromResidual<Option<.*>> for Option<T>>::from_residual -> Self with Default::default\\(\\)",
 ]

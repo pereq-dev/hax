@@ -468,15 +468,13 @@ impl<T: super::cmp::PartialEq<T>, E: super::cmp::PartialEq<E>> super::cmp::Parti
 /// The error half of `?`: re-inject the `Err(e)` residual, widening the error
 /// via `From` (mirrors std's `impl<T, E, F: From<E>> ... for Result<T, F>`). `Ok`
 /// is unreachable — the residual's payload is `Infallible`.
-// opaque for F*: can't prove the `Ok(_)` arm (`Infallible`) unreachable.
-#[cfg_attr(hax_backend_fstar, hax_lib::opaque)]
+#[hax_lib::attributes]
 impl<T, E, F: crate::convert::From<E>>
     crate::ops::try_trait::FromResidual<Result<crate::convert::Infallible, E>> for Result<T, F>
 {
     fn from_residual(residual: Result<crate::convert::Infallible, E>) -> Self {
         match residual {
             Err(e) => Err(<F as crate::convert::From<E>>::from(e)),
-            Ok(_) => super::panicking::internal::panic(),
         }
     }
 }
@@ -786,17 +784,6 @@ mod tests {
             let widened: super::Result<u8, u16> = FromResidual::from_residual(residual);
             prop_assert_eq!(widened, super::Err(e as u16));
         }
-    }
-
-    // The `Ok(_)` arm of `from_residual` is unreachable for a real residual (its
-    // payload would have to be an `Infallible`), so it can only be run directly.
-    #[test]
-    #[should_panic]
-    fn test_from_residual_ok_panics() {
-        use crate::ops::try_trait::FromResidual;
-        let residual: super::Result<crate::convert::Infallible, u8> =
-            super::Ok(crate::convert::Infallible);
-        let _: super::Result<u8, u16> = FromResidual::from_residual(residual);
     }
 
     #[test]

@@ -41,9 +41,9 @@ include Core_models.Bundle {f_try_from as f_try_from}
 
 include Core_models.Bundle {impl__from__convert as impl}
 
-include Core_models.Bundle {t_Infallible as t_Infallible}
+include Core_models.Bundle {t_Infallible_cast_to_repr as t_Infallible_cast_to_repr}
 
-include Core_models.Bundle {Infallible as Infallible}
+include Core_models.Bundle {t_Infallible as t_Infallible}
 
 include Core_models.Bundle {impl_1__from__convert as impl_1}
 

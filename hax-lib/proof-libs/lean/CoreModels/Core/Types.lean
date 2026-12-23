@@ -247,7 +247,7 @@ structure default.Default (Self : Type _) where
 def array.DefaultArray.default.closure (T : Type _) (N : Std.Usize) := Unit
 
 /-- Trait declaration: [core_models::convert::AsRef]
-    Source: 'core-models/src/core/convert.rs', lines 91:0-95:1
+    Source: 'core-models/src/core/convert.rs', lines 93:0-97:1
     Visibility: public -/
 structure convert.AsRef (Self : Type _) (T : Type _) where
   as_ref : Self → RustM T
@@ -331,11 +331,10 @@ structure convert.TryFrom (Self : Type _) (T : Type _) (Self_Error : Type _)
 /-- [core_models::convert::Infallible]
     Source: 'core-models/src/core/convert.rs', lines 44:0-44:22
     Visibility: public -/
-@[reducible]
-def convert.Infallible := Unit
+inductive convert.Infallible where
 
 /-- [core_models::convert::{impl core_models::convert::TryFrom<&'_0 [T], core_models::array::TryFromSliceError> for [T; N]}::try_from::{closure}]
-    Source: 'core-models/src/core/convert.rs', lines 67:61-69:13 -/
+    Source: 'core-models/src/core/convert.rs', lines 69:61-71:13 -/
 @[reducible]
 def convert.TryFromArrayShared0SliceTryFromSliceError.try_from.closure (T :
   Type _) (N : Std.Usize) :=
