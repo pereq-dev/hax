@@ -117,7 +117,7 @@ fn cargo_flags_reach_the_cargo_build_charon_drives() {
 }
 
 #[test]
-fn a_relative_manifest_path_is_resolved_against_the_invocation_directory() {
+fn charon_runs_in_the_invocation_directory() {
     let dir = tempfile::tempdir().unwrap();
     let crate_dir = dir.path().join("crate");
     write_crate(&crate_dir);
@@ -125,8 +125,8 @@ fn a_relative_manifest_path_is_resolved_against_the_invocation_directory() {
     stub_pipeline_tools(&bin, &stub("aeneas-invoked"));
     write_path_entries(&crate_dir, &bin);
 
-    // Run from the crate's parent: charon runs in the crate's directory, so
-    // forwarding the relative path verbatim would name a missing manifest.
+    // Run from the crate's parent with the relative path hax's own error
+    // message suggests: cargo resolves it against charon's directory.
     let (output, success) = common::run_hax(
         &[
             "-C",
@@ -140,15 +140,39 @@ fn a_relative_manifest_path_is_resolved_against_the_invocation_directory() {
         &[],
     );
     assert!(success, "{output}");
-    let invocation = std::fs::read_to_string(crate_dir.join("charon-invoked")).unwrap();
+    // The stub charon records its arguments in its working directory.
+    let invocation = std::fs::read_to_string(dir.path().join("charon-invoked")).unwrap();
     let (_, cargo_args) = invocation.split_once(" -- ").unwrap();
-    // The working directory is reported with symlinks resolved (macOS puts
-    // temp directories behind a `/var` -> `/private/var` symlink).
-    let manifest = dir.path().canonicalize().unwrap().join("crate/Cargo.toml");
     assert!(
-        cargo_args.contains(&format!("--manifest-path {}", manifest.display())),
+        cargo_args.contains("--manifest-path crate/Cargo.toml"),
         "{invocation}"
     );
+}
+
+#[test]
+fn package_selection_is_rejected() {
+    let dir = tempfile::tempdir().unwrap();
+    let crate_dir = dir.path().join("crate");
+    write_crate(&crate_dir);
+    let bin = dir.path().join("bin");
+    stub_pipeline_tools(&bin, &stub("aeneas-invoked"));
+    write_path_entries(&crate_dir, &bin);
+
+    for flags in [
+        &["-p", "fixture"][..],
+        &["--package=fixture"],
+        &["--workspace"],
+        &["--all"],
+        &["--exclude", "other"],
+    ] {
+        let mut args = vec!["-C"];
+        args.extend(flags);
+        args.extend([";", "into", "lean"]);
+        let (output, success) = common::run_hax(&args, &crate_dir, &[]);
+        assert!(!success, "{flags:?}: {output}");
+        assert!(output.contains("package selection"), "{flags:?}: {output}");
+        assert!(!crate_dir.join("charon-invoked").exists(), "{flags:?}");
+    }
 }
 
 #[test]

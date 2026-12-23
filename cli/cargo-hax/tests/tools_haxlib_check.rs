@@ -260,11 +260,10 @@ fn a_package_selection_gates_the_named_members() {
 
     // A plain `-p <member>` selection names the crates the build compiles
     // against, so exactly those are gated. (A passing run then stops at
-    // the Lean package-name derivation, which needs a root package the
-    // virtual workspace does not have.)
+    // the Lean backend, which rejects a package selection.)
     let (output, _) = run(&["-C", "-p", "app", ";", "into", "lean"], &ws);
     assert!(!output.contains("incompatible"), "{output}");
-    assert!(output.contains("no root package"), "{output}");
+    assert!(output.contains("package selection"), "{output}");
     let (output, success) = run(&["-C", "--package=legacy", ";", "into", "lean"], &ws);
     assert!(!success, "{output}");
     assert!(output.contains("crate `legacy`"), "{output}");
@@ -285,7 +284,7 @@ fn a_package_selection_gates_the_named_members() {
         &ws,
     );
     assert!(!output.contains("incompatible"), "{output}");
-    assert!(output.contains("no root package"), "{output}");
+    assert!(output.contains("package selection"), "{output}");
 }
 
 #[test]

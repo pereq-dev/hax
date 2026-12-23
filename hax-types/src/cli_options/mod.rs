@@ -246,7 +246,7 @@ impl FStarOptions {
 /// The inputs a proof scenario resolves for the Lean backend, carried
 /// through the `__json` re-entry rather than argv: verbatim argument
 /// arrays (no shell splitting), the compiled item selection, and the
-/// package-layout overrides. Empty on flag-driven `into` invocations.
+/// package-layout overrides.
 #[derive_group(Serializers)]
 #[derive(JsonSchema, Debug, Clone, Hash, Eq, PartialEq, Default)]
 pub struct LeanScenarioOptions {
@@ -332,8 +332,9 @@ pub struct LeanOptions {
     pub aeneas_args: Option<String>,
 
     /// The scenario-resolved inputs; not settable from the command line.
+    /// `None` on a flag-driven `into` run.
     #[clap(skip)]
-    pub scenario: LeanScenarioOptions,
+    pub scenario: Option<LeanScenarioOptions>,
 }
 
 #[derive_group(Serializers)]
