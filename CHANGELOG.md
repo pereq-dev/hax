@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+Lean backend and library:
+ - Generalize `forLoopWithInvariant_spec` and `loop_range_spec_unsigned` to all
+   signed and unsigned Rust integer types (`u8`..`u128`, `usize`, `i8`..`i128`,
+   `isize`)
+
 ### Changed
 
 Lean backend and library:
