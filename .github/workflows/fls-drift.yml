@@ -14,6 +14,7 @@ permissions:
 
 jobs:
   drift:
+    name: "fls-drift: drift"
     if: github.repository == 'pereq-dev/hax'
     runs-on: ubuntu-latest
     steps:
@@ -92,7 +93,7 @@ jobs:
             cat drift.txt
             echo '```'
             echo
-            echo "This issue is kept current by \`fls_drift.yml\` and closed once the lists agree."
+            echo "This issue is kept current by \`fls-drift.yml\` and closed once the lists agree."
           } > issue.md
           .utils/upsert-issue.sh fls-drift "FLS identifiers drifted from \`$VENDORED\`" issue.md
 

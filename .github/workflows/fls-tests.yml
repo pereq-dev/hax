@@ -26,7 +26,7 @@ concurrency:
 jobs:
   # Everything that needs no backend toolchain, in minutes with plain cargo.
   coverage:
-    name: coverage and Rust side
+    name: "fls-tests: coverage"
     # Its inputs are all versioned, so a scheduled run on `main` would repeat
     # the check of the merge queue.
     if: github.event_name != 'schedule'
@@ -70,7 +70,7 @@ jobs:
   # on a scheduled or dispatched run; nothing when neither changed. The
   # backends with tests to run make the matrix of the backend job.
   select:
-    name: select tests
+    name: "fls-tests: select"
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.select.outputs.matrix }}
@@ -107,7 +107,7 @@ jobs:
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   backend:
-    name: ${{ matrix.backend }} backend
+    name: "fls-tests: backend (${{ matrix.backend }})"
     needs: select
     if: needs.select.outputs.matrix != '[]'
     runs-on: ubuntu-latest
@@ -233,7 +233,7 @@ jobs:
               echo "The run failed before any results were observed; see the log."
             fi
             echo
-            echo "This issue is kept current by \`fls_tests.yml\` and closed by the next passing weekly run."
+            echo "This issue is kept current by \`fls-tests.yml\` and closed by the next passing weekly run."
           } > issue.md
           .utils/upsert-issue.sh "fls-weekly-$BACKEND" "FLS suite: weekly $BACKEND run fails" issue.md
 
@@ -245,3 +245,25 @@ jobs:
           BACKEND: ${{ matrix.backend }}
         run: |
           .utils/upsert-issue.sh --resolve "fls-weekly-$BACKEND" "The weekly run passes again: $RUN_URL"
+
+  result:
+    name: "fls-tests: result"
+    needs: [coverage, select, backend]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/actions
+      - uses: ./.github/actions/check-results
+        with:
+          results: ${{ needs.select.result }}
+          allow-skipped: false
+      - uses: ./.github/actions/check-results
+        with:
+          results: ${{ needs.coverage.result }}
+          allow-skipped: ${{ github.event_name == 'schedule' }}
+      - uses: ./.github/actions/check-results
+        with:
+          results: ${{ needs.backend.result }}
+          allow-skipped: ${{ needs.select.outputs.matrix == '[]' }}

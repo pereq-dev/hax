@@ -32,7 +32,7 @@ full_run_paths=(
   'rust-toolchain.toml'
   'flake.nix'
   'flake.lock'
-  '.github/workflows/fls_tests.yml'
+  '.github/workflows/fls-tests.yml'
   '.utils/fls-changed-tests.sh'
 )
 # The proof libraries under `full_run_paths` of the backends, each read by
