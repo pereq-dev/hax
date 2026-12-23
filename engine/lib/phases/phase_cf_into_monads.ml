@@ -191,9 +191,7 @@ struct
                     ({ arm = { arm_pat; body; guard }; span } : B.arm))
                   arms
           in
-          let typ =
-            match arms with [] -> UB.never_typ | hd :: _ -> hd.arm.body.typ
-          in
+          let typ = match arms with [] -> typ | hd :: _ -> hd.arm.body.typ in
           { e = Match { scrutinee = dexpr scrutinee; arms }; span; typ }
       | If { cond; then_; else_ } ->
           let cond = dexpr cond in

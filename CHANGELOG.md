@@ -26,6 +26,10 @@ Miscellaneous:
 Lean backend and library:
  - Better support for partial correctness proofs in core models specs
 
+Engine:
+ - The cast of an empty enum to an integer returns that integer type instead of
+   the never type
+
 ### Fixed
 
 Changes to cargo-hax:

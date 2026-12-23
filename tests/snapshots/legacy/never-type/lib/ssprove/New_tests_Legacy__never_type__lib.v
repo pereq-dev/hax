@@ -33,10 +33,10 @@ Obligation Tactic := (* try timeout 8 *) solve_ssprove_obligations.
 Definition t_False : choice_type :=
   ⊥.
 
-Equations t_False_cast_to_repr (x : both t_False) : both t_Never :=
+Equations t_False_cast_to_repr (x : both t_False) : both uint_size :=
   t_False_cast_to_repr x  :=
     matchb x with
-    end : both t_Never.
+    end : both uint_size.
 Fail Next Obligation.
 
 Equations never (h : both t_False) : both t_Never :=
