@@ -91,7 +91,7 @@ namespace «Prop»
 namespace Insts
 
 /-- `impl From<bool> for Prop`. -/
-@[spec] def CoreConvertFromBool : CoreModels.core.convert.From Prop Bool :=
+@[reducible] def CoreConvertFromBool : CoreModels.core.convert.From Prop Bool :=
   { «from» := fun b => ok (b = true) }
 
 /-- `impl BitAnd<T: Into<Prop>> for Prop` (the `&` operator). -/

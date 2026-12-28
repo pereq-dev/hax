@@ -2,6 +2,7 @@ module
 public import CoreModels.MissingAeneas
 public import CoreModels.Core.Funs
 public import CoreModels.Spec.RustPrimitives.Slice
+import Hax.Tactic.HaxVcgen
 
 @[expose] public section
 
@@ -9,9 +10,12 @@ namespace CoreModels
 
 open Aeneas
 open Aeneas.Std hiding namespace core alloc
-open Std.Do WP RustM ScalarElab
+open _root_.Std.WP WP RustM ScalarElab
 
-set_option linter.deprecated.syntax false
+set_option experimental.vcgen true
+
+/- `vcgen` unfolds these trait methods to those of the concrete instances in the proofs below. -/
+attribute [local spec] core.ops.function.FnMut.call_mut
 
 attribute [spec]
   CoreModels.core.num.U8.from_le_bytes
@@ -44,48 +48,45 @@ uscalar_no_usize
 /-- The closure passed to `array::from_fn` computes byte `i` and leaves the value unchanged. -/
 theorem core.num.«%S».to_le_bytes.closure.call_mut_spec (x : «%S») (i : Usize)
     (hi : i.val < %Size) :
-    ⦃ ⌜ True ⌝ ⦄
+    ⦃ True ⦄
     core.num.«%S».to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut x i
-    ⦃ ⇓ r => ⌜ r.2 = x ∧ r.1.bv = (x.bv >>> (8 * i.val)).setWidth 8 ⌝ ⦄ := by
+    ⦃ fun r => r.2 = x ∧ r.1.bv = (x.bv >>> (8 * i.val)).setWidth 8 ⦄ := by
   have hc : (UScalar.cast UScalarTy.U32 i).val = i.val := by
     rw [UScalar.cast_val_eq]; apply Nat.mod_eq_of_lt; simp; omega
   have h8 : 8 * i.val % %BitWidth = 8 * i.val := Nat.mod_eq_of_lt (by omega)
-  mvcgen [core.num.«%S».to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut]
-  · subst_vars
-    simp only [U8.bv, UScalar.cast] at *
+  vcgen [core.num.«%S».to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut]
+  case vc1 =>
+    simp only [UScalar.cast] at *
     grind
-  · subst_vars
-    scalar_tac
-  · subst_vars
+  -- The arithmetic does not overflow.
+  case vc2 | vc3 | vc4 =>
+    simp only [RustM.mayFail_bot]
     scalar_tac
 
 uscalar_no_usize
 /-- `to_le_bytes` computes Aeneas's `to_le_bytes`. -/
 @[spec] theorem core.num.«%S».to_le_bytes_spec (x : «%S») :
-    ⦃ ⌜ True ⌝ ⦄ core.num.«%S».to_le_bytes x
-    ⦃ ⇓ r => ⌜ r = Aeneas.Std.core.num.«%S».to_le_bytes x ⌝ ⦄ := by
+    ⦃ True ⦄ core.num.«%S».to_le_bytes x
+    ⦃ fun r => r = Aeneas.Std.core.num.«%S».to_le_bytes x ⦄ := by
   have hidx : ∀ k, k < %Size →
       (⟨BitVec.ofNat UScalarTy.Usize.numBits k⟩ : Usize).val = k := by
     intro k hk
     obtain hb | hb := System.Platform.numBits_eq <;>
       simp [UScalar.val, hb] <;> omega
-  mvcgen [core.num.«%S».to_le_bytes]
-  · rename_i k hk
-    have hk : k < %Size := by simpa using hk
-    have hs := core.num.«%S».to_le_bytes.closure.call_mut_spec x _ ((hidx k hk).symm ▸ hk)
-    mvcgen [hs]
-    grind
+  have hs := fun k (hk : k < %Size) =>
+    core.num.«%S».to_le_bytes.closure.call_mut_spec x _ ((hidx k hk).symm ▸ hk)
+  vcgen [core.num.«%S».to_le_bytes]
+  · grind
+  · grind
   · rename_i h
     apply Aeneas.Std.Array.ext
     apply List.ext_getElem
     · simp [Std.core.num.«%S».to_le_bytes, BitVec.toLEBytes_length]
     · intro i h1 h2
       have hi : i < %Size := by simpa using h1
-      apply triple_in_hypothesis _ (h i (by simpa using hi))
-      have hs := core.num.«%S».to_le_bytes.closure.call_mut_spec x _ ((hidx i hi).symm ▸ hi)
-      mvcgen [hs]
-      rename_i r
-      intro _ hbv heq
+      hax_vcgen [hs] at h
+      refine h i (by simpa using hi) _ (fun _ _ hr heq => ?_) hi
+      obtain ⟨-, hbv⟩ := hr
       rw [← heq]
       rw [hidx i hi, BitVec.setWidth_ushiftRight_eq_toLEBytes _ _
         (by simp [BitVec.toLEBytes_length]; omega)] at hbv
@@ -95,57 +96,50 @@ uscalar_no_usize
 /-- The `usize` closure passed to `array::from_fn`, on a 64-bit platform. -/
 theorem core.num.Usize.to_le_bytes.closure.call_mut_spec (x : Usize) (i : Usize)
     (h64 : System.Platform.numBits = 64) (hi : i.val < 8) :
-    ⦃ ⌜ True ⌝ ⦄
+    ⦃ True ⦄
     core.num.Usize.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut x i
-    ⦃ ⇓ r => ⌜ r.2 = x ∧ r.1.bv = (x.bv >>> (8 * i.val)).setWidth 8 ⌝ ⦄ := by
+    ⦃ fun r => r.2 = x ∧ r.1.bv = (x.bv >>> (8 * i.val)).setWidth 8 ⦄ := by
   have hc : (UScalar.cast UScalarTy.U32 i).val = i.val := by
     rw [UScalar.cast_val_eq]; apply Nat.mod_eq_of_lt; simp; omega
   have hbits : (Std.core.num.Usize.BITS).val = 64 := by
     simp [Std.core.num.Usize.BITS, h64]
-  mvcgen [core.num.Usize.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut]
-  · subst_vars
-    simp only [U8.bv, UScalar.cast] at *
+  vcgen [core.num.Usize.to_le_bytes.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU8.call_mut]
+  case vc1 =>
+    simp only [UScalar.cast] at *
     grind
-  · subst_vars
-    scalar_tac
-  · subst_vars
-    scalar_tac
-  · subst_vars
+  -- The arithmetic does not overflow.
+  case vc2 | vc3 | vc4 =>
+    simp only [RustM.mayFail_bot]
     scalar_tac
 
 /-- `usize::to_le_bytes` on a 64-bit platform.
 
-Core models assume 64-bit, so this spec does, too. It is not a `[spec]`, because `mvcgen` would
+Core models assume 64-bit, so this spec does, too. It is not a `[spec]`, because `vcgen` would
 leave `System.Platform.numBits = 64` as a goal that cannot be proven. Use it explicitly instead:
-`have h := core.num.Usize.to_le_bytes_spec x h64` followed by `mvcgen [h]`. -/
+`have h := core.num.Usize.to_le_bytes_spec x h64` followed by `vcgen [h]`. -/
 theorem core.num.Usize.to_le_bytes_spec (x : Usize)
     (h64 : System.Platform.numBits = 64) :
-    ⦃ ⌜ True ⌝ ⦄ core.num.Usize.to_le_bytes x
-    ⦃ ⇓ r => ⌜ r.val = x.bv.toLEBytes.map (@UScalar.mk UScalarTy.U8) ⌝ ⦄ := by
+    ⦃ True ⦄ core.num.Usize.to_le_bytes x
+    ⦃ fun r => r.val = x.bv.toLEBytes.map (@UScalar.mk UScalarTy.U8) ⦄ := by
   have hidx : ∀ k, k < 8 →
       (⟨BitVec.ofNat UScalarTy.Usize.numBits k⟩ : Usize).val = k := by
     intro k hk
     simp [UScalar.val, h64]; omega
   have hlen : x.bv.toLEBytes.length = 8 := by
     simp [BitVec.toLEBytes_length, h64]
-  mvcgen [core.num.Usize.to_le_bytes]
-  · rename_i k hk
-    have hk : k < 8 := by simpa using hk
-    have hs :=
-      core.num.Usize.to_le_bytes.closure.call_mut_spec x _ h64 ((hidx k hk).symm ▸ hk)
-    mvcgen [hs]
-    grind
+  have hs := fun k (hk : k < 8) =>
+    core.num.Usize.to_le_bytes.closure.call_mut_spec x _ h64 ((hidx k hk).symm ▸ hk)
+  vcgen [core.num.Usize.to_le_bytes]
+  · grind
+  · grind
   · rename_i h
     apply List.ext_getElem
     · simp [hlen]
     · intro i h1 h2
       have hi : i < 8 := by simpa using h1
-      apply triple_in_hypothesis _ (h i (by simpa using hi))
-      have hs :=
-        core.num.Usize.to_le_bytes.closure.call_mut_spec x _ h64 ((hidx i hi).symm ▸ hi)
-      mvcgen [hs]
-      rename_i r
-      intro _ hbv heq
+      hax_vcgen [hs] at h
+      refine h i (by simpa using hi) _ (fun _ _ hr heq => ?_) hi
+      obtain ⟨-, hbv⟩ := hr
       rw [← heq]
       rw [hidx i hi, BitVec.setWidth_ushiftRight_eq_toLEBytes _ _ (by omega)] at hbv
       simp only [List.getElem_map]
@@ -175,29 +169,29 @@ private theorem irem_euclid_val {ty : IScalarTy} (x y : IScalar ty) (hy : y.val 
   split_ifs <;> omega
 
 uscalar /-- `x.rem_euclid(y)` returns `x % y`, and panics when `y` is zero. -/
-@[spec] theorem core.num.«%S».rem_euclid_spec {Q : PostCond «%S» RustM.postShape} (x y : «%S»)
-    (hok : y.val ≠ 0 → ∀ r : «%S», r.val = x.val % y.val → PostCond.ok Q r)
-    (hfail : y.val = 0 → PostCond.fail Q .panic) :
-    ⦃ ⌜ True ⌝ ⦄ core.num.«%S».rem_euclid x y ⦃ Q ⦄ := by
-  mvcgen [core.num.«%S».rem_euclid, urem_euclid]
+@[spec] theorem core.num.«%S».rem_euclid_spec {Q : «%S» → Prop} {E : RustM.EPosts} (x y : «%S»)
+    (hok : y.val ≠ 0 → ∀ r : «%S», r.val = x.val % y.val → Q r)
+    (hfail : y.val = 0 → RustM.mayFail .panic E) :
+    ⦃ True ⦄ core.num.«%S».rem_euclid x y ⦃ Q; E ⦄ := by
+  vcgen [core.num.«%S».rem_euclid, urem_euclid]
   · exact hfail ‹_›
   · exact hok ‹_› _ (urem_euclid_val x y)
 
 iscalar /-- `x.rem_euclid(y)` returns `x % y`, and panics when `y` is zero or the remainder
 overflows (`MIN % -1`). -/
-@[spec] theorem core.num.«%S».rem_euclid_spec {Q : PostCond «%S» RustM.postShape} (x y : «%S»)
+@[spec] theorem core.num.«%S».rem_euclid_spec {Q : «%S» → Prop} {E : RustM.EPosts} (x y : «%S»)
     (hok : y.val ≠ 0 → ¬ (x.val = «%S».min ∧ y.val = -1) →
-      ∀ r : «%S», r.val = x.val % y.val → PostCond.ok Q r)
-    (hzero : y.val = 0 → PostCond.fail Q .panic)
-    (hov : x.val = «%S».min ∧ y.val = -1 → PostCond.fail Q .panic) :
-    ⦃ ⌜ True ⌝ ⦄ core.num.«%S».rem_euclid x y ⦃ Q ⦄ := by
+      ∀ r : «%S», r.val = x.val % y.val → Q r)
+    (hzero : y.val = 0 → RustM.mayFail .panic E)
+    (hov : x.val = «%S».min ∧ y.val = -1 → RustM.mayFail .panic E) :
+    ⦃ True ⦄ core.num.«%S».rem_euclid x y ⦃ Q; E ⦄ := by
   -- `irem_euclid` states the `MIN % -1` overflow with `IScalar.min`.
   have hmin : IScalar.min IScalarTy.«%S» = «%S».min := by
     simp [«%S».min, IScalar.min, «%S».numBits]
-  mvcgen [core.num.«%S».rem_euclid, irem_euclid]
+  vcgen [core.num.«%S».rem_euclid, irem_euclid]
   · exact hzero ‹_›
   · obtain ⟨hx, hy⟩ := ‹_ ∧ _›
-    exact hov (hmin ▸ hx) hy
+    exact hov ⟨hmin ▸ hx, hy⟩
   · exact hok ‹_› (hmin ▸ ‹_›) _ (irem_euclid_val x y ‹_›)
 
 end CoreModels

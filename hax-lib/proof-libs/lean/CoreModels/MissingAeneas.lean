@@ -50,58 +50,23 @@ end Aeneas.Std.ScalarElab
 
 namespace Aeneas.Std
 
-open Std.Do
+open _root_.Std.WP
 
-/-- The equation lemmas of a structurally recursive definition state its `do` blocks with
-`Std.bind`, which `mvcgen` does not step through: it only knows `>>=`. Registered as a spec,
-this equation lets `mvcgen` rewrite the former into the latter. -/
-@[spec]
-theorem bind_eq_tc_bind {α β : Type} (x : RustM α) (f : α → RustM β) :
-    Std.bind x f = x >>= f := rfl
-
-set_option linter.deprecated.syntax false in
-/-- `mvcgen` spec for divergence, alongside Aeneas's `RustM.ok_spec` and `RustM.fail_spec`. -/
-@[spec]
-theorem RustM.div_spec {α : Type u} {Q : PostCond α RustM.postShape} (hQ : PostCond.div Q) :
-    ⦃ ⌜ True ⌝ ⦄ (RustM.div : RustM α) ⦃ Q ⦄ := by
-  simpa [Triple, WP.wp, PredTrans.apply] using hQ
-
-set_option linter.deprecated.syntax false in
-/-- `triple_with_self` for a triple whose exceptional postcondition `E` is arbitrary: on success,
+/-- `triple_with_self` for a triple with an arbitrary exception postcondition `E`: on success,
 the postcondition also records that `x` returns the value. -/
-theorem triple_with_self_framed {α : Type u} {x : RustM α} {P : α → Prop}
-    {E : ExceptConds RustM.postShape}
-    (h : ⦃ ⌜ True ⌝ ⦄ x ⦃ (fun r => ⌜ P r ⌝, E) ⦄) :
-    ⦃ ⌜ True ⌝ ⦄ x ⦃ (fun r => ⌜ P r ∧ ⦃ ⌜ True ⌝ ⦄ x ⦃ ⇓ r' => ⌜ r' = r ⌝ ⦄ ⌝, E) ⦄ := by
-  cases x with
-  | ret a =>
-    simp only [Triple, WP.wp, PredTrans.apply] at h ⊢
-    simpa [triple_post_eq_iff_eq] using h
-  | vis i k => cases i; simpa [Triple, WP.wp, PredTrans.apply] using h
-  | div => simpa [Triple, WP.wp, PredTrans.apply] using h
+theorem triple_with_self_framed {α : Type u} {x : RustM α} {P : α → Prop} {E : RustM.EPosts}
+    (h : ⦃ True ⦄ x ⦃ fun r => P r; E ⦄) :
+    ⦃ True ⦄ x ⦃ fun r => P r ∧ ⦃ True ⦄ x ⦃ fun r' => r' = r ⦄; E ⦄ := by
+  cases x using RustM.wp_cases <;> simp_all [RustM.triple_iff_wp]
 
-set_option linter.deprecated.syntax false in
-/-- What a triple that shares the exceptional postcondition of `Q` says about each arm of a match
-on `x.match`: a value satisfies `P`, and a failure or divergence is accepted by `Q`. The facts take
-the form of the hypotheses `mvcgen` introduces for the arms of a model that matches on
-`x.match`. -/
-theorem triple_cases {α β : Type u} {x : RustM α} {P : α → Prop}
-    {Q : PostCond β RustM.postShape}
-    (h : ⦃ ⌜ True ⌝ ⦄ x ⦃ (fun r => ⌜ P r ⌝, Q.2) ⦄) :
+/-- What a triple with exception postcondition `E` says about each arm of a match on `x.match`: a
+value satisfies `P`, and a failure or divergence is accepted by `E`. The facts take the form of the
+hypotheses `vcgen` introduces for the arms of a model that matches on `x.match`. -/
+theorem triple_cases {α : Type u} {x : RustM α} {P : α → Prop} {E : RustM.EPosts}
+    (h : ⦃ True ⦄ x ⦃ fun r => P r; E ⦄) :
     (∀ a, x.match = .ok a → P a) ∧
-    (∀ e k, x.match = .vis (.fail e) k → PostCond.fail Q e) ∧
-    (x.match = .div → PostCond.div Q) := by
-  cases x with
-  | ret a =>
-    simp only [Triple, WP.wp, PredTrans.apply] at h
-    simp_all
-  | vis i k =>
-    cases i with
-    | fail e =>
-      simp only [Triple, WP.wp, PredTrans.apply] at h
-      simp_all
-  | div =>
-    simp only [Triple, WP.wp, PredTrans.apply] at h
-    simp_all
+    (∀ e k, x.match = .vis (.fail e) k → RustM.mayFail e E) ∧
+    (x.match = .div → RustM.mayDiverge E) := by
+  cases x using RustM.wp_cases <;> simp_all [RustM.triple_iff_wp]
 
 end Aeneas.Std

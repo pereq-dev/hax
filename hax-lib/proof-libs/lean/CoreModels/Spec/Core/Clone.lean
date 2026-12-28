@@ -10,22 +10,24 @@ namespace CoreModels
 
 open Aeneas
 open Aeneas.Std hiding namespace core alloc
-open Std.Do WP RustM
+open _root_.Std.WP WP RustM
 
-set_option mvcgen.warning false
-set_option linter.deprecated.syntax false
+set_option experimental.vcgen true
 
 /-- Cloning every element of a list returns the list, when `clone` returns its argument. -/
-theorem mapM_clone_spec {T : Type} {Q : PostCond (List T) RustM.postShape}
+theorem mapM_clone_spec {T : Type} {Q : List T → Prop} {E : RustM.EPosts}
     (inst : core.clone.Clone T)
-    (hclone : ∀ y, ⦃ ⌜ True ⌝ ⦄ inst.clone y ⦃ (fun r => ⌜ r = y ⌝, Q.2) ⦄) (l : List T)
-    (hok : PostCond.ok Q l) :
-    ⦃ ⌜ True ⌝ ⦄ l.mapM inst.clone ⦃ Q ⦄ := by
+    (hclone : ∀ y, ⦃ True ⦄ inst.clone y ⦃ fun r => r = y; E ⦄) (l : List T)
+    (hok : Q l) :
+    ⦃ True ⦄ l.mapM inst.clone ⦃ Q; E ⦄ := by
   induction l generalizing Q with
-  | nil => mvcgen
+  | nil =>
+    rw [List.mapM_nil]
+    vcgen
+    exact hok
   | cons y l ih =>
     rw [List.mapM_cons]
-    mvcgen [hclone, ih]
+    vcgen [hclone, ih]
     subst_vars
     exact hok
 

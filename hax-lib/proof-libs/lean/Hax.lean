@@ -1,5 +1,4 @@
 module
-public import Hax.MissingLean
 public import Hax.MissingAeneas
 public import Hax.Tactic
 public import Hax.Tactic.ForLoopWithInvariantSpec
