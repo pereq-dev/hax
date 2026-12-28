@@ -25,6 +25,18 @@ Miscellaneous:
 
 Lean backend and library:
  - Better support for partial correctness proofs in core models specs
+ - Breaking: Contracts are stated on `Std.WP` and proved with `vcgen`.
+   `hax_mvcgen` is replaced by `hax_vcgen`, and generated proof obligations are
+   no longer `@[spec]`. Proofs that call `hax_mvcgen` or state `Std.Do` triples
+   must be ported, and callers of a contracted function unfold it or state a
+   spec lemma for it. `hax_vcgen` leaves triples and hypotheses under binders
+   alone; use `hax_vcgen at h` for those. Most trait methods on concrete types
+   must be unfolded explicitly, e.g. with `hax_vcgen [MyTrait.method]`
+
+### Removed
+
+Lean backend and library:
+ - The `hax_mvcgen.warnings` option
 
 ### Fixed
 

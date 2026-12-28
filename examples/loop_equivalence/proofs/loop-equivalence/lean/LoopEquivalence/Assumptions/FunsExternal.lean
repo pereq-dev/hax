@@ -10,7 +10,7 @@ public import LoopEquivalence.Extraction.Types
 open CoreModels Aeneas
 open Aeneas.Std hiding namespace core alloc
 open RustM ControlFlow Error
-open Std.Do
+open _root_.Std.WP
 set_option linter.dupNamespace false
 set_option linter.hashCommand false
 set_option linter.unusedVariables false

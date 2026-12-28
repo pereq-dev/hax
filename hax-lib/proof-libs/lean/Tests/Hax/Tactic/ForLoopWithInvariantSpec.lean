@@ -8,12 +8,11 @@ public import Hax
 open CoreModels Aeneas
 open Aeneas.Std hiding namespace core alloc
 open RustM ControlFlow Error ScalarElab
-open Std.Do
-open Std.Tactic
+open _root_.Std.WP
 
 namespace Hax.Tests
 
-/-! ## `u32` loop through `for_loop_with_invariant` and `hax_mvcgen`
+/-! ## `u32` loop through `for_loop_with_invariant` and `hax_vcgen`
 
 Models the extracted Rust function:
 ```rust
@@ -27,10 +26,10 @@ fn loop_proof(n: u32) -> u32 {
 }
 ```
 Exercises both the `for_loop_with_invariant` tactic rewrite and automatic `@[spec]`
-resolution via `hax_mvcgen` for `U32`. -/
+resolution via `hax_vcgen` for `U32`. -/
 
 example (n : U32) :
-    ⦃ ⌜ True ⌝ ⦄
+    ⦃ True ⦄
     loop (fun (x : core.ops.range.Range U32 × U32) => do
       let (o, iter') ←
         core.ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next
@@ -41,36 +40,36 @@ example (n : U32) :
         let res' ← x.2 + 1#u32
         ok (cont (iter', res')))
       ({ start := 0#u32, «end» := n }, 0#u32)
-    ⦃ ⇓ r => ⌜ r = n ⌝ ⦄ := by
+    ⦃ fun r => r = n ⦄ := by
   for_loop_with_invariant (fun (i : U32) (res : U32) => pure (res = i))
-  hax_mvcgen
+  hax_vcgen
   all_goals grind
 
 /-! ## All unsigned scalar types (`U8`, `U16`, `U32`, `U64`, `U128`, `Usize`) -/
 
 uscalar
 theorem «%S».forLoopWithInvariant_unsigned_count (n : «%S») :
-    ⦃ ⌜ True ⌝ ⦄
+    ⦃ True ⦄
     Hax.forLoopWithInvariant core.«%S».Insts.CoreIterRangeStep
       (fun (i : «%S») (res : «%S») => pure (res = i))
       (fun (_ : «%S») (res : «%S») => res + (UScalar.ofNatCore 1 (by scalar_tac) : «%S»))
       { start := (UScalar.ofNatCore 0 (by scalar_tac) : «%S»), «end» := n }
       (UScalar.ofNatCore 0 (by scalar_tac) : «%S»)
-    ⦃ ⇓ r => ⌜ r = n ⌝ ⦄ := by
-  hax_mvcgen
+    ⦃ fun r => r = n ⦄ := by
+  hax_vcgen
   all_goals grind
 
 /-! ## All signed scalar types (`I8`, `I16`, `I32`, `I64`, `I128`, `Isize`) -/
 
 iscalar
 theorem «%S».forLoopWithInvariant_signed_count (s e : «%S») (h_le : s.val ≤ e.val) :
-    ⦃ ⌜ True ⌝ ⦄
+    ⦃ True ⦄
     Hax.forLoopWithInvariant core.«%S».Insts.CoreIterRangeStep
       (fun (i : «%S») (res : «%S») => pure (res = i))
       (fun (_ : «%S») (res : «%S») => res + (IScalar.ofIntCore 1 (by scalar_tac) : «%S»))
       { start := s, «end» := e } s
-    ⦃ ⇓ r => ⌜ r = e ⌝ ⦄ := by
-  hax_mvcgen
+    ⦃ fun r => r = e ⦄ := by
+  hax_vcgen
   all_goals grind
 
 end Hax.Tests

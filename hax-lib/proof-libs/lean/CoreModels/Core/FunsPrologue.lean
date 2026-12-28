@@ -21,19 +21,19 @@ open Aeneas.Std RustM
 
 /-! ## Scalar PartialEq / PartialOrd instances -/
 
-def U8.Insts.CoreCmpPartialEqU8       : cmp.PartialEq U8    U8    := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
-def U16.Insts.CoreCmpPartialEqU16     : cmp.PartialEq U16   U16   := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
-def U32.Insts.CoreCmpPartialEqU32     : cmp.PartialEq U32   U32   := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
-def U64.Insts.CoreCmpPartialEqU64     : cmp.PartialEq U64   U64   := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
-def U128.Insts.CoreCmpPartialEqU128   : cmp.PartialEq U128  U128  := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
-def Usize.Insts.CoreCmpPartialEqUsize : cmp.PartialEq Usize Usize := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
-def I8.Insts.CoreCmpPartialEqI8       : cmp.PartialEq I8    I8    := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
-def I16.Insts.CoreCmpPartialEqI16     : cmp.PartialEq I16   I16   := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
-def I32.Insts.CoreCmpPartialEqI32     : cmp.PartialEq I32   I32   := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
-def I64.Insts.CoreCmpPartialEqI64     : cmp.PartialEq I64   I64   := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
-def I128.Insts.CoreCmpPartialEqI128   : cmp.PartialEq I128  I128  := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
-def Isize.Insts.CoreCmpPartialEqIsize : cmp.PartialEq Isize Isize := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
-def Bool.Insts.CoreCmpPartialEqBool    : cmp.PartialEq Bool  Bool  := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def U8.Insts.CoreCmpPartialEqU8       : cmp.PartialEq U8    U8    := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def U16.Insts.CoreCmpPartialEqU16     : cmp.PartialEq U16   U16   := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def U32.Insts.CoreCmpPartialEqU32     : cmp.PartialEq U32   U32   := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def U64.Insts.CoreCmpPartialEqU64     : cmp.PartialEq U64   U64   := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def U128.Insts.CoreCmpPartialEqU128   : cmp.PartialEq U128  U128  := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def Usize.Insts.CoreCmpPartialEqUsize : cmp.PartialEq Usize Usize := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def I8.Insts.CoreCmpPartialEqI8       : cmp.PartialEq I8    I8    := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def I16.Insts.CoreCmpPartialEqI16     : cmp.PartialEq I16   I16   := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def I32.Insts.CoreCmpPartialEqI32     : cmp.PartialEq I32   I32   := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def I64.Insts.CoreCmpPartialEqI64     : cmp.PartialEq I64   I64   := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def I128.Insts.CoreCmpPartialEqI128   : cmp.PartialEq I128  I128  := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def Isize.Insts.CoreCmpPartialEqIsize : cmp.PartialEq Isize Isize := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
+@[reducible] def Bool.Insts.CoreCmpPartialEqBool    : cmp.PartialEq Bool  Bool  := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
 
 /-! ## Tuple PartialEq
 
@@ -52,14 +52,14 @@ def Pair.Insts.CoreCmpPartialEqPair.ne {A B C D : Type _}
   let eq ← Pair.Insts.CoreCmpPartialEqPair.eq PartialEqInst PartialEqInst1 p q
   ok (!eq)
 
-def Pair.Insts.CoreCmpPartialEqPair {A B C D : Type _}
+@[reducible] def Pair.Insts.CoreCmpPartialEqPair {A B C D : Type _}
     (PartialEqInst : cmp.PartialEq A C) (PartialEqInst1 : cmp.PartialEq B D) :
     cmp.PartialEq (A × B) (C × D) := {
   eq := Pair.Insts.CoreCmpPartialEqPair.eq PartialEqInst PartialEqInst1
   ne := Pair.Insts.CoreCmpPartialEqPair.ne PartialEqInst PartialEqInst1
 }
 
-def mkUPartialOrd {ty} : cmp.PartialOrd (UScalar ty) (UScalar ty) := {
+@[reducible] def mkUPartialOrd {ty} : cmp.PartialOrd (UScalar ty) (UScalar ty) := {
   PartialEqInst := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
   partial_cmp := fun x y =>
     ok (option.Option.Some
@@ -91,7 +91,7 @@ def IteratorRange.next {A : Type _} (StepInst : iter.range.Step A) :
     | Option.some next => .ok (Option.some cur, { range with start := next })
   else .ok (Option.none, range)
 
-def mkIPartialOrd {ty} : cmp.PartialOrd (IScalar ty) (IScalar ty) := {
+@[reducible] def mkIPartialOrd {ty} : cmp.PartialOrd (IScalar ty) (IScalar ty) := {
   PartialEqInst := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) }
   partial_cmp := fun x y =>
     ok (option.Option.Some
@@ -105,18 +105,18 @@ def mkIPartialOrd {ty} : cmp.PartialOrd (IScalar ty) (IScalar ty) := {
   ge := fun x y => ok (match compare x.val y.val with | .lt => false | _ => true)
 }
 
-def U8.Insts.CoreCmpPartialOrdU8       : cmp.PartialOrd U8    U8    := mkUPartialOrd
-def U16.Insts.CoreCmpPartialOrdU16     : cmp.PartialOrd U16   U16   := mkUPartialOrd
-def U32.Insts.CoreCmpPartialOrdU32     : cmp.PartialOrd U32   U32   := mkUPartialOrd
-def U64.Insts.CoreCmpPartialOrdU64     : cmp.PartialOrd U64   U64   := mkUPartialOrd
-def U128.Insts.CoreCmpPartialOrdU128   : cmp.PartialOrd U128  U128  := mkUPartialOrd
-def Usize.Insts.CoreCmpPartialOrdUsize : cmp.PartialOrd Usize Usize := mkUPartialOrd
-def I8.Insts.CoreCmpPartialOrdI8       : cmp.PartialOrd I8    I8    := mkIPartialOrd
-def I16.Insts.CoreCmpPartialOrdI16     : cmp.PartialOrd I16   I16   := mkIPartialOrd
-def I32.Insts.CoreCmpPartialOrdI32     : cmp.PartialOrd I32   I32   := mkIPartialOrd
-def I64.Insts.CoreCmpPartialOrdI64     : cmp.PartialOrd I64   I64   := mkIPartialOrd
-def I128.Insts.CoreCmpPartialOrdI128   : cmp.PartialOrd I128  I128  := mkIPartialOrd
-def Isize.Insts.CoreCmpPartialOrdIsize : cmp.PartialOrd Isize Isize := mkIPartialOrd
+@[reducible] def U8.Insts.CoreCmpPartialOrdU8       : cmp.PartialOrd U8    U8    := mkUPartialOrd
+@[reducible] def U16.Insts.CoreCmpPartialOrdU16     : cmp.PartialOrd U16   U16   := mkUPartialOrd
+@[reducible] def U32.Insts.CoreCmpPartialOrdU32     : cmp.PartialOrd U32   U32   := mkUPartialOrd
+@[reducible] def U64.Insts.CoreCmpPartialOrdU64     : cmp.PartialOrd U64   U64   := mkUPartialOrd
+@[reducible] def U128.Insts.CoreCmpPartialOrdU128   : cmp.PartialOrd U128  U128  := mkUPartialOrd
+@[reducible] def Usize.Insts.CoreCmpPartialOrdUsize : cmp.PartialOrd Usize Usize := mkUPartialOrd
+@[reducible] def I8.Insts.CoreCmpPartialOrdI8       : cmp.PartialOrd I8    I8    := mkIPartialOrd
+@[reducible] def I16.Insts.CoreCmpPartialOrdI16     : cmp.PartialOrd I16   I16   := mkIPartialOrd
+@[reducible] def I32.Insts.CoreCmpPartialOrdI32     : cmp.PartialOrd I32   I32   := mkIPartialOrd
+@[reducible] def I64.Insts.CoreCmpPartialOrdI64     : cmp.PartialOrd I64   I64   := mkIPartialOrd
+@[reducible] def I128.Insts.CoreCmpPartialOrdI128   : cmp.PartialOrd I128  I128  := mkIPartialOrd
+@[reducible] def Isize.Insts.CoreCmpPartialOrdIsize : cmp.PartialOrd Isize Isize := mkIPartialOrd
 
 /-! ## Scalar `Ord` instances
 
@@ -126,7 +126,7 @@ re-provide it here. Without these, any model code requiring `T: Ord` on a
 scalar (e.g. `<[T]>::cmp`, sorting, `BinaryHeap`) references an undefined
 `<int>.Insts.CoreCmpOrd`. -/
 
-def mkUOrd {ty} : cmp.Ord (UScalar ty) := {
+@[reducible] def mkUOrd {ty} : cmp.Ord (UScalar ty) := {
   EqInst := { PartialEqInst := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) } }
   PartialOrdInst := mkUPartialOrd
   cmp := fun x y =>
@@ -136,7 +136,7 @@ def mkUOrd {ty} : cmp.Ord (UScalar ty) := {
         | .gt => cmp.Ordering.Greater)
 }
 
-def mkIOrd {ty} : cmp.Ord (IScalar ty) := {
+@[reducible] def mkIOrd {ty} : cmp.Ord (IScalar ty) := {
   EqInst := { PartialEqInst := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) } }
   PartialOrdInst := mkIPartialOrd
   cmp := fun x y =>
@@ -146,41 +146,41 @@ def mkIOrd {ty} : cmp.Ord (IScalar ty) := {
         | .gt => cmp.Ordering.Greater)
 }
 
-def U8.Insts.CoreCmpOrd    : cmp.Ord U8    := mkUOrd
-def U16.Insts.CoreCmpOrd   : cmp.Ord U16   := mkUOrd
-def U32.Insts.CoreCmpOrd   : cmp.Ord U32   := mkUOrd
-def U64.Insts.CoreCmpOrd   : cmp.Ord U64   := mkUOrd
-def U128.Insts.CoreCmpOrd  : cmp.Ord U128  := mkUOrd
-def Usize.Insts.CoreCmpOrd : cmp.Ord Usize := mkUOrd
-def I8.Insts.CoreCmpOrd    : cmp.Ord I8    := mkIOrd
-def I16.Insts.CoreCmpOrd   : cmp.Ord I16   := mkIOrd
-def I32.Insts.CoreCmpOrd   : cmp.Ord I32   := mkIOrd
-def I64.Insts.CoreCmpOrd   : cmp.Ord I64   := mkIOrd
-def I128.Insts.CoreCmpOrd  : cmp.Ord I128  := mkIOrd
-def Isize.Insts.CoreCmpOrd : cmp.Ord Isize := mkIOrd
+@[reducible] def U8.Insts.CoreCmpOrd    : cmp.Ord U8    := mkUOrd
+@[reducible] def U16.Insts.CoreCmpOrd   : cmp.Ord U16   := mkUOrd
+@[reducible] def U32.Insts.CoreCmpOrd   : cmp.Ord U32   := mkUOrd
+@[reducible] def U64.Insts.CoreCmpOrd   : cmp.Ord U64   := mkUOrd
+@[reducible] def U128.Insts.CoreCmpOrd  : cmp.Ord U128  := mkUOrd
+@[reducible] def Usize.Insts.CoreCmpOrd : cmp.Ord Usize := mkUOrd
+@[reducible] def I8.Insts.CoreCmpOrd    : cmp.Ord I8    := mkIOrd
+@[reducible] def I16.Insts.CoreCmpOrd   : cmp.Ord I16   := mkIOrd
+@[reducible] def I32.Insts.CoreCmpOrd   : cmp.Ord I32   := mkIOrd
+@[reducible] def I64.Insts.CoreCmpOrd   : cmp.Ord I64   := mkIOrd
+@[reducible] def I128.Insts.CoreCmpOrd  : cmp.Ord I128  := mkIOrd
+@[reducible] def Isize.Insts.CoreCmpOrd : cmp.Ord Isize := mkIOrd
 
 /-! ## Scalar `Eq` instances
 
 `core::cmp::Eq for <int>` is `hax_lib::exclude`d in `cmp.rs` alongside PartialEq/
 PartialOrd/Ord, so re-provide it here (a downstream `==`/derived-Eq on a scalar
 references `<int>.Insts.CoreCmpEq`). `cmp.Eq` is just the `PartialEq` marker. -/
-def mkUEq {ty} : cmp.Eq (UScalar ty) :=
+@[reducible] def mkUEq {ty} : cmp.Eq (UScalar ty) :=
   { PartialEqInst := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) } }
-def mkIEq {ty} : cmp.Eq (IScalar ty) :=
+@[reducible] def mkIEq {ty} : cmp.Eq (IScalar ty) :=
   { PartialEqInst := { eq := fun x y => ok (x == y), ne := fun x y => ok (x != y) } }
 
-def U8.Insts.CoreCmpEq    : cmp.Eq U8    := mkUEq
-def U16.Insts.CoreCmpEq   : cmp.Eq U16   := mkUEq
-def U32.Insts.CoreCmpEq   : cmp.Eq U32   := mkUEq
-def U64.Insts.CoreCmpEq   : cmp.Eq U64   := mkUEq
-def U128.Insts.CoreCmpEq  : cmp.Eq U128  := mkUEq
-def Usize.Insts.CoreCmpEq : cmp.Eq Usize := mkUEq
-def I8.Insts.CoreCmpEq    : cmp.Eq I8    := mkIEq
-def I16.Insts.CoreCmpEq   : cmp.Eq I16   := mkIEq
-def I32.Insts.CoreCmpEq   : cmp.Eq I32   := mkIEq
-def I64.Insts.CoreCmpEq   : cmp.Eq I64   := mkIEq
-def I128.Insts.CoreCmpEq  : cmp.Eq I128  := mkIEq
-def Isize.Insts.CoreCmpEq : cmp.Eq Isize := mkIEq
+@[reducible] def U8.Insts.CoreCmpEq    : cmp.Eq U8    := mkUEq
+@[reducible] def U16.Insts.CoreCmpEq   : cmp.Eq U16   := mkUEq
+@[reducible] def U32.Insts.CoreCmpEq   : cmp.Eq U32   := mkUEq
+@[reducible] def U64.Insts.CoreCmpEq   : cmp.Eq U64   := mkUEq
+@[reducible] def U128.Insts.CoreCmpEq  : cmp.Eq U128  := mkUEq
+@[reducible] def Usize.Insts.CoreCmpEq : cmp.Eq Usize := mkUEq
+@[reducible] def I8.Insts.CoreCmpEq    : cmp.Eq I8    := mkIEq
+@[reducible] def I16.Insts.CoreCmpEq   : cmp.Eq I16   := mkIEq
+@[reducible] def I32.Insts.CoreCmpEq   : cmp.Eq I32   := mkIEq
+@[reducible] def I64.Insts.CoreCmpEq   : cmp.Eq I64   := mkIEq
+@[reducible] def I128.Insts.CoreCmpEq  : cmp.Eq I128  := mkIEq
+@[reducible] def Isize.Insts.CoreCmpEq : cmp.Eq Isize := mkIEq
 
 abbrev ops.range.Range.Insts.CoreIterTraitsIteratorIterator.next :=
   @IteratorRange.next
@@ -286,7 +286,7 @@ def Shared1A.Insts.CoreCmpPartialEqShared0B.ne {A B : Type _}
     (PartialEqInst : cmp.PartialEq A B) : A → B → RustM Bool :=
   PartialEqInst.ne
 
-def Shared1A.Insts.CoreCmpPartialEqShared0B {A B : Type _}
+@[reducible] def Shared1A.Insts.CoreCmpPartialEqShared0B {A B : Type _}
     (PartialEqInst : cmp.PartialEq A B) : cmp.PartialEq A B :=
   PartialEqInst
 
