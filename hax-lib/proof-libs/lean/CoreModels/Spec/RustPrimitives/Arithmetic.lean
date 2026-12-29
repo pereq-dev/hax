@@ -8,7 +8,7 @@ namespace CoreModels
 
 open Aeneas
 open Aeneas.Std hiding namespace core alloc
-open Std.Do WP RustM ScalarElab
+open _root_.Std.WP WP RustM ScalarElab
 
 /-! # Specs for `rust_primitives::arithmetic` -/
 

@@ -42,27 +42,3 @@ fn g<const N: usize>(arr: &mut [u64; N]) {
         arr[N - 1] = op(arr[N - 1])
     }
 }
-
-// Loop invariant for `f`: after `i` iterations, elements below `i` have been
-// transformed by `op`, while elements at index `i` and above are unchanged.
-fn f_loop_inv<const N: usize>(arr: &[u64; N], _initial: &[u64; N], i: usize, j: usize) -> bool {
-    if j < i {
-        arr[j] == op(_initial[j])
-    } else if j < N {
-        arr[j] == _initial[j]
-    } else {
-        true
-    }
-}
-
-// Loop invariant for `g`: after `i` iterations of the unrolled loop, elements
-// below `2*i` have been transformed by `op`, the rest are unchanged.
-fn g_loop_inv<const N: usize>(arr: &[u64; N], _initial: &[u64; N], i: usize, j: usize) -> bool {
-    if j < 2 * i {
-        arr[j] == op(_initial[j])
-    } else if j < N {
-        arr[j] == _initial[j]
-    } else {
-        true
-    }
-}

@@ -76,11 +76,11 @@ macro_rules
 
 /-! ## Comparison (`core::cmp::*` instances for `Int`) -/
 
-@[spec] def int.Int.Insts.CoreCmpPartialEqInt :
+@[reducible] def int.Int.Insts.CoreCmpPartialEqInt :
     cmp.PartialEq int.Int int.Int :=
   { eq := fun a b => ok (a == b), ne := fun a b => ok (a != b) }
 
-@[spec] def int.Int.Insts.CoreCmpPartialOrdInt :
+@[reducible] def int.Int.Insts.CoreCmpPartialOrdInt :
     cmp.PartialOrd int.Int int.Int :=
   { PartialEqInst := int.Int.Insts.CoreCmpPartialEqInt
     partial_cmp := fun a b =>
@@ -94,7 +94,7 @@ macro_rules
     ge := fun a b => ok (match compare a b with | .lt => false | _ => true) }
 
 /-- `Ord` for `Int` (from the `#[derive(Ord)]` on `hax_lib::int::Int`). -/
-@[spec] def int.Int.Insts.CoreCmpOrd : cmp.Ord int.Int :=
+@[reducible] def int.Int.Insts.CoreCmpOrd : cmp.Ord int.Int :=
   { EqInst := { PartialEqInst := int.Int.Insts.CoreCmpPartialEqInt }
     PartialOrdInst := int.Int.Insts.CoreCmpPartialOrdInt
     cmp := fun a b =>
@@ -154,47 +154,46 @@ def int.Int.to_isize : int.Int → RustM Isize := fun n => IScalar.tryMk .Isize 
 /-! ### Specs for the concretization functions -/
 
 section specs
-open Std.Do
-set_option linter.deprecated.syntax false
+open _root_.Std.WP
+set_option experimental.vcgen true
 
 open Lean in
 local macro "uconcretize_spec " fn:ident T:ident : command => do
   let specName := mkIdent (fn.getId.appendAfter "_spec")
   let maxId := mkIdent (T.getId ++ `max)
-  `(@[spec] theorem $specName {Q} {n : Int}
-      (hok : ∀ r : $T, (r.val : Int) = n → PostCond.ok Q r)
-      (h : (n < 0 ∨ n > $maxId) → PostCond.fail Q .panic) :
-      ⦃ ⌜ True ⌝ ⦄ $fn n ⦃ Q ⦄ := by
-    mvcgen [$fn:term, UScalar.tryMk, UScalar.tryMkOpt, ofOption]
-    · simp_all
-    · split at *
-      · simp_all only [Option.some.injEq]
-        subst_vars
-        apply hok
-        simp_all
-      · simp_all
-    · apply h; simp_all; scalar_tac)
+  let tyId := mkIdent T.getId
+  `(@[spec] theorem $specName {Q} {E} {n : Int}
+      (hok : ∀ r : $T, (r.val : Int) = n → Q r)
+      (h : (n < 0 ∨ n > $maxId) → RustM.mayFail .panic E) :
+      ⦃ True ⦄ $fn n ⦃ Q; E ⦄ := by
+    vcgen [$fn:term, UScalar.tryMk, ofOption]
+    · exact h (.inl ‹_›)
+    · -- `n` is in bounds.
+      have := UScalar.tryMkOpt_eq (ty := .$tyId) (Int.toNat n)
+      simp_all
+    · -- `n` is too large.
+      have := UScalar.tryMkOpt_eq (ty := .$tyId) (Int.toNat n)
+      simp_all
+      exact h (by have := Usize.max_def; have := Usize.numBits_def; grind))
 
 open Lean in
 local macro "iconcretize_spec " fn:ident T:ident : command => do
   let specName := mkIdent (fn.getId.appendAfter "_spec")
   let minId := mkIdent (T.getId ++ `min)
   let maxId := mkIdent (T.getId ++ `max)
-  `(@[spec] theorem $specName {Q} {n : Int}
-      (hok : ∀ r : $T, r.val = n → PostCond.ok Q r)
-      (h : (n < $minId ∨ n > $maxId) → PostCond.fail Q .panic) :
-      ⦃ ⌜ True ⌝ ⦄ $fn n ⦃ Q ⦄ := by
-    mvcgen [$fn:term, IScalar.tryMk, IScalar.tryMkOpt, ofOption]
-    · split at *
-      · simp_all only [Option.some.injEq]
-        apply hok
-        simp_all
-        scalar_tac
-      · simp_all
-    · split at *
-      · simp_all
-      · apply h
-        scalar_tac)
+  let tyId := mkIdent T.getId
+  `(@[spec] theorem $specName {Q} {E} {n : Int}
+      (hok : ∀ r : $T, r.val = n → Q r)
+      (h : (n < $minId ∨ n > $maxId) → RustM.mayFail .panic E) :
+      ⦃ True ⦄ $fn n ⦃ Q; E ⦄ := by
+    vcgen [$fn:term, IScalar.tryMk, ofOption]
+    · -- `n` is in bounds.
+      have := IScalar.tryMkOpt_eq (ty := .$tyId) n
+      simp_all
+    · -- `n` is out of bounds.
+      have := IScalar.tryMkOpt_eq (ty := .$tyId) n
+      simp_all
+      exact h (by scalar_tac))
 
 uconcretize_spec int.Int.to_u8 U8
 uconcretize_spec int.Int.to_u16 U16

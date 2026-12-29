@@ -1,6 +1,7 @@
 module
 public import CoreModels.MissingAeneas
 public import CoreModels.Spec.RustPrimitives.Slice
+import Hax.Tactic.HaxVcgen
 
 @[expose] public section
 
@@ -8,12 +9,12 @@ namespace CoreModels
 
 open Aeneas
 open Aeneas.Std hiding namespace core alloc
-open Std.Do WP RustM ScalarElab
+open _root_.Std.WP WP RustM ScalarElab
 
-set_option linter.deprecated.syntax false
+set_option experimental.vcgen true
 
 /- The proof below reads each element through the closure passed to `array::from_fn`. -/
-attribute [local spec]
+attribute [local spec] core.ops.function.FnMut.call_mut
   core.convert.TryFromArrayShared0SliceTryFromSliceError.try_from.closure.Insts.CoreOpsFunctionFnMutTupleUsizeT.call_mut
 
 /-- `<[T; N]>::try_from(s)` succeeds exactly when `s` has length `N`. -/
@@ -21,13 +22,13 @@ attribute [local spec]
 theorem core.Array.Insts.CoreConvertTryFromShared0SliceTryFromSliceError.try_from_spec
     {T : Type} {N : Std.Usize} (cpy : core.marker.Copy T)
     (s : Slice T) :
-    ⦃ ⌜ True ⌝ ⦄
+    ⦃ True ⦄
     core.Array.Insts.CoreConvertTryFromShared0SliceTryFromSliceError.try_from
       N cpy s
-    ⦃ ⇓ r => ⌜ r = if hlen : s.val.length = N.val
+    ⦃ fun r => r = if hlen : s.val.length = N.val
                    then core.result.Result.Ok (Std.Array.make N s.val (by simp [hlen]))
-                   else core.result.Result.Err () ⌝ ⦄ := by
-  mvcgen [core.Array.Insts.CoreConvertTryFromShared0SliceTryFromSliceError.try_from,
+                   else core.result.Result.Err () ⦄ := by
+  vcgen [core.Array.Insts.CoreConvertTryFromShared0SliceTryFromSliceError.try_from,
     core.slice.Slice.len]
   · grind [UScalar.val]
   · rename_i _ a hapost
@@ -38,8 +39,9 @@ theorem core.Array.Insts.CoreConvertTryFromShared0SliceTryFromSliceError.try_fro
     apply List.ext_getElem
     · rw [a.property, Array.make_val]; exact hlen.symm
     · intro i h1 h2
-      apply triple_in_hypothesis _ (hapost i (a.property ▸ h1))
-      mvcgen; grind [UScalar.val, Array.make]
+      hax_vcgen at hapost
+      apply hapost i (a.property ▸ h1)
+      grind [UScalar.val, Array.make]
   · grind [Slice.len_val, UScalar.eq_equiv]
 
 /- The blanket conversion impls forward to another conversion, or return their argument. -/
@@ -78,8 +80,9 @@ macro_rules
       | "signed" => `(term| IScalar.val_mod_pow_greater_numBits)
       | _ => `(term| UScalar.hcast_val_of_lt)
     `(@[spec] theorem $thm (x : $src) :
-          ⦃ ⌜ True ⌝ ⦄ $f x ⦃ ⇓ r => ⌜ r.val = x.val ⌝ ⦄ := by
-        mvcgen [$f:ident] <;> exact $castLemma _ x (by
+          ⦃ True ⦄ $f x ⦃ fun r : $tgt => r.val = x.val ⦄ := by
+        vcgen [$f:ident]
+        exact $castLemma _ x (by
           obtain hb | hb := System.Platform.numBits_eq <;>
             simp [UScalarTy.numBits, IScalarTy.numBits, hb]))
 
@@ -122,18 +125,18 @@ from_spec mixed I128 U64
 /-! ## Conversions from `bool` -/
 
 uscalar @[spec] theorem core.«%S».Insts.CoreConvertFromBool.from_spec (b : Bool) :
-    ⦃ ⌜ True ⌝ ⦄
+    ⦃ True ⦄
     core.«%S».Insts.CoreConvertFromBool.from b
-    ⦃ ⇓ r => ⌜ r.val = b.toNat ⌝ ⦄ := by
-  mvcgen [core.«%S».Insts.CoreConvertFromBool.from]
+    ⦃ fun r => r.val = b.toNat ⦄ := by
+  vcgen [core.«%S».Insts.CoreConvertFromBool.from]
   · simp_all
   · simp_all
 
 iscalar @[spec] theorem core.«%S».Insts.CoreConvertFromBool.from_spec (b : Bool) :
-    ⦃ ⌜ True ⌝ ⦄
+    ⦃ True ⦄
     core.«%S».Insts.CoreConvertFromBool.from b
-    ⦃ ⇓ r => ⌜ r.val = b.toInt ⌝ ⦄ := by
-  mvcgen [core.«%S».Insts.CoreConvertFromBool.from]
+    ⦃ fun r => r.val = b.toInt ⦄ := by
+  vcgen [core.«%S».Insts.CoreConvertFromBool.from]
   · simp_all
   · simp_all
 

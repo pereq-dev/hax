@@ -15,7 +15,7 @@ early returns. -/
 set_option autoImplicit false
 set_option linter.unusedVariables false
 
-open Lean Std.Do Elab Parser Tactic Meta
+open Lean _root_.Std.WP Elab Parser Tactic Meta
 open Aeneas CoreModels
 open Aeneas.Std hiding namespace core alloc
 namespace Hax

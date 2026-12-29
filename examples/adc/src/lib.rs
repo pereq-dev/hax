@@ -29,7 +29,7 @@
 //! in the generated `Extraction/Specs.lean`, proved correct in
 //! `proofs/adc/lean/Adc/Verification/ProofObligations.lean`.
 //!
-//! The proof uses `hax_mvcgen` to generate the verification conditions, which in turn are
+//! The proof uses `hax_vcgen` to generate the verification conditions, which in turn are
 //! discharged using `simp`, `grind`, and `scalar_tac`.
 //!
 //! The key property verified:
