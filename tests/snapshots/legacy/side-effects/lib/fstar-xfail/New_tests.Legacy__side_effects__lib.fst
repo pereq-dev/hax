@@ -8,6 +8,7 @@ let add3 (x y z: u32) : u32 =
   Core_models.Num.impl_u32__wrapping_add (Core_models.Num.impl_u32__wrapping_add x y <: u32) z
 
 /// Exercise local mutation with control flow and loops
+/// @fail(extraction): proverif(HAX0001)
 let local_mutation (x: u32) : u32 =
   let y:u32 = mk_u32 0 in
   let x:u32 = Core_models.Num.impl_u32__wrapping_add x (mk_u32 1) in
