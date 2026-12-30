@@ -8,8 +8,8 @@
 //! @fstar(stage): typechecked
 //! @fstar(reason): F* evaluates the guard to `false` (`Assertion failed`): the hax engine makes `break 'outer` leave only the inner loop; the loops section of the input-language reference.
 //! @proverif(tier): unsupported
-//! @proverif(stage): parsed
-//! @proverif(reason): a loop left early with `break` is outside the ProVerif subset; the backend extracts it, and ProVerif finds a trace on which the guard does not return `true` (`RESULT not event(GuardFailed) is false`); the subset section of the ProVerif input-language page.
+//! @proverif(stage): rejected
+//! @proverif(reason): the backend rejects the `for` loops that update `found`, since its bounded unrolling cannot model that state reliably. See the loops section of the ProVerif manual.
 
 pub fn first_pair_summing_to(target: i32) -> (i32, i32) {
     let mut found = (0, 0);
