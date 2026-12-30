@@ -4,8 +4,8 @@
 //! @lean(tier): supported
 //! @fstar(tier): supported
 //! @proverif(tier): supported
-//! @proverif(stage): parsed
-//! @proverif(reason): ProVerif finds a trace on which the guard does not return `true` (`RESULT not event(GuardFailed) is false`): the symbolic model computes only on constructors, term equality, and `± 1` and the comparisons `<`, `<=`, `>`, `>=` on the literals 0 to 16, and leaves other arithmetic, casts, and the library operations it declares abstractly uninterpreted; the term-model section of the ProVerif input-language page.
+//! @proverif(stage): rejected
+//! @proverif(reason): the backend rejects hand-written `PartialEq` and `PartialOrd` implementations because the model can compare values structurally without calling those implementations. See the implicit calls section of the ProVerif manual.
 
 use core::cmp::Ordering;
 
