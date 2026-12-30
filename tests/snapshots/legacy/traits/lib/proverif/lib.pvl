@@ -72,6 +72,8 @@ query attacker(hax_extraction_error__new_tests).
 (*  branch may then hold for lack of any trace.                  *)
 (*                                                               *)
 (*  - 1 × `as` cast modelled as the identity, although it may change the value *)
+(*  - 1 × use of the trait item `collect` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *)
+(*  - 1 × use of the trait item `map` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *)
 (*****************************************************************)
 
 
@@ -259,8 +261,11 @@ letfun new_tests__legacy__traits__lib__closure_impl_expr(it: bitstring) =
 (* src: src/legacy/traits/lib.rs:67:0-69:1 new_tests__legacy__traits__lib__closure_impl_expr_fngen *)
 (*  @fail(extraction): legacy-lean(HAX0001) *)
 letfun new_tests__legacy__traits__lib__closure_impl_expr_fngen(it: bitstring, f: bitstring) =
-  core__iter__traits__iterator__Iterator__collect(
-    core__iter__traits__iterator__Iterator__map(it, f)
+  (* HAX WARNING: use of the trait item `collect` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *) core__iter__traits__iterator__Iterator__collect(
+    (* HAX WARNING: use of the trait item `map` through a bound, modelled by the library's model, which an impl of the crate that instantiates the bound does not follow *) core__iter__traits__iterator__Iterator__map(
+      it,
+      f
+    )
   ).
 (* src: src/legacy/traits/lib.rs:77:0-79:1 new_tests__legacy__traits__lib__Error *)
 fun new_tests__legacy__traits__lib__Error__Fail(): bitstring [data].
