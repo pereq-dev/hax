@@ -8,6 +8,8 @@
 //! @fstar(stage): rejected
 //! @fstar(reason): the hax engine rejects a `loop`, `while`, or `while let` loop it has no F* encoding for (`Unhandled loop kind`); the loops section of the input-language reference.
 //! @proverif(tier): supported
+//! @proverif(stage): rejected
+//! @proverif(reason): the backend now extracts the expression that diverges before ending the trace. The ProVerif printer rejects the `loop {}` in the `None` arm (`Loops not supported in ProVerif`).
 
 pub fn value_or_hang(x: Option<u32>) -> u32 {
     match x {
