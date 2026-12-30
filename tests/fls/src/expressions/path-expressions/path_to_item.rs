@@ -3,8 +3,8 @@
 //! @lean(tier): supported
 //! @fstar(tier): supported
 //! @proverif(tier): unsupported
-//! @proverif(stage): parsed
-//! @proverif(reason): a function used as a value is outside the ProVerif subset; the backend extracts it, and ProVerif finds a trace on which the guard does not return `true` (`RESULT not event(GuardFailed) is false`); the subset section of the ProVerif input-language page.
+//! @proverif(stage): rejected
+//! @proverif(reason): the backend rejects the higher-order reference `let f = twice`. See the subset section of the ProVerif input-language page.
 
 pub const LIMIT: u8 = 10;
 pub static NAME_LEN: usize = 4;

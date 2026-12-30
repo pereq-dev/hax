@@ -6,8 +6,8 @@
 //! @fstar(stage): typechecked
 //! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the normalizer does not reduce the operations of `FStar.Seq`, which the F* library of hax uses for arrays and slices; the control flow section of the input-language reference.
 //! @proverif(tier): supported
-//! @proverif(stage): parsed
-//! @proverif(reason): ProVerif finds a trace on which the guard does not return `true` (`RESULT not event(GuardFailed) is false`): the symbolic model computes only on constructors, term equality, and `± 1` and the comparisons `<`, `<=`, `>`, `>=` on the literals 0 to 16, and leaves other arithmetic, casts, and the library operations it declares abstractly uninterpreted; the term-model section of the ProVerif input-language page.
+//! @proverif(stage): rejected
+//! @proverif(reason): the backend rejects assignments whose indices call a potentially observable function, since the model may evaluate those calls twice or out of Rust order. Here both indices call `tick`, which updates `log`.
 
 /// Appends the digit `d` to `log`, which records the order of the calls.
 #[hax_lib::requires(*log < 1000 && d < 10)]
