@@ -82,6 +82,7 @@ query attacker(hax_extraction_error__new_tests).
 (*  branch may then hold for lack of any trace.                  *)
 (*                                                               *)
 (*  - 1 × `pv_unchecked_results`: the uses of `Result` in this function are not checked against the Result model *)
+(*  - 1 × `new_tests__legacy__proverif_evaluation_order__lib__OPAQUE_TAG` is abstract: its value matches no pattern, so every path that destructures it as a value of its Rust type is lost *)
 (*****************************************************************)
 
 (* src: src/legacy/proverif-evaluation-order/lib.rs:8:0-11:1 new_tests__legacy__proverif_evaluation_order__lib__Error *)
@@ -659,6 +660,7 @@ letfun new_tests__legacy__proverif_evaluation_order__lib__borrow_const_range(
     )
   ).
 (* src: src/legacy/proverif-evaluation-order/lib.rs:490:0-490:28 new_tests__legacy__proverif_evaluation_order__lib__OPAQUE_TAG *)
+(* HAX WARNING: `new_tests__legacy__proverif_evaluation_order__lib__OPAQUE_TAG` is abstract: its value matches no pattern, so every path that destructures it as a value of its Rust type is lost *)
 const new_tests__legacy__proverif_evaluation_order__lib__OPAQUE_TAG: bitstring.
 (* src: src/legacy/proverif-evaluation-order/lib.rs:493:0-496:1 new_tests__legacy__proverif_evaluation_order__lib__reject_opaque_index *)
 (*  @fail(extraction): proverif(HAX0001) *)
