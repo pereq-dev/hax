@@ -33,10 +33,10 @@ Obligation Tactic := (* try timeout 8 *) solve_ssprove_obligations.
 Definition t_Impossible : choice_type :=
   ⊥.
 
-Equations t_Impossible_cast_to_repr (x : both t_Impossible) : both t_Never :=
+Equations t_Impossible_cast_to_repr (x : both t_Impossible) : both uint_size :=
   t_Impossible_cast_to_repr x  :=
     matchb x with
-    end : both t_Never.
+    end : both uint_size.
 Fail Next Obligation.
 
 Equations impossible (_ : both 'unit) : both t_Impossible :=

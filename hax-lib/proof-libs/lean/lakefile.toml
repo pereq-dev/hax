@@ -1,5 +1,5 @@
 name = "hax"
-version = "0.3.48"
+version = "0.3.49"
 defaultTargets = ["Hax", "CoreModels"]
 
 [[lean_lib]]

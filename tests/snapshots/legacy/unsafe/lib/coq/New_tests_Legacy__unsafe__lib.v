@@ -16,7 +16,7 @@ From Core Require Import Core.
 Inductive t_Impossible : Type :=
 .
 
-Definition t_Impossible_cast_to_repr (x : t_Impossible) : t_Never :=
+Definition t_Impossible_cast_to_repr (x : t_Impossible) : t_isize :=
   match x with
   end.
 

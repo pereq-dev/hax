@@ -336,17 +336,12 @@ impl<T> crate::ops::try_trait::Try for Option<T> {
 }
 
 /// The `None` half of `?` on `Option`: rebuild `None` at the target type. The
-/// residual carries `Infallible`, so the `Some` arm is unreachable.
-// opaque for F*: can't prove the `Some(_)` (`Infallible`) arm unreachable.
-#[cfg_attr(hax_backend_fstar, hax_lib::opaque)]
+/// residual carries `Infallible`, which has no values, so `Some` needs no arm.
+#[hax_lib::attributes]
 impl<T> crate::ops::try_trait::FromResidual<Option<crate::convert::Infallible>> for Option<T> {
-    // Excluded from coverage: the `Some(_)` arm holds an `Infallible`, so no
-    // test can construct a value that reaches it.
-    #[cfg_attr(coverage_nightly, coverage(off))]
     fn from_residual(residual: Option<crate::convert::Infallible>) -> Self {
         match residual {
             None => None,
-            Some(_) => super::panicking::internal::panic(),
         }
     }
 }
