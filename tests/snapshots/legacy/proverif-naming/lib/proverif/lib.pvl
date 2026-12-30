@@ -103,42 +103,12 @@ reduc forall v_0: bitstring, v_1: bitstring;
   new_tests__legacy__proverif_naming__lib__Point__Point__y(
     new_tests__legacy__proverif_naming__lib__Point__Point(v_0, v_1)
   ) = v_1.
-(* src: src/legacy/proverif-naming/lib.rs:74:0-79:1 new_tests__legacy__proverif_naming__lib__generated_names *)
+(* src: src/legacy/proverif-naming/lib.rs:74:0-76:1 new_tests__legacy__proverif_naming__lib__generated_names *)
 letfun new_tests__legacy__proverif_naming__lib__generated_names(
   hax__struct_base: bitstring,
-  p: bitstring,
-  v: bitstring
+  p: bitstring
 ) =
-  let q = new_tests__legacy__proverif_naming__lib__Point__Point(
+  new_tests__legacy__proverif_naming__lib__Point__Point(
     hax__struct_base,
     new_tests__legacy__proverif_naming__lib__Point__Point__y(p)
-  ) in
-  let w = ((let bl__seq0 = (core__slice__Impl__iter(
-    v
-  )) in let bl__acc0 = (rust_primitives__hax__array_nil()) in 
-  let rust_primitives__hax__array_cons(y, bl__seq1) = bl__seq0 in (let u__map_acc_1 = bl__acc0 in
-  let bl__acc1 = (alloc__vec__Impl_2__extend_from_slice(
-    u__map_acc_1,
-    rust_primitives__hax__array_cons(
-      rust_primitives__hax__machine_int__add(y, hax__struct_base),
-      rust_primitives__hax__array_nil()
-    )
-  )) in
-  let rust_primitives__hax__array_cons(y, bl__seq2) = bl__seq1 in (let u__map_acc_1 = bl__acc1 in
-  let bl__acc2 = (alloc__vec__Impl_2__extend_from_slice(
-    u__map_acc_1,
-    rust_primitives__hax__array_cons(
-      rust_primitives__hax__machine_int__add(y, hax__struct_base),
-      rust_primitives__hax__array_nil()
-    )
-  )) in
-  let rust_primitives__hax__array_cons(y, bl__seq3) = bl__seq2 in (let u__map_acc_1 = bl__acc2 in
-  let bl__acc3 = (alloc__vec__Impl_2__extend_from_slice(
-    u__map_acc_1,
-    rust_primitives__hax__array_cons(
-      rust_primitives__hax__machine_int__add(y, hax__struct_base),
-      rust_primitives__hax__array_nil()
-    )
-  )) in
-  let rust_primitives__hax__array_cons(bl__xh, bl__xt) = bl__seq3 in hax_loop_unbounded(bl__acc3, bl__seq3) (* more than LOOP_BOUND elements *) else (let rust_primitives__hax__array_nil() = bl__seq3 in bl__acc3 else hax_loop_opaque_seq(bl__acc3, bl__seq3) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq2 in bl__acc2 else hax_loop_opaque_seq(bl__acc2, bl__seq2) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq1 in bl__acc1 else hax_loop_opaque_seq(bl__acc1, bl__seq1) (* iterator is not a cons-list *))) else (let rust_primitives__hax__array_nil() = bl__seq0 in bl__acc0 else hax_loop_opaque_seq(bl__acc0, bl__seq0) (* iterator is not a cons-list *)))) in
-  rust_primitives__hax__Tuple2__Tuple2(q, w).
+  ).

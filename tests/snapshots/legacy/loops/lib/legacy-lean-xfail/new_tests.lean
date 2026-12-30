@@ -80,6 +80,7 @@ end new_tests.legacy__loops__lib.recognized_loops
 
 namespace new_tests.legacy__loops__lib.for_loops
 
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def range1 (_ : rust_primitives.hax.Tuple0) : RustM usize := do
   let acc : usize := (0 : usize);
@@ -92,6 +93,7 @@ def range1 (_ : rust_primitives.hax.Tuple0) : RustM usize := do
       (fun acc i => (do (acc +? i) : RustM usize)));
   (pure acc)
 
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def range2 (n : usize) : RustM usize := do
   let acc : usize := (0 : usize);
@@ -104,6 +106,7 @@ def range2 (n : usize) : RustM usize := do
       (fun acc i => (do ((← (acc +? i)) +? (1 : usize)) : RustM usize)));
   (pure acc)
 
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def composed_range (n : usize) : RustM usize := do
   let acc : usize := (0 : usize);
@@ -124,6 +127,7 @@ def composed_range (n : usize) : RustM usize := do
       (fun acc i => (do ((← (acc +? i)) +? (1 : usize)) : RustM usize)));
   (pure acc)
 
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def rev_range (n : usize) : RustM usize := do
   let acc : usize := (0 : usize);
@@ -140,7 +144,7 @@ def rev_range (n : usize) : RustM usize := do
       (fun acc i => (do ((← (acc +? i)) +? (1 : usize)) : RustM usize)));
   (pure acc)
 
---  @fail(extraction): proverif(HAX0001, HAX0001)
+--  @fail(extraction): proverif(HAX0001, HAX0001, HAX0001, HAX0001)
 @[spec]
 def chunks (CHUNK_LEN : usize)
     (arr : (alloc.vec.Vec usize alloc.alloc.Global)) :
@@ -179,6 +183,7 @@ def chunks (CHUNK_LEN : usize)
       (fun acc item => (do (acc -? item) : RustM usize)));
   (pure acc)
 
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def iterator (arr : (alloc.vec.Vec usize alloc.alloc.Global)) :
     RustM usize := do
@@ -195,6 +200,7 @@ def iterator (arr : (alloc.vec.Vec usize alloc.alloc.Global)) :
   (pure acc)
 
 --  @fail(extraction): ssprove(HAX0001)
+--  @fail(extraction): proverif(HAX0001, HAX0001, HAX0001)
 @[spec]
 def nested (arr : (alloc.vec.Vec usize alloc.alloc.Global)) : RustM usize := do
   let acc : usize := (0 : usize);
@@ -246,6 +252,7 @@ def nested (arr : (alloc.vec.Vec usize alloc.alloc.Global)) : RustM usize := do
         RustM usize)));
   (pure acc)
 
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def pattern
     (arr :
@@ -263,6 +270,7 @@ def pattern
       (fun acc ⟨x, y⟩ => (do (acc +? (← (x *? y))) : RustM usize)));
   (pure acc)
 
+--  @fail(extraction): proverif(HAX0001, HAX0001)
 @[spec]
 def enumerate_chunks (arr : (alloc.vec.Vec usize alloc.alloc.Global)) :
     RustM usize := do
@@ -292,6 +300,7 @@ def enumerate_chunks (arr : (alloc.vec.Vec usize alloc.alloc.Global)) :
 @[spec]
 def bool_returning (x : u8) : RustM Bool := do (x <? (10 : u8))
 
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def f (_ : rust_primitives.hax.Tuple0) :
     RustM (rust_primitives.hax.Tuple2 u8 rust_primitives.hax.Tuple0) := do
@@ -378,6 +387,7 @@ end new_tests.legacy__loops__lib.while_loops
 namespace new_tests.legacy__loops__lib.control_flow
 
 --  @fail(extraction): coq(HAX0001), ssprove(HAX0001)
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def double_sum (_ : rust_primitives.hax.Tuple0) : RustM i32 := do
   let sum : i32 := (0 : i32);
@@ -402,6 +412,7 @@ def double_sum (_ : rust_primitives.hax.Tuple0) : RustM i32 := do
   (sum *? (2 : i32))
 
 --  @fail(extraction): coq(HAX0001), ssprove(HAX0001)
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def double_sum2 (_ : rust_primitives.hax.Tuple0) : RustM i32 := do
   let sum : i32 := (0 : i32);
@@ -561,6 +572,7 @@ def Impl.decoded_message (self : M) :
           (alloc.vec.Vec u8 alloc.alloc.Global) (M.m self)))))
 
 --  @fail(extraction): ssprove(HAX0001), coq(HAX0001)
+--  @fail(extraction): proverif(HAX0001, HAX0001)
 @[spec]
 def nested (_ : rust_primitives.hax.Tuple0) : RustM i32 := do
   let sum : i32 := (0 : i32);
@@ -596,7 +608,7 @@ def nested (_ : rust_primitives.hax.Tuple0) : RustM i32 := do
         RustM i32)));
   (sum *? (2 : i32))
 
---  @fail(extraction): proverif(HAX0001)
+--  @fail(extraction): proverif(HAX0001, HAX0001)
 @[spec]
 def nested_return (_ : rust_primitives.hax.Tuple0) : RustM i32 := do
   let sum : i32 := (0 : i32);
@@ -647,6 +659,7 @@ def nested_return (_ : rust_primitives.hax.Tuple0) : RustM i32 := do
       (sum *? (2 : i32))
 
 --  @fail(extraction): ssprove(HAX0008), coq(HAX0008)
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def continue_only (x : (RustSlice i32)) :
     RustM (rust_primitives.hax.Tuple2 i32 rust_primitives.hax.Tuple0) := do
@@ -666,6 +679,7 @@ def continue_only (x : (RustSlice i32)) :
     rust_primitives.hax.Tuple0.mk))
 
 --  @fail(extraction): ssprove(HAX0001, HAX0008), coq(HAX0008, HAX0001)
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def continue_and_break (x : (RustSlice i32)) :
     RustM (rust_primitives.hax.Tuple2 i32 rust_primitives.hax.Tuple0) := do
@@ -701,6 +715,7 @@ end new_tests.legacy__loops__lib.control_flow
 
 namespace new_tests.legacy__loops__lib.and_mut_side_effect_loop
 
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def looping (array : (RustArray u8 5)) : RustM (RustArray u8 5) := do
   let array : (RustArray u8 5) ←
@@ -718,6 +733,7 @@ def looping (array : (RustArray u8 5)) : RustM (RustArray u8 5) := do
         RustM (RustArray u8 5))));
   (pure array)
 
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def looping_2 (array : (RustArray u8 5)) : RustM (RustArray u8 5) := do
   let ⟨array, result⟩ :=
