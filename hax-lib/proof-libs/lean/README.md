@@ -63,11 +63,23 @@ The Lean analogues of their items are defined manually in `HaxLib/Funs.lean` and
 The `Hax` library contains infrastructure for hax-generated Lean code in general.
 Most importantly, it contains the following tactics:
 
-- `hax_mvcgen`: This tactic extends Lean's verification condition
-generator `mvcgen` to able to handle Hoare-triples inside pre- and postconditions.
-By default, it attempts to process all hypotheses and the goal. To run it only on a hypothesis `h`,
-use `hax_mvcgen at h`. To use it only on the goal, use `mvcgen` directly.
+- `hax_vcgen`: This tactic extends Lean's verification condition generator `vcgen` to handle
+contracts, i.e. pre- and postconditions that are programs themselves (`x.holds`).
+  - It processes the goal and all hypotheses of the form `h : x.holds`. The verification conditions
+  that it returns are named `vc1`, `vc2`, …
+  - `hax_vcgen [f, g_spec]` unfolds the function `f` and uses the specification `g_spec`. Methods of
+  traits must be unfolded this way when they are called on a concrete type, e.g.
+  `hax_vcgen [core.clone.Clone.clone]`. To unfold them in a whole file, use
+  `attribute [local spec] core.clone.Clone.clone`.
+  - It uses hypotheses that are triples (`h : ⦃ True ⦄ x ⦃ Q ⦄`) as specifications for the functions
+  that the goal calls, and leaves contracts under binders (`h : ∀ j, (x j).holds`) alone. To get the
+  facts that such a hypothesis states, use `hax_vcgen at h`.
+  - To process only the goal, use `vcgen` directly. Lean considers `vcgen` experimental, and warns
+  about its use unless you write `set_option experimental.vcgen true`. `hax_vcgen` does not need this
+  option.
+  - To process a single contract `h : x.holds` with `vcgen`, start with
+  `refine RustM.holds_elim h ?_`.
 
 - `for_loop_with_invariant`: This tactic helps to rewrite the code that hax generates from
-Rust for-loops into a form that is easier to verify with `mvcgen`. See
+Rust for-loops into a form that is easier to verify with `hax_vcgen`. See
 https://github.com/pereq-dev/hax/blob/main/examples/loop_equivalence/proofs/loop-equivalence/lean/LoopEquivalence/Verification/ProofObligations.lean for an example.

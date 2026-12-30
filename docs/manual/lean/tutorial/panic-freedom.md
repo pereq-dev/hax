@@ -82,15 +82,18 @@ specification for our `square` function:
 def square.post (x : Std.U8) (res : Std.U8) : RustM Bool := do
   ok true
 
+@[reducible]
 def square.spec (x : Std.U8) : Prop :=
-  ⦃ ⌜ True ⌝ ⦄
+  ⦃ True ⦄
   square x
-  ⦃ ⇓ res => ⌜ (square.post x res).holds ⌝ ⦄
+  ⦃ fun res => (square.post x res).holds ⦄
 ```
 This file defines 
 - the postcondition `square.post` that we have provided via the `hax_lib::ensures`
 clause and
-- a definition `square.spec` of our overall specification.
+- a definition `square.spec` of our overall specification. It has the form
+`⦃ precondition ⦄ program ⦃ postcondition ⦄`, and states that `square x` does not
+panic and returns a result `res` that satisfies the postcondition.
 
 ## Proving the specification correct
 
@@ -108,7 +111,7 @@ lake build
 ```
 Again, this succeeds. But this time, we get a warning:
 ```
-warning: HaxTutorial/Verification/ProofObligations.lean:25:8: declaration uses `sorry`
+warning: HaxTutorial/Verification/ProofObligations.lean:33:8: declaration uses `sorry`
 ```
 Everything type-checks, but we haven't proved anything yet. The template just contains the
 keyword `sorry` where the proof is supposed to be. This tells Lean: "Sorry, I don't have a proof
@@ -116,28 +119,26 @@ for this yet".
 
 We need to replace the `sorry` with an actual proof. A typical proof pattern is the following:
 ```{.lean}
-@[spec]
 theorem square.spec.proof (x : Std.U8) : square.spec x := by
   unfold square.spec square
-  hax_mvcgen
+  hax_vcgen
   all_goals grind
 ```
 This unfolds the definitions of the specification `square.spec` and of the function `square`,
-runs our tactic `hax_mvcgen` to generate verification conditions, and finally calls `grind` to
+runs our tactic `hax_vcgen` to generate verification conditions, and finally calls `grind` to
 discharge the verification conditions.
 
 Replace the `sorry` in `HaxTutorial/Verification/ProofObligations.lean` with the proof above and rerun `lake build`.
 We get the following error:
 ```
-error: HaxTutorial/Verification/ProofObligations.lean:28:12: `grind` failed
+error: HaxTutorial/Verification/ProofObligations.lean:36:12: `grind` failed
 case grind
-x : U8
+x : UScalar UScalarTy.U8
 h : U8.max < ↑x * ↑x
-h_1 : ¬(ExceptConds.false.1 { down := Error.panic }).down
 ⊢ False
 ```
-The error is hard to read, but what Lean is trying to tell us is that it failed to prove
-that `x * x` will never exceed the maximum `u8` value. 
+Lean is telling us that it failed to rule out the case that `x * x` exceeds the maximum `u8`
+value: it would have to derive a contradiction (`False`) from the hypothesis `h`.
 Indeed, as stated, our specification is not correct.
 The reason is that the multiplication can overflow when `x` is too large, and this will
 cause a panic in Rust's debug mode.
@@ -189,10 +190,11 @@ Now, the Lean specification also contains this precondition:
 def square.post (x : Std.U8) (res : Std.U8) : RustM Bool := do
   ok true
 
+@[reducible]
 def square.spec (x : Std.U8) : Prop :=
   (square.pre x).holds →
-  ⦃ ⌜ True ⌝ ⦄
+  ⦃ True ⦄
   square x
-  ⦃ ⇓ res => ⌜ (square.post x res).holds ⌝ ⦄
+  ⦃ fun res => (square.post x res).holds ⦄
 ```
 Finally, run `lake build` again. This time Lean accepts the proof!
