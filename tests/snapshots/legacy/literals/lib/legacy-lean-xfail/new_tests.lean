@@ -77,7 +77,7 @@ def math_integers.spec (x : hax_lib.int.Int) :
           (← (rust_primitives.hax.int.gt
             x
             (← (hax_lib.int.Impl_7._unsafe_from_str "0"))))
-          (do
+          (fun _ => do
           (rust_primitives.hax.int.lt
             x
             (← (hax_lib.int.Impl_7._unsafe_from_str "16"))))))
