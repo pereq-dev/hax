@@ -25,6 +25,13 @@ example (p : Prop) (hp : p) :
     ⦃ ⌜ True ⌝ ⦄ hax_lib.assert_prop p ⦃ ⇓ _ => ⌜ p ⌝ ⦄ := by
   mvcgen
 
+/-- A false proposition is not provable by unfolding `assert_prop`. -/
+example : True := by
+  fail_if_success
+    have : hax_lib.assert_prop False = ok () := by
+      first | rfl | simp [hax_lib.assert_prop]
+  trivial
+
 /-- The assumption implies the assertion after it. -/
 theorem assume_then_assert (b : Bool) :
     ⦃ ⌜ True ⌝ ⦄

@@ -22,12 +22,19 @@ namespace hax_lib
 @[spec] def assert (formula : Bool) : RustM Unit :=
   if formula then ok () else fail .panic
 
+/-- The value of `assert_prop`. It is opaque: a proof can use only that it is `ok ()` when the
+formula holds. It evaluates to `ok ()`, as in Rust. -/
+opaque assertPropImpl (formula : Prop) : { x : RustM Unit // formula → x = ok () } :=
+  ⟨ok (), fun _ => rfl⟩
+
 /-- Model of `hax_lib::assert_prop`. See `assert_prop_spec` for the proof obligation. -/
-def assert_prop (_formula : Prop) : RustM Unit := ok ()
+def assert_prop (formula : Prop) : RustM Unit := (assertPropImpl formula).val
 
 @[spec] theorem assert_prop_spec (formula : Prop) :
     ⦃ ⌜ formula ⌝ ⦄ assert_prop formula ⦃ ⇓ _ => ⌜ formula ⌝ ⦄ := by
-  simp [assert_prop, Triple, WP.wp, PredTrans.apply]
+  by_cases h : formula
+  · simp [assert_prop, (assertPropImpl formula).property h, Triple, WP.wp, PredTrans.apply, h]
+  · simp [Triple, h]
 
 /-- Model of `hax_lib::assume`. See `assume_spec` for the assumption. -/
 def assume (_formula : Prop) : RustM Unit := ok ()
