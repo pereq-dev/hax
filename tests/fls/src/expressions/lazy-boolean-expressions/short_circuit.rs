@@ -3,8 +3,6 @@
 //! @feature: bool
 //! @lean(tier): supported
 //! @fstar(tier): supported
-//! @fstar(stage): typechecked
-//! @fstar(reason): the guard does not reduce under `assert_norm` (`Assertion failed`): the normalizer does not reduce the operations of `FStar.Seq`, which the F* library of hax uses for arrays and slices; the control flow section of the input-language reference.
 //! @proverif(tier): supported
 
 #[hax_lib::requires(*counter < u32::MAX)]
