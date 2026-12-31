@@ -53,6 +53,7 @@ letfun hax_result_model_check__new_tests() = hax_result_model__result.
 (*  - Loops not supported in ProVerif *)
 (*  - Loops not supported in ProVerif *)
 (*  - Loops containing `return` not supported in ProVerif *)
+(*  - this guard holds a `?`, a `return`, an assignment, a `let` or a call taking a `&mut`, which the model would run after testing the guard; move it out of the guard *)
 (*****************************************************************)
 free hax_extraction_error__new_tests: bitstring.
 query attacker(hax_extraction_error__new_tests).
@@ -66,22 +67,22 @@ query attacker(hax_extraction_error__new_tests).
 (*  `else` branch, whatever Rust does. A query about the other   *)
 (*  branch may then hold for lack of any trace.                  *)
 (*                                                               *)
-(*  - 4 × branch on an ordering comparison, which the model decides only between literals up to 16 *)
+(*  - 3 × branch on an ordering comparison, which the model decides only between literals up to 16 *)
 (*****************************************************************)
 
-(* src: src/legacy/hoisting/lib.rs:79:4-88:5 new_tests__legacy__hoisting__lib__while_condition__local_let *)
+(* src: src/legacy/hoisting/lib.rs:80:4-89:5 new_tests__legacy__hoisting__lib__while_condition__local_let *)
 (*  @fail(extraction): coq(HAX0001, HAX0001), ssprove(HAX0001), proverif(HAX0001) *)
 letfun new_tests__legacy__hoisting__lib__while_condition__local_let(wildcard: bitstring) =
   bitstring_err() (* HAX ERROR: Loops not supported in ProVerif *).
-(* src: src/legacy/hoisting/lib.rs:91:4-101:5 new_tests__legacy__hoisting__lib__while_condition__local_mut *)
+(* src: src/legacy/hoisting/lib.rs:92:4-102:5 new_tests__legacy__hoisting__lib__while_condition__local_mut *)
 (*  @fail(extraction): coq(HAX0001, HAX0001), ssprove(HAX0001), proverif(HAX0001) *)
 letfun new_tests__legacy__hoisting__lib__while_condition__local_mut(wildcard: bitstring) =
   bitstring_err() (* HAX ERROR: Loops not supported in ProVerif *).
-(* src: src/legacy/hoisting/lib.rs:106:4-121:5 new_tests__legacy__hoisting__lib__while_condition__inner_loop *)
+(* src: src/legacy/hoisting/lib.rs:107:4-122:5 new_tests__legacy__hoisting__lib__while_condition__inner_loop *)
 (*  @fail(extraction): coq(HAX0001, HAX0001, HAX0008), ssprove(HAX0008, HAX0001), proverif(HAX0001) *)
 letfun new_tests__legacy__hoisting__lib__while_condition__inner_loop(n: bitstring) =
   bitstring_err() (* HAX ERROR: Loops not supported in ProVerif *).
-(* src: src/legacy/hoisting/lib.rs:123:4-130:5 new_tests__legacy__hoisting__lib__while_condition__dec *)
+(* src: src/legacy/hoisting/lib.rs:124:4-131:5 new_tests__legacy__hoisting__lib__while_condition__dec *)
 letfun new_tests__legacy__hoisting__lib__while_condition__dec(x: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     x_2: bitstring,
@@ -93,21 +94,21 @@ letfun new_tests__legacy__hoisting__lib__while_condition__dec(x: bitstring) =
       rust_primitives__hax__machine_int__sub(x, nat_1),
       True()
     )) in rust_primitives__hax__Tuple2__Tuple2(x_2, hax_temp_output) else bitstring_err().
-(* src: src/legacy/hoisting/lib.rs:133:4-140:5 new_tests__legacy__hoisting__lib__while_condition__mut_ref *)
+(* src: src/legacy/hoisting/lib.rs:134:4-141:5 new_tests__legacy__hoisting__lib__while_condition__mut_ref *)
 (*  @fail(extraction): fstar(HAX0001), legacy-lean(HAX0001), coq(HAX0001, HAX0001), ssprove(HAX0001), proverif(HAX0001) *)
 letfun new_tests__legacy__hoisting__lib__while_condition__mut_ref(wildcard: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     n_3: bitstring,
     x_3: bitstring
   ) = (bitstring_err() (* HAX ERROR: Loops not supported in ProVerif *)) in n_3 else bitstring_err().
-(* src: src/legacy/hoisting/lib.rs:143:4-150:5 new_tests__legacy__hoisting__lib__while_condition__assign *)
+(* src: src/legacy/hoisting/lib.rs:144:4-151:5 new_tests__legacy__hoisting__lib__while_condition__assign *)
 (*  @fail(extraction): fstar(HAX0001), legacy-lean(HAX0001), coq(HAX0001, HAX0001), ssprove(HAX0001), proverif(HAX0001) *)
 letfun new_tests__legacy__hoisting__lib__while_condition__assign(wildcard: bitstring) =
   bitstring_err() (* HAX ERROR: Loops not supported in ProVerif *).
-(* src: src/legacy/hoisting/lib.rs:152:4-154:5 new_tests__legacy__hoisting__lib__while_condition__fallible *)
+(* src: src/legacy/hoisting/lib.rs:153:4-155:5 new_tests__legacy__hoisting__lib__while_condition__fallible *)
 letfun new_tests__legacy__hoisting__lib__while_condition__fallible(b: bitstring) =
   let (=True()) = b in True() else bitstring_err().
-(* src: src/legacy/hoisting/lib.rs:157:4-163:5 new_tests__legacy__hoisting__lib__while_condition__question_mark *)
+(* src: src/legacy/hoisting/lib.rs:158:4-164:5 new_tests__legacy__hoisting__lib__while_condition__question_mark *)
 (*  @fail(extraction): fstar(HAX0001), legacy-lean(HAX0001), coq(HAX0001, HAX0001), ssprove(HAX0001), proverif(HAX0001) *)
 letfun new_tests__legacy__hoisting__lib__while_condition__question_mark(wildcard: bitstring) =
   (* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
@@ -229,31 +230,12 @@ letfun new_tests__legacy__hoisting__lib__issue_2336__if_condition(
     in nat_1
     else nat_0) in
   rust_primitives__hax__Tuple2__Tuple2(value_2, hax_temp_output)) else bitstring_err().
-(* src: src/legacy/hoisting/lib.rs:52:4-57:5 new_tests__legacy__hoisting__lib__issue_2336__match_guard *)
+(* src: src/legacy/hoisting/lib.rs:53:4-58:5 new_tests__legacy__hoisting__lib__issue_2336__match_guard *)
+(*  @fail(extraction): proverif(HAX0001) *)
 letfun new_tests__legacy__hoisting__lib__issue_2336__match_guard(o: bitstring, value: bitstring) =
-  let rust_primitives__hax__Tuple2__Tuple2(
-    value_2: bitstring,
-    hax_temp_output: bitstring
-  ) = (let hax__arm1 = (let Some(x) = o in
-    (let hax__cond0 = ((* HAX WARNING: branch on an ordering comparison, which the model decides only between literals up to 16 *)
-    let hax__cond3 = rust_primitives__hax__machine_int__gt(x, nat_3) in
-    let (=True()) = hax__cond3
-      in True()
-      else (let rust_primitives__hax__Tuple2__Tuple2(
-        tmp0: bitstring,
-        out_kw: bitstring
-      ) = new_tests__legacy__hoisting__lib__issue_2336__change(
-        value
-      ) in out_kw else bitstring_err())) in
-    let (=True()) = hax__cond0 in Some(rust_primitives__hax__Tuple2__Tuple2(value, x))
-    else None())
-  else None()) in
-  let Some(hax__val2) = hax__arm1 in hax__val2
-  else rust_primitives__hax__Tuple2__Tuple2(value, nat_0)) in rust_primitives__hax__Tuple2__Tuple2(
-    value_2,
-    hax_temp_output
-  ) else bitstring_err().
-(* src: src/legacy/hoisting/lib.rs:59:4-61:5 new_tests__legacy__hoisting__lib__issue_2336__pure_operands *)
+  let hax_temp_output = (bitstring_err() (* HAX ERROR: this guard holds a `?`, a `return`, an assignment, a `let` or a call taking a `&mut`, which the model would run after testing the guard; move it out of the guard *)) in
+  rust_primitives__hax__Tuple2__Tuple2(value, hax_temp_output).
+(* src: src/legacy/hoisting/lib.rs:60:4-62:5 new_tests__legacy__hoisting__lib__issue_2336__pure_operands *)
 letfun new_tests__legacy__hoisting__lib__issue_2336__pure_operands(
   a: bitstring,
   b: bitstring,
@@ -268,7 +250,7 @@ letfun new_tests__legacy__hoisting__lib__issue_2336__pure_operands(
     else let (=False()) = a
     in False()
     else logical_and_opaque(a).
-(* src: src/legacy/hoisting/lib.rs:63:4-65:5 new_tests__legacy__hoisting__lib__issue_2336__left_mut_ref *)
+(* src: src/legacy/hoisting/lib.rs:64:4-66:5 new_tests__legacy__hoisting__lib__issue_2336__left_mut_ref *)
 letfun new_tests__legacy__hoisting__lib__issue_2336__left_mut_ref(
   second: bitstring,
   value: bitstring
@@ -284,7 +266,7 @@ letfun new_tests__legacy__hoisting__lib__issue_2336__left_mut_ref(
     in second
     else logical_or_opaque(out_kw)) in
   rust_primitives__hax__Tuple2__Tuple2(tmp0, hax_temp_output)) else bitstring_err().
-(* src: src/legacy/hoisting/lib.rs:67:4-69:5 new_tests__legacy__hoisting__lib__issue_2336__both_mut_refs *)
+(* src: src/legacy/hoisting/lib.rs:68:4-70:5 new_tests__legacy__hoisting__lib__issue_2336__both_mut_refs *)
 letfun new_tests__legacy__hoisting__lib__issue_2336__both_mut_refs(a: bitstring, b: bitstring) =
   let rust_primitives__hax__Tuple2__Tuple2(
     tmp0: bitstring,
@@ -306,7 +288,7 @@ letfun new_tests__legacy__hoisting__lib__issue_2336__both_mut_refs(a: bitstring,
     b_2,
     hax_temp_output
   ) else bitstring_err()) else bitstring_err().
-(* src: src/legacy/hoisting/lib.rs:71:4-73:5 new_tests__legacy__hoisting__lib__issue_2336__chained *)
+(* src: src/legacy/hoisting/lib.rs:72:4-74:5 new_tests__legacy__hoisting__lib__issue_2336__chained *)
 letfun new_tests__legacy__hoisting__lib__issue_2336__chained(
   first: bitstring,
   second: bitstring,

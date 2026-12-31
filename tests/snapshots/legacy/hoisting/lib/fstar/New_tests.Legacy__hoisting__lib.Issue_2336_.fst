@@ -90,6 +90,7 @@ let if_condition (first value: bool) : (bool & u8) =
   let hax_temp_output:u8 = if hoist3 then mk_u8 1 else mk_u8 0 in
   value, hax_temp_output <: (bool & u8)
 
+/// @fail(extraction): proverif(HAX0001)
 let match_guard (o: Core_models.Option.t_Option u8) (value: bool) : (bool & u8) =
   let (value: bool), (hoist5: Core_models.Option.t_Option u8) =
     match o <: Core_models.Option.t_Option u8 with

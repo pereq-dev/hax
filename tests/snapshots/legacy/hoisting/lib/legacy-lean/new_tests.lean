@@ -104,6 +104,7 @@ def if_condition (first : Bool) (value : Bool) :
     if hoist3 then do (pure (1 : u8)) else do (pure (0 : u8));
   (pure (rust_primitives.hax.Tuple2.mk value hax_temp_output))
 
+--  @fail(extraction): proverif(HAX0001)
 @[spec]
 def match_guard (o : (core_models.option.Option u8)) (value : Bool) :
     RustM (rust_primitives.hax.Tuple2 Bool u8) := do

@@ -49,6 +49,7 @@ mod issue_2336 {
         if first || change(value) { 1 } else { 0 }
     }
 
+    /// @fail(extraction): proverif(HAX0001)
     fn match_guard(o: Option<u8>, value: &mut bool) -> u8 {
         match o {
             Some(x) if x > 3 || change(value) => x,

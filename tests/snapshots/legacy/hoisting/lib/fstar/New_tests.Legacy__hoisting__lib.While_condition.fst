@@ -105,17 +105,6 @@ Last available AST for this item:
 #[allow(dead_code)]
 #[allow(dead_code, unused, unconditional_recursion)]
 #[feature(register_tool, if_let_guard)]
-#[feature(
-    coverage_attribute,
-    stmt_expr_attributes,
-    custom_inner_attributes,
-    test,
-    yield_expr,
-    coroutines,
-    coroutine_trait,
-    no_core,
-    core_intrinsics
-)]
 #[register_tool(_hax)]
 fn mut_ref(_: tuple0) -> int {
     {
@@ -219,17 +208,6 @@ Last available AST for this item:
 #[allow(dead_code)]
 #[allow(dead_code, unused, unconditional_recursion)]
 #[feature(register_tool, if_let_guard)]
-#[feature(
-    coverage_attribute,
-    stmt_expr_attributes,
-    custom_inner_attributes,
-    test,
-    yield_expr,
-    coroutines,
-    coroutine_trait,
-    no_core,
-    core_intrinsics
-)]
 #[register_tool(_hax)]
 fn assign(_: tuple0) -> int {
     {
@@ -327,17 +305,6 @@ Last available AST for this item:
 #[allow(dead_code)]
 #[allow(dead_code, unused, unconditional_recursion)]
 #[feature(register_tool, if_let_guard)]
-#[feature(
-    coverage_attribute,
-    stmt_expr_attributes,
-    custom_inner_attributes,
-    test,
-    yield_expr,
-    coroutines,
-    coroutine_trait,
-    no_core,
-    core_intrinsics
-)]
 #[register_tool(_hax)]
 fn question_mark(_: tuple0) -> core_models::result::t_Result<int, int> {
     {
