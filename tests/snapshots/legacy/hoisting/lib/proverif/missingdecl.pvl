@@ -12,3 +12,5 @@
 fun core__num__Impl_6__wrapping_add(bitstring, bitstring): bitstring.
 (* referenced by: new_tests__legacy__hoisting__lib__issue_1734__hoisted_let_rhs *)
 fun core__num__Impl_6__wrapping_mul(bitstring, bitstring): bitstring.
+(* referenced by: new_tests__legacy__hoisting__lib__short_circuit_panic__overflow *)
+const nat_200: bitstring.

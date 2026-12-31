@@ -12,6 +12,7 @@ use crate::{
     ast::{
         identifiers::global_id::view::{ConstructorKind, PathSegment, TypeDefKind},
         span::Span,
+        visitors::AstVisitor,
     },
     attributes::hax_proof_attributes,
     names::rust_primitives::hax::{
@@ -36,6 +37,118 @@ mod binops {
 const LIFT: GlobalId = lift;
 const PURE: GlobalId = pure;
 const CAST_OP: GlobalId = cast_op;
+
+/// The computation of `expr` if it is lifted into a value
+fn lifted(expr: &Expr) -> Option<&Expr> {
+    if let ExprKind::App { head, args, .. } = expr.kind()
+        && let ExprKind::GlobalId(LIFT) = head.kind()
+        && let [computation] = &args[..]
+    {
+        Some(computation)
+    } else {
+        None
+    }
+}
+
+/// Whether `expr` applies an operator on booleans or integers that cannot
+/// fail, which the printer prints as an operator of the Lean library defined
+/// with `pure`
+fn is_total(expr: &Expr) -> bool {
+    let ExprKind::App {
+        head,
+        args,
+        generic_args,
+        ..
+    } = expr.kind()
+    else {
+        return false;
+    };
+    let ExprKind::GlobalId(op) = head.kind() else {
+        return false;
+    };
+    let scalar = |arg: &Expr| arg.ty == Ty::bool() || arg.ty.is_int();
+    generic_args.is_empty()
+        && args.iter().all(scalar)
+        && match &args[..] {
+            [_] => matches!(*op, binops::not | binops::Not::not),
+            [_, _] => matches!(
+                *op,
+                binops::bitand
+                    | binops::BitAnd::bitand
+                    | binops::bitor
+                    | binops::BitOr::bitor
+                    | binops::bitxor
+                    | binops::BitXor::bitxor
+                    | binops::logical_op_and
+                    | binops::logical_op_or
+                    | binops::eq
+                    | binops::PartialEq::eq
+                    | binops::lt
+                    | binops::le
+                    | binops::gt
+                    | binops::ge
+                    | binops::ne
+                    | binops::PartialEq::ne
+            ),
+            _ => false,
+        }
+}
+
+/// Whether evaluating `expr` may fail, i.e. whether it lifts a computation
+/// other than a total operator
+fn may_fail(expr: &Expr) -> bool {
+    struct Finder(bool);
+    impl AstVisitor for Finder {
+        fn visit_expr(&mut self, expr: &Expr) {
+            match expr.kind() {
+                // A closure body is a `do` block of its own
+                ExprKind::Closure { .. } => (),
+                ExprKind::App { head, args, .. }
+                    if matches!(head.kind(), ExprKind::GlobalId(LIFT)) =>
+                {
+                    self.0 |= !args.iter().all(is_total);
+                    self.visit_inner(expr);
+                }
+                _ => self.visit_inner(expr),
+            }
+        }
+    }
+    let mut finder = Finder(false);
+    finder.visit_expr(expr);
+    finder.0
+}
+
+/// Whether `expr` is a `&&` or `||` printed with a lazy operator of the Lean
+/// library, i.e. whose right operand may fail
+fn is_lazy_logical_op(expr: &Expr) -> bool {
+    if let ExprKind::App {
+        head,
+        args,
+        generic_args,
+        ..
+    } = expr.kind()
+        && let ExprKind::GlobalId(binops::logical_op_and | binops::logical_op_or) = head.kind()
+        && let [_, rhs] = &args[..]
+    {
+        generic_args.is_empty() && may_fail(rhs)
+    } else {
+        false
+    }
+}
+
+/// Whether `item` contains a lazy `&&` or `||`
+fn uses_lazy_logical_op(item: &Item) -> bool {
+    struct Finder(bool);
+    impl AstVisitor for Finder {
+        fn visit_expr(&mut self, expr: &Expr) {
+            self.0 |= is_lazy_logical_op(expr);
+            self.visit_inner(expr);
+        }
+    }
+    let mut finder = Finder(false);
+    finder.visit_item(item);
+    finder.0
+}
 
 /// The Lean printer
 #[setup_printer_struct]
@@ -935,6 +1048,35 @@ const _: () = {
                                 _ => unreachable!(),
                             };
                             docs![symbol, softline!(), arg].parens()
+                        }
+                        (
+                            [lhs, rhs],
+                            [],
+                            ExprKind::GlobalId(
+                                op @ (binops::logical_op_and | binops::logical_op_or),
+                            ),
+                        ) if may_fail(rhs) => {
+                            // The right operand is a thunk, so that it runs only when the left
+                            // one does not decide
+                            let combinator = if *op == binops::logical_op_and {
+                                "rust_primitives.hax.logical_op.and_then"
+                            } else {
+                                "rust_primitives.hax.logical_op.or_else"
+                            };
+                            let rhs = match lifted(rhs) {
+                                Some(computation) => docs![computation],
+                                None => docs![reflow!("pure "), rhs],
+                            };
+                            docs![
+                                combinator,
+                                line!(),
+                                lhs,
+                                line!(),
+                                docs!["fun _ => do", line!(), rhs].group().parens()
+                            ]
+                            .nest(INDENT)
+                            .group()
+                            .parens()
                         }
                         ([lhs, rhs], [], ExprKind::GlobalId(binops::Index::index)) => {
                             docs![lhs, "[", line_!(), rhs, line_!(), "]_?"]
@@ -1971,7 +2113,14 @@ const _: () = {
                 }
                 ItemKind::Error(e) => docs![e],
             };
-            docs![meta, body]
+            let lazy_logical_ops = if uses_lazy_logical_op(item) {
+                // Keeps the compiler from hoisting a closed right operand of a lazy operator
+                // out of its thunk, which would evaluate it unconditionally
+                docs!["set_option compiler.extract_closed false in", hardline!()]
+            } else {
+                nil!()
+            };
+            docs![lazy_logical_ops, meta, body]
         }
 
         fn impl_item(
