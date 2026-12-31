@@ -2,8 +2,6 @@
 //! @title: A proposition to prove at a program point stated with assert_prop
 //! @feature: assert-prop
 //! @lean(tier): supported
-//! @lean(stage): extracted
-//! @lean(reason): The Lean backend has no definition for `hax_lib::assert_prop` (`Unknown identifier hax_lib.assert_prop`), so the extraction fails to elaborate (hax#2430); the logic section of the input-language reference.
 //! @fstar(tier): supported
 //! @proverif(tier): supported
 //! @proverif(stage): parsed

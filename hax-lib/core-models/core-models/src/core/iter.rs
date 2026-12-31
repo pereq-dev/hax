@@ -506,7 +506,7 @@ pub mod adapters {
                         let i = self.count;
                         // TODO check what to do here. It would be bad to have an iterator with
                         // more than usize::MAX elements, this could be a requirement (but hard to formulate).
-                        // F* only: the Lean library has no `hax_lib::assume` model.
+                        // F* only: in Lean, `hax_lib::assume` is a proof obligation.
                         #[cfg(hax_backend_fstar)]
                         hax_lib::assume!(self.count < crate::num::usize::MAX);
                         self.count += 1;
@@ -535,7 +535,7 @@ pub mod adapters {
                 match self.iter.next_back() {
                     Option::Some(a) => {
                         let len = self.iter.len();
-                        // No `assume!`: Lean has no model for it, and this impl is
+                        // No `assume!`: in Lean it is a proof obligation, and this impl is
                         // Lean-only. The extracted add is checked, so it panics on
                         // overflow rather than wrapping.
                         Option::Some((self.count + len, a))
