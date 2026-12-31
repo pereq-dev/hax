@@ -26,7 +26,7 @@ example (p : Prop) (hp : p) :
   mvcgen
 
 /-- The assumption implies the assertion after it. -/
-example (b : Bool) (hb : b = true) :
+theorem assume_then_assert (b : Bool) :
     ⦃ ⌜ True ⌝ ⦄
     (do
       let p ← hax_lib.prop.Prop.from_bool b
@@ -34,5 +34,11 @@ example (b : Bool) (hb : b = true) :
       hax_lib.assert b)
     ⦃ ⇓ _ => ⌜ b = true ⌝ ⦄ := by
   mvcgen
+
+/--
+info: 'CoreModels.Tests.assume_then_assert' depends on axioms: [propext, Classical.choice, Quot.sound, hax_lib.assume_spec]
+-/
+#guard_msgs in
+#print axioms assume_then_assert
 
 end CoreModels.Tests
