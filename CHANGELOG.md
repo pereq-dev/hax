@@ -13,6 +13,7 @@ Lean backend and library:
  - Generalize `forLoopWithInvariant_spec` and `loop_range_spec_unsigned` to all
    signed and unsigned Rust integer types (`u8`..`u128`, `usize`, `i8`..`i128`,
    `isize`)
+ - Define `hax_lib::assert`, `hax_lib::assert_prop` and `hax_lib::assume`
 
 Miscellaneous:
  - Add a test suite for the Rust language constructs, organized by the chapters of

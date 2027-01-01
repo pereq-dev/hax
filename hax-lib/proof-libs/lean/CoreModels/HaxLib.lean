@@ -1,6 +1,7 @@
 module
 public import CoreModels.HaxLib.Prop
 public import CoreModels.HaxLib.Int
+public import CoreModels.HaxLib.Assert
 
 @[expose] public section
 
